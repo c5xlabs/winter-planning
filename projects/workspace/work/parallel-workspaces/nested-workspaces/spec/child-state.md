@@ -93,8 +93,9 @@ checkout c, label "projects/<repo>" for a project, "standalone <repo>" for a sta
              any reason -> checkouts += "<label> (<reasons joined ', '>)"
 unseen standalone
              present := each standalone of the child's merged configuration (its .winter/config.toml and
-             .winter/config.local.toml, layered as binds_service of teardown.md reads them), in merged order, whose
-             location (location-listing.md, Locations, under the child root) exists on disk; either file not valid
+             .winter/config.local.toml, the local layered over the committed as configuration-model.md, Layering,
+             gives), in merged order, whose location (location-listing.md, Locations, under the child root) exists
+             on disk; either file not valid
              TOML -> NestedConfigUnreadable, and the read fails
              each name of present with no row in standalones -> checkouts += "standalone <repo> (state unknown)"
              # the child's ws status leaves out a standalone whose probe failed, with a warning alone

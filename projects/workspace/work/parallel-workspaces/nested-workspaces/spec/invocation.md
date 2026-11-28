@@ -50,7 +50,7 @@ impl Nesting<'_> {
     pub fn ensure_verified(&self, root: &Path) -> Result<(), RepoError>;
     /// ensure_verified, then `winter <args>` in `root`, streamed; the returncode as reconciliation.md gives it.
     pub fn run(&self, root: &Path, args: &[&OsStr], line: &mut dyn FnMut(&str)) -> Result<i32, RepoError>;
-    /// Whether `root`'s committed config merged with its local overlay binds a service provider (teardown.md).
+    /// Whether `root` has an active built-in service provider (teardown.md).
     pub fn binds_service(&self, root: &Path) -> Result<bool, RepoError>;
 }
 

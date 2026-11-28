@@ -31,6 +31,6 @@ successful observation, and follower cleanup does not signal containers. Serves 
 
 ## Explicit declaration support (engineering:docker-declaration-conformance)
 
-Capability validation identifies unsupported shared-manifest fields and continuity before launch; acceptance of an
-action word is insufficient conformance evidence. Platform-dependent daemon access and port behavior remain explicit
-verification dimensions. Serves `product:docker-capability-limits`.
+Declaration validation identifies unsupported fields before launch; acceptance of an action word is insufficient
+evidence of support. Platform-dependent daemon access and port behavior remain explicit verification dimensions. Serves
+`product:docker-capability-limits`.

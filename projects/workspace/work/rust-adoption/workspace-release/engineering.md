@@ -24,9 +24,9 @@ installation or smoke tests. Serves `product:workspace-upgrade-guidance`.
 
 ## Replacement acceptance gate (engineering:replacement-evidence-gate)
 
-Release acceptance checks the capability inventory against approved outcomes, provider conformance and runtime results,
-and migration/handoff evidence; unresolved required outcomes fail replacement qualification. Artifact generation can
-precede this gate, but generated artifacts alone cannot qualify a replacement release. Serves
+Release acceptance checks the capability inventory against approved outcomes, provider behavior and runtime results, and
+migration/handoff evidence; unresolved required outcomes fail replacement qualification. Artifact generation can precede
+this gate, but generated artifacts alone cannot qualify a replacement release. Serves
 `product:replacement-release-readiness`.
 
 ## Failure and concurrency evidence (engineering:adversarial-scenarios)

@@ -7,7 +7,7 @@ status: planned
 # Prepare and clean an environment repeatably
 
 Part of `initiative:running-environments`; product requirements live in [requirements.md](./requirements.md). Supports
-runnable environments and tenant handover through declared dependency, resource, data, and cleanup operations.
+runnable environments through declared dependency, resource, data, and cleanup operations.
 
 ## The problem
 
@@ -17,20 +17,19 @@ artifacts is also different from deleting worktrees or shared infrastructure, bu
 ## The outcome
 
 The engineer can apply, reset, destroy, or clean declared targets, preview their reach, and receive a truthful account
-of completed and remaining work. Base stage execution is usable without a service provider; composed bring-up also
-fulfills the charter's safe-to-repeat, one-command working environment promise.
+of completed and remaining work. Base stage execution is usable without a service provider.
 
 ## Depends on
 
 - `epic:running-environments/scope-environment`
-- `epic:agent-ready-operation/executable-extensions`
+- `epic:running-environments/service-orchestration`
+- `epic:parallel-workspaces/environment-lifecycle`
+- `epic:parallel-workspaces/nested-workspaces`
 
 ## Left for later
 
-`product:required-service-preconditions` and `product:composed-environment-bringup` integrate with
-`epic:running-environments/service-orchestration` when available; neither is an epic-level prerequisite for stage
-execution. Composed structural reconcile and destroy integration are shared later with
-`epic:parallel-workspaces/environment-lifecycle`, without a reverse dependency from registry identity to provisioning.
+Handlers contributed by an extension manifest are left for later; `decision:workspace-provision-handlers` declares
+handlers in the workspace configuration alone, so this epic reads no extension manifest.
 
 ## What this epic is not
 

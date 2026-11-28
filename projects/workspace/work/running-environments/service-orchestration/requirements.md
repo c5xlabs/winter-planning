@@ -2,21 +2,25 @@
 
 For `epic:running-environments/service-orchestration`.
 
-## Select capable providers (product:provider-binding)
+## Activate built-in providers (product:provider-binding)
 
-A person can see which providers own service operations and choose compatible implementations without silently enabling
-unsupported work. Binding policy is settled by
-`decision:running-environments/service-orchestration/provider-activation`.
+A person turns a built-in provider on by giving it configuration, and nothing else selects or overrides it. Under
+`decision:builtin-service-providers` only the docker, process-compose, and tmux providers exist;
+`decision:running-environments/service-orchestration/provider-activation` settles their order and the refusal of the old
+layout.
 
 Acceptance:
 
-- Explicit single/multiple bindings, available implicit candidates, local development overrides, and invalid or unbound
-  states are inspectable without starting services.
-- Missing entrypoints, incompatible declared versions, and malformed provider declarations are identified consistently
-  for explicit and implicit resolution; skipped candidates do not disappear from a complete result.
-- An override has visible precedence, applies only to that invocation, and does not rewrite workspace bindings.
-- Built-in and external implementations honor the same Winter-owned operations and conformance expectations; unsupported
-  selections or features produce an explicit refusal rather than backend flag passthrough.
+- A provider is active exactly when its configuration file exists; no list, flag, or variable activates, deactivates, or
+  replaces one.
+- Several active providers are called in one fixed order on every command, whatever order their files were created in.
+- A workspace that still declares `[capabilities]`, or keeps a provider's configuration under its old extension
+  directory, is refused with a message naming the new path for that provider, rather than starting with fewer providers.
+- A workspace with no active provider is told so by every `service` command, rather than seeing an empty, healthy
+  result.
+- Unsupported selections or features produce an explicit refusal rather than backend flag passthrough.
+- The binary no longer accepts `--service-orchestrator` or reads `WINTER_SERVICE_ORCHESTRATOR`, under
+  `decision:running-environments/service-orchestration/override-removal`.
 
 ## Target services precisely (product:precise-service-selection)
 
@@ -28,6 +32,9 @@ Acceptance:
   restart, and logs; wildcard feature selection excludes workspace scope unless explicitly selected.
 - Mutations require an explicit target; read-only status can inspect all configured scopes, including stopped ones.
 - Multi-provider ownership is unambiguous; conflicting claims identify both providers before affected mutation.
+- Every provider resolves a target against the services it declares, with one glob meaning for all of them, so every
+  glob form that selects today keeps selecting the same services. Acting only on resources its workspace owns — never a
+  name that merely begins with a target's, never another workspace's same name — is required of each provider epic.
 - Several filters for one scope remain their union, never a whole-scope operation caused by dispatch simplification.
 - Invalid restart operands are reported before any restart; unresolvable selections never imply broader work.
 - A provider unable to enumerate cross-environment selection is refused clearly or receives correctly resolved targets,
@@ -68,13 +75,13 @@ Acceptance:
   available; unavailable fields and unsupported observations are explicit, not fabricated.
 - Partial provider failure preserves valid observations but marks their incompleteness and returns an unsuccessful
   aggregate observation when promised coverage was not obtained.
-- A wait names its selected targets, finite timeout, and the services still unhealthy when it gives up. It passes as
-  soon as no observed service reports unhealthy, so an unprobed service, or a missing or malformed observation, does not
-  hold it.
+- A wait names its selected targets, finite timeout, and the services still unhealthy or unobserved when it gives up. It
+  passes only when every selected service is observed and none reports unhealthy; an unprobed service does not hold it,
+  but a missing or malformed observation does.
 - Provider-native startup gates and Winter's requested wait disclose their different scope and guarantees rather than
   silently granting equivalent readiness.
-- Winter records no provision state and does not gate startup on an earlier provision; a passed wait claims only that no
-  observed service was unhealthy, not that the workload is prepared.
+- Winter records no provision state and does not gate startup on an earlier provision; a passed wait claims only that
+  every selected service was observed and none was unhealthy, not that the workload is prepared.
 
 ## Read attributable logs fairly (product:aggregate-service-logs)
 
@@ -86,8 +93,8 @@ Acceptance:
   timestamps, with diagnostics kept off the result stream.
 - Tail counts, all-backlog selection, relative/absolute time bounds, and inclusive boundaries have documented meanings;
   missing timestamps expose partial filtering instead of inventing times.
-- Follow serves every selected live stream fairly within and across providers; one provider's exit does not terminate
-  its peers, and nonzero exits remain visible in the final result.
+- Follow serves every provider's stream fairly; one provider's exit does not terminate its peers, and nonzero exits
+  remain visible in the final result. Fairness among one provider's own streams is that provider epic's.
 - Backlog ordering, global versus per-service tail behavior, and follow backlog limitations are explicit under
   `decision:running-environments/service-orchestration/log-selection-policy`.
 - Cancellation and broken output pipes clean up invocation-owned followers and descendants without stopping the observed
@@ -95,15 +102,11 @@ Acceptance:
 
 ## Discover declared services reliably (product:service-declaration-continuity)
 
-A person can declare services in the workspace or extensions and still find them after startup or a later invocation.
+A person declares services in the active providers' configuration and finds the same services at every later invocation.
 
 Acceptance:
 
 - Service catalog membership is separate from runtime observation and ownership; lookup failure is not an empty trusted
   catalog or a known-stopped service without a diagnostic.
-- Workspace and extension contributions retain scope/source attribution, and collisions or incompatible provider needs
-  are reported before affected launches.
-- Services introduced at startup remain discoverable for later status, restart, logs, and teardown, or the unsupported
-  continuity is explicitly refused before accepting the declaration.
-- Provider-specific capabilities and prerequisites are discoverable; choosing a runtime cannot silently discard health,
-  logging, dependency, interaction, or environment features it does not support.
+- Each declared service keeps its scope and the provider that declares it; a name declared by two providers is reported
+  before affected launches.

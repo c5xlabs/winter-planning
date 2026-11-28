@@ -16,15 +16,16 @@ provisioned resources, and running services. Current context instead requires th
 provision, then services; provisioning tracks no successful-run ledger, and the service startup implementation does not
 prove prior provisioning. Do not describe a persisted readiness gate as existing behavior.
 
-`product:running-environments/resource-provisioning/composed-environment-bringup` owns the target composition at
-requirement level: structural reconciliation, then preparation, then workload launch, with no workload launch after
-failed preparation. Preparation infrastructure explicitly required by a handler is a distinct, disclosed integration.
+No requirement owns a composed command: a one-command bring-up was dropped from
+`epic:running-environments/resource-provisioning`, so the operator keeps running `ws init`, `provision`, and
+`service up` in turn. Preparation infrastructure explicitly required by a handler is a distinct, disclosed integration.
 Readiness evidence, persistence, and invalidation remain open under
 `decision:running-environments/service-orchestration/readiness-enforcement`.
 
 Evidence:
 
-- `winter-planning/projects/workspace/charter/mission.md`: one-command working environment success criterion.
+- `winter-planning/projects/workspace/charter/mission.md`: one-command working environment success criterion, since
+  removed.
 - `winter-workspace/context/winter/environment-lifecycle.md`: provision-before-run workflow baseline.
 - `winter-workspace/context/winter/cli/usage/provision.md`: structural init versus preparation, handler idempotency.
 - `winter-workspace/tools/winter-cli/src/winter_cli/modules/provision/provision_service.py`: pipeline, no readiness
@@ -42,7 +43,7 @@ Evidence:
 | `winter clean`, declared artifact removal, preview, NDJSON                                    | `epic:running-environments/resource-provisioning`; not git-level `ws clean`                                                                                       |
 | Provision `required_services` and static service catalog membership                           | Resource provisioning integration with service orchestration; diagnostics consume findings                                                                        |
 | Resource teardown during structural environment destroy                                       | Resource provisioning requirement-level integration with environment lifecycle                                                                                    |
-| Safe-to-repeat one-command working environment                                                | Resource provisioning composed-bringup requirement integrates lifecycle and service orchestration                                                                 |
+| Safe-to-repeat one-command working environment                                                | Not owned: composed bring-up was dropped from resource provisioning                                                                                               |
 | Capability binding, version compatibility, local provider override, common service operations | `epic:running-environments/service-orchestration`; external execution consumes `epic:agent-ready-operation/executable-extensions`                                 |
 | Extension service contributions, describe ownership, catalog                                  | Service orchestration consumes extension declarations; each provider owns supported translation and continuity                                                    |
 | `service up/down/start/stop/restart/status`, `--wait`, workspace infrastructure               | `epic:running-environments/service-orchestration`; exact aliases/vocabulary remain a project decision                                                             |
@@ -371,9 +372,9 @@ Evidence:
 
 Scope environment consumes lifecycle registry identity; it does not create it. Resource preparation consumes scope
 values and executable-extension support but can execute ordered stages without complete service orchestration. Only
-required-service checks and composed working-environment bring-up depend at requirement level on service control and
-observation. Service orchestration consumes scope values and executable extensions, not provisioning. Each provider
-depends on service orchestration and is independently usable/deliverable without either sibling provider.
+required-service checks depend at requirement level on service control and observation. Service orchestration consumes
+scope values and executable extensions, not provisioning. Each provider depends on service orchestration and is
+independently usable/deliverable without either sibling provider.
 
 This avoids a registry -> provision -> service -> executable-extension -> scope-value -> registry epic cycle. Later
 lifecycle integrations use the capabilities once available rather than making structural identity wait for the complete

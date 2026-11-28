@@ -19,8 +19,8 @@ Delivers the mutating half of `engineering:child-authority-confinement` and the 
 
 - `run` verifies, then starts `Program::Winter` in the root with stdin inherited, stdout and stderr on one pipe, and no
   timeout; it answers the returncode, minus the signal number for a signal, or `NestedNotStarted`.
-- `binds_service` reads the child's two configuration files as `status-read` does and answers whether `capabilities`
-  binds a non-empty `service`, as a string or within an array.
+- `binds_service` answers whether the child root holds `.winter/config/service-<backend>/config.toml` for docker,
+  process-compose, or tmux.
 - `run` and `binds_service` are reached through `Nesting`, re-exported from `lib.rs` by `status-read`, for its tests
   ([invocation.md](../spec/invocation.md), Domain); no command calls them yet.
 
@@ -32,7 +32,7 @@ Delivers the mutating half of `engineering:child-authority-confinement` and the 
 - A component test: `run` of a root whose status read reports another root is `NestedRootMismatch`, and the stand-in
   records the status read alone.
 - A component test: `run` of a root already verified in this `Nesting` starts no second status read.
-- Unit tests over `MemoryFiles` of `binds_service`: `service = "tmux"` and `service = ["docker"]` are true; an empty
-  string, an empty array, no `capabilities`, and no files are false; a local overlay binding over a committed file
-  without one is true; a file that is not TOML is `NestedConfigUnreadable`.
+- Unit tests over `MemoryFiles` of `binds_service`: a root holding `.winter/config/service-tmux/config.toml`, or
+  `service-docker/config.toml`, is true; a root holding only `.winter/config/winter-service-tmux/config.toml`, only a
+  `[capabilities]` binding in `.winter/config.toml`, or no files is false.
 - `cargo dev gate slice` exits 0.

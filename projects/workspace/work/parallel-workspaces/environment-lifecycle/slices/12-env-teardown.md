@@ -12,9 +12,9 @@ code:
 
 # Tearing down one environment
 
-Adds `env_destroy::destroy` and `Inventory` of [destroy.md](../spec/destroy.md), Per target, steps 1, 2, 4, and 9 to 13:
-the directory and confinement check, the inventory with its ownership test, the dirty refusal, worktree removal through
-`git worktree remove` alone, the kept-worktrees stop, the empty-directory removal, the self-exclude strip of
+Adds `env_destroy::destroy` and `Inventory` of [destroy.md](../spec/destroy.md), Per target, steps 1, 2, 4, and 10 to
+14: the directory and confinement check, the inventory with its ownership test, the dirty refusal, worktree removal
+through `git worktree remove` alone, the kept-worktrees stop, the empty-directory removal, the self-exclude strip of
 [managed-content.md](../../../../delivered/parallel-workspaces/workspace-bootstrap/spec/managed-content.md), and the
 release of `registry-writes`. Delivers `product:destroy-environments` but its preview, the release bullet of
 `product:stable-environment-allocation`, `engineering:teardown-evidence-completeness` for the refusal, and
@@ -64,7 +64,7 @@ release of `registry-writes`. Delivers `product:destroy-environments` but its pr
 
 - The nested audit, losses, and teardown (steps 3 and 6, and the child entries of step 4) belong to
   `epic:parallel-workspaces/nested-workspaces`; provision teardown (step 7, and `--no-provision-teardown`) to
-  `epic:running-environments/resource-provisioning`; the `on_env_destroy` hooks (step 8) to
-  `epic:agent-ready-operation/executable-extensions`; `--strict` and `--no-provision-teardown`, with their `Options`
-  fields, are registered as [destroy.md](../spec/destroy.md), System, gives.
+  `epic:running-environments/resource-provisioning`; service stop (step 8) to the same epic; the `on_env_destroy` hooks
+  (step 9) to `epic:agent-ready-operation/executable-extensions`; `--strict` and `--no-provision-teardown`, with their
+  `Options` fields, are registered as [destroy.md](../spec/destroy.md), System, gives.
 - The preview of step 5 lands with `teardown-preview`.

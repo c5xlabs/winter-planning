@@ -7,7 +7,7 @@ status: planned
 # Run external workspace contributions deliberately
 
 Part of `initiative:agent-ready-operation`; product requirements live in [requirements.md](./requirements.md). Supports
-extension activation, lifecycle contributions, diagnostics, and externally supplied capabilities.
+extension activation, lifecycle contributions, and diagnostics.
 
 ## The problem
 
@@ -17,21 +17,22 @@ component.
 
 ## The outcome
 
-The engineer can inspect contributions without running them, authorize external execution, and distinguish incompatible,
-refused, failed, and interrupted contributions. Extension authors can check a declared contract without implicitly
-starting services or changing a live environment.
+The engineer can inspect contributions without running them, authorize external execution, and distinguish refused,
+failed, and interrupted contributions.
 
 ## Depends on
 
 - `epic:parallel-workspaces/component-runtime`
 - `epic:parallel-workspaces/workspace-configuration`
 - `epic:rust-adoption/parity-validation`
+- `epic:running-environments/resource-provisioning`
 
 ## Left for later
 
-`epic:running-environments/service-orchestration` owns provider action semantics and
-`epic:parallel-workspaces/environment-lifecycle` owns environment transitions. Dashboard contribution scope belongs to
-`epic:workspace-dashboard/contributions`; this epic supplies an execution boundary, not a new UI extension model.
+No extension supplies a service provider (`decision:builtin-service-providers`) or a provision handler
+(`decision:workspace-provision-handlers`), and `epic:parallel-workspaces/environment-lifecycle` owns environment
+transitions. Dashboard contribution scope belongs to `epic:workspace-dashboard/contributions`; this epic supplies an
+execution boundary, not a new UI extension model.
 
 ## What this epic is not
 

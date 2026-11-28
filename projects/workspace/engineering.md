@@ -49,15 +49,16 @@ rendering occur at the boundary that recovers or reports the failure, without re
 
 ## Winter-owned provider contracts (engineering:provider-contract)
 
-Built-in and external providers implement Winter-owned operations with the same conformance obligations; callers cannot
-depend on arbitrary backend flag passthrough. Provider-specific translation stays behind the adapter, not in domain
-orchestration or a second public command contract.
+Every service provider is built into the binary (`decision:builtin-service-providers`) and implements Winter-owned
+operations through one interface; callers cannot depend on arbitrary backend flag passthrough. Provider-specific
+translation stays behind the adapter, not in domain orchestration or a second public command contract.
 
 ## External code boundary (engineering:external-code-boundary)
 
 Workspace never loads extension code into its process or delegates unfinished behavior to the legacy CLI; first-party
-behavior, including built-in providers, has no Python runtime obligation under `decision:rust-replacement`. External
-extensions run as separate programs behind a versioned contract; user-owned programs retain their own runtime choices.
+behavior, including the built-in providers, has no Python runtime obligation under `decision:rust-replacement`. External
+extensions run as separate programs behind the invocation contract; user-owned programs retain their own runtime
+choices.
 
 ## Explicit shell execution (engineering:process-execution)
 

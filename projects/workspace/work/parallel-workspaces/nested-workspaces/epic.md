@@ -37,7 +37,6 @@ workspace. Provider behaviour inside the child stays with the child's own provid
 
 Forwarding `--strict` and `--no-provision-teardown` to each child's `ws destroy`
 (`product:nested-teardown-preservation`) is left to the epics that register those options on `ws destroy` and add their
-`Options` fields: `epic:agent-ready-operation/executable-extensions` sets `Forwarded.strict` and
-`epic:running-environments/resource-provisioning` sets `Forwarded.provision_teardown` of
-[teardown.md](./spec/teardown.md), Forwarded, as their engineering.md files record. Until each lands, this epic forwards
-what a destroy without that option means.
+`Options` fields: `epic:running-environments/resource-provisioning` sets `Forwarded.strict` and
+`Forwarded.provision_teardown` of [teardown.md](./spec/teardown.md), Forwarded, as its engineering.md records. Until
+each lands, this epic forwards what a destroy without that option means.

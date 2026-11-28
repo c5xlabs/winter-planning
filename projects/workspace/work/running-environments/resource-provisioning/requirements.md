@@ -13,12 +13,10 @@ Acceptance:
   preparation is available without treating another environment operand as a stage.
 - Workspace, environment, and per-worktree scopes have distinct, disclosed working directories; an optional declared
   project narrows an environment handler to that worktree.
-- Within a stage, workspace precedes environment then worktree scope, with workspace-authored before extension-authored
-  handlers and stable declaration order within those groups.
-- Workspace and extension declarations contribute under the same validation rules; missing, invalid, or skipped
-  declarations cannot disappear from a result presented as complete.
-- Repeated apply reaches the author's declared baseline; the user is told that arbitrary handlers, not an automatic
-  rollback or a resource ledger, provide idempotency.
+- Within a stage, workspace precedes environment then worktree scope, with stable declaration order within each.
+- Handlers come from the workspace configuration's `[provision]` table alone, under
+  `decision:workspace-provision-handlers`; missing, invalid, or skipped declarations cannot disappear from a result
+  presented as complete.
 
 ## Target declared actions (product:targeted-resource-actions)
 
@@ -72,8 +70,7 @@ Acceptance:
 ## Check required services (product:required-service-preconditions)
 
 When a handler declares runtime prerequisites, the engineer can have Workspace check and start them rather than racing
-setup against stopped infrastructure. This requirement depends on `epic:running-environments/service-orchestration`, not
-the other preparation requirements.
+setup against stopped infrastructure.
 
 Acceptance:
 
@@ -86,29 +83,6 @@ Acceptance:
 - State-versus-health policy and post-start verification are chosen under
   `decision:running-environments/resource-provisioning/service-precondition-policy`; missing observation is not silently
   treated as proof that the handler can safely run.
-
-## Reach a working environment from one command (product:composed-environment-bringup)
-
-An engineer can request the charter's fully working environment in one safe-to-repeat operation: repositories on their
-requested branches, resources provisioned, and services brought up. This requirement integrates
-`epic:parallel-workspaces/environment-lifecycle` and `epic:running-environments/service-orchestration` without making
-base stage execution or registry identity depend on completion of those integrations.
-
-Acceptance:
-
-- The composed operation orders structural reconciliation of repositories/branches, then provisioning, then workload
-  service startup; it reports each phase and the scope it affects.
-- Structural failure prevents provisioning and service startup for that environment; provisioning failure prevents its
-  workload service startup, even if some repositories or resources were already changed.
-- Infrastructure explicitly required during provisioning follows `product:required-service-preconditions`; such startup
-  is disclosed as a preparation prerequisite, not permission to launch the workload after failed provisioning.
-- Safe repetition converges already completed work without discarding unrelated changes; refusal or interruption states
-  retained structural/resource effects and phases not attempted, including independent environment outcomes.
-- Success establishes the requested working state under the agreed readiness rule, not merely completion of three
-  command invocations. Readiness proof, persistence, and invalidation remain under
-  `decision:running-environments/service-orchestration/readiness-enforcement`.
-- The promised composition is not described as existing enforcement: the legacy provision-before-run rule is a workflow
-  requirement and does not supply a readiness ledger.
 
 ## Coordinate resource teardown (product:resource-teardown-integration)
 
@@ -124,3 +98,17 @@ Acceptance:
   even when files are removed, and exposes unverified provider cleanup rather than calling it confirmed success.
 - Shared-scope reach follows `product:declared-cleanup-scope`; lifecycle integration does not claim a persisted
   successful-provision gate already exists.
+
+## Stop an environment's services on destroy (product:destroy-stops-services)
+
+An engineer destroying an environment has its services stopped before its files are removed, so no container, session,
+or daemon outlives the environment it ran for.
+
+Acceptance:
+
+- `ws destroy` stops every service of the environment in every active provider after its resource teardown and before
+  any worktree is removed; workspace-scope services keep running.
+- A provider that fails to stop them is reported by name in a warning; the destroy goes on, with or without `--strict`,
+  and the warning does not make the environment's result a failure.
+- An environment with no active provider, or no services, is destroyed with no stop and no failure.
+- Preview stops nothing, and `--no-provision-teardown` skips resource teardown but never the stop.

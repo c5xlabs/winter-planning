@@ -4,11 +4,13 @@ For `epic:running-environments/resource-provisioning`.
 
 ## What already holds
 
-`engineering:external-code-boundary` and `engineering:process-execution` govern user commands and executable extensions.
+`engineering:external-code-boundary` and `engineering:process-execution` govern the user commands handlers run.
+[provision-declarations.md](./spec/provision-declarations.md) holds the `[provision]` schema and how a handler starts.
 `epic:running-environments/scope-environment` supplies runtime values, while
 `epic:parallel-workspaces/environment-lifecycle` remains authoritative for environment identity and structural changes.
-Stage execution does not depend on complete service orchestration; required-service checks and composed bring-up are
-requirement-level integrations with it, not prerequisites for the independent preparation engine.
+Required-service checks and the service stop of `ws destroy` call `epic:running-environments/service-orchestration`'s
+dispatch ([provider-contract.md](../service-orchestration/spec/provider-contract.md)); stage execution itself starts no
+service.
 
 ## Explicit execution plan (engineering:provision-plan-authority)
 
@@ -32,30 +34,27 @@ policy once `decision:running-environments/resource-provisioning/handler-environ
 
 ## Destructive operation ownership (engineering:provision-effect-ownership)
 
-Concurrent conflicting preparation/cleanup is serialized or refused, and interrupted operations preserve enough outcome
-information to explain effects outside authoritative state. Structural teardown retains resource failures even when
-continuing, and cannot infer provider cleanup success from a suppressed hook error. Serves
-`product:declared-cleanup-scope`, `product:resource-teardown-integration`, and `product:preparation-partial-results`.
+Interrupted operations preserve enough outcome information to explain effects outside authoritative state. Structural
+teardown retains resource failures even when continuing, and cannot infer provider cleanup success from an unverified
+service stop. Serves `product:declared-cleanup-scope`, `product:resource-teardown-integration`,
+`product:destroy-stops-services`, and `product:preparation-partial-results`.
 
 ## Teardown options of `ws destroy` (engineering:destroy-teardown-options)
 
-This epic registers `--no-provision-teardown` on `ws destroy` and adds `Options.provision_teardown` to
-[destroy.md](../../parallel-workspaces/environment-lifecycle/spec/destroy.md), Domain, as its System table assigns; its
-provision teardown phase also reads `Options.strict`, which `epic:agent-ready-operation/executable-extensions` adds with
-`--strict` and on which this epic already depends. The same change sets `Forwarded.provision_teardown` of
-[teardown.md](../../parallel-workspaces/nested-workspaces/spec/teardown.md), Forwarded, from its field, so each nested
-child's `ws destroy` receives the option, which nested-workspaces leaves to the option's owner. Serves
-`product:resource-teardown-integration` and `product:nested-teardown-preservation`.
+This epic registers `--no-provision-teardown` and `--strict` on `ws destroy` and adds `Options.provision_teardown` and
+`Options.strict` to [destroy.md](../../parallel-workspaces/environment-lifecycle/spec/destroy.md), Domain, as its System
+table assigns; its provision teardown phase reads both, and the `on_env_destroy` phase of
+`epic:agent-ready-operation/executable-extensions` later reads `Options.strict`. The same change sets
+`Forwarded.provision_teardown` and `Forwarded.strict` of
+[teardown.md](../../parallel-workspaces/nested-workspaces/spec/teardown.md), Forwarded, from those fields, so each
+nested child's `ws destroy` receives the options, which nested-workspaces leaves to the options' owner. Serves
+`product:resource-teardown-integration`, `product:destroy-stops-services`, and `product:nested-teardown-preservation`.
 
 Acceptance:
 
 - A `ws destroy --force --no-provision-teardown` of an env holding a nested child starts the child's
   `winter ws destroy <env>` with `--force` and `--no-provision-teardown`, and one without the option starts it without.
-- With `--strict`, a failed provision teardown ends the target with `StrictAbort` naming the provision phase.
-
-## Ordered composition boundaries (engineering:bringup-phase-boundaries)
-
-Composed bring-up carries phase outcomes across structural reconciliation, preparation, and workload launch, and admits
-each phase only after its predecessor succeeds for that environment. Required infrastructure is distinguished from
-workload launch; no readiness record or invalidation scheme is assumed until its owned decision is settled. Serves
-`product:composed-environment-bringup`.
+- A `ws destroy --force --strict` of an env holding a nested child starts the child's `winter ws destroy <env>` with
+  `--force` and `--strict`, and one without `--strict` starts it without.
+- With `--strict`, a failed provision teardown ends the target with `StrictAbort` naming the provision phase; a failed
+  service stop is a warning and ends nothing.

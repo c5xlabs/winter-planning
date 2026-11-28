@@ -14,8 +14,9 @@ Acceptance:
   its designated source checkout, not an arbitrary feature worktree.
 - When the same repository is declared as standalone and project, the selected contribution source is deterministic and
   visible; removing one declaration does not create duplicate active extensions.
-- Manifest declarations cover context load, skill/agent roots, hooks, checks, dependencies, capabilities and versions,
-  excludes, and contributed service/provision declarations without running those contributions.
+- Manifest declarations cover context load, skill/agent roots, hooks, checks, dependencies, and excludes without running
+  those contributions; a removed provider or provision key is reported as removed, under
+  `decision:agent-ready-operation/extension-management/manifest-policy`.
 - Malformed declarations identify the extension, field, and affected contribution rather than appearing empty and valid.
 
 ## Separate acquisition and activation (product:extension-activation)
@@ -29,7 +30,7 @@ Acceptance:
 - Manifest-based adoption, explicit adoption of a manifest-less standalone, context-only adoption, and extension opt-out
   are distinguishable choices; permissive adoption does not silently activate unrelated contribution kinds.
 - Project repositories without a manifest can supply explicitly requested context without thereby supplying hooks,
-  checks, skills, agents, or capability providers.
+  checks, skills, or agents.
 - Nested workspaces remain outside the outer workspace's extension activation, consistent with
   `epic:parallel-workspaces/nested-workspaces`.
 - The effective policy applies consistently to every consumer; inspection explains disabled or ineligible contributions.
@@ -64,8 +65,8 @@ Acceptance:
 - A project extension does not eagerly inject the source checkout as if it were the agent's active feature worktree.
 - Dependency declarations are visible to `epic:agent-ready-operation/dependency-graph` and checkout-scoped quality
   checks; declaring a dependency does not automatically acquire or execute it.
-- Doctor/lint scripts, capability declarations, and service/provision declarations reach their owning command families
-  with the same effective identity and eligibility used by management inspection.
+- Doctor/lint scripts reach their owning command families with the same effective identity and eligibility used by
+  management inspection.
 - Workspace-authored skills remain a distinct source and namespace, even when extension adoption is disabled.
 
 ## Keep extension assets local (product:extension-assets)

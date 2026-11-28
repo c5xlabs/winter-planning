@@ -30,12 +30,11 @@ resources.
 
 | Epic                                                 | Status  |
 | ---------------------------------------------------- | ------- |
-| `epic:running-environments/resource-provisioning`    | planned |
 | `epic:running-environments/service-orchestration`    | planned |
+| `epic:running-environments/resource-provisioning`    | planned |
 | `epic:running-environments/provider-tmux`            | planned |
 | `epic:running-environments/provider-docker`          | planned |
 | `epic:running-environments/provider-process-compose` | planned |
-| `epic:agent-ready-operation/executable-extensions`   | planned |
 
 ## Bring the team's harnesses and extensions (milestone:agent-ready-workspace)
 
@@ -44,6 +43,7 @@ agents the same managed skills and instructions without overwriting personal wor
 
 | Epic                                                | Status  |
 | --------------------------------------------------- | ------- |
+| `epic:agent-ready-operation/executable-extensions`  | planned |
 | `epic:agent-ready-operation/extension-management`   | planned |
 | `epic:agent-ready-operation/agent-model-resolution` | planned |
 | `epic:agent-ready-operation/harness-projection`     | planned |

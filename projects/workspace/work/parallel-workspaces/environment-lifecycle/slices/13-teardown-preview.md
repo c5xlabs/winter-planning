@@ -17,7 +17,7 @@ deviation.
 
 ## Change
 
-- `Options` gains `dry_run`; with it, step 5 runs in place of steps 9 to 13 and writes nothing.
+- `Options` gains `dry_run`; with it, step 5 runs in place of steps 10 to 14 and writes nothing.
 - `bootstrap.rs`'s `Action` gains `WouldRemoveWorktree`, `WouldRemoveEnv`, `WouldKeepEnv`, and
   `WouldRemoveWorkspaceExclude`; a missing env directory with a record reports `env_missing`
   `"index <i> would be released"`.

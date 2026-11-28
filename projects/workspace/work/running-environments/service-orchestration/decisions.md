@@ -1,21 +1,59 @@
 # Service orchestration decisions
 
-## Built-in and external provider coexistence (decision:running-environments/service-orchestration/builtin-external-coexistence)
+## Fan-out diagnostics (decision:running-environments/service-orchestration/fan-out-diagnostics)
 
 **Decider:** product owner
 
-**Open.** Choose how a built-in tmux, docker, or process-compose provider coexists with an external extension that
-provides the same backend: naming, precedence, and whether a built-in binds without a declaration. This blocks
-finalizing `engineering:service-provider-conformance` and provider dispatch in the three provider epics, not the
-external provider contract; it is settled when `epic:running-environments/service-orchestration` is refined.
+A failed provider call in `service up`, `down`, or `status` gets one diagnostic naming the provider, the target, and the
+code, and an `up` ended by a failure gets one more listing the calls not made; both go to stderr only, and exit codes
+are unchanged. The reference returned only the exit code (`service_fan_out_service.py`, `service_reporter.py`); the
+owner keeps the diagnostics so a person can see which call failed and what was left unattempted.
+
+## Provider checks in doctor (decision:running-environments/service-orchestration/doctor-provider-sources)
+
+**Decider:** product owner
+
+`winter doctor` labels each provider's checks `service-<backend>`, the configuration directory a person edits, and adds
+a failing `configuration` check when a provider's configuration cannot be loaded. When no provider is active, one
+`services` check warns so, keeping an absent provider distinguishable from a healthy one. The reference labelled checks
+with the removed extensions' prefixes and reported the services slot through a `capabilities` probe.
+
+## Provider load failure and coverage (decision:running-environments/service-orchestration/failed-load-ownership)
+
+**Decider:** product owner
+
+With two or more providers active, a provider whose configuration cannot be loaded is warned about, owns no service, and
+still gets a cell for every selected scope on `service down` and `service status`, so its load failure is that call's
+failure, both commands exit non-zero, and `ws destroy` keeps its runtime state. An unreadable configuration never reads
+as stopped. The reference tool gave such a provider no cell, so `status` exited 0 without its services and `down` never
+reached it.
+
+## Override removal (decision:running-environments/service-orchestration/override-removal)
+
+**Decider:** product owner
+
+This epic removes the `--service-orchestrator` root option and the `WINTER_SERVICE_ORCHESTRATOR` variable that the
+delivered binary accepts, along with the root option value that carries them, because
+`decision:builtin-service-providers` leaves nothing for them to select. After it, the option is a usage error like any
+unknown root option and the variable is ignored.
 
 ## Readiness enforcement (decision:running-environments/service-orchestration/readiness-enforcement)
 
 **Decider:** product owner and engineering
 
-Readiness follows the reference tool: `service up --wait` polls status and passes as soon as no service reports
-`unhealthy`, so an unknown, empty, or unparseable status passes. No provision state is recorded, and nothing gates
-`service up` on an earlier `provision`.
+`service up --wait` passes only when every called provider returns a parseable status that lists every selected service
+and none reports `unhealthy`; `unknown` health still passes, so a service with no probe is not held. A missing or
+malformed status, or a selected service absent from it, keeps the wait polling until the timeout, unlike the reference
+tool, which passes it, because a status nobody could read is no evidence of readiness. No provision state is recorded,
+and nothing gates `service up` on an earlier `provision`.
+
+## Provider activation (decision:running-environments/service-orchestration/provider-activation)
+
+**Decider:** product owner and engineering
+
+Active providers are called in the fixed order docker, process-compose, tmux, so container infrastructure starts before
+the processes that use it, and the old layout is refused with a message naming the new path rather than ignored. This
+replaces the reference tool's `[capabilities]` binding, which `decision:builtin-service-providers` removes.
 
 ## Log selection policy (decision:running-environments/service-orchestration/log-selection-policy)
 
@@ -24,32 +62,3 @@ Readiness follows the reference tool: `service up --wait` polls status and passe
 Logs follow the reference tool: without `--follow`, providers are read one after another and one tail limit applies to
 the combined lines; with `--follow`, lines are merged in arrival order with no backlog re-ordering. Time filters apply
 only to lines that carry a timestamp.
-
-## Service manifest quoting (decision:running-environments/service-orchestration/service-manifest-quoting)
-
-**Decider:** engineering
-
-The service manifest file quotes its strings with the reference tool's string representation, not TOML quoting. Existing
-providers parse that form, so the binary writes it byte for byte.
-
-## Built-in execution placement (decision:running-environments/service-orchestration/builtin-execution-placement)
-
-**Decider:** product owner
-
-The tmux, docker, and process-compose providers are built into the binary and need no Python. The external provider
-contract is kept unchanged, and external extension code still runs out of process.
-
-## Provider activation (decision:running-environments/service-orchestration/provider-activation)
-
-**Decider:** product owner and engineering
-
-Binding follows the reference tool: an explicit `[capabilities] service` list is validated in order, and without one a
-sole candidate binds implicitly and several all bind, sorted by name. An undeclared spec version is compatible, and the
-`--service-orchestrator` option wins over `WINTER_SERVICE_ORCHESTRATOR`, which wins over configuration.
-
-## Declaration continuity (decision:running-environments/service-orchestration/declaration-continuity)
-
-**Decider:** product owner and engineering
-
-Contributed service definitions reach a provider only on `service up`, through the manifest file. Their availability to
-later actions is the provider's own state, as in the reference tool.

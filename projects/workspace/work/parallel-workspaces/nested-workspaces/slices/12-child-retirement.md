@@ -51,7 +51,5 @@ deviations; children run serially as `engineering:bounded-fan-out` binds a comma
 ## Out of scope
 
 - Registering `--strict` and `--no-provision-teardown` on `ws destroy`, adding their `Options` fields, and setting
-  `Forwarded.strict` and `Forwarded.provision_teardown` from them belong to the owners destroy.md, System, names:
-  `epic:agent-ready-operation/executable-extensions` for `--strict` and
-  `epic:running-environments/resource-provisioning` for `--no-provision-teardown`, whose engineering.md files record the
-  obligation.
+  `Forwarded.strict` and `Forwarded.provision_teardown` from them belong to the owner destroy.md, System, names:
+  `epic:running-environments/resource-provisioning`, whose engineering.md records the obligation.

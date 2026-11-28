@@ -1,8 +1,8 @@
 # Environment teardown
 
 The `ws destroy` command: selecting environments, refusing those whose work would be lost, previewing, and tearing each
-down in a fixed order: nested children, provision teardown, destroy hooks, worktree removal, directory removal, the
-self-exclude block, and the index. Its options are the `ws destroy` row of
+down in a fixed order: nested children, provision teardown, service stop, destroy hooks, worktree removal, directory
+removal, the self-exclude block, and the index. Its options are the `ws destroy` row of
 [command-surface.md](../../../../delivered/parallel-workspaces/component-runtime/spec/command-surface.md), Commands, and
 its pattern shape that file's env-level shape; shape C and the no-match line are those of
 [output-formats.md](../../../../delivered/parallel-workspaces/component-runtime/spec/output-formats.md); the prompt is
@@ -34,15 +34,16 @@ Phases that other epics own, at the position the per-target order below gives th
 | -------------------------------------------------------- | ---------- | -------------------------------------------------- |
 | Child audit, child losses, child preview, child teardown | 3, 4, 5, 6 | `epic:parallel-workspaces/nested-workspaces`       |
 | Provision teardown run and its dry-run plan              | 5, 7       | `epic:running-environments/resource-provisioning`  |
-| `on_env_destroy` hooks, run as invocation-contract.md    | 8          | `epic:agent-ready-operation/executable-extensions` |
+| Service stop                                             | 8          | `epic:running-environments/resource-provisioning`  |
+| `on_env_destroy` hooks, run as invocation-contract.md    | 9          | `epic:agent-ready-operation/executable-extensions` |
 
 The options those phases read are registered by their owners, each adding its field to `Options`; this epic registers
 `--force`, `--dry-run`, and `--json` alone:
 
-| Option                    | Registered by, with its `Options` field                                         | Also read by                                                                                                                               |
-| ------------------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| `--strict`                | `epic:agent-ready-operation/executable-extensions`, `Options.strict`            | `epic:running-environments/resource-provisioning`, provision teardown; `epic:parallel-workspaces/nested-workspaces`, forwarded to children |
-| `--no-provision-teardown` | `epic:running-environments/resource-provisioning`, `Options.provision_teardown` | `epic:parallel-workspaces/nested-workspaces`, forwarded to children                                                                        |
+| Option                    | Registered by, with its `Options` field                                         | Also read by                                                                                                                                    |
+| ------------------------- | ------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--strict`                | `epic:running-environments/resource-provisioning`, `Options.strict`             | `epic:agent-ready-operation/executable-extensions`, `on_env_destroy` hooks; `epic:parallel-workspaces/nested-workspaces`, forwarded to children |
+| `--no-provision-teardown` | `epic:running-environments/resource-provisioning`, `Options.provision_teardown` | `epic:parallel-workspaces/nested-workspaces`, forwarded to children                                                                             |
 
 Until an option's owner lands, a destroy behaves as one without that option: no `--strict`, and provision teardown on.
 The owner that adds a field also sets the matching field of `Forwarded` (teardown.md, Forwarded) from it.
@@ -122,8 +123,9 @@ StrictAbort { env, phase: StrictPhase },             // "aborting destroy — <p
 WorktreesKept { env, failed: Vec<String> },          // "keeping <root>/<env> and its index: <failed> could not be
                                                      //  removed"                                    # registered deviation
 ProvisionTeardown { env, stage: String, cause: ProvisionCause },
-pub enum StrictPhase { ProvisionTeardown, Hook }     // "provision teardown", "on_env_destroy hook"
-pub enum ProvisionCause { Config(String), Status(String) }   // "config error: <text>", "failed with status '<status>'"
+pub enum StrictPhase { ProvisionTeardown, Hook }   // "provision teardown", "on_env_destroy hook"
+pub enum ProvisionCause { Config(String), Status { status: String, stop: Option<String> } }
+    // "config error: <text>", "failed with status '<status>'", then ": <stop>" when stop is Some
 // GitOperation gains WorktreeRemove
 ```
 
@@ -184,7 +186,7 @@ destroy(name)
                   d is not a directory:
                     the registry records i for name:
                       --dry-run -> RepoAction EnvMissing "index <i> would be released"; TargetCompleted true
-                      else      -> the strip of step 12, then release (allocation.md); RepoAction EnvMissing
+                      else      -> the strip of step 13, then release (allocation.md); RepoAction EnvMissing
                                    "index <i> released"; TargetCompleted true, or false when the strip or release
                                    failed            # registered deviation: the reference fails, exit 1, and the
                                                      # slot can never be released (destroy_service.py:203-208)
@@ -198,7 +200,7 @@ destroy(name)
                              a project with nothing there: a warning naming p, and the project is skipped
                              (product:target-patterns)
                              a project whose p is there and fails owned(p): a warning "<p> is not a worktree of
-                             <source>: kept", and p is a leftover, kept and listed at step 11
+                             <source>: kept", and p is a leftover, kept and listed at step 12
                   owned(p)   p is no symbolic link; source := <root>/projects/<name> is a directory;
                              common_dir(p) == common_dir(source) (init.md, Git operations); and resolve(p) is a path
                              of worktree_list(source) (init.md)
@@ -219,49 +221,51 @@ destroy(name)
                   either -> TargetCompleted false; nothing below runs
   5. --dry-run    child preview (teardown.md); then the provision plan (Provision teardown, unless
                   --no-provision-teardown); then WouldRemoveWorktree per declared; then leftovers := entries(d)
-                  less the declared locations: none -> WouldRemoveEnv d, else WouldKeepEnv d naming them, as step 11
+                  less the declared locations: none -> WouldRemoveEnv d, else WouldKeepEnv d naming them, as step 12
                   would (teardown-policy; registered deviation: the reference always previews the removal); then
                   locate (managed-content.md): a GitFailure -> RepoError "workspace exclude — <cause>", the preview
                   fails; a file whose lines hold Markers::exclude("winter-dir/<name>").begin ->
                   WouldRemoveWorkspaceExclude
                   TargetCompleted, true unless a preview step failed; stop
-                  # the preview runs no teardown command and writes nothing; hooks and the index are not listed
+                  # the preview runs no teardown command and writes nothing; service stop, hooks, and the index are not listed
                   # (product:destroy-environments)
   6. children     teardown.md, phases 2 and 3; a failure keeps the env as teardown.md gives
   7. provision    unless --no-provision-teardown: Provision teardown below
                   a failure with --strict -> RepoError StrictAbort(ProvisionTeardown); TargetCompleted false; stop
                   a failure without --strict -> remembered; the target fails at the end; teardown goes on
-  8. hooks        on_env_destroy of every extension, invocation-contract.md's order, cwd d
+  8. services     Service stop below; a provider that fails to stop is a warning, never a failure of the target,
+                  with or without --strict
+  9. hooks        on_env_destroy of every extension, invocation-contract.md's order, cwd d
                   a failure with --strict -> RepoError StrictAbort(Hook); TargetCompleted false; stop
                   a failure without --strict -> remembered; the target fails at the end; teardown goes on
                   # registered deviation: the reference exits 0 on a non-strict hook failure (destroy_service.py:384-401)
-  9. worktrees    each declared (repo, p), in merged order, one at a time:
+ 10. worktrees    each declared (repo, p), in merged order, one at a time:
                     owned(p) of step 2 again, immediately before the removal; failing -> RepoError NotAWorktreeOf
                       (init.md), failed, p not removed
                       # p replaced since step 2 (engineering:worktree-effect-confinement)
                     worktree_remove(source, p, --force) ; a GitFailure -> RepoError, failed
                       -> RepoAction WorktreeRemoved ""
                     # nothing but git worktree remove deletes a declared worktree; Workspace runs no rmtree of its own
- 10. kept         any worktree failed -> RepoError WorktreesKept naming them; TargetCompleted false; stop: d, the
+ 11. kept         any worktree failed -> RepoError WorktreesKept naming them; TargetCompleted false; stop: d, the
                   self-exclude block, and the index stay      # teardown-policy; registered deviation: the reference
                                                               # removes d and releases the index (destroy_service.py:403-421)
- 11. directory    entries(d) after the removals; an io::Error -> RepoError "removing env directory — <cause>", the
-                  target fails, and steps 12 and 13 still run
+ 12. directory    entries(d) after the removals; an io::Error -> RepoError "removing env directory — <cause>", the
+                  target fails, and steps 13 and 14 still run
                   empty     -> remove_empty_dir(d) -> RepoAction EnvRemoved; an io::Error, an entry having appeared
                                since included -> RepoError "removing env directory — <cause>", the target fails, and
-                               steps 12 and 13 still run
+                               steps 13 and 14 still run
                   not empty -> RepoAction EnvKept naming every entry; d and all it holds stay, whatever --force; the
                                target does not fail for it
                   # decision:parallel-workspaces/environment-lifecycle/teardown-policy: Winter never deletes what it did
                   # not create; registered deviation: the reference removes d with all it holds (destroy_service.py:523-532)
- 12. self-exclude locate; NotARepository or no file -> nothing; a GitFailure -> RepoError "workspace exclude — <cause>"
+ 13. self-exclude locate; NotARepository or no file -> nothing; a GitFailure -> RepoError "workspace exclude — <cause>"
                   update(file): strip(content, Markers::exclude("winter-dir/<name>")); unchanged -> no write, no event
                   changed -> RepoAction repo name, location file, WorkspaceExcludesUpdated, "removed /<name>/"
                   an io::Error -> RepoError "<file> — <cause>"
-                  a failure fails the target; step 13 still runs
- 13. index        release(name) (allocation.md); a ConfigError -> RepoError naming the file, the target fails
+                  a failure fails the target; step 14 still runs
+ 14. index        release(name) (allocation.md); a ConfigError -> RepoError naming the file, the target fails
                   # the worktrees are gone, so the environment no longer exists and its slot is reusable, also when
-                  # step 11 kept leftovers: decision:parallel-workspaces/environment-lifecycle/teardown-policy
+                  # step 12 kept leftovers: decision:parallel-workspaces/environment-lifecycle/teardown-policy
   TargetCompleted name, success: no RepoError was emitted for the target and nothing was remembered as failed
 git
   worktree_remove(source, p, force)   worktree remove [--force] <p>     cwd source; --force exactly when --force was given
@@ -271,11 +275,58 @@ interrupt
   (product:environment-recovery)
 ```
 
+### Service stop
+
+```text
+# product:running-environments/resource-provisioning/destroy-stops-services; the stop itself is
+# service-orchestration's; the reference stops them only through each provider extension's on_env_destroy hook
+call       services::dispatch(ports, diagnostics, Verb::Down, [<env>]) (provider-contract.md, Dispatch), before any
+           worktree is removed; workspace-scope services are never selected; which Fan-out behaviours apply here is
+           that section's table
+           NoProvider or NoCell -> nothing, and no failure
+unrecorded an env selected by its directory alone (Selection, step 5) has no identity: compute(Observe) answers
+           UnknownScope (scope-identity.md). Its calls are still made, with WINTER_ENV=<env>,
+           WINTER_WORKSPACE_PORT_BASE, and WINTER_SERVICE_PREFIX alone, as Observe's Degraded carries the managed
+           variables, and one warning names the env and says its index and port base are unknown
+           registered deviation, decision:running-environments/scope-environment/incomplete-launch-refusal: the
+           reference stops them through each provider's on_env_destroy hook with an index build_env_trio derives
+           from the name (modules/workspace/env_index.py:141-147); here no index is derived, so WINTER_ENV_INDEX and
+           WINTER_PORT_BASE are absent, and a provider that needs them fails that cell, a stop warning below
+           DispatchError -> one warning on stderr, "stopping services — service-<backend>: <message>" (both
+           providers, joined by ", ", for a Collision), the message naming the paths or the service; no state is
+           removed
+events     each CellOutcome Ok -> RepoAction repo <env>, location <provider>, "services_stopped", ""
+failure    each CellOutcome Failed or Scope -> one warning on stderr, "stopping services — <provider>: <message>";
+           every cell is still called (Verb::Down), so no NotMade occurs
+           a warning fails nothing: the target's success and --strict are unaffected, and teardown goes on, as the
+           reference's provider on_env_destroy hooks end in `|| true`, so a failed stop never failed its hook
+           # a provider whose `declared` failed has cells here: registered deviation,
+           # decision:running-environments/service-orchestration/failed-load-ownership
+interrupt  not deferred in ws destroy: SIGINT ends the invocation as Per target, interrupt, gives
+state      after dispatch returned Ran: for each provider that had a cell for <env> and whose every call returned
+           Ok, each path of its `env_state(root, <env>)` that exists is removed whole -> RepoAction repo <env>,
+           location the path, "service_state_removed", ""; then <d>/.winter is removed when it is empty
+           a provider with a failed call, or with no cell, keeps its state, so its logs remain to diagnose the warning
+           an io::Error -> RepoError "removing service state — <cause>"; the target fails; teardown goes on
+           # Winter created these directories, so teardown-policy's "never deletes what it did not create" keeps
+           # nothing here; the reference removed them with d (destroy_service.py:523-532)
+```
+
+provider-contract.md is
+[../../../running-environments/service-orchestration/spec/provider-contract.md](../../../running-environments/service-orchestration/spec/provider-contract.md),
+and scope-identity.md
+[../../../running-environments/scope-environment/spec/scope-identity.md](../../../running-environments/scope-environment/spec/scope-identity.md).
+
 ### Provision teardown
 
 ```text
-# reference: modules/workspace/destroy_service.py:32-139,431-466; the run itself is resource-provisioning's
+# reference: modules/workspace/destroy_service.py:32-139,431-466
+# the run itself is resource-provisioning's (teardown.md)
 stages     "data", then "resource", each the provision run with action destroy, no seed, no service check
+workspace  workspace-scope handlers are never run; each one a stage selects gives one handler warning naming it
+           registered deviation, decision:running-environments/resource-provisioning/shared-cleanup-policy: the
+           reference runs them with the env's (destroy_service.py:467-511), so destroying one environment destroyed
+           what every other environment shares
 events     the first stage's start -> RepoAction repo <env>, location <env>, "provision_teardown_started",
                                       detail "data → resource"
            a stage's start         -> RepoAction repo <env>, location <stage>, "provision_subtarget_started", ""
@@ -289,11 +340,21 @@ events     the first stage's start -> RepoAction repo <env>, location <env>, "pr
                                       detail "<action>: <commands joined ' && '>"
            after both stages       -> RepoAction repo <env>, location <env>, "provision_teardown_finished",
                                       detail "ok" or "error"; under --dry-run always "ok"
-failure    a stage whose configuration cannot be loaded -> RepoError ProvisionTeardown Config; the next stage still runs
-           a stage whose status is not "ok" -> RepoError ProvisionTeardown Status
+failure    not under --dry-run: there no StageEnd writes a RepoError or fails the target, and step 5's preview counts
+           only its own steps, as the reference ignores the preview's result (destroy_service.py:280-292)
+           a stage whose configuration cannot be loaded -> RepoError ProvisionTeardown Config; the next stage still runs
+           a stage whose status is not "ok" -> RepoError ProvisionTeardown Status, with StageEnd's status and stop
+           (teardown.md), so the cause of a stage that stopped early is kept, as the reference's message kept it
+           (destroy_service.py:495-498); the env's scope environment failing to compute is such a stop
+           (provision-declarations.md, Launch, identity)
 text       every provision_* and would_provision_teardown action: "[<repo>] <action> <detail>", trimmed, as
            reconciliation.md's text of an action it does not list
 ```
+
+teardown.md is
+[../../../running-environments/resource-provisioning/spec/teardown.md](../../../running-environments/resource-provisioning/spec/teardown.md)
+and provision-declarations.md
+[../../../running-environments/resource-provisioning/spec/provision-declarations.md](../../../running-environments/resource-provisioning/spec/provision-declarations.md).
 
 ## Data
 
@@ -305,9 +366,3 @@ kept                                       each project's <env> branch in its so
                                            keeps branches); the stash list and history of the shared store
 not changed                                sibling environments, projects/, standalones, workspace-scope services
 ```
-
-## Open questions
-
-- The provision run's events and failure results are resource-provisioning's contract, and that epic has no spec yet;
-  the mapping above is the reference's adapter. Resource-provisioning engineering to confirm the run's events when its
-  spec is written.

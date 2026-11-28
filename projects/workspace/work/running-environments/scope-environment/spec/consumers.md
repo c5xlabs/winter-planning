@@ -12,8 +12,9 @@ under `tools/winter-cli/src/winter_cli/` of `winter-workspace` at `127cdf2`. Mes
 // crates/core/src/scope_env.rs — engineering:scope-computation-authority, engineering:complete-resolution-outcomes
 pub enum Consumer {
     Print { resolve: bool },   // winter env (env-command.md)
-    Launch,                    // service up; any operation that starts a workload with the scope's variables
-    Observe,                   // service down, service status, and the teardown computation of ws destroy
+    Launch,                    // service up; provision handlers, ws destroy's provision teardown included; any
+                               // operation that starts a workload with the scope's variables
+    Observe,                   // service down, service status, and the service stop of ws destroy
 }
 pub enum Computed {
     Complete(ScopeEnv),
@@ -110,11 +111,9 @@ its whole process environment through
 ## Open questions
 
 - [invocation-contract.md](../../../agent-ready-operation/executable-extensions/spec/invocation-contract.md) starts
-  every child, hooks and provision handlers included, "from a copy of the binary's own environment", so a caller's stale
-  managed variables reach a hook that runs with a scope's variables. The executable-extensions owner says whether the
-  `remove` list of the Launch environment applies there.
-- What the teardown computation of `ws destroy` does when `Observe` returns `UnknownScope` for an environment selected
-  by its directory alone and never recorded
-  ([destroy.md](../../../parallel-workspaces/environment-lifecycle/spec/destroy.md), Selection). Environment-lifecycle
-  engineering answers with resource-provisioning, once
-  `decision:running-environments/resource-provisioning/handler-environment` is made.
+  every hook "from a copy of the binary's own environment", so a caller's stale managed variables reach a child that
+  runs with a scope's variables. The executable-extensions owner says whether the `remove` list of the Launch
+  environment applies to hooks. Provision handlers get the Launch environment, `remove` list and resolved bands
+  included, with `compute(Launch)` once per scope per invocation, under
+  `decision:running-environments/resource-provisioning/handler-environment`
+  ([provision-declarations.md](../../resource-provisioning/spec/provision-declarations.md), Launch).

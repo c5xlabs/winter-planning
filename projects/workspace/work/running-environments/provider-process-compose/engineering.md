@@ -5,13 +5,14 @@ For `epic:running-environments/provider-process-compose`.
 ## What already holds
 
 `engineering:provider-contract`, `engineering:external-code-boundary`, and `decision:rust-replacement` bind the complete
-first-party workflow without selecting built-in execution placement. `engineering:cli-runtime-baseline` supplies common
-CLI targets; `decision:supported-systems` owns supervisor compatibility and prerequisites on those targets.
-Process-compose remains the external supervisor rather than a Winter daemon requirement.
+first-party workflow, which `decision:builtin-service-providers` builds into the binary.
+`engineering:cli-runtime-baseline` supplies common CLI targets; `decision:supported-systems` owns supervisor
+compatibility and prerequisites on those targets. Process-compose remains the external supervisor rather than a Winter
+daemon requirement.
 
 ## Native supervisor integration (engineering:process-compose-native-control)
 
-Native control and maintained helper behavior meet the common provider conformance without Python delegation; supervisor
+Native control and maintained helper behavior meet the common provider interface without Python delegation; supervisor
 version differences cannot silently change startup, update, restart, or readiness guarantees. Serves
 `product:process-compose-instances`, `product:process-compose-launch`, and `product:process-compose-feature-limits`.
 

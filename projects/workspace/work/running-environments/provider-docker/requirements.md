@@ -70,9 +70,7 @@ An author learns whether Docker can honor a declaration before relying on it for
 Acceptance:
 
 - Supported catalog and ownership cover configured feature/workspace services, including known-stopped targets.
-- Startup-contributed service declarations are either supported through later lifecycle actions or explicitly refused;
-  image/cmd/target fields are not silently treated as a complete compose definition.
-- Missing declaration entries, backend-only services, multiple replicas, and unsupported shared-manifest features expose
-  their routing/observation limits under `decision:running-environments/provider-docker/service-declaration-support`.
+- Missing declaration entries, backend-only services, and multiple replicas expose their routing/observation limits
+  under `decision:running-environments/provider-docker/service-declaration-support`.
 - Runtime and operating-system prerequisites, and unsupported capabilities on a supported platform, are discoverable
   without starting containers.

@@ -8,12 +8,14 @@ A person can operate feature and shared services in tmux without Python in the s
 
 Acceptance:
 
-- Control, observation, log capture, convenience entry points, diagnostics, and teardown do not invoke first-party
-  Python; user programs retain their own runtime choices under `decision:rust-replacement`.
+- Control, observation, log capture, diagnostics, and teardown do not invoke first-party Python; user programs retain
+  their own runtime choices under `decision:rust-replacement`.
 - Workspace and feature sessions have distinct ownership and namespaces; another scope's values do not leak through the
   shared tmux server environment or an inherited caller environment.
-- Interactive empty-command services, explicit pane routing, optional layout hooks, and attach remain available; missing
-  tmux or a required login-shell prerequisite is diagnosed without suggesting Winter replaces that prerequisite.
+- Interactive empty-command services, explicit pane routing, and optional layout hooks remain available, and each
+  scope's session stays one a person can attach to with tmux itself, since Winter offers no attach entry point under
+  `decision:running-environments/provider-tmux/no-entry-points`; missing tmux or a required login-shell prerequisite is
+  diagnosed without suggesting Winter replaces that prerequisite.
 - Repeated whole-scope and partial startup have explicit reconciliation behavior under
   `decision:running-environments/provider-tmux/session-reconciliation`; partial requests never touch unrelated panes.
 
@@ -62,9 +64,13 @@ Acceptance:
 
 - Partial stop/restart terminates the selected service descendants while retaining unrelated services and pane shells;
   whole shutdown also removes the owned session.
-- Shutdown attempts graceful termination then bounded escalation; surviving or inaccessible processes are failures or
-  explicitly unverified cleanup, not a warning hidden behind confirmed success.
+- Shutdown attempts graceful termination then bounded escalation, as the reference does; a process that cannot be
+  signalled is named in a warning and does not fail the stop, and an unreadable process table or an unsupported system
+  fails it.
 - Missing sessions are safe no-ops; unreadable declarations do not authorize matching sessions by environment suffix.
+- Every tmux target is an exact session name, never tmux's prefix match, so stopping `winter-a` cannot reach
+  `winter-alpha`; a same-named session of another workspace on the same server is not this workspace's. Winter expands
+  selection globs to exact owned names first, so every glob form that selects today keeps working.
 - Recovery establishes workspace-and-scope ownership before signaling; if ownership cannot be proved, it refuses and
   explains recovery options rather than broadening the target.
 - Missing configuration, interrupted layout, changed prefix, and a dirty/default tmux server are diagnosable with

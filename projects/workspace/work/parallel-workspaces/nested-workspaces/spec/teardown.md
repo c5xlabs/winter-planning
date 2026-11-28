@@ -91,12 +91,11 @@ children run serially: one child call at a time, as ../../coordinated-git/spec/f
 ```
 
 ```text
-# product:nested-teardown-preservation; reference: modules/workspace/nested_workspace_service.py:227-237,326-333
+# product:nested-teardown-preservation, decision:builtin-service-providers
+# reference: modules/workspace/nested_workspace_service.py:227-237,326-333                       # see Deviations
 binds_service(root)
-  the child's .winter/config.toml and .winter/config.local.toml, each absent reads as empty, the local layered over
-  the committed as configuration-model.md, Layering, gives
-  either not valid TOML -> NestedConfigUnreadable
-  true when capabilities is a table whose `service` is a non-empty string, or an array holding one
+  true when <root>/.winter/config/service-<backend>/config.toml exists for docker, process-compose, or tmux
+  the existence check failing for another reason than absence -> RepoError
 ```
 
 ```text
@@ -105,9 +104,9 @@ Forwarded
   force               destroy.md's Options.force
   strict              destroy.md's Options.strict
   provision_teardown  destroy.md's Options.provision_teardown
-  # --strict and --no-provision-teardown, and the two Options fields, are registered by the owners destroy.md,
-  # System, names: epic:agent-ready-operation/executable-extensions and epic:running-environments/resource-provisioning;
-  # each sets its Forwarded field from the Options field it adds
+  # --strict and --no-provision-teardown, and the two Options fields, are registered by the owner destroy.md,
+  # System, names: epic:running-environments/resource-provisioning, which sets each Forwarded field from the
+  # Options field it adds
 ```
 
 ### Deviations
@@ -121,5 +120,8 @@ phase 2   the reference goes on past a failed child env under --force and remove
           that could not be torn down keeps the outer env, whatever --force
 phase 3   the reference goes on past a failed workspace-service stop under --force and removes the worktree the
           child's services may still run from. Here it keeps the outer env, whatever --force
+binds_service
+          the reference reads the child's `[capabilities] service`. Here a child binds a service when a built-in
+          provider's configuration exists, as decision:builtin-service-providers activates providers
 the result names the cause in each: the RepoError events above and a failed target, exit 1
 ```

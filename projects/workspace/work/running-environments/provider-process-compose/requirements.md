@@ -25,9 +25,11 @@ Acceptance:
 
 - Partial up includes the transitive supported same-scope dependencies and keeps unrelated running processes enabled;
   dependency ordering does not depend on declaration/map order or first-update quirks.
-- Working directories, service mappings, literal/relative ports, and command aliases have explicit compatibility;
-  declared ports remain observations of intent, not a guarantee of binding or band capacity.
-- Each actual launch or restart follows the agreed scope-value refresh policy; generated configuration does not expose
+- Working directories, service mappings, literal/relative ports, and command aliases have the compatibility chosen under
+  `decision:running-environments/provider-process-compose/portable-declarations`; declared ports remain observations of
+  intent, not a guarantee of binding or band capacity.
+- Each actual launch or restart gets fresh scope values, under
+  `decision:running-environments/scope-environment/lookup-execution-policy`; generated configuration does not expose
   resolved values beyond the explicitly chosen persistence policy.
 - URL and command readiness probes, startup retries, and restart policies remain supported; probe environment and
   substitution behavior are stated rather than presumed identical to tmux.
@@ -59,8 +61,6 @@ Acceptance:
 
 - State, readiness, process handle, start time, ports, and log location have explicit known/unknown mappings; stale or
   unreachable control endpoints produce diagnosed incomplete observation rather than false readiness.
-- Startup-contributed live services and their logs remain discoverable for later supported actions under the common
-  declaration-continuity policy.
 - File logs carry attributable timestamps, support inclusive time bounds and tail selection, and expose restart
   truncation and rotation guarantees; follow resumes correctly after supported truncation/replacement.
 - Every selected service and scope receives fair live log delivery; a sequential never-ending first-scope follow is not
@@ -73,9 +73,9 @@ An author can tell which parts of a portable service declaration this provider a
 Acceptance:
 
 - Interactive empty commands, log/uptime probes, and cross-scope/provider dependencies are either deliberately supported
-  or explicitly refused; accepting a declaration must not silently omit its required behavior.
+  or explicitly refused, under `decision:running-environments/provider-process-compose/portable-declarations`; accepting
+  a declaration must not silently omit its required behavior.
 - Tmux-only pane/log fields are identified as non-applicable; startup and native restart policy precedence is explicit.
-- Image-only startup contributions and name collisions are diagnosed rather than accepted as runnable process commands.
 - Minimum supported supervisor version, endpoint-length limits, platform restrictions, and version-specific update/probe
   behavior are discoverable under `decision:running-environments/provider-process-compose/supervisor-compatibility`.
 - Scope wildcard selection is supported through the common interface or refused before mutation, not silently dropped.

@@ -9,6 +9,27 @@ baseline governed by `engineering:cli-runtime-baseline`; this blocks provider co
 `epic:rust-adoption/workspace-release`, not portable local development. Minimum OS/libc versions are settled once by
 `decision:platform/release-automation/release-build-baseline`, not separately for Workspace.
 
+## Provisioning from workspace configuration only (decision:workspace-provision-handlers)
+
+**Decider:** product owner
+
+Provision handlers are declared only in the workspace configuration's `[provision]` table; an extension manifest's
+`[provision]` table, with its dependency, resource, and data handlers, is removed, and a manifest declaring it fails to
+load. No extension in use declares one, so provisioning reads no manifest and its milestone needs no extension epic.
+Extension-contributed provisioning is left for later, until a use case appears.
+
+## Built-in service providers only (decision:builtin-service-providers)
+
+**Decider:** product owner
+
+Workspace runs services only through its built-in docker, process-compose, and tmux providers, each active when its
+`.winter/config/service-<backend>/config.toml` exists. No extension supplies a provider and nothing selects one, so
+`[capabilities]`, `capabilities`, the `ext` group, `--service-orchestrator`, `WINTER_SERVICE_ORCHESTRATOR`,
+`service describe`, `service ext-services`, the manifest's `[provides]`, `[implements]`, and `orchestrate_services`, and
+contributed `[[service]]` definitions are removed. The owner accepts breaking existing workspaces because the external
+contract has no user and would otherwise keep binding, versioning, and conformance rules alive for nothing. Contributed
+service definitions are left for later, until a use case appears.
+
 ## TOML parity is parity of meaning (decision:toml-parity)
 
 **Decider:** product owner
