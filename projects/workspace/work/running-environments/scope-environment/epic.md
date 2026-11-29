@@ -1,7 +1,7 @@
 ---
 epic: running-environments/scope-environment
 refinement: outline
-status: planned
+status: in-progress
 external: github:paul-gross/winter#331
 ---
 

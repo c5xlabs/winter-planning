@@ -13,14 +13,14 @@ milestone builds on everything reached before it.
 An engineer can put two agents in separate feature environments, move and inspect work across repositories, and include
 nested workspaces deliberately. Branch operations protect local work and explain any partial completion.
 
-| Epic                                             | Status  |
-| ------------------------------------------------ | ------- |
-| `epic:parallel-workspaces/environment-lifecycle` | planned |
-| `epic:parallel-workspaces/coordinated-git`       | planned |
-| `epic:parallel-workspaces/safe-history`          | planned |
-| `epic:parallel-workspaces/stacked-history`       | planned |
-| `epic:parallel-workspaces/nested-workspaces`     | planned |
-| `epic:running-environments/scope-environment`    | planned |
+| Epic                                             | Status      |
+| ------------------------------------------------ | ----------- |
+| `epic:parallel-workspaces/environment-lifecycle` | in-progress |
+| `epic:parallel-workspaces/coordinated-git`       | in-progress |
+| `epic:parallel-workspaces/safe-history`          | in-progress |
+| `epic:parallel-workspaces/stacked-history`       | in-progress |
+| `epic:parallel-workspaces/nested-workspaces`     | in-progress |
+| `epic:running-environments/scope-environment`    | in-progress |
 
 ## Run the system in each environment (milestone:running-environments)
 

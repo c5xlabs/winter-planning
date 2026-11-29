@@ -1,7 +1,7 @@
 ---
 epic: parallel-workspaces/environment-lifecycle
 refinement: outline
-status: planned
+status: in-progress
 external: github:paul-gross/winter#269
 ---
 
