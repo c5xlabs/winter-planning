@@ -5,7 +5,7 @@ writes. The pattern shapes per command are the Combination rules of
 [command-surface.md](../../../../delivered/parallel-workspaces/component-runtime/spec/command-surface.md); the glob is
 `fnmatchcase` of `crates/core/src/pattern_match.rs`, as built; the two rules that list the environments a pattern can
 reach, `EnvRule`, `known_env`, and the unknown-environment refusal are `reach` of
-[env-selection.md](../../environment-lifecycle/spec/env-selection.md),
+[env-selection.md](../../../../delivered/parallel-workspaces/environment-lifecycle/spec/env-selection.md),
 `epic:parallel-workspaces/environment-lifecycle`'s; the repository test is the one of
 [location-listing.md](../../../../delivered/parallel-workspaces/repository-catalog/spec/location-listing.md), The
 worktree probe. Other specs link this leaf for selection and never restate it. Reference locations are paths under

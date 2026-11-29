@@ -3,9 +3,9 @@
 The provision run `ws destroy` starts for one environment before its services stop and its worktrees go: the entry it
 calls, what that entry plans and runs, and what it hands back. The position of the phase, `--no-provision-teardown`,
 `--strict`, and the mapping of every event to an `InitEvent` are
-[destroy.md](../../../parallel-workspaces/environment-lifecycle/spec/destroy.md)'s, Per target and Provision teardown.
-The options are the ones `engineering:destroy-teardown-options` registers, below. Reference locations are paths under
-`tools/winter-cli/src/winter_cli/` of the `winter-workspace` repository at `b57b020`.
+[destroy.md](../../../../delivered/parallel-workspaces/environment-lifecycle/spec/destroy.md)'s, Per target and
+Provision teardown. The options are the ones `engineering:destroy-teardown-options` registers, below. Reference
+locations are paths under `tools/winter-cli/src/winter_cli/` of the `winter-workspace` repository at `b57b020`.
 
 ## Domain
 

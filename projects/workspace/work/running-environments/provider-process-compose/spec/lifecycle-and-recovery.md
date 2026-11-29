@@ -296,4 +296,4 @@ fn env_state(&self, root: &Path, env: &str) -> Vec<PathBuf> {
 ```
 
 destroy.md is
-[../../../parallel-workspaces/environment-lifecycle/spec/destroy.md](../../../parallel-workspaces/environment-lifecycle/spec/destroy.md).
+[../../../parallel-workspaces/environment-lifecycle/spec/destroy.md](../../../../delivered/parallel-workspaces/environment-lifecycle/spec/destroy.md).

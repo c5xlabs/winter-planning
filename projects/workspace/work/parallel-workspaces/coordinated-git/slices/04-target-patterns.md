@@ -10,13 +10,13 @@ depends-on:
 
 Adds `targets::parse`, `matches`, `select`, and `standalones` of [target-patterns.md](../spec/target-patterns.md): the
 pattern grammar, the per-worktree match over the environments `reach` of
-[env-selection.md](../../environment-lifecycle/spec/env-selection.md) lists, the name refusal of
-[env-names.md](../../environment-lifecycle/spec/env-names.md), the missing-worktree and missing-standalone warnings, and
-the `missing` entry and `target_missing` event of Missing targets in results. Both rules and the name check come from
-`epic:parallel-workspaces/environment-lifecycle`. This is the selection every worktree command calls here and the
-commands of `epic:parallel-workspaces/safe-history` call after this epic. Delivers `product:select-git-targets`'
-selection bullets and `product:target-patterns` for worktrees, under `decision:parallel-workspaces/target-selection`,
-whose missing-target report is a registered deviation.
+[env-selection.md](../../../../delivered/parallel-workspaces/environment-lifecycle/spec/env-selection.md) lists, the
+name refusal of [env-names.md](../../../../delivered/parallel-workspaces/environment-lifecycle/spec/env-names.md), the
+missing-worktree and missing-standalone warnings, and the `missing` entry and `target_missing` event of Missing targets
+in results. Both rules and the name check come from `epic:parallel-workspaces/environment-lifecycle`. This is the
+selection every worktree command calls here and the commands of `epic:parallel-workspaces/safe-history` call after this
+epic. Delivers `product:select-git-targets`' selection bullets and `product:target-patterns` for worktrees, under
+`decision:parallel-workspaces/target-selection`, whose missing-target report is a registered deviation.
 
 ## Change
 

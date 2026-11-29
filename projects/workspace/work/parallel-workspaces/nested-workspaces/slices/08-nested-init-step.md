@@ -11,7 +11,7 @@ depends-on:
 # The nested step of `ws init <env>`
 
 Adds `delegate::reconcile` of [delegation.md](../spec/delegation.md), The nested step and Moves, as step 6 of one
-worktree in [init.md](../../environment-lifecycle/spec/init.md), One worktree, which
+worktree in [init.md](../../../../delivered/parallel-workspaces/environment-lifecycle/spec/init.md), One worktree, which
 `epic:parallel-workspaces/environment-lifecycle` builds: for an env worktree of a project with `nested` declared whose
 `cmd` succeeded, verify the child, write the delegated and inherited values into its local overlay through `update` of
 [write-path.md](../../../../delivered/parallel-workspaces/workspace-configuration/spec/write-path.md) under the child's

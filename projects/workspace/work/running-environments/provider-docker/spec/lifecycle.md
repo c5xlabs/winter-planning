@@ -182,4 +182,4 @@ ws destroy <env>    destroy.md, Service stop
 ```
 
 destroy.md is
-[../../../parallel-workspaces/environment-lifecycle/spec/destroy.md](../../../parallel-workspaces/environment-lifecycle/spec/destroy.md).
+[../../../parallel-workspaces/environment-lifecycle/spec/destroy.md](../../../../delivered/parallel-workspaces/environment-lifecycle/spec/destroy.md).

@@ -14,11 +14,11 @@ code:
 
 # Provision teardown in `ws destroy`, with `--strict` and `--no-provision-teardown`
 
-Adds steps 5 and 7 of [destroy.md](../../../parallel-workspaces/environment-lifecycle/spec/destroy.md), Per target, and
-its Provision teardown section: `provision::teardown` called before the service stop, or its plan under `--dry-run`,
-each `ProvisionEvent` mapped to an `InitEvent`, and a failed stage kept as `ProvisionTeardown`. It registers the two
-options `engineering:destroy-teardown-options` assigns this epic, adds `Options.provision_teardown` and `Options.strict`
-as destroy.md, System, gives, and sets `Forwarded.provision_teardown` and `Forwarded.strict` of
+Adds steps 5 and 7 of [destroy.md](../../../../delivered/parallel-workspaces/environment-lifecycle/spec/destroy.md), Per
+target, and its Provision teardown section: `provision::teardown` called before the service stop, or its plan under
+`--dry-run`, each `ProvisionEvent` mapped to an `InitEvent`, and a failed stage kept as `ProvisionTeardown`. It
+registers the two options `engineering:destroy-teardown-options` assigns this epic, adds `Options.provision_teardown`
+and `Options.strict` as destroy.md, System, gives, and sets `Forwarded.provision_teardown` and `Forwarded.strict` of
 [teardown.md](../../../parallel-workspaces/nested-workspaces/spec/teardown.md), Forwarded, which
 `epic:parallel-workspaces/nested-workspaces` lands. Delivers `product:resource-teardown-integration`,
 `engineering:destroy-teardown-options`, the `--no-provision-teardown` and `--strict` bullets of

@@ -15,8 +15,8 @@ Adds `CheckoutResult`, `RepoCheckout`, `Previous`, `CheckoutReport`, `checkout`,
 `EnvRule::Named`, the refs expanded by `ref_tokens::expand` of `epic:parallel-workspaces/coordinated-git`, an
 all-or-nothing preflight over the probes of `safety-probes` and the untracked-blocker check, then per worktree the env
 branch moved with `git checkout -B`, its tracking written, and `set_push_default_upstream` of
-[push-default.md](../../environment-lifecycle/spec/push-default.md). No fetch runs and nothing prompts. Its row is the
-`ws checkout` row of
+[push-default.md](../../../../delivered/parallel-workspaces/environment-lifecycle/spec/push-default.md). No fetch runs
+and nothing prompts. Its row is the `ws checkout` row of
 [command-surface.md](../../../../delivered/parallel-workspaces/component-runtime/spec/command-surface.md), and its
 document shape A. Delivers `product:adopt-feature-history`, the checkout bullets of `product:destructive-target-review`
 and `product:history-operation-recovery`, and `engineering:destructive-fixture-confinement` for checkout, under

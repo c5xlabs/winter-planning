@@ -17,8 +17,7 @@ holds, and adds the check that section lists, under `engineering:additive-regist
 `engineering:domain-io-boundaries`. The removal transaction and the index lookup move into domain modules that take the
 file port, and the workspace's file names get one owner. Behaviour does not change: the order of checks of
 [repository-removal.md](../../repository-catalog/spec/repository-removal.md), Interfaces, and the reads of
-[index-lookup.md](../../../../work/parallel-workspaces/environment-lifecycle/spec/index-lookup.md), Interfaces, are the
-ones the code has today.
+[index-lookup.md](../../environment-lifecycle/spec/index-lookup.md), Interfaces, are the ones the code has today.
 
 ## Change
 

@@ -4,8 +4,9 @@ The nested phases of `ws destroy`: reading every child an env holds, refusing on
 previewing, retiring each child env through the child's own `ws destroy`, and stopping the child's workspace services,
 all before any outer teardown effect. The command, its options, its target selection, its own safety check, and its
 later phases (provision teardown, destroy hooks, worktree and directory removal, exclude and index release) are
-`epic:parallel-workspaces/environment-lifecycle`'s ([its spec](../../environment-lifecycle/spec/destroy.md)); options
-are the `ws destroy` row of
+`epic:parallel-workspaces/environment-lifecycle`'s
+([its spec](../../../../delivered/parallel-workspaces/environment-lifecycle/spec/destroy.md)); options are the
+`ws destroy` row of
 [command-surface.md](../../../../delivered/parallel-workspaces/component-runtime/spec/command-surface.md), Commands.
 Every child call is a call of [invocation.md](./invocation.md); `NestedState` is that of
 [child-state.md](./child-state.md). Events are the shape C `InitEvent`s of

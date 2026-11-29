@@ -42,8 +42,8 @@ service stop. Serves `product:declared-cleanup-scope`, `product:resource-teardow
 ## Teardown options of `ws destroy` (engineering:destroy-teardown-options)
 
 This epic registers `--no-provision-teardown` and `--strict` on `ws destroy` and adds `Options.provision_teardown` and
-`Options.strict` to [destroy.md](../../parallel-workspaces/environment-lifecycle/spec/destroy.md), Domain, as its System
-table assigns; its provision teardown phase reads both, and the `on_env_destroy` phase of
+`Options.strict` to [destroy.md](../../../delivered/parallel-workspaces/environment-lifecycle/spec/destroy.md), Domain,
+as its System table assigns; its provision teardown phase reads both, and the `on_env_destroy` phase of
 `epic:agent-ready-operation/executable-extensions` later reads `Options.strict`. The same change sets
 `Forwarded.provision_teardown` and `Forwarded.strict` of
 [teardown.md](../../parallel-workspaces/nested-workspaces/spec/teardown.md), Forwarded, from those fields, so each

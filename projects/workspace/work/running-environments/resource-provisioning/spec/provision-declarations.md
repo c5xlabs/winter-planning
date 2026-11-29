@@ -45,7 +45,7 @@ pub enum CommandFault {
 [configuration-model.md](../../../../delivered/parallel-workspaces/workspace-configuration/spec/configuration-model.md).
 Under `provision` and `clean`, a malformed `[provision]` is a command error, exit 1, as that spec's Unknown keys gives;
 under `ws destroy` it is the stage's `ProvisionTeardown` `Config` failure
-([destroy.md](../../../parallel-workspaces/environment-lifecycle/spec/destroy.md), Provision teardown).
+([destroy.md](../../../../delivered/parallel-workspaces/environment-lifecycle/spec/destroy.md), Provision teardown).
 
 ## Data
 

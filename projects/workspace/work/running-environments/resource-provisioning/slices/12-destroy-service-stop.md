@@ -12,13 +12,13 @@ code:
 
 # Stopping an environment's services in `ws destroy`
 
-Adds step 8 of [destroy.md](../../../parallel-workspaces/environment-lifecycle/spec/destroy.md), Per target, and its
-Service stop section: one `services::dispatch` with the invocation's `&ProviderIndex`, `Verb::Down`, and the bare
-pattern `<env>` of [provider-contract.md](../../service-orchestration/spec/provider-contract.md), Dispatch, over the
-invocation's `DispatchPorts`, whose `providers` one `services::builtin()` call of `env_destroy::run` answered; a warning
-per failed cell or `DispatchError`; the unrecorded env's warning; and, for each provider `services::active` answers
-whose every call for `<env>` returned `Ok`, the removal of the paths of its `env_state`. Workspace-scope services are
-never selected. Delivers `product:destroy-stops-services` but its `--no-provision-teardown` bullet, under
+Adds step 8 of [destroy.md](../../../../delivered/parallel-workspaces/environment-lifecycle/spec/destroy.md), Per
+target, and its Service stop section: one `services::dispatch` with the invocation's `&ProviderIndex`, `Verb::Down`, and
+the bare pattern `<env>` of [provider-contract.md](../../service-orchestration/spec/provider-contract.md), Dispatch,
+over the invocation's `DispatchPorts`, whose `providers` one `services::builtin()` call of `env_destroy::run` answered;
+a warning per failed cell or `DispatchError`; the unrecorded env's warning; and, for each provider `services::active`
+answers whose every call for `<env>` returned `Ok`, the removal of the paths of its `env_state`. Workspace-scope
+services are never selected. Delivers `product:destroy-stops-services` but its `--no-provision-teardown` bullet, under
 `decision:builtin-service-providers` and `decision:running-environments/scope-environment/incomplete-launch-refusal`,
 each a registered deviation.
 

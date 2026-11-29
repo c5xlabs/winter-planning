@@ -169,7 +169,7 @@ no names   only globs were given and none matched -> Provisioned::NoMatch, the l
 ```
 
 env-names.md is
-[../../../parallel-workspaces/environment-lifecycle/spec/env-names.md](../../../parallel-workspaces/environment-lifecycle/spec/env-names.md)
+[../../../parallel-workspaces/environment-lifecycle/spec/env-names.md](../../../../delivered/parallel-workspaces/environment-lifecycle/spec/env-names.md)
 and location-listing.md
 [../../../../delivered/parallel-workspaces/repository-catalog/spec/location-listing.md](../../../../delivered/parallel-workspaces/repository-catalog/spec/location-listing.md).
 

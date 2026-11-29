@@ -9,11 +9,11 @@ depends-on:
 # Retiring each child before the outer teardown
 
 Adds `Forwarded`, `retire_envs`, and `stop_services` of [teardown.md](../spec/teardown.md), Phases, phases 2 and 3, and
-Forwarded, at step 6 of [destroy.md](../../environment-lifecycle/spec/destroy.md), Per target: each child env destroyed
-by the child's own `winter ws destroy <env>` with the forwarded options, every one attempted, then each child that binds
-a service stopped by `winter service down workspace`, all through `run` of `mutating-calls` and before any outer
-teardown effect. A failure in either keeps the outer env whatever `--force`. Delivers the retirement, ordering, and
-failure bullets of `product:nested-teardown-preservation`, under
+Forwarded, at step 6 of [destroy.md](../../../../delivered/parallel-workspaces/environment-lifecycle/spec/destroy.md),
+Per target: each child env destroyed by the child's own `winter ws destroy <env>` with the forwarded options, every one
+attempted, then each child that binds a service stopped by `winter service down workspace`, all through `run` of
+`mutating-calls` and before any outer teardown effect. A failure in either keeps the outer env whatever `--force`.
+Delivers the retirement, ordering, and failure bullets of `product:nested-teardown-preservation`, under
 `decision:parallel-workspaces/nested-workspaces/recursive-teardown`, whose phases 2 and 3 under `--force` are registered
 deviations; children run serially as `engineering:bounded-fan-out` binds a command that removes files.
 

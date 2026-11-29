@@ -49,8 +49,9 @@ The options those phases read are registered by their owners, each adding its fi
 Until an option's owner lands, a destroy behaves as one without that option: no `--strict`, and provision teardown on.
 The owner that adds a field also sets the matching field of `Forwarded` (teardown.md, Forwarded) from it.
 
-The nested phases are [teardown.md](../../nested-workspaces/spec/teardown.md); invocation-contract.md is
-[../../../agent-ready-operation/executable-extensions/spec/invocation-contract.md](../../../agent-ready-operation/executable-extensions/spec/invocation-contract.md).
+The nested phases are [teardown.md](../../../../work/parallel-workspaces/nested-workspaces/spec/teardown.md);
+invocation-contract.md is
+[../../../agent-ready-operation/executable-extensions/spec/invocation-contract.md](../../../../work/agent-ready-operation/executable-extensions/spec/invocation-contract.md).
 
 ## Domain
 
@@ -337,9 +338,9 @@ state      after dispatch returned Ran: for each provider services::active(dispa
 ```
 
 provider-contract.md is
-[../../../running-environments/service-orchestration/spec/provider-contract.md](../../../running-environments/service-orchestration/spec/provider-contract.md),
+[../../../running-environments/service-orchestration/spec/provider-contract.md](../../../../work/running-environments/service-orchestration/spec/provider-contract.md),
 and scope-identity.md
-[../../../running-environments/scope-environment/spec/scope-identity.md](../../../running-environments/scope-environment/spec/scope-identity.md).
+[../../../running-environments/scope-environment/spec/scope-identity.md](../../../../work/running-environments/scope-environment/spec/scope-identity.md).
 
 ### Provision teardown
 
@@ -382,9 +383,9 @@ text       every provision_* and would_provision_teardown action: "[<repo>] <act
 ```
 
 teardown.md is
-[../../../running-environments/resource-provisioning/spec/teardown.md](../../../running-environments/resource-provisioning/spec/teardown.md)
+[../../../running-environments/resource-provisioning/spec/teardown.md](../../../../work/running-environments/resource-provisioning/spec/teardown.md)
 and provision-declarations.md
-[../../../running-environments/resource-provisioning/spec/provision-declarations.md](../../../running-environments/resource-provisioning/spec/provision-declarations.md).
+[../../../running-environments/resource-provisioning/spec/provision-declarations.md](../../../../work/running-environments/resource-provisioning/spec/provision-declarations.md).
 
 ## Data
 

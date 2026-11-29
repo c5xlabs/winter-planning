@@ -40,7 +40,7 @@ results. Automatic retries are prohibited until the hook's repeatability contrac
 cannot erase already-completed earlier effects from its report. Serves `product:lifecycle-contributions`.
 
 Its `on_env_destroy` phase reads `Options.strict` of
-[destroy.md](../../parallel-workspaces/environment-lifecycle/spec/destroy.md), Domain, which
+[destroy.md](../../../delivered/parallel-workspaces/environment-lifecycle/spec/destroy.md), Domain, which
 `epic:running-environments/resource-provisioning` registers with `--strict`.
 
 Acceptance:

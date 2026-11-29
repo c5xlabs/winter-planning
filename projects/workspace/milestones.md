@@ -15,7 +15,7 @@ nested workspaces deliberately. Branch operations protect local work and explain
 
 | Epic                                             | Status      |
 | ------------------------------------------------ | ----------- |
-| `epic:parallel-workspaces/environment-lifecycle` | in-progress |
+| `epic:parallel-workspaces/environment-lifecycle` | delivered   |
 | `epic:parallel-workspaces/coordinated-git`       | in-progress |
 | `epic:parallel-workspaces/safe-history`          | in-progress |
 | `epic:parallel-workspaces/stacked-history`       | in-progress |

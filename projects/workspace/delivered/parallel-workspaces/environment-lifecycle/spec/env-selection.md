@@ -2,8 +2,8 @@
 
 The two rules that list the environments a command's patterns reach, and the refusal of a literal name that names no
 environment. `ws destroy` ([destroy.md](./destroy.md), Selection) selects through it, and so does the `<env>/<repo>`
-matcher of [target-patterns.md](../../coordinated-git/spec/target-patterns.md) for every worktree command; each links
-this leaf and never restates it. The environments present are `present` of
+matcher of [target-patterns.md](../../../../work/parallel-workspaces/coordinated-git/spec/target-patterns.md) for every
+worktree command; each links this leaf and never restates it. The environments present are `present` of
 [location-listing.md](../../../../delivered/parallel-workspaces/repository-catalog/spec/location-listing.md),
 Environments present, which `decision:parallel-workspaces/environment-lifecycle/discovery-authority` keeps; the glob is
 `fnmatchcase` and `is_glob` of `crates/core/src/pattern_match.rs`, as built. A literal name reaches this leaf only after

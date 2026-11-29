@@ -9,8 +9,8 @@ depends-on:
 # The child audit and loss refusal of `ws destroy`
 
 Adds `Child`, `Audit`, `audit`, and `losses` of [teardown.md](../spec/teardown.md), Phases, phases 0 and 1, at steps 3
-and 4 of [destroy.md](../../environment-lifecycle/spec/destroy.md), Per target, which
-`epic:parallel-workspaces/environment-lifecycle` builds: every child of the env read through `Nesting::state` of
+and 4 of [destroy.md](../../../../delivered/parallel-workspaces/environment-lifecycle/spec/destroy.md), Per target,
+which `epic:parallel-workspaces/environment-lifecycle` builds: every child of the env read through `Nesting::state` of
 `status-read` before anything is torn down, an unreadable child refusing the target whatever `--force`, and the child's
 dirty envs and unpushed entries added to the env's own refusal lists without `--force`. Delivers the audit and refusal
 bullets of `product:nested-teardown-preservation`, the acceptance of `engineering:child-authority-confinement`, and

@@ -9,10 +9,10 @@ depends-on:
 # The child preview of `ws destroy --dry-run`
 
 Adds `preview` of [teardown.md](../spec/teardown.md), Phases, `--dry-run`, run first in step 5 of
-[destroy.md](../../environment-lifecycle/spec/destroy.md), Per target: after the audit and losses of `teardown-audit`,
-each child env that would be destroyed and each child whose workspace services would be stopped, judged by
-`binds_service` of `mutating-calls`, with no child call beyond the audit's status reads. Delivers the preview bullet of
-`product:nested-teardown-preservation`.
+[destroy.md](../../../../delivered/parallel-workspaces/environment-lifecycle/spec/destroy.md), Per target: after the
+audit and losses of `teardown-audit`, each child env that would be destroyed and each child whose workspace services
+would be stopped, judged by `binds_service` of `mutating-calls`, with no child call beyond the audit's status reads.
+Delivers the preview bullet of `product:nested-teardown-preservation`.
 
 ## Change
 

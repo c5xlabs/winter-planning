@@ -26,8 +26,8 @@ dependency-stage bullet of `product:required-service-preconditions`, since `requ
 - `name` is unique within its scope across all three sub-targets.
 - No extension manifest is read. Nothing calls the parse until `provision-commands`, so the parse, `parse_handlers`, is
   `pub` and re-exported by name from `lib.rs` for its tests, as destroy.md's Visibility paragraph gives for its entries
-  ([destroy.md](../../../parallel-workspaces/environment-lifecycle/spec/destroy.md), Domain); `Handler` and the error
-  types it names are already re-exported by `module-scaffold`.
+  ([destroy.md](../../../../delivered/parallel-workspaces/environment-lifecycle/spec/destroy.md), Domain); `Handler` and
+  the error types it names are already re-exported by `module-scaffold`.
 - The re-export is permanent. Every type the re-exported items' signatures name is `pub` with them, with the fields it
   exposes, and is re-exported here or by the earlier slice that adds it.
 

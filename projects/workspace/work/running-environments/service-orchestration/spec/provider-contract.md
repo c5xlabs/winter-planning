@@ -578,7 +578,7 @@ pub enum DispatchError {
 service-check.md is
 [../../resource-provisioning/spec/service-check.md](../../resource-provisioning/spec/service-check.md), and execution.md
 [../../resource-provisioning/spec/execution.md](../../resource-provisioning/spec/execution.md). destroy.md is
-[../../../parallel-workspaces/environment-lifecycle/spec/destroy.md](../../../parallel-workspaces/environment-lifecycle/spec/destroy.md);
+[../../../parallel-workspaces/environment-lifecycle/spec/destroy.md](../../../../delivered/parallel-workspaces/environment-lifecycle/spec/destroy.md);
 discovery-and-loading.md is
 [../../../../delivered/parallel-workspaces/workspace-configuration/spec/discovery-and-loading.md](../../../../delivered/parallel-workspaces/workspace-configuration/spec/discovery-and-loading.md).
 

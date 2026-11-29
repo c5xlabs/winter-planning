@@ -11,7 +11,8 @@ depends-on:
 Adds `tracking::connect`, `tracking::disconnect`, and the `ws connect PATTERNS... FEATURE_BRANCH [--json]` and
 `ws disconnect PATTERNS... [--json]` commands of [tracking.md](../spec/tracking.md): each selected non-pinned worktree's
 own `branch.<head>.*` written or removed with no fetch and no ref check, then `push.default=upstream` through
-`set_push_default_upstream` of [push-default.md](../../environment-lifecycle/spec/push-default.md), which
+`set_push_default_upstream` of
+[push-default.md](../../../../delivered/parallel-workspaces/environment-lifecycle/spec/push-default.md), which
 `epic:parallel-workspaces/environment-lifecycle` builds. Their rows are those of
 [command-surface.md](../../../../delivered/parallel-workspaces/component-runtime/spec/command-surface.md). Delivers
 `product:worktree-upstream-control`'s connect bullets, the pinned and missing bullets of `product:select-git-targets`,

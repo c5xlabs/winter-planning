@@ -41,17 +41,17 @@ are. Everything else here stays `pub(crate)`.
 
 The operation each git call of this epic names when it fails as a repo error:
 
-| Call                                                                                                | A repo error names                                                                     |
-| --------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| `dirty`                                                                                             | `TrackedStatus`, as built                                                              |
-| `upstream` and `active_branch`: `git symbolic-ref`, `git config --get`                              | `TrackingRead`, of `epic:parallel-workspaces/coordinated-git`                          |
-| `unpushed`                                                                                          | `AbandonmentProbe`                                                                     |
-| checkout's untracked check: `git ls-files`, `git ls-tree` ([checkout.md](./checkout.md), Preflight) | `UntrackedProbe`                                                                       |
-| checkout's `git checkout` ([checkout.md](./checkout.md), Execution, step 2)                         | `Checkout`, as built                                                                   |
-| checkout's tracking writes (Execution, step 3)                                                      | `SetUpstream`, of `epic:parallel-workspaces/environment-lifecycle`                     |
-| checkout's `push.default` write (Execution, step 4)                                                 | `Config`, as [push-default.md](../../environment-lifecycle/spec/push-default.md) gives |
-| `git reset` ([reset.md](./reset.md), Execution)                                                     | `Reset`                                                                                |
-| `git clean` ([clean.md](./clean.md), Git's clean)                                                   | `Clean`                                                                                |
+| Call                                                                                                | A repo error names                                                                                                         |
+| --------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `dirty`                                                                                             | `TrackedStatus`, as built                                                                                                  |
+| `upstream` and `active_branch`: `git symbolic-ref`, `git config --get`                              | `TrackingRead`, of `epic:parallel-workspaces/coordinated-git`                                                              |
+| `unpushed`                                                                                          | `AbandonmentProbe`                                                                                                         |
+| checkout's untracked check: `git ls-files`, `git ls-tree` ([checkout.md](./checkout.md), Preflight) | `UntrackedProbe`                                                                                                           |
+| checkout's `git checkout` ([checkout.md](./checkout.md), Execution, step 2)                         | `Checkout`, as built                                                                                                       |
+| checkout's tracking writes (Execution, step 3)                                                      | `SetUpstream`, of `epic:parallel-workspaces/environment-lifecycle`                                                         |
+| checkout's `push.default` write (Execution, step 4)                                                 | `Config`, as [push-default.md](../../../../delivered/parallel-workspaces/environment-lifecycle/spec/push-default.md) gives |
+| `git reset` ([reset.md](./reset.md), Execution)                                                     | `Reset`                                                                                                                    |
+| `git clean` ([clean.md](./clean.md), Git's clean)                                                   | `Clean`                                                                                                                    |
 
 ## Interfaces
 
