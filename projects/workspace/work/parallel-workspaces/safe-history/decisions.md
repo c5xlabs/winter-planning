@@ -1,5 +1,19 @@
 # Safe history decisions
 
+## Exact names of cleaned paths (decision:parallel-workspaces/safe-history/exact-clean-names)
+
+**Decider:** product owner
+
+`ws clean` reports a path with the trailing blank space Git printed, where the reference tool trims it, because the
+trimmed name can be that of a file that still exists and the report is the only record of what was removed.
+
+## Quoting of cleaned paths (decision:parallel-workspaces/safe-history/quoted-clean-names)
+
+**Decider:** product owner
+
+`ws clean` turns `core.quotePath` on for its Git calls, where the reference tool follows the user's setting, because
+with it off two names that are not UTF-8 can be reported as one; a user who turned it off sees non-ASCII names quoted.
+
 ## Branch adoption scope and fallback (decision:parallel-workspaces/safe-history/adoption-policy)
 
 **Decider:** product owner and engineering

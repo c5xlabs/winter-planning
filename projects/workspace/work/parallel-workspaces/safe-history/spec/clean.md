@@ -89,12 +89,15 @@ re-exported as `parse_clean`, since `targets::parse` holds `parse` at the crate 
 
 ```text
 # reference: modules/workspace/internal/write_repo_repository.py:39-75,439-525
-list(wt)    git clean -nd     LC_ALL=C, LANGUAGE=C, LC_MESSAGES=C; prefix "Would remove "
-remove(wt)  git clean -fd     same environment; prefix "Removing "
+list(wt)    git -c core.quotePath=true clean -nd   LC_ALL=C, LANGUAGE=C, LC_MESSAGES=C; prefix "Would remove "
+remove(wt)  git -c core.quotePath=true clean -fd   same environment; prefix "Removing "
+            # registered deviation, decision:parallel-workspaces/safe-history/quoted-clean-names
             never -x or -X: ignored files stay; -f is git's clean.requireForce, not Winter's --force
             a nested repository is not removed and not listed by -nd; an empty directory is both
-parse       each line, trimmed, that is non-empty; a line starting with the prefix yields the rest as one path, kept
-            exactly as git prints it, quoting included, and a directory with its trailing "/"
+parse       each line, leading blank space dropped, that is non-empty; a line starting with the prefix yields the rest
+            as one path, kept exactly as git prints it, quoting and trailing blank space included, and a directory with
+            its trailing "/"
+            # registered deviation, decision:parallel-workspaces/safe-history/exact-clean-names
   strict    no path, and some line that starts with none of "Would skip ", "Skipping ", "warning:"
             -> the output is unrecognised: the parse fails with that diagnosis
   exit 0    strict parse; list's failure is the RepoError of the call
