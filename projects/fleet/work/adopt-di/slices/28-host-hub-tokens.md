@@ -6,8 +6,7 @@ depends-on:
   - epic:config/runtime
 code:
   - blizzard/src/blizzard/runner/hub/sealed_tokens.py::HubTokens
-  - blizzard/src/blizzard/runner/composition.py::build_hub_tokens
-  - blizzard/src/blizzard/runner/composition.py::_running_host_tokens
+  - blizzard/src/blizzard/runner/hub/wiring.py::register_host_infrastructure
   - blizzard/src/blizzard/runner/composition.py::build_sealing_hub_tokens
 ---
 
@@ -33,8 +32,8 @@ Moves the sealed-hub-tokens row in spec [Mixed ownership](../spec/migration.md#a
 
 - `blizzard:component-test`: a token set on a running host reaches its runner within its next check cycle; a token
   sealed under the host key reads back; a missing or wrong host key refuses as it does today.
-- `blizzard:unit-test` (`tests/unit/runner/cli`): `token set` on a stopped host behaves unchanged through the
-  compatibility entrypoint.
+- `blizzard:component-test` (`tests/component/runner/cli/test_token_set.py`): `token set` on a stopped host behaves
+  unchanged through the compatibility entrypoint.
 - `blizzard:component-test`: one `HubTokens` serves the host, every runner and, once `hosted-runners` lands, the
   per-runner seed; `blizzard:typecheck` and `blizzard:unit-test` (the host graph/identity guards in `tests/guards`)
   pass.
