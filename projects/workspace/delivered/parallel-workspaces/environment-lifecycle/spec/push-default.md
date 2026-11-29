@@ -4,8 +4,7 @@ The `push.default=upstream` write that lets a plain `git push` in a managed chec
 calls go through the program port of
 [child-processes.md](../../../../delivered/parallel-workspaces/repository-catalog/spec/child-processes.md). Callers: the
 worktree reconciliation of `ws init` here ([init.md](./init.md)), `ws connect` of
-`epic:parallel-workspaces/coordinated-git`
-([tracking.md](../../../../work/parallel-workspaces/coordinated-git/spec/tracking.md)), and `ws checkout` of
+`epic:parallel-workspaces/coordinated-git` ([tracking.md](../../coordinated-git/spec/tracking.md)), and `ws checkout` of
 `epic:parallel-workspaces/safe-history`; each links this leaf. Reference locations are paths under
 `tools/winter-cli/src/winter_cli/` of `winter-workspace` at `127cdf2`.
 

@@ -42,6 +42,7 @@ changes: the module files present and empty, and the errors the later slices ret
 ## Out of scope
 
 - `RefTokenError`, which `RestackError::RefToken` carries, and `CommandError::RefToken` come from
-  `epic:parallel-workspaces/coordinated-git` ([ref-tokens.md](../../coordinated-git/spec/ref-tokens.md)).
+  `epic:parallel-workspaces/coordinated-git`
+  ([ref-tokens.md](../../../../delivered/parallel-workspaces/coordinated-git/spec/ref-tokens.md)).
 - The branch read's `TrackingRead` comes from `epic:parallel-workspaces/coordinated-git`
-  ([push.md](../../coordinated-git/spec/push.md)); `plan-reads` uses it.
+  ([push.md](../../../../delivered/parallel-workspaces/coordinated-git/spec/push.md)); `plan-reads` uses it.

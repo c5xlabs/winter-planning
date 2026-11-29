@@ -14,7 +14,8 @@ Adds the reads of [restack-plan.md](../spec/restack-plan.md), Reads, to `restack
 worktree `<root>/<env>/<repo>` with its `git <subcommand>` span. The plan and the execution both read through them.
 Serves `engineering:stack-boundary-integrity`'s rule that a tag never stands in for a local branch, and
 `decision:parallel-workspaces/stacked-history/boundary-policy`'s fork point with no merge-base fallback. The branch
-read's repo error is `TrackingRead` of [push.md](../../coordinated-git/spec/push.md), which
+read's repo error is `TrackingRead` of
+[push.md](../../../../delivered/parallel-workspaces/coordinated-git/spec/push.md), which
 `epic:parallel-workspaces/coordinated-git` adds.
 
 ## Change

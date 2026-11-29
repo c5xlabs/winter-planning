@@ -5,8 +5,10 @@ the `--dry-run` result. Its options and combination rules, the literal chain-nam
 rows of [command-surface.md](../../../../delivered/parallel-workspaces/component-runtime/spec/command-surface.md); its
 JSON documents, which this leaf and [restack-execution.md](./restack-execution.md) own, are shape A of
 [output-formats.md](../../../../delivered/parallel-workspaces/component-runtime/spec/output-formats.md). BASE and
-`--cut` expand per repository as [ref-tokens.md](../../coordinated-git/spec/ref-tokens.md) gives; the command is serial,
-as [fan-out.md](../../coordinated-git/spec/fan-out.md) lists. Every git call goes through the program port of
+`--cut` expand per repository as
+[ref-tokens.md](../../../../delivered/parallel-workspaces/coordinated-git/spec/ref-tokens.md) gives; the command is
+serial, as [fan-out.md](../../../../delivered/parallel-workspaces/coordinated-git/spec/fan-out.md) lists. Every git call
+goes through the program port of
 [child-processes.md](../../../../delivered/parallel-workspaces/repository-catalog/spec/child-processes.md) with `cwd`
 the worktree `<root>/<env>/<repo>`. Reference locations are paths under `tools/winter-cli/src/winter_cli/` of
 `winter-workspace` at `127cdf2`. Message wording is the binary's own (`decision:functional-parity`).

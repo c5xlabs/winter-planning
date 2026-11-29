@@ -41,4 +41,4 @@ per-worktree state of `product:inspect-workspace-git` and `product:worktree-upst
 ## Out of scope
 
 - The `nested` member belongs to `epic:parallel-workspaces/nested-workspaces`
-  ([child-state.md](../../nested-workspaces/spec/child-state.md)).
+  ([child-state.md](../../../../work/parallel-workspaces/nested-workspaces/spec/child-state.md)).

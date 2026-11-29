@@ -23,7 +23,7 @@ and its topic is restack-plan.md, Help. Delivers the help bullet and the preview
 `product:declare-stack-order`, the dry-run and preview bullets of `product:review-replay-boundaries`, the reporting
 bullets of `product:resume-stack-rewrite`, and `product:preserve-unrelated-work`'s refusal guidance, under
 `decision:command-vocabulary` and `decision:functional-parity` for wording; it runs one repository at a time, as
-[fan-out.md](../../coordinated-git/spec/fan-out.md), Bounds, lists.
+[fan-out.md](../../../../delivered/parallel-workspaces/coordinated-git/spec/fan-out.md), Bounds, lists.
 
 ## Change
 

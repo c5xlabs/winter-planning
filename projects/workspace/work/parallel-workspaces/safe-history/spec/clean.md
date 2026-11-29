@@ -8,8 +8,10 @@ events, whose fields this leaf owns, are the `ws clean` vocabulary of
 the confirmation of [runtime.md](../../../../delivered/parallel-workspaces/component-runtime/spec/runtime.md),
 Confirmation, under the `ws clean` row of
 [results-and-exit-codes.md](../../../../delivered/parallel-workspaces/component-runtime/spec/results-and-exit-codes.md),
-Confirmation prompts. Selection is that of [target-patterns.md](../../coordinated-git/spec/target-patterns.md), and the
-command is serial, as [fan-out.md](../../coordinated-git/spec/fan-out.md) lists. The drift warning is that of
+Confirmation prompts. Selection is that of
+[target-patterns.md](../../../../delivered/parallel-workspaces/coordinated-git/spec/target-patterns.md), and the command
+is serial, as [fan-out.md](../../../../delivered/parallel-workspaces/coordinated-git/spec/fan-out.md) lists. The drift
+warning is that of
 [drift-warning.md](../../../../delivered/parallel-workspaces/repository-catalog/spec/drift-warning.md). This is not the
 top-level `clean` of `epic:running-environments/resource-provisioning`. Reference locations are paths under
 `tools/winter-cli/src/winter_cli/` of `winter-workspace` at `127cdf2`. Message wording is the binary's own
@@ -80,8 +82,9 @@ signatures name (`context/architecture/changes.md`, A domain module, of `winter-
 each tests it before a command calls it (`context/standards/testing.md`) and the gate finds nothing unused without an
 `allow` (`context/standards/rust.md`); `HistoryError` is re-exported with them (changes.md, An error). `parse` is
 re-exported as `parse_clean`, since `targets::parse` holds `parse` at the crate root. `Selected` is `pub` by
-[target-patterns.md](../../coordinated-git/spec/target-patterns.md), Domain. Everything else here stays `pub(crate)`:
-`run`, `CleanEvent`, `preview`, `clean`, and the report types land with the command that calls them.
+[target-patterns.md](../../../../delivered/parallel-workspaces/coordinated-git/spec/target-patterns.md), Domain.
+Everything else here stays `pub(crate)`: `run`, `CleanEvent`, `preview`, `clean`, and the report types land with the
+command that calls them.
 
 ## Interfaces
 

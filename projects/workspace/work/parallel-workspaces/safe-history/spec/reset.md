@@ -8,10 +8,11 @@ events, whose fields this leaf owns, are the `ws reset` vocabulary of
 the confirmation of [runtime.md](../../../../delivered/parallel-workspaces/component-runtime/spec/runtime.md),
 Confirmation, under the `ws reset --hard` row of
 [results-and-exit-codes.md](../../../../delivered/parallel-workspaces/component-runtime/spec/results-and-exit-codes.md),
-Confirmation prompts. Selection is that of [target-patterns.md](../../coordinated-git/spec/target-patterns.md), tokens
-expand as [ref-tokens.md](../../coordinated-git/spec/ref-tokens.md), and the command is serial, as
-[fan-out.md](../../coordinated-git/spec/fan-out.md) lists. The probes and the previous position are those of
-[safety-probes.md](./safety-probes.md); the drift warning is that of
+Confirmation prompts. Selection is that of
+[target-patterns.md](../../../../delivered/parallel-workspaces/coordinated-git/spec/target-patterns.md), tokens expand
+as [ref-tokens.md](../../../../delivered/parallel-workspaces/coordinated-git/spec/ref-tokens.md), and the command is
+serial, as [fan-out.md](../../../../delivered/parallel-workspaces/coordinated-git/spec/fan-out.md) lists. The probes and
+the previous position are those of [safety-probes.md](./safety-probes.md); the drift warning is that of
 [drift-warning.md](../../../../delivered/parallel-workspaces/repository-catalog/spec/drift-warning.md). Reference
 locations are paths under `tools/winter-cli/src/winter_cli/` of `winter-workspace` at `127cdf2`. Message wording is the
 binary's own (`decision:functional-parity`).

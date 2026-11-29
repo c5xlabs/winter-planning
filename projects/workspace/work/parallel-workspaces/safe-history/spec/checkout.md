@@ -6,10 +6,12 @@ the `ws checkout` row of
 JSON document, which this leaf owns, is shape A of
 [output-formats.md](../../../../delivered/parallel-workspaces/component-runtime/spec/output-formats.md). The probes and
 the previous position are those of [safety-probes.md](./safety-probes.md); the environment and its worktrees are
-selected as [target-patterns.md](../../coordinated-git/spec/target-patterns.md) gives for a literal environment; tokens
-expand as [ref-tokens.md](../../coordinated-git/spec/ref-tokens.md); `push.default` is written as
-[push-default.md](../../../../delivered/parallel-workspaces/environment-lifecycle/spec/push-default.md) gives; the
-command is serial, as [fan-out.md](../../coordinated-git/spec/fan-out.md) lists. The drift warning is that of
+selected as [target-patterns.md](../../../../delivered/parallel-workspaces/coordinated-git/spec/target-patterns.md)
+gives for a literal environment; tokens expand as
+[ref-tokens.md](../../../../delivered/parallel-workspaces/coordinated-git/spec/ref-tokens.md); `push.default` is written
+as [push-default.md](../../../../delivered/parallel-workspaces/environment-lifecycle/spec/push-default.md) gives; the
+command is serial, as [fan-out.md](../../../../delivered/parallel-workspaces/coordinated-git/spec/fan-out.md) lists. The
+drift warning is that of
 [drift-warning.md](../../../../delivered/parallel-workspaces/repository-catalog/spec/drift-warning.md). Reference
 locations are paths under `tools/winter-cli/src/winter_cli/` of `winter-workspace` at `127cdf2`. Message wording is the
 binary's own (`decision:functional-parity`).

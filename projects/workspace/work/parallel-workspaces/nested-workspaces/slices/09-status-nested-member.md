@@ -9,11 +9,13 @@ depends-on:
 # The `nested` member of `ws status`
 
 Adds the `nested` member of a worktree row of [child-state.md](../spec/child-state.md), The `nested` member of
-`ws status`: `WorktreeRow` gains the field that [status.md](../../coordinated-git/spec/status.md), Domain, reserves for
-it; `collect`, which `epic:parallel-workspaces/coordinated-git` builds, reads `Nesting::state` of `status-read` for each
-existing worktree of a nested project as status probes of [fan-out.md](../../coordinated-git/spec/fan-out.md); the text
-adds one line per member; and the exit counts a dirty or unreadable child as a dirty worktree. Delivers the `ws status`
-bullets of `product:nested-work-inspection`.
+`ws status`: `WorktreeRow` gains the field that
+[status.md](../../../../delivered/parallel-workspaces/coordinated-git/spec/status.md), Domain, reserves for it;
+`collect`, which `epic:parallel-workspaces/coordinated-git` builds, reads `Nesting::state` of `status-read` for each
+existing worktree of a nested project as status probes of
+[fan-out.md](../../../../delivered/parallel-workspaces/coordinated-git/spec/fan-out.md); the text adds one line per
+member; and the exit counts a dirty or unreadable child as a dirty worktree. Delivers the `ws status` bullets of
+`product:nested-work-inspection`.
 
 ## Change
 

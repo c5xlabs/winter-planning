@@ -11,9 +11,9 @@ depends-on:
 Adds `chain`, `Chain`, `Refusal`, `PlanRefusal`, `Source`, `LinkRepo`, `Link`, `Plan`, and `plan` of
 [restack-plan.md](../spec/restack-plan.md), Domain, Refusals, and Plan: the chain split into links top first, BASE and
 `--cut` expanded for every non-pinned repository through `ref_tokens::expand` of
-[ref-tokens.md](../../coordinated-git/spec/ref-tokens.md), which `epic:parallel-workspaces/coordinated-git` builds, then
-every link read, refused all-or-nothing in the spec's order, or frozen with its boundaries and reversed bottom first;
-and the chain's combination rules of
+[ref-tokens.md](../../../../delivered/parallel-workspaces/coordinated-git/spec/ref-tokens.md), which
+`epic:parallel-workspaces/coordinated-git` builds, then every link read, refused all-or-nothing in the spec's order, or
+frozen with its boundaries and reversed bottom first; and the chain's combination rules of
 [command-surface.md](../../../../delivered/parallel-workspaces/component-runtime/spec/command-surface.md), checked by
 `chain` before anything is read. Delivers the chain and refusal bullets of `product:declare-stack-order`, the boundary,
 safety, and cut bullets of `product:review-replay-boundaries`, and `engineering:stack-boundary-integrity`, under

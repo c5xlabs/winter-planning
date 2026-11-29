@@ -16,7 +16,7 @@ extends that of
 orphans are `scan` of [prune.md](../../../../delivered/parallel-workspaces/workspace-bootstrap/spec/prune.md); pins are
 `snapshot` of
 [standalone-pins.md](../../../../delivered/parallel-workspaces/reproducible-inputs/spec/standalone-pins.md); the
-`nested` member is [child-state.md](../../nested-workspaces/spec/child-state.md)'s, and
+`nested` member is [child-state.md](../../../../work/parallel-workspaces/nested-workspaces/spec/child-state.md)'s, and
 `epic:parallel-workspaces/nested-workspaces` adds it: its field, its reads, and its text lines; until then no row
 carries it. Reference locations are paths under `tools/winter-cli/src/winter_cli/` of `winter-workspace` at `127cdf2`;
 "WSS" is `modules/workspace/workspace_snapshot_service.py`, "RRR" `modules/workspace/internal/read_repo_repository.py`,

@@ -6,8 +6,8 @@ before it moved. [checkout.md](./checkout.md) and [reset.md](./reset.md) call th
 [child-processes.md](../../../../delivered/parallel-workspaces/repository-catalog/spec/child-processes.md) with `cwd`
 the worktree's path; a git that cannot be started is `InternalError`. `RepoError` and `Termination` are those of
 [results-and-exit-codes.md](../../../../delivered/parallel-workspaces/component-runtime/spec/results-and-exit-codes.md).
-Ref tokens expand as [ref-tokens.md](../../coordinated-git/spec/ref-tokens.md) gives. Reference locations are paths
-under `tools/winter-cli/src/winter_cli/` of `winter-workspace` at `127cdf2`.
+Ref tokens expand as [ref-tokens.md](../../../../delivered/parallel-workspaces/coordinated-git/spec/ref-tokens.md)
+gives. Reference locations are paths under `tools/winter-cli/src/winter_cli/` of `winter-workspace` at `127cdf2`.
 
 ## Domain
 
@@ -36,8 +36,8 @@ module and re-exported by name from `lib.rs`, each module's names on a `pub use`
 their signatures name (`context/architecture/changes.md`, A domain module, of `winter-workspace`), so the slice that
 lands each tests it before a command calls it (`context/standards/testing.md`) and the gate finds nothing unused without
 an `allow` (`context/standards/rust.md`). `Selected` is `pub` and re-exported by
-[target-patterns.md](../../coordinated-git/spec/target-patterns.md), Domain; `Ports`, `GitFailure`, and `Sha` already
-are. Everything else here stays `pub(crate)`.
+[target-patterns.md](../../../../delivered/parallel-workspaces/coordinated-git/spec/target-patterns.md), Domain;
+`Ports`, `GitFailure`, and `Sha` already are. Everything else here stays `pub(crate)`.
 
 The operation each git call of this epic names when it fails as a repo error:
 
