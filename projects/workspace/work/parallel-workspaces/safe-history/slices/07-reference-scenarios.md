@@ -38,5 +38,7 @@ and expected result. Every fixture is a disposable workspace with fixture remote
   untracked file refused under `decision:parallel-workspaces/safe-history/pointer-recovery`; a checkout and a reset
   stopped part-way, and a clean stopped part-way, with their failed and unattempted targets, under
   `decision:parallel-workspaces/partial-execution`; an absent worktree named in `missing` and an unknown literal
-  environment under `decision:parallel-workspaces/target-selection`.
+  environment under `decision:parallel-workspaces/target-selection`; a clean of a file whose name ends in a space under
+  `decision:parallel-workspaces/safe-history/exact-clean-names`; and a clean of a non-ASCII name in a repository with
+  `core.quotePath=false` under `decision:parallel-workspaces/safe-history/quoted-clean-names`.
 - `cargo dev gate full` exits 0.
