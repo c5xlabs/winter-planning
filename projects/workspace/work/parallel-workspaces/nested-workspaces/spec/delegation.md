@@ -21,10 +21,11 @@ wording is the binary's own (`decision:functional-parity`).
 // crates/core/src/nested/delegate.rs — product:nested-runtime-allocation, product:nested-local-inheritance
 // decision:parallel-workspaces/nested-workspaces/delegation-policy; reference: modules/workspace/nested_overlay.py
 pub struct Slice { pub size: i64, pub base: i64 }
-pub fn slice(ports_per_env: i64, nested_count: usize, position: usize, env_port_base: i64) -> Slice;
-pub fn delegated(base: i64, prefix: &str, envs: Option<i64>) -> Vec<(&'static str, toml::Value)>;
+pub enum DelegationOverflow { SliceBase, EnvironmentCount, Footprint }
+pub fn slice(ports_per_env: i64, nested_count: usize, position: usize, env_port_base: i64) -> Result<Slice, DelegationOverflow>;
+pub fn delegated(base: i64, prefix: &str, envs: Option<i64>) -> Result<Vec<(&'static str, toml::Value)>, DelegationOverflow>;
 pub fn inherited(outer_local: &toml::Table, names: &[String]) -> Vec<(String, toml::Value)>;
-pub fn footprint(committed: &toml::Table, local_after: &toml::Table) -> i64;
+pub fn footprint(committed: &toml::Table, local_after: &toml::Table) -> Result<i64, DelegationOverflow>;
 pub(crate) fn reconcile(nesting: &Nesting<'_>, workspace: &Workspace, project: &ProjectRepository, root: &Path,
     env: &str, sink: &mut dyn FnMut(InitEvent)) -> Result<(), RepoError>;
 
@@ -45,11 +46,12 @@ DelegationRefused { repo, env, used, available, per_env, outer_ports_per_env, sl
 NestedCommandFailed { command, returncode },   // "nested `<command>` exited with code <returncode>"
 ```
 
-Visibility: `Slice`, `slice`, `delegated`, `inherited`, `footprint`, and `upsert_local_keys` are `pub` inside their
-private module and re-exported by name from `lib.rs`, each module's names on a `pub use` line of their own, with every
-type their signatures name (`context/architecture/changes.md`, A domain module, of `winter-workspace`), so the slice
-that lands each tests it before a command calls it (`context/standards/testing.md`) and the gate finds nothing unused
-without an `allow` (`context/standards/rust.md`). Everything else here stays `pub(crate)`.
+Visibility: `Slice`, `DelegationOverflow`, `slice`, `delegated`, `inherited`, `footprint`, and `upsert_local_keys` are
+`pub` inside their private module and re-exported by name from `lib.rs`, each module's names on a `pub use` line of
+their own, with every type their signatures name (`context/architecture/changes.md`, A domain module, of
+`winter-workspace`), so the slice that lands each tests it before a command calls it (`context/standards/testing.md`)
+and the gate finds nothing unused without an `allow` (`context/standards/rust.md`). Everything else here stays
+`pub(crate)`.
 
 ## Interfaces
 
@@ -77,6 +79,12 @@ footprint       (E + 1) * P, E and P the child's envs_per_workspace and ports_pe
                 child's .winter/config.toml, when it is an integer and not a boolean, else 48 and 20
                 local_after = the child's local overlay as parsed, with values set over it
 ```
+
+**Overflow deviation from the original signatures.** `slice`, `delegated`, and `footprint` return a typed
+`DelegationOverflow` rather than an infallible value when the computed slice base, delegated environment count, or
+footprint respectively is not representable as an `i64`. Arithmetic is evaluated without wrapping; representable results
+retain the rules above. The nested step must refuse an overflow without writing the overlay or starting the child. This
+preserves allocation safety for accepted configuration integers while avoiding a panic or a silently truncated capacity.
 
 ### The nested step
 
