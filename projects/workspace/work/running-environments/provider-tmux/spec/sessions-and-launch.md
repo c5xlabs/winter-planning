@@ -26,7 +26,47 @@ no links    nothing is created in an environment's root: no up, down, status, or
             (hooks/init-worktree.sh) has no replacement
 attach      a person attaches with tmux itself, `tmux -L winter attach -t '=<session>:'`; status's handle names the
             pane (product:tmux-terminal-services)
+tests       no test starts tmux, pgrep, or ps, or signals a process (winter-workspace's AGENTS.md, Standing rules;
+            testing.md): the provider's tests run against stubs `tmux`, `pgrep`, and `ps` in the isolated tree's
+            bin/ (test-harness.md, The isolated tree) that record their argv and answer what a test gives them; the
+            real tmux server is exercised by the manual method `workspace:manual-tmux` of winter-workspace's
+            context/verification/matrix.md
+manual      tmux places the socket under TMUX_TMPDIR, else /tmp, and never under TMPDIR, so the manual method sets
+            TMUX_TMPDIR to a directory inside its scratch workspace, which keeps the developer's own `winter` server
+            out of reach, and ends with `tmux -L winter kill-server` under that environment
 ```
+
+test-harness.md is
+[../../../../delivered/parallel-workspaces/component-runtime/spec/test-harness.md](../../../../delivered/parallel-workspaces/component-runtime/spec/test-harness.md);
+testing.md is `context/standards/testing.md` of `winter-workspace`.
+
+Files, one per flow, every one declared, present and empty, before any is filled. A file is filled by one slice, except
+where later slices extend it in order (`declarations.rs`, `status.rs`) or extend it beside each other and rebase
+(`up.rs`, by the dependency waits and the startup retries):
+
+| File, under `crates/core/src/services/` | Holds                                                                                        |
+| --------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `tmux.rs`                               | `Tmux`, the constants, and its `ServiceProvider` impl, each method one call into a flow file |
+| `tmux/declarations.rs`                  | service-declarations.md's tmux items                                                         |
+| `tmux/client.rs`                        | the Tmux calls, Server environment, Session name, and `Ownership`                            |
+| `tmux/selection.rs`                     | Target resolution                                                                            |
+| `tmux/launch.rs`                        | Base environment and scope sources, Launch preflight, Launch line                            |
+| `tmux/up.rs`                            | Up, Partial up, Dependency order, Layout hook, Dependencies, Startup retries, and Retention  |
+| `tmux/processes.rs`                     | the base environment `B`, and stop-and-recovery.md's Process table and Termination           |
+| `tmux/stop.rs`                          | stop-and-recovery.md's Down                                                                  |
+| `tmux/restart.rs`                       | stop-and-recovery.md's Restart                                                               |
+| `tmux/status.rs`                        | observation-and-logs.md's Status, Health probes, Ports, and the Python dialect translation   |
+| `tmux/logs.rs`                          | observation-and-logs.md's Logs                                                               |
+| `tmux/doctor.rs`                        | diagnostics.md                                                                               |
+
+Visibility, under `decision:running-environments/service-orchestration/provider-landing`: `Tmux` is `pub` and
+re-exported by name from `lib.rs`, and it and its `ServiceProvider` impl land first, with `env_state` whole; until its
+flow is built, an action answers `ProviderFailure { exit: 1 }` naming the action, and `doctor` answers no check. Each
+flow wires its own trait method. A slice adds only the items, fields, and variants its own code reads or constructs, or
+that it re-exports; the rest arrive with their first reader. An item whose first non-test reader lands in a later slice
+is `pub` and re-exported by name from `lib.rs`, permanently, as `Tmux<Name>` or `tmux_<name>`, with the types of its
+signature and the fields it exposes `pub` beside it. No command reaches `Tmux` until `builtin()` holds it
+([provider-contract.md](../../service-orchestration/spec/provider-contract.md), Provider set).
 
 Programs the provider starts, each through the program port of
 [child-processes.md](../../../../delivered/parallel-workspaces/repository-catalog/spec/child-processes.md) as
@@ -50,7 +90,7 @@ server, never of the binary. The capture writer is the binary's hidden `service 
 
 ```rust
 // crates/core/src/services/tmux.rs — engineering:tmux-native-workflow, engineering:tmux-environment-boundary
-pub(crate) struct Tmux;                         // impl ServiceProvider; Backend::Tmux
+pub struct Tmux;                                // impl ServiceProvider; Backend::Tmux
 
 pub(crate) const SOCKET: &str = "winter";
 pub(crate) const MARK_WORKSPACE: &str = "@winter-workspace";   // session user option: the canonical root
@@ -58,6 +98,7 @@ pub(crate) const MARK_SCOPE: &str = "@winter-scope";           // session user o
 pub(crate) const WIDTH: u16 = 200;                             // new-session -x
 pub(crate) const HEIGHT: u16 = 50;                             // new-session -y
 
+// tmux/client.rs, through TmuxClient below.
 pub(crate) struct SessionName(String);          // "<prefix>-<scope>"
 pub(crate) fn session_name(decls: &Declarations, call: &Invocation<'_, '_>, scope: &str)
     -> Result<SessionName, ProviderFailure>;
@@ -71,15 +112,20 @@ pub(crate) enum Ownership {
 }
 pub(crate) struct Pane { pub target: String, pub pid: u32 }   // "<window_index>.<pane_index>", pane_pid
 
-// What one Target or pattern list selects in a scope.
+// tmux/selection.rs. What one Target or pattern list selects in a scope.
 pub(crate) enum Selected { Whole, Services(Vec<String>) }      // Services: declaration order, each once
 
-// The tmux calls, over RunPrograms; a unit test substitutes a recording RunPrograms.
+// tmux/client.rs. The tmux calls, over RunPrograms; a unit test substitutes a recording RunPrograms.
 pub(crate) struct TmuxClient<'a> {
     programs: &'a dyn RunPrograms,
     tmux: PathBuf,                            // the absolute path found on the snapshot's PATH
     server_env: Vec<(OsString, OsString)>,    // Server environment, below
 }
+
+// crates/core/src/services/host.rs — ProviderHost gains, for the Launch line; every implementor gains it: the OS host
+// answers process::Invocation.executable, which main.rs fills from std::env::current_exe and an in-memory invocation
+// sets to the binary it names; the in-memory host of the unit tests answers the path its test set.
+fn executable(&self) -> &Path;
 ```
 
 ## Interfaces
@@ -206,7 +252,8 @@ panes       inherit the server's global environment; the user's ~/.tmux.conf sti
 # engineering:tmux-environment-boundary, product:tmux-launch-behavior
 # decision:running-environments/scope-environment/inherited-environment,
 # decision:running-environments/scope-environment/lookup-execution-policy
-B   base        the environment OsPrograms gives every child (from call.snapshot), with MANAGED_NAMES of scope-identity.md removed
+B   base        the environment OsPrograms gives every child (from call.snapshot), with MANAGED_NAMES of scope-identity.md
+                removed; built in tmux/processes.rs, its first reader, and used by every other leaf
 S   scope       up            launch_environment(compute(Launch)).env, the env of the call (consumers.md)
                 down, status  launch_environment(compute(Observe)).env, command entries masked
                 restart       the scope source script with --resolve, run once per scope and only when a selected
@@ -288,7 +335,9 @@ sources     a feature scope always; the workspace scope only when the service's 
 <value>     the declared value: each reference becomes "${NAME}", every other run of text q()-quoted, nothing at
             all ''; the pane shell expands the references against what its own sources set
 <cmd>       as declared, never quoted: it is the operator's shell text
-<exe>       the binary's own absolute path (std::env::current_exe), so the writer is the build that wrote the line
+<exe>       call.host.executable(): the path main.rs passes in process::Invocation as `executable`, from
+            std::env::current_exe, which `run` hands to the OS host; so the writer is the build that wrote the line,
+            and an in-memory invocation names the binary it means rather than the test executable
 <log file>  <scope root>/.winter/logs/<name>.log
 OTEL_SDK_DISABLED=true keeps the writer's invocation trace-free (engineering:observability-isolation); the reference
 ran `<sys.executable> logwriter.py`, a Python artifact the hidden command replaces (decision:rust-replacement)

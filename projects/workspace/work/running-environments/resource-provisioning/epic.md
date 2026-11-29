@@ -1,7 +1,7 @@
 ---
 epic: running-environments/resource-provisioning
-refinement: outline
-status: planned
+refinement: final
+status: ready
 ---
 
 # Prepare and clean an environment repeatably

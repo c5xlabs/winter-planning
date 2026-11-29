@@ -42,7 +42,7 @@ pattern down or restart with PcFailure::Declarations
 # reference: modules/instance/lifecycle_service.py:83-112, cli.py:109-121
 up(call, target, env, budget):
  1  scope := PcScope::of(root, target.scope); scope root not a directory -> PcFailure::MissingRoot; nothing created
- 2  load(call.files, root) (declarations.md); Err -> PcFailure::Declarations
+ 2  load(call.files, root, call.diagnostics) (declarations.md); Err -> PcFailure::Declarations
  3  the scope's list is empty -> one warning: the scope declares no services; Ok, no call made
  4  presence check (instances.md, Supervisor calls); then Version gate
  5  selected := Selection
@@ -184,7 +184,7 @@ down(call, target, env):
       state present and alive(state.sid) false -> Session reaping(state.sid)
       remove the socket file; remove state.json; Ok
     otherwise:
-      load(call.files, root); Err -> PcFailure::Declarations
+      load(call.files, root, call.diagnostics); Err -> PcFailure::Declarations
       resolved := Selection; none -> PcFailure::NoMatch
       names := the resolved names the Live instance lists, in list order; none -> PcFailure::NoLiveMatch
       stop each, in order; the first failure ends the action, later names not stopped
@@ -206,7 +206,7 @@ restart(call, patterns):
     any call, so nothing is restarted (product:process-compose-feature-limits: a scope wildcard is refused before
     mutation)
  2  presence check
- 3  load(call.files, root); Err -> PcFailure::Declarations
+ 3  load(call.files, root, call.diagnostics); Err -> PcFailure::Declarations
  4  for every scope, resolved := the scope's declared names any of its globs matches (Selection); a scope with none
     -> PcFailure::RestartNoMatch, before any lock is taken or restart call made
     registered deviation, decision:running-environments/provider-process-compose/reference-corrections

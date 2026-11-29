@@ -64,7 +64,8 @@ own (teardown.md).
 
 ```text
 values     env           the phase's scope: the env name, or "workspace" for the Workspace phase
-           envs          the envs the phase serves: [<env>] for an Env phase; every selected env for the Workspace phase
+           envs          the envs the phase serves: [<env>] for an Env phase; every selected env that exists for the
+                         Workspace phase
            subtarget     "dependency" | "resource" | "data"
            scope         "workspace" | "feature-environment" | "feature-worktree"
            source        always "project"
@@ -124,10 +125,15 @@ text   ok        a blank line, then "Done."
 
 The delivered contracts this changes, each passage going with the events above:
 
-| Delivered spec                                                                                                          | Change                                                                               |
-| ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| [output-formats.md](../../../../delivered/parallel-workspaces/component-runtime/spec/output-formats.md)                 | NDJSON event vocabularies, `provision`, `clean`: `service_check` after `no_handlers` |
-| [results-and-exit-codes.md](../../../../delivered/parallel-workspaces/component-runtime/spec/results-and-exit-codes.md) | Terminal NDJSON event: `finished` carries `stop` beside `status`                     |
+| Delivered spec                                                                                                          | Change                                                                                                                                                                                                                                    |
+| ----------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [output-formats.md](../../../../delivered/parallel-workspaces/component-runtime/spec/output-formats.md)                 | NDJSON event vocabularies, `provision`, `clean`: `service_check` after `no_handlers`                                                                                                                                                      |
+| [results-and-exit-codes.md](../../../../delivered/parallel-workspaces/component-runtime/spec/results-and-exit-codes.md) | Terminal NDJSON event: `finished` carries `stop` beside `status`                                                                                                                                                                          |
+| [results-and-exit-codes.md](../../../../delivered/parallel-workspaces/component-runtime/spec/results-and-exit-codes.md) | Interrupts and prompts, the row of an interrupt outside the service paths: `provision` and `clean` are not aborted at once; the running command is waited for and the closing events written before the exit 1 (execution.md, Interrupts) |
+| [runtime.md](../../../../delivered/parallel-workspaces/component-runtime/spec/runtime.md)                               | Interrupts and signals: `provision` and `clean` defer too, from the first phase until the last closing event, and read `pending()` while deferred, after each command, lookup, and service-check call (execution.md, Interrupts)          |
+
+The two interrupt rows are `decision:running-environments/resource-provisioning/interrupt-closing-outcome`'s: the
+reference ended at once, and the decision has the run close first.
 
 Registered deviations, each a change of what `--json` reports against the reference's events:
 
@@ -141,6 +147,11 @@ Registered deviations, each a change of what `--json` reports against the refere
 - `decision:running-environments/resource-provisioning/handler-identification`: `name` on `handler_result`,
   `handler_warn`, and `plan_handler`, and `notice` on `handler_warn`, since the reference's label alone can name two
   handlers.
+- `decision:running-environments/resource-provisioning/missing-environment-outcome`: a `started`/`finished` pair, `stop`
+  kind `precondition`, for each selected environment with no directory, after every other phase, when another one
+  exists.
+- `decision:running-environments/resource-provisioning/interrupt-closing-outcome`: the closing `handler_result` and
+  `finished` of an interrupted run, and a `started`/`finished` pair for each phase the interrupt left unattempted.
 - `decision:running-environments/resource-provisioning/preview-disclosure`: `cwds`, `shared`, and `unverified` on
   `plan_handler` (preview.md).
 

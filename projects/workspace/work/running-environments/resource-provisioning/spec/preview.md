@@ -11,7 +11,10 @@ command, no lookup, and no service call. Preview starts no handler command, no l
 ```rust
 // crates/core/src/provision/preview.rs — product:declared-cleanup-scope, engineering:provision-plan-authority
 pub fn run(ports: &Ports<'_>, diagnostics: &mut Diagnostics<'_>, workspace: &Workspace,
-    registry: &BTreeMap<String, i64>, plan: &Plan, sink: &mut ProvisionSink<'_>) -> Executed;
+    registry: &BTreeMap<String, i64>, plan: &Plan, dispatch: &DispatchPorts<'_>, sink: &mut ProvisionSink<'_>)
+    -> Executed;
+    // dispatch: the invocation's, as execute::run receives it (execution.md, Domain); read only for services::active
+    // and `declared`, and not at all when every stage's `required` is empty
     // Completed or Stopped; never Interrupted: preview does not defer the interrupt
 
 pub enum Unverified {        // what a preview cannot establish without running something
@@ -29,9 +32,9 @@ preview::run(plan)
     Started
     Env phase      <root>/<env> not a directory -> Precondition EnvMissing, as the run
     per stage:     SubtargetStarted; no step -> NoHandlers
-      required     not empty and service_check Run: the active providers and their `declared`, as service-check.md,
-                   Check, steps 1-2; NoProvider or Unknown -> a failed stage, as the run, with a ServiceCheck event
-                   whose status is "failed"; no `status`, `up`, or poll
+      required     not empty and service_check Run: services::active, then declared_index with ReadDeclared::Always and its collision(), as
+                   service-check.md, Check, steps 1-2; NoProvider, a collision, or Unknown -> a failed stage, as
+                   the run, with a ServiceCheck event whose status is "failed"; no `status`, `up`, or poll
       per step:    notice -> HandlerWarn, wherever the run writes it
                    per leg -> identity(<the phase's scope>) (scope-identity.md), pure, at the first acting leg
                    of the phase only, where the run would call scopes.launch (execution.md, Scope environments);
@@ -42,10 +45,15 @@ preview::run(plan)
                    `project` set and <root>/<env>/<project> not a directory -> HandlerWarn ProjectMissing; under
                    apply, destroy, reset also Precondition ProjectWorktreeMissing, as the run
     Finished       Ok unless a precondition or a failed stage above; not_attempted as the run would leave it
-  then each missing env's Started and Finished, as execution.md, Missing environments
-  the exit is the run's rule (commands.md, Running, step 8): a preview that finds what the run would refuse exits 1
-text   after the last phase, one line: commands run through `sh -c` with the caller's permissions; a working
-       directory is where a command starts, not a limit on what it can reach (product:declared-cleanup-scope)
+  then, for each Env phase of Plan.missing, its Started and Finished, as execution.md, Missing environments
+  the exit is the run's rule (commands.md, Running, step 9): a preview that finds what the run would refuse exits 1
+text   preview::run writes no disclaimer and no event for one; the provision and clean command files write it
+       (commands.md, Running, step 8): after a preview::run that answered Completed, under text output alone, one
+       line on stdout: commands run through `sh -c` with the caller's permissions; a working directory is where a
+       command starts, not a limit on what it can reach (product:declared-cleanup-scope); --json carries no such
+       line; ws destroy --dry-run, whose preview::run teardown.md calls, writes none, as the reference writes none
+       there; the reference's provision --dry-run writes none either, and the line is
+       product:declared-cleanup-scope's addition
 ```
 
 What one `plan_handler` shows, against the reference's `plan_handler` (`provision_reporter.py:331-357`):

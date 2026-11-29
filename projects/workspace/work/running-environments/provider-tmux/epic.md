@@ -1,7 +1,7 @@
 ---
 epic: running-environments/provider-tmux
-refinement: outline
-status: planned
+refinement: final
+status: ready
 ---
 
 # Run native first-party services in tmux
@@ -23,6 +23,7 @@ and used without either other first-party provider.
 ## Depends on
 
 - `epic:running-environments/service-orchestration`
+- `epic:parallel-workspaces/nested-workspaces`
 
 ## What this epic is not
 

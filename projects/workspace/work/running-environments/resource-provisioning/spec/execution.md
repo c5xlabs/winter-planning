@@ -12,7 +12,14 @@ locations are paths under `tools/winter-cli/src/winter_cli/` of the `winter-work
 // crates/core/src/provision/execute.rs
 // engineering:provision-failure-boundaries, engineering:provision-effect-ownership
 pub fn run(ports: &Ports<'_>, env: &ProcessEnv, diagnostics: &mut Diagnostics<'_>, workspace: &Workspace,
-    registry: &BTreeMap<String, i64>, plan: &Plan, scopes: &mut Scopes, sink: &mut ProvisionSink<'_>) -> Executed;
+    registry: &BTreeMap<String, i64>, plan: &Plan, dispatch: &DispatchPorts<'_>, scopes: &mut Scopes,
+    sink: &mut ProvisionSink<'_>) -> Executed;
+// dispatch: the invocation's DispatchPorts (provider-contract.md, Dispatch and Provider set), built once by the entry
+// that calls run, provision::run (commands.md) or env_destroy::run (destroy.md), from its ports, host, interrupts, and
+// env (its command file passes host and interrupts as cx.host and cx.interrupts), its loaded Workspace, and the list
+// one services::builtin() call answered; its workspace, snapshot, files, programs, and interrupts are the
+// run's workspace, env, ports.files, ports.programs, and the invocation's Interrupts. run reads the Interrupts from it
+// and hands it to service-check.md's check; it calls no provider itself
 pub enum Executed {
     Completed(Vec<PhaseOutcome>),    // every phase of the plan, in order, each with its closing event written
     Interrupted(Vec<PhaseOutcome>),  // the same, after an interrupt (Interrupts, below)
@@ -21,14 +28,18 @@ pub enum Executed {
 
 // The scope environments of one invocation: compute(Launch) of consumers.md at most once per scope, kept for every
 // later handler of the scope
-// It is built with the invocation's registry (commands.md, Running, step 2). It implements provider-contract.md's
-// ScopeEnvs: launch is get with Consumer::Launch, so service-check.md's dispatch_with reads the same entry the handlers
-// do; get with Consumer::Observe computes on each call and keeps nothing, and runs no lookup (consumers.md)
-pub struct Scopes { /* registry; scope name -> Result<Computed, EnvError> */ }
+// It is built with the invocation's registry (commands.md, Running, step 2). launch takes compute's own inputs
+// (consumers.md, Domain), so running handlers needs no DispatchPorts. It implements provider-contract.md's ScopeEnvs:
+// get with Consumer::Launch answers the entry launch keeps, computing it on the first call for the scope from the
+// inputs DispatchPorts gives compute (provider-contract.md, Dispatch), so service-check.md's dispatch_with and the
+// handlers read one entry, whichever asks first; get with Consumer::Observe computes compute(Observe) on its first call
+// for the scope, runs no lookup (consumers.md), and keeps that result apart from the Launch entry, as ScopeEnvs requires
+// of every implementation; no caller reaches it, since dispatch_with is called with Verb::Up alone (service-check.md)
+pub struct Scopes { /* registry; (scope name, consumer) -> Result<Computed, EnvError> */ }
 impl Scopes {
     pub fn new(registry: BTreeMap<String, i64>) -> Self;
-    pub fn launch(&mut self, ports: &DispatchPorts<'_>, diagnostics: &mut Diagnostics<'_>, scope: &str)
-        -> &Result<Computed, EnvError>;   // computes on first call only
+    pub fn launch(&mut self, ports: &Ports<'_>, interrupts: &Interrupts, workspace: &Workspace,
+        diagnostics: &mut Diagnostics<'_>, scope: &str) -> &Result<Computed, EnvError>;   // computes on first call only
 }
 impl ScopeEnvs for Scopes { /* get(.., Launch) is launch */ }
 
@@ -78,7 +89,7 @@ execute::run(plan)
   for each phase, in order:
     a phase not to be attempted (Failure boundaries) -> Started, Finished { status Error, stop NotAttempted }; next
     Started
-    Env phase   <root>/<env> not a directory, gone since commands.md, Running, step 6 -> Precondition EnvMissing,
+    Env phase   <root>/<env> not a directory, gone since commands.md, Running, step 4 -> Precondition EnvMissing,
                 before any stage; this precondition holds back no later phase
     per stage of the phase:
       SubtargetStarted
@@ -146,12 +157,12 @@ nothing is rolled back: a handler's effects before its failure stay, and a reset
 
 ```text
 # decision:running-environments/resource-provisioning/missing-environment-outcome, product:preparation-partial-results
-after the last phase, or after the run stopped on an interrupt, for each env commands.md, Running, step 6, found
-missing, in Selection order:
+after the last phase, or after the run stopped on an interrupt, each Env phase of Plan.missing (commands.md,
+Running, step 4), in order:
     Started { scope: <env>, stages: Plan.stages, action, envs: [<env>] }
-    Finished { status Error, aborted_at null, stop Precondition EnvMissing, not_attempted: the acting legs its Env phase
-               would have held }
-the run's exit is then 1 (commands.md, Running, step 8), whatever the other phases ended
+    Finished { status Error, aborted_at null, stop Precondition EnvMissing,
+               not_attempted: that Env phase's acting legs }
+the run's exit is then 1 (commands.md, Running, step 9), whatever the other phases ended
 preview writes the same pair, at the same point (preview.md)
 a sink that stopped writes none of them
 ```

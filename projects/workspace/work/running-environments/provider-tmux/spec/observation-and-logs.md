@@ -15,26 +15,38 @@ value-lookups.md [value-lookups.md](../../scope-environment/spec/value-lookups.m
 ## Domain
 
 ```rust
-// crates/core/src/services/tmux/observe.rs — product:tmux-observation, engineering:tmux-capture-boundaries
+// crates/core/src/services/tmux/status.rs — product:tmux-observation
 pub(crate) const PROBE_TIMEOUT: Duration = Duration::from_secs(5);   // url and cmd, when health.timeout is absent
 pub(crate) const LOG_PROBE_TAIL: u64 = 65_536;                       // bytes of a file-mode log a log probe reads
+
+// crates/core/src/services/tmux/logs.rs — product:tmux-observation, engineering:tmux-capture-boundaries
 pub(crate) const FOLLOW_TICK: Duration = Duration::from_millis(250);
 
 pub(crate) enum LogSource { File, Pane, None }              // the Capture modes row of a service
 
 // crates/core/src/services/host.rs — ProviderHost gains, for the url probe, with its two types declared there.
-// The library opens no socket (repository-layout.md, Library rules): the binary crate's host type implements
-// ProviderHost by delegating every other method to the core adapters (files.rs, programs.rs) and implementing
-// http_get itself (crates/cli/src/http.rs); main.rs hands that host in. A unit test's host answers it directly.
+// The library opens no socket (repository-layout.md, Library rules), so the request is the binary's: the `HttpGet`
+// port below, implemented in crates/cli/src/http.rs with the blocking client of `reqwest` 0.13, which the trace
+// exporter already links, over rustls with the platform verifier. process::Invocation gains `http: &'a dyn HttpGet`
+// beside `tracer`; `run` hands it to the OS host it builds for Context.host (provider-contract.md, Provider set), whose
+// http_get delegates to it. Context.host stays the one host every command and provider reaches. main.rs passes the
+// binary's port; an in-memory invocation passes one of its own. The in-memory ProviderHost of the unit tests answers
+// http_get with the status or HttpError its test set for that URL, HttpError::Connect for any other, and records
+// each call's URL, timeout, and Proxies. The binary's client is built with `.no_proxy()`, so it reads no proxy
+// variable of the process environment and applies the Proxies it is handed alone.
+pub trait HttpGet: Sync {
+    fn get(&self, url: &str, timeout: Duration, proxies: &Proxies) -> Result<u16, HttpError>;   // final status
+}
 fn http_get(&self, url: &str, timeout: Duration, proxies: &Proxies) -> Result<u16, HttpError>;   // final status
-pub(crate) struct Proxies { pub by_scheme: Vec<(String, String)>, pub no_proxy: Option<String> }
-pub(crate) enum HttpError { Scheme, Connect(String), Tls(String), Timeout, TooManyRedirects }
+// HttpGet, Proxies, and HttpError are pub and re-exported by name from lib.rs, for the binary's port.
+pub struct Proxies { pub by_scheme: Vec<(String, String)>, pub no_proxy: Option<String> }
+pub enum HttpError { Scheme, Connect(String), Tls(String), Timeout, TooManyRedirects }
 
 // crates/core/src/commands/service/tmux_log_writer.rs — hidden: true (command-registration.md)
 pub(crate) struct WriterArgs { pub log_file: PathBuf, pub rotate_size: i64, pub max_rotations: i64 }
 // The writer's file port: OsLogFiles in crates/core/src/files.rs, the one library file naming std::fs; a unit test
-// substitutes an in-memory one. stdin, stdout, and the UTC clock are the ones main.rs supplies to every command
-// (runtime.md, What a command receives); the clock is OffsetDateTime::now_utc there, a fixed sequence in a test.
+// substitutes an in-memory one. stdin and stdout are the command's (runtime.md, What a command receives); the clock
+// is the `now` of Context's `host`, OffsetDateTime::now_utc under the OS host, a fixed sequence in a test.
 pub(crate) trait LogFiles {
     fn create_dir_all(&self, path: &Path) -> io::Result<()>;
     fn len(&self, path: &Path) -> io::Result<Option<u64>>;                     // None: no such file
@@ -45,6 +57,15 @@ pub(crate) trait LogFiles {
 pub(crate) fn run_writer(args: &WriterArgs, files: &dyn LogFiles, input: &mut dyn BufRead, echo: &mut dyn Write,
                          now: &dyn Fn() -> OffsetDateTime) -> io::Result<()>;
 ```
+
+The tests of `crates/cli/src/http.rs` are the only tests that open a socket beyond the `Collector` and `RefusedEndpoint`
+of `context/standards/testing.md` of `winter-workspace`, The trace collector, and the only ones beside `trace.rs`'s
+fixtures that read the environment they were started with: a listener of the test's own on 127.0.0.1 that answers
+redirects, with the client side of the connections the subject makes to it; and a fixture, the test's own executable
+started with `HTTP_PROXY` set, which shows the client reads no proxy variable of its process. Those unit tests also use
+`Collector` and `RefusedEndpoint` of the support package, an exception to testing.md, Tiers, and the listener is an
+exception to the socket sentence of `winter-workspace`'s `AGENTS.md`, Standing rules. Each file lists its exception;
+testing.md lists both beside its own exceptions.
 
 The hidden node overtakes two passages of the frozen
 [command-surface.md](../../../../delivered/parallel-workspaces/component-runtime/spec/command-surface.md): the tree

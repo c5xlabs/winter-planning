@@ -12,13 +12,24 @@ repository at `7e80304`; the supervisor is process-compose 1.122.0, the version 
 ```text
 binary        crates/core/src/services/process_compose.rs implements ServiceProvider for Backend::ProcessCompose;
               submodules under services/process_compose/: declarations, config, instance, lifecycle, status, logs,
-              doctor, host. No Python, no extension checkout (product:process-compose-instances)
+              doctor. No Python, no extension checkout (product:process-compose-instances)
 supervisor    the external `process-compose` program, driven only through its command line over a unix socket
               (-U -u <socket>); the binary makes no HTTP call of its own and runs no daemon of its own
 prerequisite  `process-compose` on the PATH of the binary's environment snapshot; 1.122.0 or newer is what
               doctor checks (diagnostics.md)
 platform      Linux: /proc is the process table of recovery (lifecycle-and-recovery.md, Session reaping)
 ```
+
+Visibility, under `decision:running-environments/service-orchestration/provider-landing`: `ProcessCompose`, the
+`ServiceProvider` of process_compose.rs, is `pub` and re-exported by name from `lib.rs`; every other item of this epic's
+Rust blocks is `pub(crate)` unless its first non-test reader lands after the change that adds it. Such an item is `pub`
+and re-exported by name from `lib.rs`, a function with the prefix `pc_` (`pc_socket_path`, `pc_inspect`) and a type with
+the prefix `Pc` (`PcScope`, `PcInstance`), and the types of its signature and the fields it exposes are `pub` with it:
+so `PcFailure`'s payloads `PcDeclarationError`, `PcFault`, `PcViolation`, `PcField`, and `RenderError` are `pub` once
+the variant that holds each lands. The change that adds it can then test it, and the gate finds nothing unused without
+an `allow` (`context/standards/rust.md`, Lint attributes, of `winter-workspace`). A re-export is permanent. A change
+adds only the items, fields, and variants its own code reads or constructs, or that it re-exports; the rest arrive with
+their first reader.
 
 The reference's entrypoint surface that the in-binary provider does not reproduce, each an artifact of the extension
 contract that `decision:builtin-service-providers` removes or of Python (`decision:functional-parity`):
@@ -159,8 +170,8 @@ limit       107 bytes on every system, the Linux sun_path size of 108 less its N
 primary     <state>/pc.sock, when its path is at most the limit
 fallback    <runtime>/winter-pc-<uid>/<h>.sock
               <runtime>  the snapshot's XDG_RUNTIME_DIR when set and not empty; else Python's tempfile.gettempdir:
-                         the first of TMPDIR, TEMP, TMP, /tmp, /var/tmp, /usr/tmp, then the binary's working
-                         directory, for which host.is_writable_dir holds
+                         the first of TMPDIR, TEMP, TMP, /tmp, /var/tmp, /usr/tmp, then host.working_dir(), for
+                         which host.is_writable_dir holds
                          none -> PcFailure::Io naming the last candidate: no fallback can be made
               <uid>      getuid(), decimal
               <h>        the first 16 hex digits of SHA-256 over the bytes of the scope root path as built by PcScope
@@ -169,6 +180,14 @@ neither fits -> PcFailure::EndpointTooLong naming both paths and the limit, and 
                XDG_RUNTIME_DIR
 every action recomputes the choice from the scope alone; nothing records it. The fallback directory is created with
 mode 0700 (its parents as needed) only by Launch
+```
+
+```rust
+// crates/core/src/services/host.rs — ProviderHost gains, for the last fallback candidate; every implementor gains it:
+// the OS host answers the working directory of the Context that `run` builds it for, never std::env::current_dir,
+// which the library does not call (context/standards/rust.md of winter-workspace); the in-memory host of the unit
+// tests answers the path its test set.
+fn working_dir(&self) -> &Path;
 ```
 
 XDG_RUNTIME_DIR, TMPDIR, TEMP, and TMP join the Process inputs of
@@ -282,7 +301,8 @@ Malformed with PcFailure::Malformed and changes nothing
 ```text
 # product:process-compose-recovery, decision:running-environments/provider-process-compose/recovery-platforms
 # reference: modules/instance/internal/proc_session_reaper.py:22-43
-platform        Linux only. Elsewhere no scan is made, state.json is never written, and one warning after Launch says
+platform        Linux only: host.os() (ProviderHost, provider-contract.md, Domain) answers "linux". Elsewhere no scan
+                is made, state.json is never written, and one warning after Launch says
                 crash recovery is not supported on this system; registered deviation under the decision: the
                 reference scanned a /proc that was absent and warned that recovery was limited
 after Launch    on Linux, scan host.pids() for the first pid whose cmdline holds an argument equal to the socket
@@ -294,3 +314,8 @@ state.json      read: any read, parse, or field error reads as no state (file_in
 alive(pid)      signal(pid, Probe): NoSuchProcess -> false; NotPermitted -> true;
                 Ok -> true unless stat(pid).state is 'Z'
 ```
+
+A provider component test over the OS host is a named exception of `context/standards/testing.md`, What a test never
+does, of `winter-workspace`: the scan after Launch lists `/proc` and reads `/proc/<pid>/cmdline` and `/proc/<pid>/stat`
+of the host, read-only, and the test sends no signal. Its assertions do not depend on what the scan finds; the identity
+record is unit-tested over the in-memory host.

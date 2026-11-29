@@ -30,7 +30,7 @@ pub(crate) struct Terminated {                                         // every 
 }
 pub(crate) enum TerminationFailure {
     Inspection(ProcessError),                    // the table could not be read: nothing is known to be stopped
-    Unsupported(&'static str),                   // the operating system, when it is not Linux; nothing was signalled
+    Unsupported(&'static str),                   // host.os(), when it is not Linux; nothing was signalled
 }
 // Ends every descendant of each root; never signals a root (a pane shell).
 pub(crate) fn terminate(table: &dyn ProcessTable, host: &dyn ProviderHost, roots: &[u32])
@@ -57,7 +57,8 @@ elapsed       ps -o etimes= -p <pid>: stdout trimmed, a decimal -> Some(seconds)
               the reference read a failing ps as None (pgrep_process_reaper.py:142-164)
 programs      pgrep and ps are looked up on B's PATH, stdin null, output captured; absent -> Missing
 signals       call.host.signal(pid, Term | Kill); a pid is only ever one walked from a pane of an Owned session
-platform      Linux only (std::env::consts::OS == "linux"): procps-ng pgrep and ps
+platform      Linux only: call.host.os() == "linux" (provider-contract.md, Domain, ProviderHost), so a test sets
+              another system on its in-memory host; procps-ng pgrep and ps
               any other system -> terminate signals nothing and answers TerminationFailure::Unsupported; status
               and uptime probes still read the table, their failures reported, never read as an absent process
               registered deviation, decision:running-environments/provider-tmux/recovery-identity: the reference reaped on every system

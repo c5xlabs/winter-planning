@@ -8,7 +8,8 @@ repository at `3d3f692`; `hooks/` and `workflow/` paths are from that repository
 ## System
 
 ```text
-module      crates/core/src/services/docker.rs; Backend::Docker; first in provider order
+module      crates/core/src/services/docker.rs; Backend::Docker; first in provider order: Box::new(Docker::default())
+            is the first entry of builtin() (provider-contract.md, Provider set)
 directory   <root>/.winter/config/service-docker/          # its config.toml activates the provider
 reads       <root>/.winter/config/service-docker/config.toml, nothing else
             config.local.toml in that directory is not read: the reference has no overlay (docker_orchestrator/
@@ -36,8 +37,13 @@ The reference's Python pieces that the binary does not reproduce, each replaced 
 
 ```rust
 // crates/core/src/services/docker.rs — engineering:docker-native-control, engineering:docker-declaration-conformance
-// One per command. OnceLock, since the dispatch calls `status` for several cells at once through one &Docker.
-pub(crate) struct Docker { config: OnceLock<Result<DockerConfig, ConfigFault>> }
+// One per builtin() call, so one per command and never shared between commands (provider-contract.md, Provider set).
+// OnceLock, since the dispatch calls `status` for several cells at once through one &Docker. `pub` and re-exported by
+// name from lib.rs, permanently, as provider-contract.md, Visibility, gives the interface, so a test reaches it before
+// builtin() does. Its one field is private and its signature names only the contract's types, so no other item of
+// docker.rs is exposed with it.
+#[derive(Default)]
+pub struct Docker { config: OnceLock<Result<DockerConfig, ConfigFault>> }
 
 // The loaded config.toml. Paths are absolute: a relative one is joined to the configuration directory, never to the
 // binary's working directory (product:docker-compose-scopes), and every path is then cleaned lexically as Go's

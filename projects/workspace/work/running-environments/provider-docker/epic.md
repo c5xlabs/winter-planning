@@ -1,7 +1,7 @@
 ---
 epic: running-environments/provider-docker
-refinement: outline
-status: planned
+refinement: final
+status: ready
 ---
 
 # Run native first-party container services

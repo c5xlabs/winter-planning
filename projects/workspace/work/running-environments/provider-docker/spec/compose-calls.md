@@ -114,6 +114,12 @@ substitutions, when the base below is a decimal integer:
 # decision:running-environments/provider-docker/port-assignment: offsets follow declaration order, so reordering
 # feature services moves their ports; a band that itself ends above 65535 is the workspace configuration's, and
 # compose refuses such a port
+no WINTER_PORT_BASE    a down whose env lacks WINTER_PORT_BASE, as destroy.md, Service stop, gives an env with a
+                       directory and no registry record (WINTER_ENV, WINTER_WORKSPACE_PORT_BASE, and
+                       WINTER_SERVICE_PREFIX alone), sets no WSD_PORT_* and sets nothing in its place; compose
+                       interpolates each unset ${WSD_PORT_X} as a blank string with a warning on stderr, which the
+                       provider streams there, and a ${WSD_PORT_X:?…} form fails compose, so that down fails with
+                       compose's code (Call results) and nothing is stopped; the provider does not retry it
 restart and logs calls get no scope environment and no substitution: they name containers, so no compose file is
 interpolated and no launch-time value is demanded (lifecycle.md, Restart; observation-and-logs.md, Logs)
 ```

@@ -4,9 +4,12 @@ The check a stage runs before its handlers when they declare `required_services`
 which are started and how, the wait, the failures, and what the result says. The rule is
 `decision:running-environments/resource-provisioning/service-precondition-policy`. Every provider call goes through the
 dispatch of [provider-contract.md](../../service-orchestration/spec/provider-contract.md): Activation, Ownership,
-Fan-out, and Readiness. Tokens are validated when the plan is built ([plan.md](./plan.md), Required services); the stage
-boundary a failed check takes is [execution.md](./execution.md), Failure boundaries. Reference locations are paths under
-`tools/winter-cli/src/winter_cli/` of the `winter-workspace` repository at `b57b020`.
+Fan-out, and Readiness. Its `DispatchPorts` are the invocation's, which `execute::run` receives
+([execution.md](./execution.md), Domain): `provision::run` calls `services::builtin()` once and builds them from its
+`Context`, its loaded `Workspace`, and that list as `DispatchPorts.providers` (provider-contract.md, Provider set), and
+the same ports serve every check of the run. Tokens are validated when the plan is built ([plan.md](./plan.md), Required
+services); the stage boundary a failed check takes is [execution.md](./execution.md), Failure boundaries. Reference
+locations are paths under `tools/winter-cli/src/winter_cli/` of the `winter-workspace` repository at `b57b020`.
 
 ## Domain
 
@@ -15,8 +18,9 @@ boundary a failed check takes is [execution.md](./execution.md), Failure boundar
 // Called only from execute::run, only for a stage whose `required` is not empty, only under CheckMode::Run;
 // stage execution itself starts no service, and a dependency stage never has a required service
 // (provision-declarations.md, Provision entry)
-pub fn check(ports: &Ports<'_>, env: &ProcessEnv, diagnostics: &mut Diagnostics<'_>, workspace: &Workspace,
-    registry: &BTreeMap<String, i64>, required: &[ServiceToken], scopes: &mut Scopes) -> CheckOutcome;
+pub fn check(dispatch: &DispatchPorts<'_>, diagnostics: &mut Diagnostics<'_>, required: &[ServiceToken],
+    scopes: &mut Scopes) -> CheckOutcome;
+    // dispatch: execute::run's (execution.md, Domain); every provider call below takes it
     // scopes: the run's (execution.md), handed to dispatch_with
 
 pub struct CheckOutcome {
@@ -26,8 +30,8 @@ pub struct CheckOutcome {
 }
 pub struct Started { pub token: ServiceToken, pub provider: Backend }   // an Ok cell call of the `up` dispatch
 pub enum CheckFailure {
-    NoProvider,                                                   // no active provider (Activation)
-    Dispatch(DispatchError),                                      // RemovedLayout or Collision; no provider was called
+    NoProvider,                                                   // services::active answered no provider
+    Dispatch(DispatchError),                                      // RemovedLayout of step 1, or Collision; no provider was called
     Unknown { tokens: Vec<ServiceToken> },                        // no active provider declares them
     Scope { scope: String, error: Box<EnvError> },                // a cell's CellResult::Scope
     Start { provider: Backend, target: String, exit: u8, message: String, not_made: Vec<(Backend, String)> },
@@ -44,23 +48,32 @@ pub enum CheckFailure {
 ```text
 # decision:running-environments/resource-provisioning/service-precondition-policy
 # reference: modules/provision/service_check_service.py:48-120
-1. providers   the active providers (provider-contract.md, Activation); none -> NoProvider
-2. catalog     every active provider's `declared`, read once per check, as Ownership reads it; a token is declared
-               when a provider declares <service> with the token's kind: a Workspace service for workspace/<service>,
-               an Env service for <env>/<service>; this holds with one active provider too
-               a provider whose `declared` fails -> Ownership's warning; it declares nothing for this check
+1. providers   services::active(dispatch) over dispatch.providers (provider-contract.md, Provider set, Activation):
+               Ok of an empty list -> NoProvider; Err(e) -> Dispatch(e)
+2. catalog     declared_index(dispatch, diagnostics, active, ReadDeclared::Always) (provider-contract.md, Ownership),
+               over the providers
+               of step 1, called once per check; it cannot fail, and no provider's `declared` is read again here;
+               this index is the `&ProviderIndex` handed to every call of steps 3 to 5 (provider-contract.md,
+               Dispatch, Status and readiness)
+               an entry's `declared` is always Some under Always; Some(Err) -> the warning declared_index writes; it declares nothing
+               for this check
+               collision() is Some(e) -> Dispatch(e), as Ownership refuses a name two providers declare: nothing is
+               observed or started, and no provider action is called
+               a token is declared when a Some(Ok) entry holds <service> with the token's kind: a Workspace service for
+               workspace/<service>, an Env service for <env>/<service>; this holds with one active provider too
                any token no provider declares -> Unknown, naming each; nothing is started
                # catalog membership only, never taken as evidence that a service runs
                registered deviation, decision:running-environments/resource-provisioning/required-service-validation:
                the reference reads no catalog, counts such a token as down, and starts its whole owning scope
                (service_check_service.py:99-119)
-3. observe     collect_status(ports, diagnostics, tokens) (provider-contract.md, Status and readiness); a token is
-               running when Ran's document lists <scope>/<service> with state running
+3. observe     collect_status(dispatch, diagnostics, &index, tokens) (provider-contract.md, Status and readiness); a
+               token is running when Ran's document lists <scope>/<service> with state running
                a Failed or Scope status cell: the tokens of its cell are not running
                NoProvider -> NoProvider; Err(e) -> Dispatch(e); interrupted -> Interrupted
-4. start       dispatch_with(ports, diagnostics, Verb::Up { budget: 120.0 s }, patterns, scopes) (provider-contract.md,
-               Dispatch), with the run's Scopes, so each scope's compute(Launch) is the one its handlers get:
-               once per scope per invocation (decision:running-environments/resource-provisioning/handler-environment);
+4. start       dispatch_with(dispatch, diagnostics, &index, Verb::Up { budget: 120.0 s }, patterns, scopes)
+               (provider-contract.md, Dispatch), with the run's Scopes, so each scope's compute(Launch) is the one its
+               handlers get: once per scope per invocation
+               (decision:running-environments/resource-provisioning/handler-environment);
                patterns the tokens not running, each one <scope>/<service>, in token order: one call per filter, so
                only the named services start, never the rest of their scope, and no Implicit workspace start precedes
                it; every token running at 3 -> no dispatch
@@ -76,10 +89,11 @@ pub enum CheckFailure {
                                            failed check
                Ran, interrupted         -> Interrupted
                Ran, every cell Ok       -> each token started
-               the check writes the failure as its ServiceCheck event (events.md); dispatch itself writes only
-               Ownership's and compute(Observe)'s warnings
-5. wait        await_ready(ports, diagnostics, tokens, ReadyRule::RunningAndHealth, 120.0 s) (provider-contract.md,
-               Status and readiness), every required token, those already running included; 120.0 s is service up
+               the check writes the failure as its ServiceCheck event (events.md); declared_index, at step 2, writes
+               Ownership's failed-declared warning once per check, and dispatch_with and collect_status write only
+               compute's warnings
+5. wait        await_ready(dispatch, diagnostics, &index, tokens, ReadyRule::RunningAndHealth, 120.0 s)
+               (provider-contract.md, Status and readiness), every required token, those already running included; 120.0 s is service up
                --wait's default
                the rule adds state running to Readiness's, so a service with no probe (health unknown) passes once
                it runs, as the decision says, and a listed stopped or unknown-state service holds the wait; the

@@ -42,20 +42,24 @@ The delivered contracts this overtakes, each passage going with the surface abov
 
 ## Domain
 
+`OffsetDateTime` here and in the host is the `time` crate's, 0.3 with the `formatting` and `parsing` features, a
+dependency of `winter-workspace-core` for these types, the RFC 3339 bounds of Logs, and its `<ts>` rendering.
+
 ```rust
 // crates/core/src/services/provider.rs — engineering:service-provider-conformance
 // The one interface of a built-in provider. Each provider epic adds one implementation in a module of its own under
-// crates/core/src/services/ (docker.rs, process_compose.rs, tmux.rs); nothing outside services/ names one of them.
-pub(crate) enum Backend { Docker, ProcessCompose, Tmux }          // declaration order is provider order
+// crates/core/src/services/ (docker.rs, process_compose.rs, tmux.rs); nothing outside services/ names one of them,
+// but for the lib.rs re-exports of Provider set, Landing.
+pub enum Backend { Docker, ProcessCompose, Tmux }          // declaration order is provider order
 
-pub(crate) enum DeclaredScope { Workspace, Env }                   // Env: one service per configured env
-pub(crate) struct Declared { pub name: String, pub scope: DeclaredScope }
+pub enum DeclaredScope { Workspace, Env }                   // Env: one service per configured env
+pub struct Declared { pub name: String, pub scope: DeclaredScope }
 
 // One positional of the reference contract: `<scope>` (every service of the scope) or `<scope>/<service>`, where the
 // service segment is a name or a glob (Selection, below).
-pub(crate) struct Target { pub scope: String, pub service: Option<String> }
+pub struct Target { pub scope: String, pub service: Option<String> }
 
-pub(crate) struct Invocation<'a, 'd> {
+pub struct Invocation<'a, 'd> {
     pub root: &'a Path,
     pub service_prefix: &'a str,
     pub ports_per_env: i64,                 // the workspace configuration's [ports] ports_per_env (discovery-and-loading.md)
@@ -70,7 +74,7 @@ pub(crate) struct Invocation<'a, 'd> {
 }
 
 // Sync: the dispatch shares one provider value across the threads of Threads, below.
-pub(crate) trait ServiceProvider: Sync {
+pub trait ServiceProvider: Sync {
     fn backend(&self) -> Backend;
     // Reads only the provider's own configuration; starts no process. Err: the configuration cannot be read, or is
     // invalid as the provider's epic states.
@@ -97,35 +101,41 @@ pub(crate) trait ServiceProvider: Sync {
 // One check of `winter doctor`, the record of invocation-contract.md, Probe protocol. As a probe_result (Doctor,
 // below): message None -> "", remediation None -> null, as the reference's ProbeResult defaults
 // (modules/doctor/models.py).
-pub(crate) struct DoctorCheck { pub name: &'static str, pub status: CheckStatus, pub message: Option<String>,
-                                pub remediation: Option<String> }
-pub(crate) enum CheckStatus { Pass, Warn, Fail }
+pub struct DoctorCheck { pub name: &'static str, pub status: CheckStatus, pub message: Option<String>,
+                         pub remediation: Option<String> }
+pub enum CheckStatus { Pass, Warn, Fail }
 
 // An action's failure; `exit` is the provider's code under results-and-exit-codes.md, `Provider`, 1–255.
-pub(crate) struct ProviderFailure { pub exit: u8, pub message: String }
+pub struct ProviderFailure { pub exit: u8, pub message: String }
 
 // Provider results, below
-pub(crate) struct StatusDocument { pub envs: Vec<EnvStatus> }
-pub(crate) struct EnvStatus { pub env: String, pub session: Option<String>, pub port_base: Option<i64>,
-                              pub services: Vec<ServiceStatus> }
-pub(crate) struct ServiceStatus { pub name: String, pub state: State, pub health: Health, pub ports: Vec<u16>,
-                                  pub handle: Option<String>, pub log_path: Option<String>, pub since: Option<String> }
-pub(crate) enum State { Running, Stopped, Unknown }
-pub(crate) enum Health { Healthy, Unhealthy, Unknown }
+pub struct StatusDocument { pub envs: Vec<EnvStatus> }
+pub struct EnvStatus { pub env: String, pub session: Option<String>, pub port_base: Option<i64>,
+                       pub services: Vec<ServiceStatus> }
+pub struct ServiceStatus { pub name: String, pub state: State, pub health: Health, pub ports: Vec<u16>,
+                           pub handle: Option<String>, pub log_path: Option<String>, pub since: Option<String> }
+pub enum State { Running, Stopped, Unknown }
+pub enum Health { Healthy, Unhealthy, Unknown }
 
-pub(crate) struct LogOptions { pub tail: Tail, pub since: Option<OffsetDateTime>, pub until: Option<OffsetDateTime>,
-                               pub follow: bool, pub timestamps: bool }
-pub(crate) enum Tail { Last(u32), All }
-pub(crate) struct LogRecord { pub ts: Option<OffsetDateTime>, pub env: String, pub svc: String, pub msg: String }
-pub(crate) trait LogSink { fn record(&mut self, record: LogRecord) -> Result<(), Closed>; }   // Closed: stop
+pub struct LogOptions { pub tail: Tail, pub since: Option<OffsetDateTime>, pub until: Option<OffsetDateTime>,
+                        pub follow: bool, pub timestamps: bool }
+pub enum Tail { Last(u32), All }
+pub struct LogRecord { pub ts: Option<OffsetDateTime>, pub env: String, pub svc: String, pub msg: String }
+pub struct Closed;                                                                    // the reader closed stdout
+pub trait LogSink { fn record(&mut self, record: LogRecord) -> Result<(), Closed>; }   // Closed: stop
 ```
 
 ```rust
 // crates/core/src/services/host.rs — what a provider touches beyond ReadFiles and RunPrograms. The OS adapter's file
-// half lives in crates/core/src/files.rs, the one library file that names std::fs; its process half (/proc, kill(2))
-// in crates/core/src/programs.rs. A unit test substitutes an in-memory host. A provider epic that needs more adds it
-// here, as "ProviderHost gains".
-pub(crate) trait ProviderHost {
+// half lives in crates/core/src/files.rs, the one library file that names std::fs: every path method, and the /proc
+// reads of pids, cmdline, and stat. Its system half lives in crates/core/src/programs.rs, the one library file that
+// names rustix, Instant::now, and thread::sleep and reads a clock (context/standards/rust.md of winter-workspace):
+// is_executable by access(2), uid, signal by kill(2), now, monotonic, sleep, and os. A unit test substitutes the
+// in-memory host of services/host.rs: scripted pids, cmdline, and stat; signal calls recorded, with a scripted
+// result; now and monotonic advanced by sleep alone; os as the test sets it. A provider epic that needs more adds it
+// here, as "ProviderHost gains", and the same change implements it on every ProviderHost in the tree, the OS host and
+// the in-memory host included. Sync: one reference serves every thread (Threads).
+pub trait ProviderHost: Sync {
     fn is_dir(&self, path: &Path) -> bool;
     fn is_file(&self, path: &Path) -> bool;                            // a regular file, links followed
     fn is_executable(&self, path: &Path) -> bool;                      // access(2) X_OK
@@ -148,19 +158,36 @@ pub(crate) trait ProviderHost {
     fn now(&self) -> OffsetDateTime;
     fn monotonic(&self) -> Duration;
     fn sleep(&self, duration: Duration);
+    fn os(&self) -> &'static str;   // std::env::consts::OS under the OS host; what the test sets under an in-memory one
 }
 // Declared in files.rs: the open file under the OS host, nothing under an in-memory one. Dropping it closes the
 // file, which releases the flock.
-pub(crate) struct LockGuard { /* Option<std::fs::File> */ }
-pub(crate) struct FileId { pub dev: u64, pub ino: u64, pub len: u64, pub modified: OffsetDateTime }
-pub(crate) struct ProcStat { pub state: char, pub ppid: u32, pub pgrp: u32, pub session: u32, pub start_ticks: u64 }
-pub(crate) enum Signal { Probe, Term, Kill }
-pub(crate) enum SignalError { NoSuchProcess, NotPermitted, Other(io::Error) }
+pub struct LockGuard { /* Option<std::fs::File> */ }
+pub struct FileId { pub dev: u64, pub ino: u64, pub len: u64, pub modified: OffsetDateTime }
+pub struct ProcStat { pub state: char, pub ppid: u32, pub pgrp: u32, pub session: u32, pub start_ticks: u64 }
+pub enum Signal { Probe, Term, Kill }
+pub enum SignalError { NoSuchProcess, NotPermitted, Other(io::Error) }
 ```
+
+The OS host's component tests are the named exception of `context/standards/testing.md`, What a test never does, of
+`winter-workspace`: they signal and read `/proc/<pid>/stat` of a child the test itself started inside its tree, and kill
+that child on cleanup; they may list `/proc`, read only, and read the `cmdline` of the test process and of that child;
+`stream_until`'s stop kill is tested the same way, and a child's descendants are witnessed by a FIFO the test holds,
+which reads end of file once every writer is gone.
 
 A provider unit test drives its implementation through `ServiceProvider` with a `RunPrograms` and `ProviderHost` of its
 own; a component test runs the real backend program from the isolated tree's `PATH`
 ([test-harness.md](../../../../delivered/parallel-workspaces/component-runtime/spec/test-harness.md)).
+
+Visibility: every item of this spec's Rust blocks but `builtin` is `pub` in its module and re-exported by name from
+`lib.rs`, one `pub use` line per module: `Declared` as `DeclaredService`, since `bootstrap::checkout::Declared` holds
+`Declared` at the crate root, `Invocation` as `ProviderInvocation`, since `process::Invocation` holds `Invocation` at
+the crate root, and `Ended` on the `programs` line. Until a provider epic constructs a `ProviderFailure`, a
+`ServiceStatus`, or a `LogRecord`, and `epic:running-environments/resource-provisioning` and
+`epic:agent-ready-operation/workspace-diagnostics` call `dispatch_with`, `ReadyRule::RunningAndHealth`, `env_state`, and
+`doctor_checks`, nothing in the binary uses them. The re-export lets the slice that lands each item test it, and lets
+the gate find nothing unused without an `allow` (`context/standards/rust.md`, Lint attributes, of `winter-workspace`),
+as [consumers.md](../../scope-environment/spec/consumers.md), Domain, does for `Launch` and `Observe`.
 
 ## Flows
 
@@ -189,8 +216,10 @@ no active provider
 
 configuration-model.md is
 [../../../../delivered/parallel-workspaces/workspace-configuration/spec/configuration-model.md](../../../../delivered/parallel-workspaces/workspace-configuration/spec/configuration-model.md).
-A workspace configuration `[[service]]` table, absent or empty, is accepted; a non-empty one is refused as a removed key
-the same way, its message naming the providers' own configuration files.
+A workspace configuration `service` key that is absent or an empty array is accepted; any other value, an array of
+tables with an entry or a value of another type such as `service = "none"`, is refused as a removed key the same way,
+its message naming the providers' own configuration files. The reference read a `service` that is no array as no entry;
+refusing it is a registered deviation under `decision:builtin-service-providers`.
 
 ### Ownership
 
@@ -207,7 +236,30 @@ two or more             the index: each provider's `declared`, in provider order
            # reference gives such a provider no cell (service_provider_index.py:160-165)
     two providers declare the same name
         -> one diagnostic on stderr naming the service and both providers; exit 1; no provider action is called
-`up`, `down`, `status`, `restart`, and `logs` build the index once per command, before any action
+the index is built once per command, or once per service-check.md check, by declared_index, and handed to dispatch,
+collect_status, await_ready, restart, and logs; so a failed `declared` is warned about once per command
+with one active provider, routing ignores the index for ownership, and the index is read only when the command needs
+the catalog: `service up --wait`, `service catalog`, and service-check.md read it with ReadDeclared::Always, every
+other caller with ReadDeclared::WhenSeveral, which calls no `declared` when one provider is active
+Doctor calls each provider's `declared` itself and writes no warning
+```
+
+```rust
+// crates/core/src/services.rs — the one read of the providers' `declared`, for every caller of Ownership
+// `active`'s answer, in provider order; no entry is no active provider
+pub struct ProviderIndex<'p> { pub entries: Vec<IndexEntry<'p>> }
+// declared None: not read (ReadDeclared::WhenSeveral with one active provider)
+pub struct IndexEntry<'p> { pub provider: &'p dyn ServiceProvider,
+                            pub declared: Option<Result<Vec<Declared>, ProviderFailure>> }
+pub enum ReadDeclared { Always, WhenSeveral }
+// Calls each provider's `declared` once, in order, unless `read` says not to; an Err writes Ownership's warning and
+// that provider owns nothing.
+pub fn declared_index<'p>(ports: &DispatchPorts<'_>, diagnostics: &mut Diagnostics<'_>,
+    active: &[&'p dyn ServiceProvider], read: ReadDeclared) -> ProviderIndex<'p>;
+// DispatchError::Collision for the first name two providers declare, in provider order, then declaration order.
+// dispatch, collect_status, await_ready, restart, and logs refuse with it before any action; `service catalog` and
+// Doctor do not read it.
+impl ProviderIndex<'_> { pub fn collision(&self) -> Option<DispatchError>; }
 ```
 
 ### Selection
@@ -233,7 +285,10 @@ ownership, and what it does with a Target that resolves to nothing, is its epic'
 # reference: modules/service/service_dispatch_service.py:112-174; service_fan_out_service.py:146-239;
 #            service_status_matrix_service.py:129-218,278-302,391-501; provider_invocation.py:95-109
 a pattern is <scope>/<service>, or a bare <scope>, which selects every service of that scope
-scope is `workspace` or a configured env name
+scope is `workspace` or an env scope: a name the registry records, or an environment present (environments.rs of
+winter-workspace: an alias or recorded name whose directory holds a project directory), each once; a literal scope
+segment also selects its own name when <root>/<name> is a directory, so an env that exists only as a directory gets a
+cell; Restart routing's scope check reads the same env names
 
 cells       one per (provider, scope) the patterns select; env scopes sorted by name, providers in provider order
             within a scope, workspace cells last
@@ -283,6 +338,12 @@ compute(Launch) is Err for a scope (consumers.md, Failure by consumer)
     -> that scope's calls are not made; the first of them counts as a failure with code 1, carrying the EnvError
 compute(Observe) is Degraded
     -> the call is made with the managed variables; compute's warning is the observation's mark
+compute(Observe) is Err(UnknownScope) for an env scope, on `down` and `status`, and on destroy.md's dispatch(Down, [env])
+    -> the scope's calls are still made, their LaunchEnvironment removing the managed names and setting WINTER_ENV=<env>,
+       WINTER_WORKSPACE_PORT_BASE, and WINTER_SERVICE_PREFIX alone; dispatch and collect_status write one warning on
+       stderr naming the env and saying its index and port base are unknown; the cells are not failed for it
+       # no index is derived from the name (decision:running-environments/scope-environment/incomplete-launch-refusal),
+       # so a provider that needs WINTER_ENV_INDEX or WINTER_PORT_BASE fails its own call
 a failure
     -> one diagnostic on stderr naming the provider, the Target, the code, and the failure's message
 `up` ended by a failure
@@ -299,9 +360,9 @@ interrupt during `status`
        service_status_matrix_service.py:366-369)
 ```
 
-`up` and `down` run through `dispatch` (Dispatch, below), which answers each cell call's outcome and writes only the
-warnings of Ownership and of `compute(Observe)`; the `service` commands write the failure and not-made diagnostics above
-from those outcomes.
+`up` and `down` run through `dispatch` (Dispatch, below), which answers each cell call's outcome and writes only
+`compute(Observe)`'s warnings; Ownership's warning is written once by `declared_index`, and the command entries write
+the failure and not-made diagnostics above from those outcomes.
 
 A call that succeeded is shown only by its effect and the backend's own output: the diagnostics above name what failed
 and what was not attempted, so every cell call they do not name completed. Earlier starts are not rolled back.
@@ -314,8 +375,8 @@ restart <patterns>: no cells; a provider is called at most once, with every patt
 no scope environment is computed; a provider whose restarted processes need the scope's values gets them through the
 backend running `winter env SCOPE --resolve` (consumers.md, When lookups run)
 scope check, per pattern:
-    its scope segment — the whole token when the pattern is bare — is `workspace`, or `*`, or matches a configured
-    env name as a glob in either direction
+    its scope segment — the whole token when the pattern is bare — is `workspace`, or `*`, or matches an env scope
+    of Fan-out as a glob in either direction; a literal naming a directory <root>/<name> passes, as it gets a cell
 one provider:
     any pattern fails the scope check   -> one diagnostic on stderr naming each such pattern; exit 1; no call
     otherwise                           -> one call with all patterns in the given order
@@ -388,6 +449,36 @@ stdout closed by the reader
             the sink answers Closed; every provider stops and reaps as on interrupt; Termination::BrokenPipe, exit 1
 ```
 
+```rust
+// crates/core/src/services/route.rs — Restart routing's pattern routing, shared by restart and logs
+pub struct Routed<'p> { pub provider: &'p dyn ServiceProvider, pub patterns: Vec<String> }   // provider order
+pub struct Routing<'p> { pub routed: Vec<Routed<'p>>, pub scope_failed: Vec<String>, pub unmatched: Vec<String> }
+pub fn route<'p>(ports: &DispatchPorts<'_>, index: &ProviderIndex<'p>, patterns: &[String]) -> Routing<'p>;
+
+// crates/core/src/services/restart.rs — `service restart`; re-exported as `service_restart`. Runs `active`, builds
+// the index with ReadDeclared::WhenSeveral, routes, calls, and writes every diagnostic of Restart routing; the
+// command file maps the answer to a Termination and nothing more
+pub struct RestartCall { pub backend: Backend, pub patterns: Vec<String>, pub result: Result<(), ProviderFailure> }
+pub enum Restarted {
+    NoProvider,
+    Refused { scope_failed: Vec<String>, unmatched: Vec<String> },   // no call was made
+    Ran { calls: Vec<RestartCall>, interrupted: bool },               // provider order; after an interrupt, none
+}
+pub fn restart(ports: &DispatchPorts<'_>, diagnostics: &mut Diagnostics<'_>, patterns: &[String])
+    -> Result<Restarted, DispatchError>;   // Err: RemovedLayout or Collision, its diagnostic written
+
+// crates/core/src/services/logs.rs — `service logs`, backlog and follow; re-exported as `service_logs`. Runs `active`,
+// builds the index with ReadDeclared::WhenSeveral, writes the rendered lines to `out` and every warning and diagnostic
+// of Logs to `diagnostics`; the command file maps the answer to a Termination and nothing more
+pub enum LogsEnd {
+    NoProvider,
+    Unrouted { unmatched: Vec<String> },          // a provider's `declared` failed and no provider is routed; no call
+    Ran { failures: Vec<(Backend, ProviderFailure)>, unmatched: Vec<String>, interrupted: bool, closed: bool },
+}                                                  // failures: in provider order, or in the order providers ended
+pub fn logs(ports: &DispatchPorts<'_>, diagnostics: &mut Diagnostics<'_>, patterns: &[String], options: &LogOptions,
+    out: &mut dyn Write) -> Result<LogsEnd, DispatchError>;   // Err: RemovedLayout or Collision, its diagnostic written
+```
+
 ## Interfaces
 
 ### Invocation
@@ -424,8 +515,9 @@ results-and-exit-codes.md is
 // destroy.md, Service stop, and service-check.md's start of a stage's required services. Activation, Ownership,
 // Selection, the cells, the scope environment, and the order and failure rules of Fan-out are its; the diagnostics of
 // a failed or unmade call are its callers'.
-pub(crate) enum Verb { Up { budget: Duration }, Down }
-pub(crate) struct DispatchPorts<'a> {
+pub enum Verb { Up { budget: Duration }, Down }
+pub struct DispatchPorts<'a> {
+    pub providers: &'a [Box<dyn ServiceProvider>],   // Provider set, below; builtin(), or a test's own
     pub workspace: &'a Workspace,           // discovery-and-loading.md; root, service_prefix, ports_per_env, envs
     pub snapshot: &'a ProcessEnv,
     pub files: &'a dyn ReadFiles,
@@ -433,53 +525,55 @@ pub(crate) struct DispatchPorts<'a> {
     pub programs: &'a dyn RunPrograms,
     pub interrupts: &'a Interrupts,
 }
-pub(crate) fn dispatch(ports: &DispatchPorts<'_>, diagnostics: &mut Diagnostics<'_>, verb: Verb, patterns: &[String])
-    -> Result<Dispatched, DispatchError>;   // dispatch_with and a fresh PerDispatch
+// The caller runs `active` (its RemovedLayout first) and declared_index; `index` is that one per-command index, and
+// its Collision is the only DispatchError dispatch answers. No entry in `index` is NoProvider.
+pub fn dispatch(ports: &DispatchPorts<'_>, diagnostics: &mut Diagnostics<'_>, index: &ProviderIndex<'_>, verb: Verb,
+    patterns: &[String]) -> Result<Dispatched, DispatchError>;   // dispatch_with and a fresh PerDispatch
 // The same, reading each scope's environment from `scopes`, so a caller that already computed a scope hands the
 // dispatch that computation: service-check.md passes the provision run's Scopes (execution.md, Scope environments),
 // so a handler and the services it requires get one compute(Launch) of their scope per invocation
 // (decision:running-environments/resource-provisioning/handler-environment)
-pub(crate) fn dispatch_with(ports: &DispatchPorts<'_>, diagnostics: &mut Diagnostics<'_>, verb: Verb,
-    patterns: &[String], scopes: &mut dyn ScopeEnvs) -> Result<Dispatched, DispatchError>;
+pub fn dispatch_with(ports: &DispatchPorts<'_>, diagnostics: &mut Diagnostics<'_>, index: &ProviderIndex<'_>,
+    verb: Verb, patterns: &[String], scopes: &mut dyn ScopeEnvs) -> Result<Dispatched, DispatchError>;
 // A source of computed scope environments; `get` computes a scope on its first call for that consumer and answers the
 // kept result after, so Fan-out's "computed once per scope within one dispatch" holds for every implementation. An
 // implementation holds the registry it was built with; `ports` gives the rest of compute's inputs: workspace, files
 // and programs as compute's Ports, and interrupts
-pub(crate) trait ScopeEnvs {
+pub trait ScopeEnvs {
     fn get(&mut self, ports: &DispatchPorts<'_>, diagnostics: &mut Diagnostics<'_>, scope: &str, consumer: Consumer)
         -> &Result<Computed, EnvError>;   // consumers.md, compute; Launch for Up, Observe for Down and status
 }
 // new for each dispatch, over the registry dispatch reads (lock-and-state.md)
-pub(crate) struct PerDispatch { /* registry; scope, consumer -> Result<Computed, EnvError> */ }
-impl PerDispatch { pub(crate) fn new(registry: BTreeMap<String, i64>) -> Self; }
+pub struct PerDispatch { /* registry; scope, consumer -> Result<Computed, EnvError> */ }
+impl PerDispatch { pub fn new(registry: BTreeMap<String, i64>) -> Self; }
 impl ScopeEnvs for PerDispatch { /* … */ }
-pub(crate) enum Dispatched {
+pub enum Dispatched {
     NoProvider,                              // Activation: no active provider
     NoCell,                                  // Fan-out: no cell selected
     Ran { cells: Vec<CellOutcome>, interrupted: bool },   // every cell call, in cell order, made or not
 }
-pub(crate) struct CellOutcome { pub backend: Backend, pub target: Target, pub result: CellResult }
-pub(crate) enum CellResult {
+pub struct CellOutcome { pub backend: Backend, pub target: Target, pub result: CellResult }
+pub enum CellResult {
     Ok,
     Failed(ProviderFailure),
     Scope(EnvError),                         // compute(Launch) was Err: the scope's first call; consumers.md
     NotMade,                                 // after the failure that ended an `up`, or after an interrupt
 }
-pub(crate) enum DispatchError {
+pub enum DispatchError {
     RemovedLayout { backend: Backend, old: PathBuf, new: PathBuf },   // Activation; no provider is called
     Collision { service: String, first: Backend, second: Backend },   // Ownership; no provider action is called
 }
 ```
 
-| Fan-out behaviour                                                          | `service up`, `service down`                         | destroy.md, Service stop                                                                                                                                | service-check.md, the provision check                                                                                                                                                       |
-| -------------------------------------------------------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Activation, Ownership, Selection, cells, filters, scope environment, order | applies                                              | applies, with the bare pattern `<env>` and `Verb::Down`                                                                                                 | applies, through `dispatch_with` and the provision run's `Scopes`, with one `<scope>/<service>` pattern per token not running and `Verb::Up { budget: 120 s }`; no Implicit workspace start |
-| Ownership's warning and `compute(Observe)`'s, on stderr                    | applies; `dispatch` writes them                      | applies; `dispatch` writes them                                                                                                                         | applies; `dispatch` writes them                                                                                                                                                             |
-| `NoProvider`, `NoCell`                                                     | one diagnostic; exit 1 (Activation, Fan-out)         | nothing, and no failure                                                                                                                                 | a failed check, `NoProvider`; `NoCell` is `Unknown`                                                                                                                                         |
-| `DispatchError`                                                            | one diagnostic; exit 1 (Activation, Ownership)       | a warning; no state removed; the target does not fail                                                                                                   | a failed check, `Dispatch`                                                                                                                                                                  |
-| A `Failed` or `Scope` cell, `NotMade` cells                                | Fan-out's diagnostics; exit the first failure's code | a warning per failed cell; no `NotMade` occurs; the target does not fail                                                                                | a failed check, `Start` or `Scope`, naming the `NotMade` cells                                                                                                                              |
-| `compute(Observe)` answers `UnknownScope` for an env scope                 | as Fan-out gives                                     | the calls are made with WINTER_ENV, WINTER_WORKSPACE_PORT_BASE, and WINTER_SERVICE_PREFIX alone, and one warning (destroy.md, Service stop, unrecorded) | not reached: `Verb::Up` computes `Launch`                                                                                                                                                   |
-| Interrupt                                                                  | `interrupted`; Termination::Aborted, exit 1          | not deferred: SIGINT ends the invocation as destroy.md gives                                                                                            | `interrupted`: a failed check, then execution.md, Interrupts; Termination::Aborted, exit 1                                                                                                  |
+| Fan-out behaviour                                                          | `service up`, `service down`                                                                     | destroy.md, Service stop                                                                                                                                | service-check.md, the provision check                                                                                                                                                       |
+| -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Activation, Ownership, Selection, cells, filters, scope environment, order | applies                                                                                          | applies, with the bare pattern `<env>` and `Verb::Down`                                                                                                 | applies, through `dispatch_with` and the provision run's `Scopes`, with one `<scope>/<service>` pattern per token not running and `Verb::Up { budget: 120 s }`; no Implicit workspace start |
+| Ownership's warning and `compute(Observe)`'s, on stderr                    | applies; `declared_index` writes Ownership's, once per command; `dispatch` writes only compute's | applies; `declared_index` writes Ownership's; `dispatch` writes only compute's                                                                          | applies; `declared_index` writes Ownership's, once per check; `dispatch_with` writes only compute's                                                                                         |
+| `NoProvider`, `NoCell`                                                     | one diagnostic; exit 1 (Activation, Fan-out)                                                     | nothing, and no failure                                                                                                                                 | a failed check, `NoProvider`; `NoCell` is `Unknown`                                                                                                                                         |
+| `DispatchError`                                                            | one diagnostic; exit 1 (Activation, Ownership)                                                   | a warning; no state removed; the target does not fail                                                                                                   | a failed check, `Dispatch`                                                                                                                                                                  |
+| A `Failed` or `Scope` cell, `NotMade` cells                                | Fan-out's diagnostics; exit the first failure's code                                             | a warning per failed cell; no `NotMade` occurs; the target does not fail                                                                                | a failed check, `Start` or `Scope`, naming the `NotMade` cells                                                                                                                              |
+| `compute(Observe)` answers `UnknownScope` for an env scope                 | `down`: as Fan-out gives, the calls made with the three variables and `dispatch`'s one warning   | the calls are made with WINTER_ENV, WINTER_WORKSPACE_PORT_BASE, and WINTER_SERVICE_PREFIX alone, and one warning (destroy.md, Service stop, unrecorded) | not reached: `Verb::Up` computes `Launch`                                                                                                                                                   |
+| Interrupt                                                                  | `interrupted`; Termination::Aborted, exit 1                                                      | not deferred: SIGINT ends the invocation as destroy.md gives                                                                                            | `interrupted`: a failed check, then execution.md, Interrupts; Termination::Aborted, exit 1                                                                                                  |
 
 service-check.md is
 [../../resource-provisioning/spec/service-check.md](../../resource-provisioning/spec/service-check.md), and execution.md
@@ -488,18 +582,97 @@ service-check.md is
 discovery-and-loading.md is
 [../../../../delivered/parallel-workspaces/workspace-configuration/spec/discovery-and-loading.md](../../../../delivered/parallel-workspaces/workspace-configuration/spec/discovery-and-loading.md).
 
+### Provider set
+
+```rust
+// crates/core/src/services.rs — engineering:service-provider-conformance, engineering:composition-root
+// Fresh values of the implementations compiled into the binary, in provider order, at most one per Backend. A
+// command calls it once and keeps the list for the command's length, so each provider value holds per-command state,
+// such as a configuration loaded once into a OnceLock, and no state outlives the command or is shared between two
+// commands of one process, in-process tests included. Each provider epic adds its own entry; the list is empty until
+// the first one lands. A command hands the list to DispatchPorts; a unit test of the dispatch hands its own list of
+// test implementations instead.
+pub(crate) fn builtin() -> Vec<Box<dyn ServiceProvider>>;
+// Activation over ports.providers: the removed-layout check for every Backend in provider order, then the providers
+// whose configuration exists, in provider order; Ok of an empty list is no active provider. dispatch, collect_status,
+// await_ready, and every `service` command start from it, as do service-check.md's providers and catalog steps and
+// destroy.md's env_state.
+pub fn active<'p>(ports: &DispatchPorts<'p>) -> Result<Vec<&'p dyn ServiceProvider>, DispatchError>;
+```
+
+Landing, under `decision:running-environments/service-orchestration/provider-landing`:
+
+```text
+first slice   a provider epic's first slice lands its provider type and its ServiceProvider impl, with env_state
+              whole; lib.rs re-exports the type by one name, the exception to Domain's "nothing outside services/
+              names one of them", which covers every re-export below
+unbuilt       an action whose slice has not landed answers ProviderFailure { exit: 1 } with a message naming the
+              action; an unbuilt doctor answers no check
+later slices  each wires the method it builds, so its code is reached through the trait
+only what     a slice adds only the items, fields, and variants its own code reads or constructs, or that it
+is read       re-exports; anything else arrives with its first reader
+re-export     an item whose first non-test reader lands in a later slice is pub and re-exported by name from lib.rs,
+              with the types of its signature and the fields it exposes pub with it, so private_interfaces holds;
+              the re-export is permanent: no later slice removes it
+names         a re-exported name carries its backend's prefix: docker_ or Docker, pc_ or Pc, tmux_ or Tmux; the
+              shared [[service]] declaration items of provider-tmux's service-declarations.md use decl_ or Decl
+closing       the epic's closing slice adds the provider's builtin() entry and its end-to-end tests
+```
+
+```text
+a Backend with no implementation in ports.providers is not active, whatever file exists: this holds only until the
+backend's own epic adds its entry to builtin(); the removed-layout check of Activation still covers that Backend
+Context gains host: &dyn ProviderHost, the OS adapter of Domain, built by `run` beside the files and programs, so a
+command builds DispatchPorts from its Context, its loaded Workspace, and the list one builtin() call answered, and
+names no OS adapter itself
+```
+
+### Command entries
+
+```rust
+// crates/core/src/services/commands.rs — the one domain call of each of `service up`, `down`, `status`, and `catalog`
+// (context/architecture/changes.md, A command, of winter-workspace). Each runs `active`, builds the index once
+// (ReadDeclared::Always for `up --wait`, else WhenSeveral), calls dispatch, collect_status, or await_ready, and writes
+// every diagnostic of Activation, Ownership, Fan-out, Implicit workspace start, and Readiness; the command file maps
+// the ServiceEnd to a Termination and nothing more. Re-exported by name. Called by no other epic: destroy.md and
+// service-check.md call dispatch, dispatch_with, collect_status, and await_ready.
+pub enum ServiceEnd {
+    Success,
+    Refused,            // one diagnostic written: no provider, RemovedLayout, Collision, or NoCell -> Termination::Reported
+    Failed(u8),         // the first failure's code, 1 for a Scope cell or a timed-out wait -> Termination::Provider
+    Aborted,            // an interrupted up or down dispatch -> Termination::Aborted { interrupted: true }
+    Interrupted,        // an interrupted status or wait -> Termination::Interrupted
+    BrokenPipe,         // stdout closed while `service status` wrote its document
+}
+pub fn service_up(ports: &DispatchPorts<'_>, diagnostics: &mut Diagnostics<'_>, patterns: &[String], wait: bool,
+    timeout: Duration) -> ServiceEnd;
+pub fn service_down(ports: &DispatchPorts<'_>, diagnostics: &mut Diagnostics<'_>, patterns: &[String]) -> ServiceEnd;
+pub fn service_status(ports: &DispatchPorts<'_>, diagnostics: &mut Diagnostics<'_>, patterns: &[String], json: bool,
+    out: &mut dyn Write) -> ServiceEnd;
+// `service catalog`: runs `active` and builds the index with ReadDeclared::Always, then writes the document of Provider
+// results to `out`, or, with no active provider, {"services": [], "error": …}; Success but for RemovedLayout (Refused)
+// and a closed stdout (BrokenPipe)
+pub fn service_catalog(ports: &DispatchPorts<'_>, diagnostics: &mut Diagnostics<'_>, out: &mut dyn Write) -> ServiceEnd;
+```
+
+```text
+service_up   no active provider, RemovedLayout, or Collision ends the command before any dispatch, the implicit
+             `up workspace` included: one diagnostic, Refused
+             an interrupt during the implicit `up workspace` dispatch: Aborted; no later dispatch and no poll
+```
+
 ### Status and readiness
 
 ```rust
 // crates/core/src/services/observe.rs — the status collection of Fan-out, `status`, and the Readiness poll as calls
-// that answer structured results and write only Ownership's and compute(Observe)'s warnings. `service status`,
+// that answer structured results and write only compute(Observe)'s warnings; Ownership's is declared_index's. `service status`,
 // `service up --wait`, and service-check.md call them; each caller writes its own diagnostics and maps an
 // interrupt to its own ending: `service status` and `service up --wait` exit 130 (results-and-exit-codes.md, Exit
 // codes); `provision` and `clean` end Termination::Aborted { interrupted: true }, exit 1, as an interrupt
 // outside the service paths (execution.md, Interrupts)
-pub(crate) fn collect_status(ports: &DispatchPorts<'_>, diagnostics: &mut Diagnostics<'_>, patterns: &[String])
-    -> Result<Collected, DispatchError>;
-pub(crate) enum Collected {
+pub fn collect_status(ports: &DispatchPorts<'_>, diagnostics: &mut Diagnostics<'_>, index: &ProviderIndex<'_>,
+    patterns: &[String]) -> Result<Collected, DispatchError>;
+pub enum Collected {
     NoProvider,
     Ran {
         document: StatusDocument,            // merged and narrowed as Provider results gives; failed calls add nothing
@@ -508,16 +681,16 @@ pub(crate) enum Collected {
     },
 }
 
-pub(crate) enum ReadyRule {
+pub enum ReadyRule {
     Health,                                  // Readiness: listed, health not unhealthy; `service up --wait`
     RunningAndHealth,                        // also state running; service-check.md, Check, step 5
 }
 // Polls collect_status every 1.0 s until a poll passes `rule` or `timeout` has elapsed since the first poll began; at
-// least one poll runs. `selected` are the services the patterns select from the providers' `declared`, as Readiness
-// gives
-pub(crate) fn await_ready(ports: &DispatchPorts<'_>, diagnostics: &mut Diagnostics<'_>, patterns: &[String],
-    rule: ReadyRule, timeout: Duration) -> Result<Readiness, DispatchError>;
-pub(crate) enum Readiness {
+// least one poll runs. `selected` are the services the patterns select from `index`, read with ReadDeclared::Always,
+// as Readiness gives; every poll reuses `index`, so no poll reads `declared` again
+pub fn await_ready(ports: &DispatchPorts<'_>, diagnostics: &mut Diagnostics<'_>, index: &ProviderIndex<'_>,
+    patterns: &[String], rule: ReadyRule, timeout: Duration) -> Result<Readiness, DispatchError>;
+pub enum Readiness {
     NoProvider,
     Ready,
     TimedOut { timeout: Duration, unhealthy: Vec<String>, not_running: Vec<String>, absent: Vec<String>,
@@ -552,7 +725,7 @@ which honours `group` and `interrupts` as `run` does. A follower that must end o
 
 ```rust
 // crates/core/src/programs.rs — the program port gains, for every provider's log followers
-pub(crate) enum Ended { Exit(Exit), Stopped }
+pub enum Ended { Exit(Exit), Stopped }
 // As `stream`, stderr joined to stdout, `line` handed each line as it arrives. `stop` is called after each line and at
 // most 100 ms apart while none arrives; once it answers true the child (its group, under Group::Own) gets SIGKILL, is
 // reaped, and the call answers Stopped. Err only when the program cannot be started. The default body returns an
@@ -565,7 +738,8 @@ fn stream_until(&self, call: &Call<'_>, stop: &(dyn Fn() -> bool + Sync), line: 
 
 ```text
 # engineering:service-stream-lifecycle; the threads of status cells (Fan-out), Logs follow, and a provider's follow
-starts      std::thread::scope only: the dispatch's status cells, at most 8 at once, and its Logs follow, one thread
+starts      std::thread::scope only, inside services/ and its children, the one grant for them all: the dispatch's
+            status cells, at most 8 at once, and its Logs follow, one thread
             per routed provider; a provider's follow readers inside its own module; every thread is joined before
             the action that started it returns
 shared      RunPrograms, ReadFiles, ProviderHost, ServiceProvider, Interrupts, and ProcessEnv are Sync; one reference
@@ -589,6 +763,13 @@ start scoped threads, as above.
 
 ### Doctor
 
+```rust
+// crates/core/src/services.rs — what `winter doctor` takes from the providers, in the order below; reads only, as
+// ServiceProvider::doctor does. Nothing in this epic calls it: epic:agent-ready-operation/workspace-diagnostics does.
+pub struct SourcedCheck { pub source: &'static str, pub check: DoctorCheck }   // service-<backend> or services
+pub fn doctor_checks(ports: &DispatchPorts<'_>, diagnostics: &mut Diagnostics<'_>) -> Vec<SourcedCheck>;
+```
+
 ```text
 # epic:agent-ready-operation/workspace-diagnostics owns `winter doctor`; this is what it takes from the providers
 # reference: modules/doctor/doctor_service.py, run; extension_probe_service.py; capability_probe_service.py
@@ -600,7 +781,8 @@ for each backend, in provider order:
         -> one Fail check, name "configuration layout", message naming both paths, remediation: move the
            directory; no other check for that backend; doctor goes on
     active
-        -> `declared` first; Err -> one Fail check, name "configuration", message the failure's message,
+        -> `declared` first, called directly, not through declared_index, so doctor writes no warning on stderr;
+           Err -> one Fail check, name "configuration", message the failure's message,
            remediation naming <root>/.winter/config/service-<backend>/config.toml
            # registered deviation, decision:running-environments/service-orchestration/doctor-provider-sources:
            # the reference's
@@ -651,10 +833,29 @@ a failed `status` call
             so a document printed with a non-zero exit is known to be incomplete
 ```
 
+Without `--json`, `service status` prints the same merged document as text, as the reference tool does
+(`modules/service/service_reporter.py`, `_render_human`); output-formats.md leaves this layout to this spec:
+
+```text
+no env in the document    one line, "no services"
+each env, in order        a blank line before every env but the first
+                          "<env>  session=<session or ->  port_base=<port_base or ->"
+                          then the aligned columns of output.rs's human table, headers
+                          SERVICE  STATE  HEALTH  PORTS  SINCE  HANDLE, one row per service in document order
+                          PORTS: the ports joined by ", ", or "-" when none; SINCE and HANDLE: the value, or "-"
+styling                   none: the reference's bold header and state colours are left out, since styles are not
+                          contract (output-formats.md, Human output)
+```
+
+output-formats.md is
+[../../../../delivered/parallel-workspaces/component-runtime/spec/output-formats.md](../../../../delivered/parallel-workspaces/component-runtime/spec/output-formats.md).
+
 `service catalog` answers the merged `declared` of every active provider as `workspace/<name>` for a workspace service
 and `*/<name>` for an env service, workspace names first, each group sorted
 (`modules/service/service_catalog_service.py`). A provider whose `declared` fails is left out, as in the reference tool,
-with one warning on stderr naming it; the exit stays `0`.
+with one warning on stderr naming it; the exit stays `0`. A name two providers declare is listed once, as the
+reference's sets merge it (`ServiceCatalog`), with no diagnostic: the collision is refused where it would route an
+action (Ownership).
 
 `logs` writes `LogRecord`s. A provider attributes every record to its scope and service; a backend line it cannot
 attribute is dropped by the provider, never passed on with an invented `env` or `svc`.

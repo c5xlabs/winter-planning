@@ -49,8 +49,10 @@ pub(crate) enum RestartPolicy { No, OnFailure, Always }   // "no" | "on_failure"
 
 // Reads config.toml only, builds PcDeclarations (Load faults), then validates it (Violations). Starts no process.
 // Called with call.files by declared, up, status, logs, and a pattern down or restart; a whole-scope down reads no
-// declaration (lifecycle-and-recovery.md, Selection).
-pub(crate) fn load(files: &dyn ReadFiles, root: &Path) -> Result<PcDeclarations, PcDeclarationError>;
+// declaration (lifecycle-and-recovery.md, Selection). Its one warning, the `command` alias's (Load faults, 2b), is
+// written through `diagnostics`, the call's.
+pub(crate) fn load(files: &dyn ReadFiles, root: &Path, diagnostics: &mut Diagnostics<'_>)
+    -> Result<PcDeclarations, PcDeclarationError>;
 ```
 
 ```rust
@@ -104,8 +106,18 @@ pub(crate) enum PcViolation {
 `ConfigValue`, `ValueType`, and `ReadFiles` are those of
 [configuration-model.md](../../../../delivered/parallel-workspaces/workspace-configuration/spec/configuration-model.md)
 and [lock-and-state.md](../../../../delivered/parallel-workspaces/workspace-configuration/spec/lock-and-state.md).
-`load` reads through `Invocation.files` ([provider-contract.md](../../service-orchestration/spec/provider-contract.md),
-Domain).
+`load` reads through `Invocation.files` and writes through `Invocation.diagnostics`
+([provider-contract.md](../../service-orchestration/spec/provider-contract.md), Domain).
+
+Whichever of `epic:running-environments/provider-tmux` and `epic:running-environments/provider-process-compose` builds
+its loader first adds `crates/core/src/services/declarations.rs` whole in that loader's change: the shared Domain block
+of service-declarations.md, every item `pub` and re-exported by name from `lib.rs` with the prefix `decl_` for a
+function and `Decl` for a type, the acceptance list service-declarations.md gives for the module, and one row of
+`context/architecture/structure.md`; the other epic uses the module and its tests unchanged.
+
+This provider reads the `command` alias rule, the port expression, cwd inside scope, and the `${NAME}` reference.
+`PcService` is `pub(crate)`. Neither epic changes a shared definition for its own provider: a difference this provider
+needs is stated in this leaf and held in `process_compose/declarations.rs`.
 
 ## Data
 
@@ -224,8 +236,9 @@ any (`modules/manifest/manifest_loader.py:30-35`), unlike the tmux provider, who
 
 ```text
 # product:process-compose-instances; reference: modules/manifest/catalog_service.py:20-40, cli.py:46-60
-declared(call)   load(call.files, root) -> Ok(workspace_services as Declared { scope: Workspace },
-                                  then services as Declared { scope: Env }), each in declaration order
+declared(call)   load(call.files, root, call.diagnostics)
+                   -> Ok(workspace_services as Declared { scope: Workspace },
+                         then services as Declared { scope: Env }), each in declaration order
                  Err(e) -> ProviderFailure { exit: 1, message: e }; provider-contract.md, Ownership and
                  `service catalog`, report it
                  no process is started and no file is written

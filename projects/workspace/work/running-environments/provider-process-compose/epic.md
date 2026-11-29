@@ -1,7 +1,7 @@
 ---
 epic: running-environments/provider-process-compose
-refinement: outline
-status: planned
+refinement: final
+status: ready
 ---
 
 # Run native first-party supervised processes

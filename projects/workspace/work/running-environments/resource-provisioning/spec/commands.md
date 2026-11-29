@@ -68,11 +68,15 @@ pub enum CheckMode {
 }
 
 // The command file's entry. A Termination from the sink is handed back as Ran(RunEnd::Stopped(it))
-pub(crate) fn run(ports: &Ports<'_>, env: &ProcessEnv, diagnostics: &mut Diagnostics<'_>, start: &Path,
-    request: &Request, sink: &mut ProvisionSink<'_>) -> Result<Provisioned, ProvisionError>;
+pub(crate) fn run(ports: &Ports<'_>, host: &dyn ProviderHost, interrupts: &Interrupts, env: &ProcessEnv,
+    diagnostics: &mut Diagnostics<'_>, start: &Path, request: &Request, sink: &mut ProvisionSink<'_>)
+    -> Result<Provisioned, ProvisionError>;
+// host and interrupts: the command file passes cx.host and cx.interrupts; interrupts is what run defers
+// (execution.md, Interrupts), and both go into the DispatchPorts of Running, step 8
 pub(crate) enum Provisioned {
     NoMatch { line: String },   // Running, step 3; the command file writes line on stdout, also under --json
-    Ran(RunEnd),                // Completed { success: every phase ended Ok }, or Stopped(the sink's ending)
+    Ran(RunEnd),                // Completed { success: every phase ended Ok and Plan.missing is empty }, or
+                                // Stopped(the sink's ending)
     Interrupted(RunEnd),        // execution.md, Interrupts: the command file ends as Termination::Aborted
                                 // { interrupted: true } once the closing events are written
 }
@@ -97,7 +101,7 @@ pub enum ProvisionCommandError {
     SelectorUnmatched { selector: String, scope: HandlerScope, name: String },
     SelectorStage { selector: String, resolved: Stage, given: Stage },
     EnvMissing { env: String, path: PathBuf },          // "environment <env> does not exist (expected <path>); run
-                                                        //  `winter ws init <env>`"; Running, step 6, when no
+                                                        //  `winter ws init <env>`"; Running, step 4, when no
                                                         //  selected env exists
     ServiceToken { label: String, name: Option<String>, token: String, fault: TokenFault },   // plan.md
 }
@@ -159,7 +163,7 @@ names      the literals, without repeats, sorted by code point, each kept whethe
            matches a glob and is no literal, sorted; a name a glob selects is checked as a literal is
            # the reference's resolve_name_patterns; env_selection::reach is not used, since its UnknownEnv refusal
            # is decision:parallel-workspaces/target-selection's, made for parallel-workspaces' commands
-unknown    a literal that names no environment is not refused here; Running, step 6, handles it
+unknown    a literal that names no environment is not refused here; Running, step 4, handles it
 no names   only globs were given and none matched -> Provisioned::NoMatch, the line
            "No environments matched: <patterns joined by ' '>", stdout, also under --json; exit 0
 ```
@@ -173,31 +177,37 @@ and location-listing.md
 
 ```text
 # reference: modules/provision/handler.py:74-96, provision_service.py:196-324
-steps 1-8 are run's; every refusal before step 7 writes no event and runs no command
+steps 1-9 are run's; every refusal before step 8 writes no event and runs no command
   1. root discovery and the load (configuration-model.md); a failure is ProvisionError::Config, exit 1
   2. the registry read (lock-and-state.md); a refusal is ProvisionError::Config, exit 1
   3. Selection above: the names, or NoMatch, which ends the run here, exit 0
-  4. the [provision] parse; a malformed table is ProvisionError::Config holding ConfigError::ProvisionEntry, exit 1
-     (provision-declarations.md, Domain); after Selection, as the reference parses it only once an environment's
-     run starts (handler.py:76-79, provision_service.py:241,494-497), so a glob matching nothing exits 0 with a
-     malformed table
-  5. the selector, when --name was given (plan.md, Selector); a refusal is ProvisionError::Command, exit 1
-  6. plan::build(handlers, request, Shared::Run, selector, names) (plan.md); a refusal is ProvisionError::Command,
-     exit 1
-     # every selected handler's service tokens are checked here, before any phase (plan.md, Required services)
-     missing: the selected envs, in Selection order, whose <root>/<env> is not a directory, checked once here,
+  4. missing: the selected envs, in Selection order, whose <root>/<env> is not a directory, checked once here,
      --dry-run included (product:preparation-partial-results)
-     every selected env missing -> ProvisionCommandError::EnvMissing naming the first, exit 1, before any phase or
-     event: nothing runs, the Workspace phase included, so `provision typo --name workspace.db --destroy` is refused
-     with nothing run, as in the reference (provision_service.py:232-239)
-     otherwise the plan's Env phases of the missing envs are dropped, the Workspace phase serves only the envs that
-     exist, everything else runs, and each missing env is reported after the last phase (execution.md, Missing
-     environments); the run then exits 1
-     registered deviation, decision:running-environments/resource-provisioning/missing-environment-outcome: the reference raises at the first
-     missing env, inside its loop over the envs (handler.py:82-92), so the envs after it never run
-  7. --dry-run -> preview::run(plan) (preview.md); else execute::run(plan) (execution.md)
-  8. the exit: 0 when every phase ended Ok; 1 (Termination::Reported) otherwise; a Stopped run ends with the sink's
-     ending; an Interrupted run ends as Termination::Aborted { interrupted: true }, exit 1
+     every selected env missing -> ProvisionCommandError::EnvMissing naming the first, exit 1, before the [provision]
+     parse, any phase, or any event: nothing runs, the Workspace phase included, so `provision typo --name
+     workspace.db --destroy` is refused with nothing run, and `provision typo` with a malformed table says the
+     environment does not exist, as in the reference, which checks the directory before it parses
+     (provision_service.py:232-252)
+     otherwise the missing envs go to step 7 apart from the rest, and each is reported after the last phase
+     (execution.md, Missing environments); the run then exits 1
+     registered deviation, decision:running-environments/resource-provisioning/missing-environment-outcome: the
+     reference raises at the first missing env, inside its loop over the envs (handler.py:82-92), so the envs after it
+     never run
+  5. the [provision] parse; a malformed table is ProvisionError::Config holding ConfigError::ProvisionEntry, exit 1
+     (provision-declarations.md, Domain); after Selection and step 4, as the reference parses it only once an
+     environment's run starts, after its directory check (handler.py:76-79, provision_service.py:232-252,494-497), so
+     a glob matching nothing exits 0 with a malformed table
+  6. the selector, when --name was given (plan.md, Selector); a refusal is ProvisionError::Command, exit 1
+  7. plan::build(handlers, request, Shared::Run, selector, present, missing) (plan.md), present the selected envs
+     that exist; a refusal is ProvisionError::Command, exit 1
+     # every selected handler's service tokens are checked here, before any phase (plan.md, Required services)
+     the Env phases of the missing envs go to Plan.missing, and the Workspace phase serves only the present envs
+  8. --dry-run -> preview::run(plan) (preview.md); else execute::run(plan) (execution.md); either is handed the
+     invocation's DispatchPorts, built here from ports, host, interrupts, and env, the loaded Workspace, and the
+     list one services::builtin() call answered (execution.md, Domain); under --dry-run with text output, once preview::run
+     answers Completed, the command file writes the disclaimer line of preview.md, Flows, text, on stdout
+  9. the exit: 0 when every phase ended Ok and Plan.missing is empty; 1 (Termination::Reported) otherwise; a Stopped run
+     ends with the sink's ending; an Interrupted run ends as Termination::Aborted { interrupted: true }, exit 1
 lock-and-state.md = ../../../../delivered/parallel-workspaces/workspace-configuration/spec/lock-and-state.md
 configuration-model.md = ../../../../delivered/parallel-workspaces/workspace-configuration/spec/configuration-model.md
 ```

@@ -29,11 +29,23 @@ pub(crate) const MIN_VERSION: (u32, u32, u32) = (1, 122, 0);
      `process-compose version` (instances.md, Supervisor calls, CallEnvironment::Base); the first stdout line
      matching ^Version:\s*v?([0-9][0-9.]*) gives the version
        no such line                           -> fail "could not read the process-compose version"
-       the version, compared field by field as numbers, >= 1.122.0
+       the version, compared with 1.122.0 as Version order gives, at or above it
                                               -> pass "process-compose <version>"
        otherwise                              -> fail "process-compose <version> is older than 1.122.0"
      every fail carries the remediation: install process-compose 1.122.0 or newer from
      https://f1bonacc1.github.io/process-compose/installation/ and put it on PATH
+```
+
+### Version order
+
+```text
+# reference: workflow/doctor.sh:29-32, version_at_least, which passes when `sort -V` puts 1.122.0 first
+fields      the version split at ".", each field a decimal number; an empty field, from a trailing or doubled ".",
+            is dropped
+order       field by field from the left, as numbers; when every field of the shorter equals the longer's, the shorter
+            is lower, as `sort -V` orders a version before one that extends it
+so          1.122.0, 1.122.0.1, 1.123, and 2 pass; 1.121.9, 1.99.0, 1, and 1.122 fail: `1.122` is older than 1.122.0
+used by     this check and the Version gate of lifecycle-and-recovery.md, which reads the version as this check does
 ```
 
 Doctor checks the version only; the socket length limit and the Linux-only recovery are stated by the decisions, not

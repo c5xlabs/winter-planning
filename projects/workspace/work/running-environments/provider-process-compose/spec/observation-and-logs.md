@@ -17,7 +17,7 @@ process-compose 1.122.0.
 # reference: modules/status/status_service.py:16-72, cli.py:147-161
 status(call, target, env):
  1  presence check (instances.md, Supervisor calls)
- 2  load(call.files, root) (declarations.md); Err -> PcFailure::Declarations
+ 2  load(call.files, root, call.diagnostics) (declarations.md); Err -> PcFailure::Declarations
  3  scope := PcScope::of(root, target.scope); socket := socket_path(scope); inspect(scope, socket, sup)
       Absent     -> no process; every declared service is known stopped
       Live       -> the processes
@@ -91,7 +91,7 @@ logs(call, patterns, options, sink):
     with a wildcard scope and, when none is concrete, reads the scope from the caller's WINTER_ENV (cli.py:209-215);
     here a wildcard scope is refused and no variable of the caller's environment selects a scope
  2  presence check
- 3  load(call.files, root); Err -> PcFailure::Declarations
+ 3  load(call.files, root, call.diagnostics); Err -> PcFailure::Declarations
  4  scopes in first-seen order; per scope, services := sorted(declared names of the scope ∪ the stems of the
     entries of host.list_dir(<state>/logs) named *.log for which host.is_file holds), kept when <scope>/<name>
     matches some pattern segment-wise as a glob

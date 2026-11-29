@@ -1,5 +1,31 @@
 # Service orchestration decisions
 
+## Landing a provider (decision:running-environments/service-orchestration/provider-landing)
+
+**Decider:** engineering
+
+A provider epic lands its provider type and `ServiceProvider` impl, with `env_state` whole, in its first slice; an
+action whose slice has not landed answers `ProviderFailure { exit: 1 }` naming the action, and an unbuilt `doctor`
+answers no check; each later slice wires the method it builds; and the closing slice adds the provider's `builtin()`
+entry and its end-to-end tests. A slice adds only the items, fields, and variants its own code reads or constructs, or
+that it re-exports. An item whose first non-test reader lands in a later slice is `pub` and re-exported by name from
+`lib.rs`, permanently, with the types and fields it exposes `pub` too; a re-exported name carries its backend's prefix,
+`docker_`/`Docker`, `pc_`/`Pc`, or `tmux_`/`Tmux`, and the shared `[[service]]` items `decl_`/`Decl`. This keeps every
+slice's code reached through the trait or a re-export, so the gate finds nothing unused without an `allow`
+(`context/standards/rust.md` of `winter-workspace`), and no workspace activates a half-built provider, rather than
+landing each provider whole in one change.
+
+## Landing the service surface (decision:running-environments/service-orchestration/direct-landing)
+
+**Decider:** engineering
+
+This epic's changes land directly, slice by slice, with no flag and no expand-and-contract: `winter-workspace` declares
+no breaking-change policy, and the binary has no user or caller outside its own tests and recorded scenarios, since it
+is never installed (its `AGENTS.md`, Standing rules) and no release exists before
+`epic:rust-adoption/workspace-release`. So removing `--service-orchestrator`, the `ext` group, and `[capabilities]`
+breaks no one, and a `service` command may land before any provider gives it work; each slice keeps every recorded
+scenario passing, or records the deviation that changes one.
+
 ## Fan-out diagnostics (decision:running-environments/service-orchestration/fan-out-diagnostics)
 
 **Decider:** product owner

@@ -13,7 +13,11 @@ The options are the ones `engineering:destroy-teardown-options` registers, below
 // crates/core/src/provision/teardown.rs — product:resource-teardown-integration, engineering:provision-effect-ownership
 // Called by env_destroy::destroy, step 7, unless Options.provision_teardown is false, and under --dry-run at step 5
 pub fn teardown(ports: &Ports<'_>, env: &ProcessEnv, diagnostics: &mut Diagnostics<'_>, workspace: &Workspace,
-    registry: &BTreeMap<String, i64>, name: &str, dry_run: bool, sink: &mut ProvisionSink<'_>) -> Teardown;
+    registry: &BTreeMap<String, i64>, name: &str, dry_run: bool, dispatch: &DispatchPorts<'_>,
+    sink: &mut ProvisionSink<'_>) -> Teardown;
+    // registry: the one destroy.md, Provision teardown, registry, reads at step 7, or step 5 under --dry-run
+    // dispatch: the one env_destroy::destroy receives (destroy.md, Domain), handed to execute::run or preview::run;
+    // under CheckMode::Off no provider is read through it
 pub struct Teardown {
     pub stages: Vec<(Stage, StageEnd)>,   // data, then resource; both always present unless stopped
     pub stopped: Option<Termination>,     // the sink could not write; the stages not reached are absent
@@ -45,7 +49,8 @@ pub struct Options {
 config     the [provision] parse; a malformed table -> StageEnd::Config for data and for resource; nothing runs
 plan       per stage, data then resource: plan::build with Request { patterns: [name], stage: Some(stage),
            action: Destroy, seed: false, name: None, service_check: CheckMode::Off, dry_run },
-           Shared::Omit (plan.md, Phases)
+           Shared::Omit, envs [name], missing [] (plan.md, Phases):
+           destroy.md, Per target, step 1, has already found the directory
            # dependency is never destroyed here (product:resource-teardown-integration)
 workspace  the plan holds no Workspace phase: each workspace-scope handler the stage selects is a SharedSkipped step
            at the head of the stage, written as its HandlerWarn; workspace-scope handlers never run under ws destroy,

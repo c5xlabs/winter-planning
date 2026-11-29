@@ -20,11 +20,12 @@ removes files; the release is [allocation.md](./allocation.md)'s. Reference loca
 ## System
 
 ```text
-commands/ws/destroy.rs ──► env_destroy::run(ports, env, diagnostics, start, patterns, options, confirm, sink)
+commands/ws/destroy.rs ──► env_destroy::run(ports, host, interrupts, env, diagnostics, start, patterns, options,
+                             confirm, sink)
                              the command file's one domain call (context/architecture/changes.md, A command)
                              ├─ the load, the name rule, the registry read, select
                              ├─ confirm, the command file's closure over confirm.rs, when Selection, step 7, prompts
-                             └─ destroy(ports, env, diagnostics, workspace, name, options, sink)
+                             └─ destroy(ports, env, diagnostics, workspace, name, options, dispatch, index, sink)
                                 for each selected env, serially, every one attempted
 ```
 
@@ -62,9 +63,13 @@ pub struct Options { pub force: bool, pub dry_run: bool }   // the owners of Sys
 // take it. confirm is called with the names, in order, exactly when step 7 prompts; the command file builds it over
 // confirm.rs (runtime.md, Confirmation), writing the "This will destroy" line and asking "Continue?". Its Err is the
 // ending: run answers Ran(RunEnd::Stopped(it)) with no target attempted, as a sink's Err is handed back
-pub(crate) fn run(ports: &Ports<'_>, env: &ProcessEnv, diagnostics: &mut Diagnostics<'_>, start: &Path,
-    patterns: &[String], options: Options, confirm: &mut dyn FnMut(&[String]) -> Result<(), Termination>,
-    sink: &mut InitSink<'_>) -> Result<Destroyed, DestroyError>;
+pub(crate) fn run(ports: &Ports<'_>, host: &dyn ProviderHost, interrupts: &Interrupts, env: &ProcessEnv,
+    diagnostics: &mut Diagnostics<'_>, start: &Path, patterns: &[String], options: Options,
+    confirm: &mut dyn FnMut(&[String]) -> Result<(), Termination>, sink: &mut InitSink<'_>)
+    -> Result<Destroyed, DestroyError>;
+// host and interrupts: the command file passes cx.host and cx.interrupts; with ports, env, the loaded Workspace, and
+// the list one services::builtin() call answered, they build destroy's DispatchPorts (Service stop). They are added
+// by epic:running-environments/resource-provisioning with the first of Provision teardown and Service stop
 pub(crate) enum Destroyed {
     NoMatch { line: String },   // Selection, step 6: the no-match line, built here; the command file writes it
     Ran(RunEnd),   // Completed { success: every target succeeded }, or Stopped(the ending of confirm or the sink)
@@ -79,7 +84,14 @@ pub(crate) fn select(ports: &Ports<'_>, workspace: &Workspace, registry: &[(Stri
     -> Result<Vec<String>, DestroyError>;   // Selection, steps 2, 3, and 5; run reads the registry, step 4
 // RunEnd is that of pins/repin.rs, already re-exported at the crate root, as reconciliation.md's reconcile answers it
 pub fn destroy(ports: &Ports<'_>, env: &ProcessEnv, diagnostics: &mut Diagnostics<'_>, workspace: &Workspace,
-    name: &str, options: Options, sink: &mut InitSink<'_>) -> RunEnd;
+    name: &str, options: Options, dispatch: &DispatchPorts<'_>, index: &Result<ProviderIndex<'_>, DispatchError>,
+    sink: &mut InitSink<'_>) -> RunEnd;
+    // index: built once per invocation by run, Service stop, index; read by Service stop alone
+    // dispatch: provider-contract.md's DispatchPorts, built once by run from its ports, host, interrupts, and env, the
+    // loaded Workspace, and the list one services::builtin() call answered, and handed to every target; read by
+    // Provision teardown and Service stop alone. Both dispatch and index are added by
+    // epic:running-environments/resource-provisioning with the first of those phases (System); until then destroy
+    // takes neither
     // Completed { success } of the target; Stopped(the sink's ending) for a sink that cannot write; it has no failure
     // of its own: every other fault is an event of the target
 
@@ -279,15 +291,27 @@ interrupt
 
 ```text
 # product:running-environments/resource-provisioning/destroy-stops-services; the stop itself is
-# service-orchestration's; the reference stops them only through each provider extension's on_env_destroy hook
-call       services::dispatch(ports, diagnostics, Verb::Down, [<env>]) (provider-contract.md, Dispatch), before any
-           worktree is removed; workspace-scope services are never selected; which Fan-out behaviours apply here is
+# service-orchestration's
+# registered deviation, decision:builtin-service-providers: the reference stops services only through each provider
+# extension's on_env_destroy hook; here the built-in dispatch stops them, and its services_stopped and
+# service_state_removed events, which the reference has not, report it
+ports      destroy's `dispatch` (Domain): the DispatchPorts env_destroy::run built once, its providers the list one
+           services::builtin() call answered (provider-contract.md, Provider set)
+index      env_destroy::run builds it once per ws destroy, before the first target: services::active(dispatch), then
+           declared_index(dispatch, diagnostics, active, ReadDeclared::WhenSeveral) (provider-contract.md, Ownership),
+           which reads `declared` only when several providers are active and writes its failed-declared warning
+           once; an Err of services::active, RemovedLayout, is kept as the index's Err; every target gets
+           the same one
+           Err(e) -> the DispatchError warning below, no call, and no state removed, for every target
+call       services::dispatch(dispatch, diagnostics, &index, Verb::Down, [<env>]) with the Ok index
+           (provider-contract.md, Dispatch), before any worktree is removed; workspace-scope services are never selected; which Fan-out behaviours apply here is
            that section's table
            NoProvider or NoCell -> nothing, and no failure
 unrecorded an env selected by its directory alone (Selection, step 5) has no identity: compute(Observe) answers
            UnknownScope (scope-identity.md). Its calls are still made, with WINTER_ENV=<env>,
            WINTER_WORKSPACE_PORT_BASE, and WINTER_SERVICE_PREFIX alone, as Observe's Degraded carries the managed
-           variables, and one warning names the env and says its index and port base are unknown
+           variables, and one warning names the env and says its index and port base are unknown; dispatch writes
+           that warning (provider-contract.md, Fan-out), and env_destroy writes none of its own
            registered deviation, decision:running-environments/scope-environment/incomplete-launch-refusal: the
            reference stops them through each provider's on_env_destroy hook with an index build_env_trio derives
            from the name (modules/workspace/env_index.py:141-147); here no index is derived, so WINTER_ENV_INDEX and
@@ -303,8 +327,8 @@ failure    each CellOutcome Failed or Scope -> one warning on stderr, "stopping 
            # a provider whose `declared` failed has cells here: registered deviation,
            # decision:running-environments/service-orchestration/failed-load-ownership
 interrupt  not deferred in ws destroy: SIGINT ends the invocation as Per target, interrupt, gives
-state      after dispatch returned Ran: for each provider that had a cell for <env> and whose every call returned
-           Ok, each path of its `env_state(root, <env>)` that exists is removed whole -> RepoAction repo <env>,
+state      after dispatch returned Ran: for each provider services::active(dispatch) answers that had a cell for <env>
+           and whose every call returned Ok, each path of its `env_state(root, <env>)` that exists is removed whole -> RepoAction repo <env>,
            location the path, "service_state_removed", ""; then <d>/.winter is removed when it is empty
            a provider with a failed call, or with no cell, keeps its state, so its logs remain to diagnose the warning
            an io::Error -> RepoError "removing service state — <cause>"; the target fails; teardown goes on
@@ -323,6 +347,12 @@ and scope-identity.md
 # reference: modules/workspace/destroy_service.py:32-139,431-466
 # the run itself is resource-provisioning's (teardown.md)
 stages     "data", then "resource", each the provision run with action destroy, no seed, no service check
+registry   step 7, and step 5 under --dry-run, reads state_registry::read (lock-and-state.md) once for the target and
+           hands it to provision::teardown (teardown.md); an Err is, not under --dry-run, one RepoError
+           ProvisionTeardown Config with the cause for data and one for resource, teardown is not called, and the
+           failure is a provision teardown failure (Per target, step 7: StrictAbort with --strict, else remembered);
+           under --dry-run it is one warning on stderr naming the cause, no provision plan is written, and the
+           preview does not fail for it, as no StageEnd fails it
 workspace  workspace-scope handlers are never run; each one a stage selects gives one handler warning naming it
            registered deviation, decision:running-environments/resource-provisioning/shared-cleanup-policy: the
            reference runs them with the env's (destroy_service.py:467-511), so destroying one environment destroyed

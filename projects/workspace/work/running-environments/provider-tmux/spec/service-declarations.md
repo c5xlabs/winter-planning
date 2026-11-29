@@ -5,11 +5,12 @@ The `[[service]]` declaration vocabulary of the built-in providers, and the tmux
 of the keys. What is shared is the vocabulary, the types `Health`, `HealthKind`, `Startup`, `Port`, and `DeclScope`, the
 Data tables, the `command` alias rule (Overlay merge, alias), and the Derived values. `load`, the overlay merge,
 `DeclarationError`, the Load faults, and `validate` are the tmux provider's own; the process-compose provider has its
-own loader, without an overlay, in its spec. Activation by the file's existence, and the refusal of the old
-`winter-service-<backend>` layout, are [provider-contract.md](../../service-orchestration/spec/provider-contract.md),
-Activation. Reference locations are paths under `src/` of the `winter-service-tmux` repository at `30b8ce1`. Message
-wording is the binary's own (`decision:functional-parity`); file content both TOML libraries accept means the same
-declarations (`decision:toml-parity`).
+own loader, without an overlay, in its spec. The shared module's rule, worded the same in both epics' specs, is Shared
+module, below. Activation by the file's existence, and the refusal of the old `winter-service-<backend>` layout, are
+[provider-contract.md](../../service-orchestration/spec/provider-contract.md), Activation. Reference locations are paths
+under `src/` of the `winter-service-tmux` repository at `30b8ce1`. Message wording is the binary's own
+(`decision:functional-parity`); file content both TOML libraries accept means the same declarations
+(`decision:toml-parity`).
 
 Registered deviation, under `decision:builtin-service-providers`: extension-contributed services, which the reference
 merges from `WINTER_SERVICE_MANIFEST` (`service_manifest/modules/manifest/ext_reader.py`), are not read.
@@ -51,19 +52,23 @@ pub(crate) struct ServiceDecl {
 pub(crate) struct PaneTarget { pub window: i64, pub pane: i64 }   // written "<window>.<pane>" in decimal
 pub(crate) enum LogMode { File, Pane }                             // "file" | "pane"; "memory" is a fault
 
-// crates/core/src/services/declarations.rs — the shared vocabulary types. Health is reached as declarations::Health
-// beside provider.rs's status enum Health; neither module imports the other's by its bare name.
-pub(crate) struct Health { pub kind: HealthKind, pub target: String, pub timeout: Option<f64> }
-pub(crate) enum HealthKind { Url, Cmd, Log, Uptime }               // "url" | "cmd" | "log" | "uptime"
-pub(crate) struct Startup { pub retries: i64, pub retry_delay: f64 }   // defaults 0 and 2.0, per key
-pub(crate) enum Port { Literal(i64), Expression(String) }          // Expression kept as declared
+// crates/core/src/services/declarations.rs (Shared module) — the shared vocabulary types, with the `command` alias rule (Overlay
+// merge, alias) and every Derived value but `captured`, which reads tmux's LogMode, as functions of the values they
+// read. Health is reached as declarations::Health beside provider.rs's status enum Health; neither module imports the
+// other's by its bare name.
+pub struct Health { pub kind: HealthKind, pub target: String, pub timeout: Option<f64> }
+pub enum HealthKind { Url, Cmd, Log, Uptime }               // "url" | "cmd" | "log" | "uptime"
+pub struct Startup { pub retries: i64, pub retry_delay: f64 }   // defaults 0 and 2.0, per key
+pub enum Port { Literal(i64), Expression(String) }          // Expression kept as declared
 
-pub(crate) enum DeclScope { Project, Workspace }
+pub enum DeclScope { Project, Workspace }
 
 // tmux only. Reads <root>/.winter/config/service-tmux/{config.toml,config.local.toml} through `files`
 // (Invocation.files), merges them (Overlay merge), and builds Declarations (Load faults). Reads nothing else and
-// starts no process. Every tmux action calls it once, `declared` and `doctor` included.
-pub(crate) fn load(files: &dyn ReadFiles, root: &Path) -> Result<Declarations, DeclarationError>;
+// starts no process. Every tmux action calls it once, `declared` and `doctor` included. Its warnings, the `command`
+// alias's (Overlay merge) and `session_prefix`'s (Load faults), are written through `diagnostics`, the call's.
+pub(crate) fn load(files: &dyn ReadFiles, root: &Path, diagnostics: &mut Diagnostics<'_>)
+    -> Result<Declarations, DeclarationError>;
 // Semantic checks over loaded declarations (Violations). Pure. `env_file` is the static parse of the env file when
 // the caller found one (Env file, static parse), else None.
 pub(crate) fn validate(decls: &Declarations, env_file: Option<&[(String, String)]>) -> Vec<Violation>;
@@ -109,7 +114,41 @@ pub(crate) enum Field {
 `ConfigValue` and `ValueType` are those of
 [configuration-model.md](../../../../delivered/parallel-workspaces/workspace-configuration/spec/configuration-model.md),
 Domain; `ReadFiles` is that of
-[repository-layout.md](../../../../delivered/parallel-workspaces/component-runtime/spec/repository-layout.md).
+[repository-layout.md](../../../../delivered/parallel-workspaces/component-runtime/spec/repository-layout.md);
+`Diagnostics` is that of `crates/core/src/diagnostics.rs`, which `Invocation.diagnostics` carries
+([provider-contract.md](../../service-orchestration/spec/provider-contract.md), Domain).
+
+## Shared module
+
+Rule: Whichever of `epic:running-environments/provider-tmux` and `epic:running-environments/provider-process-compose`
+builds its loader first adds `crates/core/src/services/declarations.rs` whole in that loader's change: the shared Domain
+block of service-declarations.md, every item `pub` and re-exported by name from `lib.rs` with the prefix `decl_` for a
+function and `Decl` for a type, the acceptance list service-declarations.md gives for the module, and one row of
+`context/architecture/structure.md`; the other epic uses the module and its tests unchanged.
+
+The re-exported names are `DeclHealth`, `DeclHealthKind`, `DeclStartup`, `DeclPort`, and `DeclScope`, whose name already
+carries the prefix, for the types, and `decl_<name>` for each function of the alias rule and the Derived values.
+
+The Shared module row, the `context/architecture/structure.md` row both epics add, reads exactly:
+
+| Module                  | Holds                                                                                                                                                                                                                 |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `services/declarations` | The `[[service]]` vocabulary the built-in providers share: its five types, the `command` alias rule, and the Derived values but `captured`; pure, it may call `diagnostics` and `services/provider`, and nothing else |
+
+Acceptance, the unit tests of the module that the first builder adds:
+
+- The alias rule: `command` alone becomes `cmd` with one warning naming the service; without a string `name` the warning
+  names `<unknown>`; with both keys `command` is dropped and nothing is warned; with neither the entry is unchanged.
+- The port expression: `WINTER_PORT_BASE + 3`, the same with no spaces, and the same with a leading and a trailing space
+  give offset 3; `WINTER_PORT_BASE - 3`, `3 + WINTER_PORT_BASE`, and `WINTER_PORT_BASE + x` are not one.
+- The uptime duration: `30s`, `2m`, `1h`, and `1d` give 30, 120, 3600, and 86400 seconds; `1.5m`, `10`, `1w`, and the
+  empty text are not one.
+- `cwd` inside scope: `api`, `a/./b`, and `a/../b` are inside; `/srv`, `..`, `../x`, and `a/../../x` are not.
+- The launch directory: `cwd = "api"` in feature scope `alpha` gives `<root>/alpha/api`; an absent or empty `cwd` gives
+  the scope root; the workspace scope's root is `<root>`.
+- References: `${A}` and `${_b1}` are references; `$A` is none; `${1A}`, `${}`, and `${A` are each one malformed
+  reference running to the next `}` or the end.
+- `DeclScope::Project` maps to `DeclaredScope::Env`, and `DeclScope::Workspace` to `DeclaredScope::Workspace`.
 
 ## Data
 

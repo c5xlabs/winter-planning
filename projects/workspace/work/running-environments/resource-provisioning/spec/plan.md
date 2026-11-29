@@ -21,7 +21,9 @@ pub struct Plan {
     pub action: Action,
     pub stages: Vec<Stage>,          // Stages below; the same list for every phase
     pub phases: Vec<Phase>,          // the Workspace phase, when there is one, first; then the Env phases
-    pub envs: Vec<String>,           // the selected names, commands.md, Selection
+    pub envs: Vec<String>,           // the selected names that exist (commands.md, Running, step 4); no missing one
+    pub missing: Vec<Phase>,         // the Env phases of the missing names, in Selection order; never run
+                                     // (execution.md, Missing environments)
     pub service_check: CheckMode,    // commands.md, Request
     pub handlers: Vec<Handler>,      // every parsed handler, in stage then declaration order; Step.handler indexes it
 }
@@ -48,7 +50,8 @@ pub enum Shared {
     Omit,                            // no Workspace phase; each SharedSkipped step it would hold is put, in the same
                                      // order, at the head of its stage in every Env phase
 }
-pub fn build(handlers: &[Handler], request: &Request, shared: Shared, selector: Option<&Selector>, envs: &[String])
+pub fn build(handlers: &[Handler], request: &Request, shared: Shared, selector: Option<&Selector>, envs: &[String],
+    missing: &[String])
     -> Result<Plan, ProvisionCommandError>;
 ```
 

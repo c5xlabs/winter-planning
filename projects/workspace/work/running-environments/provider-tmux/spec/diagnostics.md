@@ -85,8 +85,8 @@ and Doctor.
                                                   winter on PATH in the login profile. Winter does not supply it.
  8  "process inspection"
       `pgrep -P <the binary's pid>` exits 0 or 1, and `ps -o etimes= -p <the binary's pid>` exits 0 with a decimal
-                                               -> pass, message: the operating system
-      the operating system is not Linux          -> fail: recovery is supported on Linux only; down and restart
+                                               -> pass, message: call.host.os()
+      call.host.os() is not "linux"             -> fail: recovery is supported on Linux only; down and restart
                                                   refuse to signal here; remediation: stop the panes' processes
                                                   by hand, then `tmux -L winter kill-session -t '=<name>:'`
       otherwise                                -> fail naming the program, its exit, and the operating system:

@@ -1,7 +1,7 @@
 ---
 epic: running-environments/service-orchestration
-refinement: outline
-status: planned
+refinement: final
+status: ready
 ---
 
 # Operate services through one truthful interface
