@@ -32,6 +32,7 @@ pub enum ParseError {
     Yaml { message: String },                  // the YAML library's own message
     NotMapping { found: YamlType },            // null for an empty block
     NameType { found: YamlType },
+    NameUnsafe { name: String },               // registered deviation, harness-projection's agent-names decision
     DescriptionMissing,
     DescriptionType { found: YamlType },
     ModelType { found: YamlType },
@@ -101,6 +102,9 @@ YAML          the frontmatter read as PyYAML 6.0's safe_load reads it; its impli
 top level     a mapping, else NotMapping (an empty frontmatter is null)
 name          absent, or empty: null, "", 0, 0.0, false, an empty list or mapping -> stem;
               a non-empty string -> it; anything else -> NameType       # "name: no" falls back to the stem
+              the name so chosen, stem included, holding "/" or "\", or equal to "." or ".." -> NameUnsafe
+              # decision:agent-ready-operation/harness-projection/agent-names; the reference writes
+              # <prefix>-<name> as given (agent_install.py:146-150)
 description   absent or empty, as for name -> DescriptionMissing; a non-empty string -> it; anything else ->
               DescriptionType
 model         absent or null -> "sonnet"; not a string -> ModelType (false and 0 included); "" -> ModelEmpty;
@@ -132,9 +136,10 @@ Two agents of one name are two `KnownAgent`s, in one extension or two: nothing h
 ## Open questions
 
 - A candidate file that is not valid UTF-8 is not caught by the reference's walk (`agent_enumerator.py:120-123` catches
-  only read and parse errors). Engineering pins what `winter agents` and `ws init` do with one by a recorded scenario,
-  together with `epic:agent-ready-operation/harness-projection`'s recovery scenario for the same file.
+  only read and parse errors). Engineering pins what `winter agents` and the override check do with one by a recorded
+  scenario; in `ws init` it ends that extension's agent pass as an unreadable source does
+  ([agents](../../harness-projection/spec/agents.md)).
 - An `agents_dir` that is not a string reaches `agents_root` raw (extension-manifest.md keeps it so), where the
-  reference joins it to the source path and fails unhandled. Engineering pins the observable result of `ws init`,
-  `winter agents`, and the override check with a recorded scenario; `epic:agent-ready-operation/harness-projection`'s
-  `project_agents` takes the same answer.
+  reference joins it to the source path and fails unhandled. Engineering pins the observable result of `winter agents`
+  and the override check with a recorded scenario; in `ws init` it is a RepoError that ends the agent pass
+  ([agents](../../harness-projection/spec/agents.md)).

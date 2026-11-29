@@ -96,13 +96,13 @@ Acceptance:
   cause, and its earlier copies are pruned on every harness with its prefix's other stale artifacts; no previous copy is
   retained, under `decision:agent-ready-operation/harness-projection/last-good-policy`.
 - An agent source that cannot be read, such as one denied permission, ends that extension's agent pass with a repository
-  error and skips its agent prune, as in the reference tool; a source that is not valid UTF-8 is pinned by a recorded
-  scenario.
+  error and skips its agent prune, as in the reference tool, and so does a source that is not valid UTF-8.
 - A filesystem failure is reported as that extension's error, the artifacts written before it appear in the run's report
   under `decision:agent-ready-operation/extension-management/reconciliation-report`, and repeating the run repairs the
   rest; no all-harness transaction is claimed.
-- A copied skill is replaced whole, never left missing or half-copied by an interruption, and concurrent runs never
-  leave a torn file; nothing excludes one whole run from another, under
+- A copied skill is replaced whole, never left half-copied by the process stopping, and never missing except briefly,
+  between two renames, on a filesystem that cannot swap two directories in one step; and concurrent runs never leave a
+  torn file; nothing excludes one whole run from another, under
   `decision:agent-ready-operation/harness-projection/write-recovery`.
 
 ## Inspect projection health without repair (product:projection-drift)

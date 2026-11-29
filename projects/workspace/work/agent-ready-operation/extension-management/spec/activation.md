@@ -60,6 +60,9 @@ pub(crate) enum PassOutcome {
     Done,       // every artifact current; its *Created, *Updated, *Removed events emitted
     Failed,     // a RepoError event emitted, repo the extension's name: a refused destination, which names the path
                 // and stops the pass, or an I/O failure. The artifacts written before it were reported
+    Abandoned,  // as Failed, and the agent pass is not run for the extension. project_skills returns it where the
+                // reference's per-repository backstop ends the extension (harness-projection skills.md); the agent
+                // pass, the last, never needs it
 }
 pub(crate) enum RetractOutcome {
     Done,       // every <prefix>-* artifact of that kind removed; a *Removed event, repo the opted-out name, each
@@ -125,8 +128,8 @@ order. In `ws init` its `WorkspaceExcludesUpdated` event is emitted as reconcili
 project(e)
   adopts(mode, e, Skills) false    -> nothing; true
   skill pass   m := manifest::load(e); Err -> RepoError repo e.name, Failed; else project_skills(e, m)
-  agent pass   run whatever the skill pass's outcome; the manifest is loaded again, with the same failure handling;
-               else project_agents(e, m)
+  agent pass   not run when the skill pass was Abandoned; else the manifest is loaded again, with the same failure
+               handling, then project_agents(e, m)
   -> true when both passes are Done
 # a manifest that fails to load is reported by each step that loads it: the two passes, the exclude lines, the context
 # file, and the hook step, as in the reference
