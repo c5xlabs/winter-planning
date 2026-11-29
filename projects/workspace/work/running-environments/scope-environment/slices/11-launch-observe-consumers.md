@@ -1,5 +1,6 @@
 ---
 name: launch-observe-consumers
+external: github:paul-gross/winter#342
 depends-on:
   - compute-print
 ---

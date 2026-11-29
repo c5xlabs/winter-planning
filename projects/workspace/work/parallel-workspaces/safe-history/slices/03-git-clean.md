@@ -1,5 +1,6 @@
 ---
 name: git-clean
+external: github:paul-gross/winter#304
 depends-on:
   - module-scaffold
   - epic:parallel-workspaces/coordinated-git

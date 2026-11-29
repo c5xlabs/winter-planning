@@ -1,5 +1,6 @@
 ---
 name: child-retirement
+external: github:paul-gross/winter#328
 depends-on:
   - teardown-audit
   - mutating-calls

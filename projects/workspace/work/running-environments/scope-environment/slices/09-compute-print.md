@@ -1,5 +1,6 @@
 ---
 name: compute-print
+external: github:paul-gross/winter#340
 depends-on:
   - scope-identity
   - resolve-command-entries

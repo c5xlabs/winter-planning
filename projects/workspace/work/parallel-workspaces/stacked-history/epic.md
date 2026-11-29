@@ -2,6 +2,7 @@
 epic: parallel-workspaces/stacked-history
 refinement: outline
 status: planned
+external: github:paul-gross/winter#309
 ---
 
 # Keep dependent task history after a lower branch changes

@@ -1,5 +1,6 @@
 ---
 name: ref-tokens
+external: github:paul-gross/winter#287
 depends-on:
   - module-scaffold
 ---

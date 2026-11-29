@@ -1,5 +1,6 @@
 ---
 name: multi-level-fixtures
+external: github:paul-gross/winter#329
 depends-on:
   - nested-init-step
   - status-nested-member

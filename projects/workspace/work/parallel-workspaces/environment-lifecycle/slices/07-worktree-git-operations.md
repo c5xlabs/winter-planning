@@ -1,5 +1,6 @@
 ---
 name: worktree-git-operations
+external: github:paul-gross/winter#276
 depends-on:
   - module-scaffold
 ---

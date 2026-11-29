@@ -1,5 +1,6 @@
 ---
 name: child-environment
+external: github:paul-gross/winter#319
 depends-on:
   - module-scaffold
   - epic:parallel-workspaces/workspace-bootstrap

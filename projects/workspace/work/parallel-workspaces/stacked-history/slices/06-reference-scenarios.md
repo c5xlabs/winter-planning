@@ -1,5 +1,6 @@
 ---
 name: reference-scenarios
+external: github:paul-gross/winter#315
 depends-on:
   - ws-restack-command
 ---

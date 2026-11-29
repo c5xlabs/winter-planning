@@ -1,5 +1,6 @@
 ---
 name: reference-scenarios
+external: github:paul-gross/winter#343
 depends-on:
   - env-key-validation
   - env-command

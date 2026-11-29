@@ -1,5 +1,6 @@
 ---
 name: integration
+external: github:paul-gross/winter#290
 depends-on:
   - module-scaffold
 code:

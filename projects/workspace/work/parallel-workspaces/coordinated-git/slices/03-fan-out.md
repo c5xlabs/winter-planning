@@ -1,5 +1,6 @@
 ---
 name: fan-out
+external: github:paul-gross/winter#288
 depends-on:
   - module-scaffold
 ---

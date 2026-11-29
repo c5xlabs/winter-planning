@@ -1,5 +1,6 @@
 ---
 name: ws-init-env
+external: github:paul-gross/winter#278
 depends-on:
   - env-name-rule
   - registry-writes

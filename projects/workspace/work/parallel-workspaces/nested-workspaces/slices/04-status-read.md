@@ -1,5 +1,6 @@
 ---
 name: status-read
+external: github:paul-gross/winter#320
 depends-on:
   - child-state-parse
   - child-environment

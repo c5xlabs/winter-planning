@@ -1,5 +1,6 @@
 ---
 name: allocation-rule
+external: github:paul-gross/winter#273
 ---
 
 # The allocation decision and registry findings

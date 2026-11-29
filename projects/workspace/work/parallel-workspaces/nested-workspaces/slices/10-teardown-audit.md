@@ -1,5 +1,6 @@
 ---
 name: teardown-audit
+external: github:paul-gross/winter#326
 depends-on:
   - status-read
   - epic:parallel-workspaces/environment-lifecycle

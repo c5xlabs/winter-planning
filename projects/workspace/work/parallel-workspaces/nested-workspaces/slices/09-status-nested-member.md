@@ -1,5 +1,6 @@
 ---
 name: status-nested-member
+external: github:paul-gross/winter#325
 depends-on:
   - status-read
   - epic:parallel-workspaces/coordinated-git

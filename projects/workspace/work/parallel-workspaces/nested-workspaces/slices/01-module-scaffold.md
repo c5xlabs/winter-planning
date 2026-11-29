@@ -1,5 +1,6 @@
 ---
 name: module-scaffold
+external: github:paul-gross/winter#317
 depends-on:
   - epic:parallel-workspaces/workspace-bootstrap
 code:

@@ -1,5 +1,6 @@
 ---
 name: nested-init-step
+external: github:paul-gross/winter#324
 depends-on:
   - mutating-calls
   - local-key-upsert

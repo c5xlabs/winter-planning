@@ -1,5 +1,6 @@
 ---
 name: resolve-literals
+external: github:paul-gross/winter#335
 depends-on:
   - scope-identity
 ---

@@ -1,5 +1,6 @@
 ---
 name: child-state-parse
+external: github:paul-gross/winter#318
 depends-on:
   - module-scaffold
 ---

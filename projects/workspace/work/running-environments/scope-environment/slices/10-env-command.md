@@ -1,5 +1,6 @@
 ---
 name: env-command
+external: github:paul-gross/winter#341
 depends-on:
   - compute-print
   - epic:parallel-workspaces/workspace-bootstrap

@@ -1,5 +1,6 @@
 ---
 name: scope-identity
+external: github:paul-gross/winter#334
 depends-on:
   - module-scaffold
 ---

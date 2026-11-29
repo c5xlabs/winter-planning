@@ -1,5 +1,6 @@
 ---
 name: module-scaffold
+external: github:paul-gross/winter#332
 code:
   - winter-workspace/crates/core/src/termination.rs::Termination
   - winter-workspace/crates/core/src/termination.rs::EnvVarFault

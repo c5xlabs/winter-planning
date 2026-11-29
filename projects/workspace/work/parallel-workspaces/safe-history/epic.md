@@ -2,6 +2,7 @@
 epic: parallel-workspaces/safe-history
 refinement: outline
 status: planned
+external: github:paul-gross/winter#301
 ---
 
 # Change branch positions and remove files deliberately

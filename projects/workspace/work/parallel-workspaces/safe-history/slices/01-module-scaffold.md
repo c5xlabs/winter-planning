@@ -1,5 +1,6 @@
 ---
 name: module-scaffold
+external: github:paul-gross/winter#302
 depends-on:
   - epic:parallel-workspaces/environment-lifecycle
   - epic:parallel-workspaces/coordinated-git

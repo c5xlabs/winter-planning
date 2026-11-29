@@ -2,6 +2,7 @@
 epic: parallel-workspaces/environment-lifecycle
 refinement: outline
 status: planned
+external: github:paul-gross/winter#269
 ---
 
 # Give each task a safe feature environment

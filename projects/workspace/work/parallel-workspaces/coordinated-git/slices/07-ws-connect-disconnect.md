@@ -1,5 +1,6 @@
 ---
 name: ws-connect-disconnect
+external: github:paul-gross/winter#292
 depends-on:
   - target-patterns
   - epic:parallel-workspaces/environment-lifecycle

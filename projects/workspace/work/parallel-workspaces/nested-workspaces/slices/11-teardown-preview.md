@@ -1,5 +1,6 @@
 ---
 name: teardown-preview
+external: github:paul-gross/winter#327
 depends-on:
   - teardown-audit
   - mutating-calls

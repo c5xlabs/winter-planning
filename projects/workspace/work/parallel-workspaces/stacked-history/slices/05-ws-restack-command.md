@@ -1,5 +1,6 @@
 ---
 name: ws-restack-command
+external: github:paul-gross/winter#314
 depends-on:
   - restack-plan
   - restack-execute

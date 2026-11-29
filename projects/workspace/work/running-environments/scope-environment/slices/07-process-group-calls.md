@@ -1,5 +1,6 @@
 ---
 name: process-group-calls
+external: github:paul-gross/winter#338
 depends-on:
   - epic:parallel-workspaces/workspace-bootstrap
 code:

@@ -1,5 +1,6 @@
 ---
 name: registry-writes
+external: github:paul-gross/winter#274
 depends-on:
   - allocation-rule
 code:

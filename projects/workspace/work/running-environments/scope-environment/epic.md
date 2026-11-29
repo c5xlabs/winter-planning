@@ -2,6 +2,7 @@
 epic: running-environments/scope-environment
 refinement: outline
 status: planned
+external: github:paul-gross/winter#331
 ---
 
 # Resolve the right environment before running work

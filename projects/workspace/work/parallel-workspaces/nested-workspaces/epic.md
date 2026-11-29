@@ -2,6 +2,7 @@
 epic: parallel-workspaces/nested-workspaces
 refinement: outline
 status: planned
+external: github:paul-gross/winter#316
 ---
 
 # Manage a workspace held inside another task

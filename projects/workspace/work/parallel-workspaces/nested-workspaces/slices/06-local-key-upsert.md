@@ -1,5 +1,6 @@
 ---
 name: local-key-upsert
+external: github:paul-gross/winter#322
 ---
 
 # The local-key upsert writer

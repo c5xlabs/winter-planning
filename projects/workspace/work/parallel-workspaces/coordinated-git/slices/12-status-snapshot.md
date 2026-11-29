@@ -1,5 +1,6 @@
 ---
 name: status-snapshot
+external: github:paul-gross/winter#297
 depends-on:
   - target-patterns
   - fan-out

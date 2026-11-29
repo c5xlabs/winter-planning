@@ -1,5 +1,6 @@
 ---
 name: worktree-probe
+external: github:paul-gross/winter#291
 depends-on:
   - module-scaffold
 ---

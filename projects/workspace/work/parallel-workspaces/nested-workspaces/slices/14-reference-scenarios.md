@@ -1,5 +1,6 @@
 ---
 name: reference-scenarios
+external: github:paul-gross/winter#330
 depends-on:
   - nested-init-step
   - status-nested-member

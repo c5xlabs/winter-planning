@@ -1,5 +1,6 @@
 ---
 name: reference-scenarios
+external: github:paul-gross/winter#308
 depends-on:
   - ws-reset
   - ws-clean

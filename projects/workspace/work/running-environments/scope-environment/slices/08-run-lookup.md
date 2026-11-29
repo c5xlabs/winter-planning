@@ -1,5 +1,6 @@
 ---
 name: run-lookup
+external: github:paul-gross/winter#339
 depends-on:
   - scope-identity
   - resolve-literals

@@ -1,5 +1,6 @@
 ---
 name: ws-diff
+external: github:paul-gross/winter#299
 depends-on:
   - target-patterns
 ---

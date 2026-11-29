@@ -1,5 +1,6 @@
 ---
 name: restack-plan
+external: github:paul-gross/winter#312
 depends-on:
   - plan-reads
   - epic:parallel-workspaces/coordinated-git

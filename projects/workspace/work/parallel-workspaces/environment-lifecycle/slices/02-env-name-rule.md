@@ -1,5 +1,6 @@
 ---
 name: env-name-rule
+external: github:paul-gross/winter#271
 depends-on:
   - module-scaffold
 ---

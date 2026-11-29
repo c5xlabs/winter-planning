@@ -1,5 +1,6 @@
 ---
 name: ws-push
+external: github:paul-gross/winter#296
 depends-on:
   - target-patterns
   - worktree-probe

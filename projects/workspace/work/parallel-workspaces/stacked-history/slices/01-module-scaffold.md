@@ -1,5 +1,6 @@
 ---
 name: module-scaffold
+external: github:paul-gross/winter#310
 depends-on:
   - epic:parallel-workspaces/coordinated-git
 code:

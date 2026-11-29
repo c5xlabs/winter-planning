@@ -1,5 +1,6 @@
 ---
 name: restack-execute
+external: github:paul-gross/winter#313
 depends-on:
   - module-scaffold
   - restack-plan

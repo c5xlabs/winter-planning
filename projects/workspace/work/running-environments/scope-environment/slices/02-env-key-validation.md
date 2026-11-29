@@ -1,5 +1,6 @@
 ---
 name: env-key-validation
+external: github:paul-gross/winter#333
 depends-on:
   - module-scaffold
 code:

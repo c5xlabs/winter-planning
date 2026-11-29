@@ -1,5 +1,6 @@
 ---
 name: ws-checkout
+external: github:paul-gross/winter#307
 depends-on:
   - safety-probes
   - epic:parallel-workspaces/environment-lifecycle

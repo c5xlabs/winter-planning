@@ -1,5 +1,6 @@
 ---
 name: lookup-output-formats
+external: github:paul-gross/winter#337
 depends-on:
   - module-scaffold
 ---

@@ -2,6 +2,7 @@
 epic: parallel-workspaces/coordinated-git
 refinement: outline
 status: planned
+external: github:paul-gross/winter#285
 ---
 
 # Coordinate repositories without inventing one shared branch

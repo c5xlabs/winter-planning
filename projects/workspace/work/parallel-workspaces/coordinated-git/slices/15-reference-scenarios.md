@@ -1,5 +1,6 @@
 ---
 name: reference-scenarios
+external: github:paul-gross/winter#300
 depends-on:
   - ws-connect-disconnect
   - ws-pull

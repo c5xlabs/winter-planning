@@ -1,5 +1,6 @@
 ---
 name: plan-reads
+external: github:paul-gross/winter#311
 depends-on:
   - module-scaffold
   - epic:parallel-workspaces/coordinated-git

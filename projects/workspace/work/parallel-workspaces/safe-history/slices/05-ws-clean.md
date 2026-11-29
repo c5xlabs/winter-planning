@@ -1,5 +1,6 @@
 ---
 name: ws-clean
+external: github:paul-gross/winter#306
 depends-on:
   - git-clean
   - epic:parallel-workspaces/coordinated-git

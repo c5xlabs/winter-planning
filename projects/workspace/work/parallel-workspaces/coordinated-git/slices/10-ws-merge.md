@@ -1,5 +1,6 @@
 ---
 name: ws-merge
+external: github:paul-gross/winter#295
 depends-on:
   - target-patterns
   - ref-tokens

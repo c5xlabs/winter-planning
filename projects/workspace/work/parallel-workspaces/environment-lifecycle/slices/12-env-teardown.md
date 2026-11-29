@@ -1,5 +1,6 @@
 ---
 name: env-teardown
+external: github:paul-gross/winter#281
 depends-on:
   - registry-writes
   - worktree-git-operations

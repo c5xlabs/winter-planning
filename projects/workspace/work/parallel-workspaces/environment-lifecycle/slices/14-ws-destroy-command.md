@@ -1,5 +1,6 @@
 ---
 name: ws-destroy-command
+external: github:paul-gross/winter#283
 depends-on:
   - env-name-rule
   - env-selection

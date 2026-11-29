@@ -1,5 +1,6 @@
 ---
 name: safety-probes
+external: github:paul-gross/winter#303
 depends-on:
   - module-scaffold
   - epic:parallel-workspaces/coordinated-git

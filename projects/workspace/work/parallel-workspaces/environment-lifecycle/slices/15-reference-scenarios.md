@@ -1,5 +1,6 @@
 ---
 name: reference-scenarios
+external: github:paul-gross/winter#284
 depends-on:
   - ws-init-all
   - ws-list

@@ -1,5 +1,6 @@
 ---
 name: target-patterns
+external: github:paul-gross/winter#289
 depends-on:
   - module-scaffold
   - epic:parallel-workspaces/environment-lifecycle

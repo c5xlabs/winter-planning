@@ -1,5 +1,6 @@
 ---
 name: worktree-reconciliation
+external: github:paul-gross/winter#277
 depends-on:
   - worktree-git-operations
   - push-default

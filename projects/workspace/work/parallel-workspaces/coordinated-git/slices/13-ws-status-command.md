@@ -1,5 +1,6 @@
 ---
 name: ws-status-command
+external: github:paul-gross/winter#298
 depends-on:
   - status-snapshot
   - ws-fetch

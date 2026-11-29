@@ -1,5 +1,6 @@
 ---
 name: env-selection
+external: github:paul-gross/winter#272
 depends-on:
   - module-scaffold
 ---

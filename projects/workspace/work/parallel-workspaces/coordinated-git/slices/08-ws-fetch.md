@@ -1,5 +1,6 @@
 ---
 name: ws-fetch
+external: github:paul-gross/winter#293
 depends-on:
   - target-patterns
   - fan-out

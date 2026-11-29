@@ -1,5 +1,6 @@
 ---
 name: mutating-calls
+external: github:paul-gross/winter#321
 depends-on:
   - status-read
   - epic:parallel-workspaces/workspace-bootstrap

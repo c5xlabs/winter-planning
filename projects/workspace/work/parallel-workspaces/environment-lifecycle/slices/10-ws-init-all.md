@@ -1,5 +1,6 @@
 ---
 name: ws-init-all
+external: github:paul-gross/winter#279
 depends-on:
   - allocation-rule
   - ws-init-env

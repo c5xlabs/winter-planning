@@ -1,5 +1,6 @@
 ---
 name: ws-pull
+external: github:paul-gross/winter#294
 depends-on:
   - ws-fetch
   - integration

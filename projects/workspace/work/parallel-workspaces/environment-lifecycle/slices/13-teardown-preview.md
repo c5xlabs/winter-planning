@@ -1,5 +1,6 @@
 ---
 name: teardown-preview
+external: github:paul-gross/winter#282
 depends-on:
   - env-teardown
 ---

@@ -1,5 +1,6 @@
 ---
 name: resolve-command-entries
+external: github:paul-gross/winter#336
 depends-on:
   - resolve-literals
 ---

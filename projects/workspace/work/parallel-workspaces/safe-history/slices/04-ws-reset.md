@@ -1,5 +1,6 @@
 ---
 name: ws-reset
+external: github:paul-gross/winter#305
 depends-on:
   - safety-probes
   - epic:parallel-workspaces/coordinated-git

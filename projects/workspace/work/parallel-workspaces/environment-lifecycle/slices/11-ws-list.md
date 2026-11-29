@@ -1,5 +1,6 @@
 ---
 name: ws-list
+external: github:paul-gross/winter#280
 depends-on:
   - allocation-rule
   - worktree-git-operations

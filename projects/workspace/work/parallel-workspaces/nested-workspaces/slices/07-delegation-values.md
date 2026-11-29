@@ -1,5 +1,6 @@
 ---
 name: delegation-values
+external: github:paul-gross/winter#323
 depends-on:
   - module-scaffold
 ---
