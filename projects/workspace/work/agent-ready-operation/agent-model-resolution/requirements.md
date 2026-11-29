@@ -64,8 +64,8 @@ Acceptance:
 - Editing configuration is visible on the next inspection without restarting a long-lived caller.
 - Inspection remains read-only and can show a cell-level error without hiding other cells or presenting it as a
   configuration-load success for the failed cell.
-- Installed-copy state, when requested, comes from `epic:agent-ready-operation/harness-projection`, without a separate
-  model resolution policy in the drift checker.
+- Each agent cell always shows its installed copy's state, as the reference tool does, compared by
+  `epic:agent-ready-operation/harness-projection` without a separate model resolution policy in the drift checker.
 
 ## Expose permission loss (product:permission-loss)
 

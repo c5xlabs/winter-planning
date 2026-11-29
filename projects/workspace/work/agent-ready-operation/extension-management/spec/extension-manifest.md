@@ -178,4 +178,5 @@ The workspace configuration's own `[provision]` table and its faults are
 
 - `skills_dir` and `agents_dir` are not type-checked by the reference tool, so a non-string value fails later, where the
   directory is used; `ExtensionManifest` keeps it raw until then. Engineering pins the observable result with a recorded
-  scenario in `epic:agent-ready-operation/harness-projection`.
+  scenario: for `skills_dir` in `epic:agent-ready-operation/harness-projection`, for `agents_dir` in the
+  [canonical agent](../../agent-model-resolution/spec/canonical-agent.md) leaf's Open questions.

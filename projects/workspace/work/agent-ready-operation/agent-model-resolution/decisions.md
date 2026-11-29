@@ -6,12 +6,13 @@
 
 Agent files are read as the reference tool reads them. A file must open with a closed YAML frontmatter block that is a
 mapping and give a non-empty string `description`, or the agent is skipped with a warning; it is also skipped when
-`name` is set but not a string, `model` is an empty string or not a string, `tools` is neither `"*"` nor a list of
-strings (so Claude Code's comma-separated `tools: Read, Grep` is refused), or a `claude`, `codex`, or `opencode` block
-is not a mapping; an omitted `name` is the file's stem, and every installed file is named `<prefix>-<name>` from that
-name, not from the stem; an omitted `model` is the `sonnet` tier, and `tools` is optional. Unknown top-level fields are
-ignored without a message. Agents of the same name in different extensions are both installed under their prefixes, and
-only `winter doctor` warns.
+`name` is a non-empty value that is not a string (an empty one, such as `""`, `0`, or `false`, falls back to the stem),
+`model` is an empty string or not a string, `tools` is neither `"*"` nor a list of strings (so Claude Code's
+comma-separated `tools: Read, Grep` is refused), or a `claude`, `codex`, or `opencode` block is not a mapping; an
+omitted `name` is the file's stem, and every installed file is named `<prefix>-<name>` from that name, not from the
+stem; an omitted or null `model` is the `sonnet` tier, and `tools` is optional. Unknown top-level fields are ignored
+without a message. Agents of the same name in different extensions are both installed under their prefixes, and only
+`winter doctor` warns.
 
 ## Native permission policy (decision:agent-ready-operation/agent-model-resolution/permission-policy)
 
@@ -37,9 +38,10 @@ are the reference tool's, except that two stale OpenCode cells are refreshed, wh
 | `sonnet` | `sonnet` | `gpt-6.1-terra` | `anthropic/claude-sonnet-5-5`                                          |
 | `haiku`  | `haiku`  | `gpt-6-luna`    | `anthropic/claude-haiku-5-5` (reference: `anthropic/claude-haiku-4-5`) |
 
-These two cells supersede the reference values in the built-in tier table of the delivered
-[configuration model](../../../delivered/parallel-workspaces/workspace-configuration/spec/configuration-model.md); the
-two refreshed identifiers are confirmed against `opencode models` before that table is updated.
+This epic's [tier table](./spec/tier-table.md) carries the built-in cells; the delivered
+[configuration model](../../../delivered/parallel-workspaces/workspace-configuration/spec/configuration-model.md)'s
+table holds the reference values and stays frozen. The two refreshed identifiers are confirmed against `opencode models`
+before the binary ships them.
 
 ## Invalid resolution behavior (decision:agent-ready-operation/agent-model-resolution/resolution-failures)
 
@@ -48,8 +50,13 @@ two refreshed identifiers are confirmed against `opencode models` before that ta
 Failures fall where the reference tool puts them. A malformed shape inside `[model_tiers]` or `[agent_model_overrides]`
 (an unknown harness or key, an empty value) and a bare override string naming an unknown tier are configuration load
 errors, and every command exits 1. A `[model_tiers]` that is not a table is ignored without a message. An unknown tier
-in an agent's own `model`, or a tier without a mapping for a harness, is a failure of that agent alone: `ws init` warns
-and skips the agent on every harness, with `decision:agent-ready-operation/harness-projection/last-good-policy` pruning
-its earlier copies, and `winter agents` reports the error in that agent's cells, keeps every other cell, and exits 0. An
-override naming no known agent is a warning in `ws init` and listed by `winter agents`. A tier is consulted only when no
-agent override and no per-harness model in the agent applies, so either rescues a broken tier for its harness.
+in an agent's own `model`, a tier without a mapping for a harness, and a bare override string whose tier has no mapping
+for a harness are failures of that agent alone: `ws init` warns and skips the agent on every harness, with
+`decision:agent-ready-operation/harness-projection/last-good-policy` pruning its earlier copies, and `winter agents`
+reports the error in that agent's cells, keeps every other cell, and exits 0. An override naming no known agent is a
+warning in `ws init` and listed by `winter agents`. A tier is consulted only when no agent override and no per-harness
+model in the agent applies, so either rescues a broken tier for its harness. A `codex` block value that TOML cannot
+hold, a null at any depth or a key that is not a string, is a per-agent failure too: `ws init` warns, skips the agent,
+and prunes its copies, `winter agents` reports that cell's error and exits 0, and the doctor agent probe reports a
+finding for that agent. This is a registered deviation: the reference tool fails unhandled, ending that extension's
+agent pass and its prune in `ws init` and the whole of `winter agents` and the doctor probe.
