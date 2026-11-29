@@ -1,6 +1,6 @@
 ---
 epic: parallel-workspaces/coordinated-git
-refinement: outline
+refinement: final
 status: in-progress
 external: github:paul-gross/winter#285
 ---
