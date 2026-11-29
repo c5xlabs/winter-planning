@@ -4,9 +4,11 @@ external: github:paul-gross/blizzard#2483
 depends-on:
   - host-scope-pilot
   - host-settings
+  - host-records
   - host-hub-tokens
 code:
   - blizzard/src/blizzard/runner/composition.py::HostRunnerReconcile
+  - blizzard/src/blizzard/runner/loop_wiring.py::host_pass_stepper
   - blizzard/src/blizzard/runner/composition.py::build_hosted_runner_service
   - blizzard/src/blizzard/runner/composition.py::build_running_host_runner_service
   - blizzard/src/blizzard/runner/composition.py::_admission_of
@@ -30,6 +32,7 @@ under `decision:adopt-di/after-runtime-config`.
   host's admission (`build_running_host_runner_service` reaches `build_runner_admission` through `_admission_of`), and
   fill the `app.state.hosted_runners` and `start_failures` slots from them; the host runners routes migrate in
   `runner-api-host`, where they iterate `ServedRunners`.
+- Register `host_pass_stepper` over the registered settings in force, the records reconcile and the runner reconcile.
 - Move `StoreHostedRunners` out of the CLI module into the hosting area, reading through the host's engine instead of
   opening one per call.
 - The per-runner seed runs on every reconcile, not only at boot: `StoreHostedRunners.built` calls `_seed_entries` for

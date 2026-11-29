@@ -9,7 +9,6 @@ code:
   - blizzard/src/blizzard/runner/host_settings_reader.py::HostSettingsInForce
   - blizzard/src/blizzard/runner/settings/authoring.py::HostSettingsAuthoring
   - blizzard/src/blizzard/runner/loop/wake.py::WakeSignals
-  - blizzard/src/blizzard/runner/loop_wiring.py::host_pass_stepper
   - blizzard/src/blizzard/runner/composition.py::build_host_process
   - blizzard/src/blizzard/runner/composition.py::build_host_settings_application
 ---
@@ -32,8 +31,10 @@ Moves the host-settings row in spec [Mixed ownership](../spec/migration.md#area-
   (`host-scope-pilot`): the CLI `tick` reads the host record and layers it into the runner's settings, as today. Only
   `HostSettingsInForce` and `HostSettingsAuthoring` are registered absent there (`Registry.absent`), since a standalone
   host serves no settings routes and runs no host tick.
-- Register `host_pass_stepper` and the timed drivers that read their interval each wait; no provider captures one pass's
-  settings into a longer-lived object.
+- Narrow `host_pass_stepper` and the timed drivers onto the registered `HostSettingsInForce`, `HostSettingsReader` and
+  `WakeSignals`: every driver reads its interval each wait, and no provider captures one pass's settings into a
+  longer-lived object. `host_pass_stepper` registers in `hosted-runners`, once its last collaborator is registered; each
+  runner's drivers hold runner-lifetime objects and register with them.
 - Fill the `app.state` slots the host settings routes read from the registered services; the routes themselves migrate
   in `runner-api-settings`, as do the settings apply and export, after the record and runner-settings writers they
   drive.
