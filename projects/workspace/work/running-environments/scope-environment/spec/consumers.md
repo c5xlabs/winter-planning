@@ -107,13 +107,3 @@ WINTER_PORT_BASE. A command entry's key under Mask holds PLACEHOLDER, never a ca
 registered deviation, decision:running-environments/scope-environment/inherited-environment: the reference passes
 its whole process environment through
 ```
-
-## Open questions
-
-- [invocation-contract.md](../../../agent-ready-operation/executable-extensions/spec/invocation-contract.md) starts
-  every hook "from a copy of the binary's own environment", so a caller's stale managed variables reach a child that
-  runs with a scope's variables. The executable-extensions owner says whether the `remove` list of the Launch
-  environment applies to hooks. Provision handlers get the Launch environment, `remove` list and resolved bands
-  included, with `compute(Launch)` once per scope per invocation, under
-  `decision:running-environments/resource-provisioning/handler-environment`
-  ([provision-declarations.md](../../resource-provisioning/spec/provision-declarations.md), Launch).

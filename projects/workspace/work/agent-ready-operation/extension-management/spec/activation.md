@@ -8,11 +8,10 @@ assigns to this epic; that file's run order, fan-out, `InitEvent`, and shape C l
 holds with the exemptions below. The set and `adopts` are [extension-set.md](./extension-set.md); the manifest is
 [extension-manifest.md](./extension-manifest.md). The `on_workspace_reconcile` hook is
 `epic:agent-ready-operation/executable-extensions`' step, as
-[init.md](../../../../delivered/parallel-workspaces/environment-lifecycle/spec/init.md) assigns it; it runs under the
-[invocation contract](../../executable-extensions/spec/invocation-contract.md), Hooks, for each member of `extensions`
-whose source exists and for which `adopts(mode, e, Hooks)`. No activation record is kept
-(`decision:agent-ready-operation/extension-management/activation-ownership`). Reference locations are paths under
-`tools/winter-cli/src/winter_cli/` of `winter-workspace` at `b57b020`.
+[init.md](../../../../delivered/parallel-workspaces/environment-lifecycle/spec/init.md) assigns it, dispatched as
+[lifecycle-hooks.md](../../executable-extensions/spec/lifecycle-hooks.md) gives, after `context_file::render`. No
+activation record is kept (`decision:agent-ready-operation/extension-management/activation-ownership`). Reference
+locations are paths under `tools/winter-cli/src/winter_cli/` of `winter-workspace` at `b57b020`.
 
 ## System
 
@@ -31,7 +30,7 @@ bootstrap::reconcile
   │    ├─ workspace_exclude::finalize, each eligible's extra from exclude_lines::extra   (exclude-lines.md)
   │    ├─ overrides::check                  agent-model-resolution, through the contract below
   │    └─ context_file::render              (context-file.md)
-  ├─ on_workspace_reconcile                 epic:agent-ready-operation/executable-extensions
+  ├─ on_workspace_reconcile                 lifecycle-hooks.md, step 3a
   └─ agents_md::refresh                     (reconciliation.md)
 # engineering:activation-transitions — every step recomputes from the snapshot; nothing persists between runs
 ```
@@ -108,7 +107,7 @@ ExtensionWarning,      // "extension_warning"      context-file.md; project_skil
 AgentParseWarning,     // "agent_parse_warning"    project_agents
 AgentRenderWarning,    // "agent_render_warning"   project_agents
 AgentOverrideWarning,  // "agent_override_warning" check_overrides
-HookRan,               // "hook_ran"               the invocation contract
+HookRan,               // "hook_ran"               ../../executable-extensions/spec/lifecycle-hooks.md, Dispatch
 // registered deviation, reconciliation-report: the reference's "extension_installed" is not emitted
 ```
 
@@ -198,7 +197,8 @@ exclude_block_updated    [<repo>] exclude block <detail> updated
 exclude_block_removed    [<repo>] exclude block <detail> removed
 agents_winter_updated    [<repo>] AGENTS.winter.md updated: <detail>
 extension_warning        stderr [<repo>] extension warning: <detail>
-agent_parse_warning, agent_render_warning, agent_override_warning, hook_ran   [<repo>] <action> <detail>, stdout
+agent_parse_warning, agent_render_warning, agent_override_warning   [<repo>] <action> <detail>, stdout
+hook_ran                 [<repo>] <detail> ran       # reference: modules/workspace/init_reporter.py:94-95
 ```
 
 An artifact a run leaves unchanged emits nothing, so a repeat of an unchanged run emits no `Skill*`, `Agent*`,

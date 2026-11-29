@@ -22,7 +22,10 @@ Acceptance:
 - Refusal, launch failure, unsuccessful exit, and invalid response each produce a message saying which occurred; as in
   the reference tool, they share one repository error or check failure, with no separate result kind.
 - A failing contribution does not hide unrelated target outcomes or prevent supported inspection and recovery commands.
-- Execution identifies the effective workspace, extension, scope, writable asset location, and interaction policy.
+- Each invocation identifies its effective workspace, extension, scope, and writable asset location as the invocation
+  contract's signals give per seam; the asset location is named, not promised to exist, and a workspace-scope child
+  inherits an ambient `WINTER_ENV`, as in the reference tool. Interaction follows the policy the invocation contract
+  states rather than being signalled.
 - An environment lookup command that reaches its 30 s limit is reported as timed out, without a claim to have rolled
   back its effects. No other extension work has a time or output limit, so timeout is an outcome of that command only.
 

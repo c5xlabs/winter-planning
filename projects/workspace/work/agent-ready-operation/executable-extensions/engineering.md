@@ -55,7 +55,9 @@ compares the calls the stub received with the reference tool's. The harness is b
 calls of [scenario-format.md](../../../delivered/rust-adoption/parity-validation/spec/scenario-format.md) and the
 `Calls` row of [record-and-replay.md](../../../delivered/rust-adoption/parity-validation/spec/record-and-replay.md),
 under `decision:rust-adoption/parity-validation/program-capture-placement`, before the first command of this epic that
-starts a program. Serves `product:controlled-execution`.
+starts a program. A script seam starts its declared script by its absolute resolved path, which no `PATH` stub
+intercepts, so a scenario captures it with a fixture script that execs a `[[stub]]` program: the record holds the
+script's working directory and environment, and not its argv[0]. Serves `product:controlled-execution`.
 
 Acceptance:
 
