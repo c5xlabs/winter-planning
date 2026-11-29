@@ -25,6 +25,6 @@ profile that changes only the model cannot erase canonical effort. Serves `produ
 ## Account for native fields (engineering:native-field-accounting)
 
 Canonical parsing and rendering classify supported common fields, vendor-only fields, ignored or rejected input, and
-unsupported permission intent explicitly. Other vendors' override blocks cannot leak into the target artifact, and
-permission-loss accounting cannot be suppressed solely by native-key presence. Serves `product:canonical-agent-input`
-and `product:permission-loss`.
+unsupported permission intent explicitly. Other vendors' override blocks cannot leak into the target artifact, and the
+tool-list warning follows `decision:agent-ready-operation/agent-model-resolution/permission-policy`. Serves
+`product:canonical-agent-input` and `product:permission-loss`.

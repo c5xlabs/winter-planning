@@ -15,29 +15,29 @@ checks.
 Executable contributions cross a subprocess boundary using serializable context and results, not host-language objects,
 mutable domain references, or UI callbacks, in the manifest format
 `decision:agent-ready-operation/executable-extensions/protocol-integration` keeps; no production API shape is selected
-here. Serves `product:inspect-contributions`.
+here. Serves `product:read-without-execution`.
 
 ## Execution authority (engineering:invocation-authority)
 
 Every executable contribution has explicit cwd, environment inheritance, stdin, interaction, and process-tree cleanup
 policies, and no deadline or output limit of Workspace's own, under
-`decision:agent-ready-operation/executable-extensions/execution-policy`. Scope-specific managed variables cannot leak
-from a caller into a different scope, and execution failure cannot contaminate the structured result channel. Serves
-`product:controlled-execution`.
+`decision:agent-ready-operation/executable-extensions/execution-policy`. Every child starts from a copy of the binary's
+own environment, so a managed variable the caller already set, such as an ambient `WINTER_ENV`, reaches a
+workspace-scope invocation as in the reference tool; execution failure cannot contaminate the structured result channel.
+Serves `product:controlled-execution`.
 
 Acceptance:
 
 - Escaping or symlink-redirected executable paths are refused before launch according to the declared trust boundary.
-- Cancellation terminates and reaps the processes Workspace owns; detached external resources are reported separately
-  rather than claimed to be reaped.
 - An invalid response record is reported as an invalid response, never read as a partial result.
-- Tests inject ambient feature-scope variables into workspace-scope invocations and verify the declared scope policy.
+- Tests inject ambient feature-scope variables into workspace-scope invocations and verify they pass through unchanged.
 
 ## Hook prerequisites and repeatability (engineering:hook-phase-accounting)
 
-Hook dispatch records phase prerequisites, attempts, skips, and results independently from structural and provisioning
-results. Automatic retries are prohibited until the hook's repeatability contract permits them, and strict teardown
-cannot erase already-completed earlier effects from its report. Serves `product:lifecycle-contributions`.
+Hook dispatch reports each hook's result alongside, not in place of, structural and provisioning results; no
+prerequisite is recorded or checked, as in the reference tool. Automatic retries are prohibited until the hook's
+repeatability contract permits them, and strict teardown cannot erase already-completed earlier effects from its report.
+Serves `product:lifecycle-contributions`.
 
 Its `on_env_destroy` phase reads `Options.strict` of
 [destroy.md](../../../delivered/parallel-workspaces/environment-lifecycle/spec/destroy.md), Domain, which

@@ -17,8 +17,9 @@ when the configuration changes.
 
 ## The outcome
 
-The engineer can inspect and reconcile a declared extension set, distinguish acquisition from activation, and see which
-contributions are enabled and why. Disabling an extension does not delete its repository or silently execute cleanup.
+The engineer can inspect and reconcile a declared extension set, distinguish acquisition from activation, and read in
+each run's report which contributions were added or withdrawn. Disabling an extension does not delete its repository or
+silently execute cleanup.
 
 ## Depends on
 

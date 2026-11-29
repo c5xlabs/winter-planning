@@ -10,10 +10,12 @@ eager safety text belong to `epic:agent-ready-operation/context-navigation`; the
 
 ## Destination authority before mutation (engineering:projection-authority)
 
-Projection validates the complete desired namespace and source/destination containment against explicit ownership before
-mutation, including equal/dash-overlapping prefixes, name aliases, and workspace/extension collisions. Symlinks are
-inspected without writing through them; legacy agent-link replacement cannot modify its canonical target. Serves
-`product:projection-ownership`.
+Projection relies on the manifest load's checks of source directories and prefix under
+`decision:agent-ready-operation/extension-management/manifest-policy` (a registered deviation) and validates destination
+containment before mutation, with prefix ownership under
+`decision:agent-ready-operation/harness-projection/artifact-ownership` and the reference tool's prefix collision checks.
+Symlinks are inspected without writing through them; legacy agent-link replacement cannot modify its canonical target.
+Serves `product:projection-ownership`.
 
 ## Reproducible transformation (engineering:projection-equivalence)
 
@@ -25,18 +27,20 @@ workspace where applicable, and unchanged output produces no timestamp churn. Se
 ## Render preflight and write accounting (engineering:projection-failure-accounting)
 
 All requested vendor renders for an agent complete before its first write; render preflight is not represented as a
-filesystem transaction. Copy replacement, ownership updates, and interruption recovery preserve prior valid content or
-leave a diagnosed recoverable state, with no destructive fallback from unavailable sources or malformed input. Serves
-`product:projection-recovery`.
+filesystem transaction. Copy replacement is atomic and interruption leaves what a repeated run repairs, and a malformed
+agent source withdraws its earlier copies under `decision:agent-ready-operation/harness-projection/last-good-policy`.
+Serves `product:projection-recovery`.
 
 Acceptance:
 
-- Failure injection covers the first and later vendor writes, copied-skill replacement, and ownership-update failure.
-- Repeated repair does not write through source links, erase unknown destinations, or lose another accepted update.
-- Competing processes are exercised against the chosen ownership policy, not only concurrent tasks in one process.
+- Failure injection covers the first and later vendor writes, and copied-skill replacement.
+- Repeated repair does not write through source links or erase destinations outside live prefixes.
+- Competing processes, not only concurrent tasks in one process, never leave a torn artifact or a half-copied skill,
+  under `decision:agent-ready-operation/harness-projection/write-recovery`.
 
 ## Context file boundaries (engineering:context-write-authority)
 
 Context projection edits only its authorized generated file or region and preserves authored entry points and local
-instructions. Empty extension sets, disabled adoption, malformed declarations, and malformed legacy markers are explicit
-transitions rather than shortcuts that skip cleanup or broaden eager imports. Serves `product:harness-context-entry`.
+instructions. Malformed declarations and malformed legacy markers never broaden eager imports. With
+`adopt_extensions = "none"`, or when no row renders, context projection changes nothing, under
+`decision:agent-ready-operation/extension-management/context-file-retention`. Serves `product:harness-context-entry`.

@@ -10,11 +10,12 @@ Acceptance:
 
 - Canonical identity, description, model tier, tools, body, and per-harness overrides are recognized with actionable
   diagnostics for malformed input.
-- Flat Markdown agent files and the exclusion of documentation-only entries are explicit; unsupported nested agent
-  layouts do not misleadingly appear installed.
-- The policy for omitted names/default model fields is visible and distinguishes runtime compatibility from stricter
-  authoring guidance under `decision:agent-ready-operation/agent-model-resolution/canonical-compatibility`.
-- Duplicate canonical identities are reported across extensions, even when installation prefixes differ.
+- Agents are the `*.md` files directly in an agents directory other than `README.md`; nested files are not agents and do
+  not appear installed.
+- Omitted fields, unknown fields, and duplicate names follow
+  `decision:agent-ready-operation/agent-model-resolution/canonical-compatibility`.
+- Duplicate canonical identities across extensions are reported by `winter doctor`, owned by
+  `epic:agent-ready-operation/workspace-diagnostics`, not by installation.
 
 ## Resolve models deliberately (product:model-precedence)
 
@@ -25,11 +26,13 @@ Acceptance:
 - Model precedence is agent-specific workspace override, canonical harness model, configured tier mapping, then built-in
   tier default; personal versus shared config merging follows the workspace configuration contract.
 - Built-in `fable`, `opus`, `sonnet`, and `haiku` tiers and custom tiers can map separately to Claude Code, Codex, and
-  OpenCode model identifiers; overriding a built-in vendor cell retains its other built-in cells.
+  OpenCode model identifiers; overriding a built-in vendor cell retains its other built-in cells. The built-in cells are
+  those of `decision:agent-ready-operation/agent-model-resolution/default-catalog`.
 - A bare agent override string selects a tier for all harnesses; a per-harness string or profile model is a concrete
   identifier, even if its spelling matches a tier.
-- Unknown tier labels, missing vendor mappings, malformed overrides, and overrides naming no known agent are diagnosed
-  separately, with their affected agents and harnesses.
+- An unknown tier label, a missing vendor mapping, a malformed override, and an override naming no known agent each
+  produce a message naming the cause and the affected agent or override, with failure boundaries under
+  `decision:agent-ready-operation/agent-model-resolution/resolution-failures`.
 - Resolution does not claim that a configured identifier exists, is available to the user, or has a vendor-certified
   capability rank.
 
@@ -56,6 +59,8 @@ Acceptance:
   agent's per-harness model and effort.
 - Results identify built-in defaults, configured tier values, canonical harness overrides, agent overrides, and the
   shared/local source of configured values; non-applicable and failed resolution are distinguishable.
+- `winter agents --json` writes one document of `tiers`, `agent_overrides`, and `agents`, with the reference tool's
+  fields and layer and source values (`modules/agents/matrix_reporter.py:140-240`); diagnostics go to stderr.
 - Editing configuration is visible on the next inspection without restarting a long-lived caller.
 - Inspection remains read-only and can show a cell-level error without hiding other cells or presenting it as a
   configuration-load success for the failed cell.
@@ -64,14 +69,14 @@ Acceptance:
 
 ## Expose permission loss (product:permission-loss)
 
-An engineer learns when a canonical tool restriction does not protect an agent on another harness. A native setting is
-not described as equivalent merely because its key exists.
+An engineer learns when a canonical tool restriction is dropped for a harness that has no equivalent field, unless the
+agent declares that harness's own access setting, under
+`decision:agent-ready-operation/agent-model-resolution/permission-policy`.
 
 Acceptance:
 
-- Common tools retained for Claude but unsupported by Codex/OpenCode are reported as a projection loss.
-- Native sandbox/permission settings are distinguishable from the common tool list and from inherited access.
-- Presence of `sandbox_mode` or `permission` alone does not establish equivalent restrictions or certify safety.
-- Installation or refusal follows an explicit loss policy owned by
-  `decision:agent-ready-operation/agent-model-resolution/permission-policy`; unknown native settings are not invented or
-  translated into a broader grant without notice.
+- The canonical `tools` list is kept for Claude and dropped for Codex and OpenCode.
+- Dropping it warns, naming the agent and harness, unless the agent's `codex:` block sets `sandbox_mode` or its
+  `opencode:` block sets `permission`; then it is dropped without a warning.
+- The agent is installed either way; a dropped tool list never refuses projection.
+- Native access settings are copied as written, never invented or translated from the tool list.

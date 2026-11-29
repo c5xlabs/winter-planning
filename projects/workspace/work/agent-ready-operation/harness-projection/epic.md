@@ -12,14 +12,13 @@ supported-harness discovery, workspace initialization, and projection diagnostic
 ## The problem
 
 A harness engineer needs the same skills, agents, and context on Claude Code, Codex, and OpenCode, but each discovers
-different files. Generated copies can go stale, and prefix-based cleanup cannot distinguish a user file from Winter's
-own output.
+different files, and generated copies can go stale.
 
 ## The outcome
 
 The engineer can reconcile supported harness artifacts from canonical sources, inspect their condition, and recover from
-invalid sources or interrupted writes without corrupting sources or unrelated local work. Unsupported permissions and
-identity differences remain visible.
+invalid sources or interrupted writes without corrupting sources or files outside Winter's prefixes. Identity
+differences between harnesses remain visible.
 
 ## Depends on
 

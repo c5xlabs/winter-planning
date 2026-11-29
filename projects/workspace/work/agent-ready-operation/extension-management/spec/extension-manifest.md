@@ -19,11 +19,15 @@ location:   <checkout root>/winter-ext.toml
 candidates: every declared repository whose workspace entry does not set `extension = false`,
             filtered by the workspace key `adopt_extensions` (none | winter | all)
             # decision:agent-ready-operation/extension-management/adoption-policy
-absent:     the repository contributes context by the default entry point only
+absent:     under `winter`, nothing unless the workspace entry sets `load` or `entry`, and then context only;
+            under `all`, a standalone gets context at its default load, and skills, agents, and exclude globs
+            from the default directories, as an empty manifest would; a project repository is an
+            extension only with a manifest, so under either mode it gets context only, when its entry
+            sets `load` or `entry`  # reference: modules/workspace/repository_factory.py:183-185,229-233
 ```
 
-Default entry point, when neither the workspace entry nor the manifest names one: the first that exists of `index.md`,
-`AGENTS.md`, `context/index.md`.
+Default entry point, when the workspace entry names none (a manifest has no `entry` key): the first that exists of
+`index.md`, `AGENTS.md`, `context/index.md`.
 
 ## Domain
 
@@ -34,7 +38,10 @@ Default entry point, when neither the workspace entry nor the manifest names one
 #[derive(Debug, thiserror::Error)]
 pub enum ManifestError {
     File(FileCause),                    // exists but cannot be read, or is not valid TOML
-    Load { value: ConfigValue },
+        Load { value: ConfigValue },
+    HooksNotTable { found: ValueType }, // registered deviation: the reference tool crashes; falsy values are no hooks
+    SourceDirEscape { key: SourceDirKey, value: String }, // registered deviation: unchecked in the reference
+    PrefixInvalid { value: String },                       // registered deviation: unchecked in the reference
     RemovedKey { key: RemovedManifestKey },
     ExcludesDeclaration(ExcludesFault),
 }
@@ -42,6 +49,8 @@ pub enum ManifestError {
 // decision:builtin-service-providers, decision:workspace-provision-handlers;
 // registered deviation: the reference reads each of these
 pub enum RemovedManifestKey { Provides, Implements, OrchestrateServices, Service, Provision }
+
+pub enum SourceDirKey { SkillsDir, AgentsDir }
 
 pub enum ExcludesFault {
     NotTable { found: ValueType },
@@ -61,24 +70,24 @@ pub enum ExcludesPathFault { ControlCharacter, Negated, Comment, HomeDriveOrUnc,
 
 ### Top-level keys
 
-| Key           | Type                              | Default                         | Rule                                                                                                           |
-| ------------- | --------------------------------- | ------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| `name`        | string                            | the repository's catalog name   | Read only as a step of Prefix resolution.                                                                      |
-| `prefix`      | string                            | see Prefix resolution           |                                                                                                                |
-| `description` | string                            | unset                           |                                                                                                                |
-| `load`        | `eager` \| `lazy`                 | undeclared                      | Absent or `""` is undeclared. Any other value fails the manifest. `none` is valid only in the workspace entry. |
-| `skills_dir`  | string                            | `skills`, then `.claude/skills` | When set, replaces both defaults. Not type-checked.                                                            |
-| `agents_dir`  | string                            | `agents`, then `.claude/agents` | Same.                                                                                                          |
-| `doctor`      | non-empty string, repo-relative   | unset                           | Checked when the probe runs.                                                                                   |
-| `lint`        | string, array of string, or table | `[]`                            | Scalar or array = script paths. Table reads `lint.scripts`, `lint.ignore.paths`, `lint.ignore.checks`.         |
-| `requires`    | array of string                   | `[]`                            | Not an array → `[]`; non-string and empty items dropped.                                                       |
+| Key           | Type                              | Default                         | Rule                                                                                                                                                       |
+| ------------- | --------------------------------- | ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `name`        | string                            | the repository's catalog name   | Read only as a step of Prefix resolution.                                                                                                                  |
+| `prefix`      | string                            | see Prefix resolution           | A resolved prefix that is empty, `.`, `..`, or contains `/` or `\` fails the manifest (registered deviation).                                              |
+| `description` | string                            | unset                           |                                                                                                                                                            |
+| `load`        | `eager` \| `lazy`                 | undeclared                      | Absent or `""` is undeclared. Any other value fails the manifest. `none` is valid only in the workspace entry.                                             |
+| `skills_dir`  | string                            | `skills`, then `.claude/skills` | When set, replaces both defaults. Not type-checked. Absolute, a `..` segment, or resolving outside the checkout fails the manifest (registered deviation). |
+| `agents_dir`  | string                            | `agents`, then `.claude/agents` | Same.                                                                                                                                                      |
+| `doctor`      | non-empty string, repo-relative   | unset                           | Checked when the probe runs.                                                                                                                               |
+| `lint`        | string, array of string, or table | `[]`                            | Scalar or array = script paths. Table reads `lint.scripts`, `lint.ignore.paths`, `lint.ignore.checks`.                                                     |
+| `requires`    | array of string                   | `[]`                            | Not an array → `[]`; non-string and empty items dropped.                                                                                                   |
 
 ### Tables
 
-| Table        | Keys                                                      | Rule                                                                                                 |
-| ------------ | --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| `[hooks]`    | `on_env_init`, `on_env_destroy`, `on_workspace_reconcile` | Repo-relative script paths. Other string keys are kept and never run; non-string values are dropped. |
-| `[excludes]` | `paths`, `space_kinds`                                    | Closed. Rules below. A malformed table fails the whole manifest, as an excludes declaration failure. |
+| Table        | Keys                                                      | Rule                                                                                                                                |
+| ------------ | --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `[hooks]`    | `on_env_init`, `on_env_destroy`, `on_workspace_reconcile` | Repo-relative script paths. Other string keys are kept and never run; non-string values are dropped. A falsy non-table is no hooks. |
+| `[excludes]` | `paths`, `space_kinds`                                    | Closed. Rules below. A malformed table fails the whole manifest, as an excludes declaration failure.                                |
 
 ### Prefix resolution
 
@@ -105,10 +114,10 @@ reference tool collects these handlers after the workspace's own.
 
 ### `[excludes]`
 
-| Field         | Type            | Rule                                                                                                                                                                                                             |
-| ------------- | --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `paths`       | array of string | Each non-empty; no newline, carriage return, or NUL; no `!`; no leading `#`; no `~`, backslash, drive prefix, or `//`; no `..` segment; not the root alone. Normalised to a leading `/`; de-duplicated in order. |
-| `space_kinds` | array of string | Each matches `^[A-Za-z0-9][A-Za-z0-9._-]*$`.                                                                                                                                                                     |
+| Field         | Type            | Rule                                                                                                                                                                                                                    |
+| ------------- | --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `paths`       | array of string | Each non-empty; no newline, carriage return, or NUL; no leading `!` or `#`; no leading `~`, backslash, drive prefix, or `//`; no `..` segment; not the root alone. Normalised to a leading `/`; de-duplicated in order. |
+| `space_kinds` | array of string | Each matches `^[A-Za-z0-9][A-Za-z0-9._-]*$`.                                                                                                                                                                            |
 
 Each broken rule is one `ExcludesFault` (`modules/workspace/extension_manifest.py:34-290`): the table is not a table; it
 holds a field other than the two; a field is not an array of strings; a path is empty or not a string; a path breaks one
@@ -123,21 +132,66 @@ of the six path rules; a space kind does not match.
 # reference: modules/workspace/extension_manifest.py:360-381
 unknown top-level key, unknown key in [hooks]                               -> ignored, no message
 file unreadable, TOML parse failure, invalid `load`, a removed key,
-malformed [excludes]                                                        -> the manifest load fails: a repo error
+a truthy [hooks] that is not a table, an escaping source dir, an invalid prefix,
+malformed [excludes]                         -> the manifest load fails: a repo error
                                                                                whose cause is the ManifestError
 ```
 
 Each reader of a manifest decides what a failed load does:
 
-| Reader             | On a failed manifest load                                                                                                                       | Reference                                     |
-| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
-| Context generation | The repository falls back to its repo-kind context defaults; the run continues. An excludes declaration failure is not absorbed: the run fails. | `modules/workspace/extension_manifest.py:34`  |
-| Hook dispatch      | That repository's hook fails with the repo error; see the invocation contract.                                                                  | `modules/workspace/extension_hook_service.py` |
-| Any other reader   | The repo error propagates to that reader's caller; the owning command's spec states the result.                                                 |                                               |
+| Reader                                                                                               | On a failed manifest load                                                                                                                                                            | Reference                                                                                                                                                                                                                                                                 |
+| ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Context generation                                                                                   | The load error is reported and the repository falls back to its repo-kind context defaults, an excludes declaration failure included; the run still fails through the excludes step. | `modules/workspace/extension_manifest.py:34`                                                                                                                                                                                                                              |
+| Hook dispatch                                                                                        | That repository's hook fails with the repo error; see the invocation contract.                                                                                                       | `modules/workspace/extension_hook_service.py`                                                                                                                                                                                                                             |
+| Silent readers: retraction and its prefix lookup, `winter agents`, the doctor agent and skill probes | That extension is skipped without a user-visible message; the run continues.                                                                                                         | `modules/workspace/agent_install.py:195`, `modules/workspace/extension_symlink_service.py:123`, `modules/workspace/agent_transform/agent_enumerator.py:114`, `modules/workspace/agent_transform/agent_copy_inspector.py:108`, `modules/doctor/skill_probe_service.py:242` |
+| Any other reader                                                                                     | The repo error propagates to that reader's caller; the owning command's spec states the result.                                                                                      |                                                                                                                                                                                                                                                                           |
 
 The workspace configuration's own `[provision]` table and its faults are
 [provision-declarations.md](../../../running-environments/resource-provisioning/spec/provision-declarations.md) of
 `epic:running-environments/resource-provisioning`.
+
+### Exclude block extension lines
+
+The `extra` lines that
+[managed-content.md](../../../../delivered/parallel-workspaces/workspace-bootstrap/spec/managed-content.md) places after
+an eligible block's path line:
+
+```text
+# reference: modules/workspace/extension_exclude_service.py:125-143,199-249
+eligible       every present standalone, and every present project extension, whose path is under the root
+globs          .claude/skills/<p>-*, .claude/skills/<p>, .codex/skills/<p>-*, .codex/skills/<p>,
+               .opencode/skill/<p>-*, .opencode/skill/<p>, .claude/agents/<p>-*, .codex/agents/<p>-*,
+               .opencode/agent/<p>-*            # p = the resolved prefix; agents have no bare-prefix line
+extra          globs, then the declared rules: [excludes] paths, then one anchored, escaped directory rule per
+               space kind, de-duplicated in order
+no globs, no rules   `extension = false`; no manifest under `winter`; the manifest load fails (reported; an
+               excludes declaration failure also fails the run)
+globs, no rules      a space kind resolves to the workspace root (reported; the run fails)
+skipped rule         a space kind that resolves outside the workspace, without a message
+```
+
+### Generated context file
+
+`AGENTS.winter.md` at the workspace root, rendered from every present extension and context-only repository:
+
+```text
+# reference: modules/workspace/extension_agentsmd_service.py:120-199,280-335
+adopt_extensions = none   nothing is read or written
+row source     the first existing entry candidate; none found -> no row, and an `extension_warning` naming the
+               candidates when the entry was set explicitly
+load           workspace entry, else manifest, else eager for a standalone and lazy for a project repository;
+               `eager` on a project repository is a repo error (the run fails) and renders lazily
+eager row      - **<name>**: @<relative>/<entry>
+lazy row       - **[<name>](<relative>/<entry>)**, then " — <description>" when the manifest has one
+project row    - **<name>**: `<env>/<name>/<entry>`, then " — <description>" when the manifest has one
+skipped        a standalone outside the workspace root, without a message
+file           "# Path notation resolution", a blank line, eager rows, lazy rows, then the project rows after the
+               line "`<env>` below binds to the feature-env directory you are working in; from the workspace root,
+               where no env is bound, read the source checkout at `projects/<name>/` instead." and a blank line;
+               each group sorted by name and separated from the one before by a blank line; a final newline
+no rows        the file is left as it was; registered deviation, context-file-retention: the reference deletes
+               it, reported as `agents_winter_removed`
+```
 
 ## Open questions
 

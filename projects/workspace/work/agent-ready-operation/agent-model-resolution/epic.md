@@ -18,8 +18,8 @@ different behavior.
 ## The outcome
 
 The engineer can configure canonical agents and inspect each harness's resolved model, effort, and winning source before
-installing it. Invalid mappings and unsupported permission intent are visible rather than silently converted into an
-unrestricted agent.
+installing it. Invalid mappings are visible, and a tool restriction a harness cannot carry is dropped with a warning
+unless the agent sets that harness's own access setting.
 
 ## Depends on
 

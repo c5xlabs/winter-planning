@@ -11,14 +11,14 @@ extension activation, lifecycle contributions, and diagnostics.
 
 ## The problem
 
-An engineer needs an extension's hooks and checks without allowing a broken plugin to take over Workspace or hang an
-unattended agent. The existing Python callbacks and arbitrary UI objects cannot be a compatibility promise for the Rust
-component.
+An engineer needs an extension's hooks and checks without allowing a broken plugin to take over Workspace. The existing
+Python callbacks and arbitrary UI objects cannot be a compatibility promise for the Rust component.
 
 ## The outcome
 
-The engineer can inspect contributions without running them, authorize external execution, and distinguish refused,
-failed, and interrupted contributions.
+The engineer can rely on an extension's hooks and checks running at their declared points, read from each failure's
+message whether it was refused, failed to launch, or exited unsuccessfully, and read an extension without running its
+code.
 
 ## Depends on
 
