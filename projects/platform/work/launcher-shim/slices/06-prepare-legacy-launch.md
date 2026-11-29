@@ -1,5 +1,6 @@
 ---
 name: prepare-legacy-launch
+external: github:c5xlabs/winter#20
 depends-on:
   - select-legacy-source
   - lease-legacy-venvs

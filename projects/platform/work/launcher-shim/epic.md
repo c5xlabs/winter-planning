@@ -1,7 +1,8 @@
 ---
 epic: launcher-shim
 refinement: final
-status: ready
+status: in-progress
+external: github:c5xlabs/winter#14
 ---
 
 # Winter launcher shim

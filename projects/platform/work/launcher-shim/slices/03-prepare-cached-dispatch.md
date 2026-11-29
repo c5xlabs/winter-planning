@@ -1,5 +1,6 @@
 ---
 name: prepare-cached-dispatch
+external: github:c5xlabs/winter#17
 depends-on:
   - resolve-role-versions
 ---

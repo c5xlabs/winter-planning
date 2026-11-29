@@ -1,5 +1,6 @@
 ---
 name: wire-launcher-dispatch
+external: github:c5xlabs/winter#22
 depends-on:
   - prepare-cached-dispatch
   - prepare-legacy-launch

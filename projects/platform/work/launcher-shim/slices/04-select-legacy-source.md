@@ -1,5 +1,6 @@
 ---
 name: select-legacy-source
+external: github:c5xlabs/winter#18
 depends-on:
   - production-process-contract
 ---

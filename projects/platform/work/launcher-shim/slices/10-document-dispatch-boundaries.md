@@ -1,5 +1,6 @@
 ---
 name: document-dispatch-boundaries
+external: github:c5xlabs/winter#24
 depends-on:
   - prove-dispatch-boundaries
 ---

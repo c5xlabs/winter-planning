@@ -1,5 +1,6 @@
 ---
 name: classify-native-routes
+external: github:c5xlabs/winter#21
 depends-on:
   - production-process-contract
 ---

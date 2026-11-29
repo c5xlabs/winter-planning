@@ -13,9 +13,9 @@ components are explained without falling back to another implementation; fetchin
 version selections or leaving a failed installation usable. Maintainers can build, verify, and publish the launcher
 through a repeatable release process.
 
-| Epic                      | Status    |
-| ------------------------- | --------- |
-| `epic:cli-foundation`     | delivered |
-| `epic:launcher-shim`      | ready     |
-| `epic:release-automation` | planned   |
-| `epic:component-install`  | planned   |
+| Epic                      | Status      |
+| ------------------------- | ----------- |
+| `epic:cli-foundation`     | delivered   |
+| `epic:launcher-shim`      | in-progress |
+| `epic:release-automation` | planned     |
+| `epic:component-install`  | planned     |

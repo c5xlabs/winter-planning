@@ -1,5 +1,6 @@
 ---
 name: production-process-contract
+external: github:c5xlabs/winter#15
 depends-on:
   - epic:cli-foundation
 code:

@@ -1,5 +1,6 @@
 ---
 name: prove-dispatch-boundaries
+external: github:c5xlabs/winter#23
 depends-on:
   - wire-launcher-dispatch
 ---

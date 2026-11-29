@@ -1,5 +1,6 @@
 ---
 name: lease-legacy-venvs
+external: github:c5xlabs/winter#19
 depends-on:
   - production-process-contract
 ---

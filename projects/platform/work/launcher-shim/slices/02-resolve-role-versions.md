@@ -1,5 +1,6 @@
 ---
 name: resolve-role-versions
+external: github:c5xlabs/winter#16
 depends-on:
   - production-process-contract
 ---
