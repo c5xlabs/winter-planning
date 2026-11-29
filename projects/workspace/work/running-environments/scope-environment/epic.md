@@ -1,6 +1,6 @@
 ---
 epic: running-environments/scope-environment
-refinement: outline
+refinement: final
 status: in-progress
 external: github:paul-gross/winter#331
 ---
