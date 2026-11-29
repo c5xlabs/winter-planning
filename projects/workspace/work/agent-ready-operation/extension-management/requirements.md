@@ -36,8 +36,8 @@ Acceptance:
   are distinguishable choices; permissive adoption does not silently activate unrelated contribution kinds.
 - Project repositories without a manifest can supply explicitly requested context without thereby supplying hooks,
   checks, skills, or agents.
-- A nested workspace's project repository is adopted like any other project repository: a root `winter-ext.toml` makes
-  it an extension, as in the reference tool.
+- A project repository declared `nested = true` is never an extension, as in the reference tool and the configuration
+  model; the nested workspace's own repositories are adopted by its own run.
 - The effective policy applies consistently to every consumer.
 - Installation or revision changes do not implicitly authorize lifecycle execution; acquisition safety remains with
   `epic:parallel-workspaces/workspace-bootstrap` and ref safety with `epic:parallel-workspaces/reproducible-inputs`.

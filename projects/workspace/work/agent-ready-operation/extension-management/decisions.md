@@ -12,8 +12,9 @@ each kind of invalid content fails at the scope the extension manifest spec stat
 fails the manifest load, where the reference tool crashes every reader with an uncaught error; this is a registered
 deviation, and a falsy non-table (`[]`, `""`, `false`, `0`) is read as no hooks, as in the reference tool. A
 `skills_dir` or `agents_dir` that is absolute, has a `..` segment, or resolves outside the checkout through a symlink,
-and a resolved prefix that is empty, `.`, `..`, or contains `/` or `\`, also fail the manifest load; this is a
-registered deviation, as the reference tool checks only hook, doctor, and lint script paths and uses these as written.
+and a resolved prefix that is not a string, is empty, `.`, `..`, or contains `/` or `\`, also fail the manifest load;
+this is a registered deviation, as the reference tool checks only hook, doctor, and lint script paths and uses these as
+written.
 
 ## Adoption and enablement policy (decision:agent-ready-operation/extension-management/adoption-policy)
 
