@@ -1,6 +1,6 @@
 ---
 epic: parallel-workspaces/nested-workspaces
-refinement: outline
+refinement: final
 status: in-progress
 external: github:paul-gross/winter#316
 ---
