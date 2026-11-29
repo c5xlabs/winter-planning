@@ -31,8 +31,7 @@ starting services or changing a live environment.
 
 `epic:running-environments/service-orchestration` owns provider action semantics and
 `epic:parallel-workspaces/environment-lifecycle` owns environment transitions. Dashboard contribution scope belongs to
-`epic:agent-ready-operation/workspace-dashboard`; this epic supplies an execution boundary, not a new UI extension
-model.
+`epic:workspace-dashboard/contributions`; this epic supplies an execution boundary, not a new UI extension model.
 
 ## What this epic is not
 

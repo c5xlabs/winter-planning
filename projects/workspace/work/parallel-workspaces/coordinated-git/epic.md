@@ -31,6 +31,5 @@ tracking. Network and partial failures remain visible rather than obscured by a 
 
 Destructive pointer changes and untracked deletion belong to `epic:parallel-workspaces/safe-history`; stack rewrites to
 `epic:parallel-workspaces/stacked-history`; standalone ref locks and updates to
-`epic:parallel-workspaces/reproducible-inputs`. Dashboard presentation belongs to
-`epic:agent-ready-operation/workspace-dashboard`, and a nested child's state in `ws status` to
-`epic:parallel-workspaces/nested-workspaces`.
+`epic:parallel-workspaces/reproducible-inputs`. Dashboard presentation belongs to `epic:workspace-dashboard/overview`,
+and a nested child's state in `ws status` to `epic:parallel-workspaces/nested-workspaces`.

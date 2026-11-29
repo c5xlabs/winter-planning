@@ -4,7 +4,7 @@ Where Winter Workspace is headed, as destinations in the work of the people it s
 reached. Each milestone names the epics needed to reach it; each epic's own status is the truth, so this is a plan, not
 a status board. Once a milestone is reached, it moves to the [delivered ledger](./delivered.md).
 
-The milestones are useful destinations across the four initiatives, reached one after another. Each epic is listed once,
+The milestones are useful destinations across the five initiatives, reached one after another. Each epic is listed once,
 under the first milestone that needs it: a milestone is reached when its own epics are delivered, and each later
 milestone builds on everything reached before it.
 
@@ -50,16 +50,27 @@ agents the same managed skills and instructions without overwriting personal wor
 
 ## Understand the workspace before acting (milestone:operate-with-confidence)
 
-Engineers and agents can diagnose their workspace, inspect context dependencies, find artifacts, and use a terminal
-dashboard without acquiring a second set of safety rules or requiring the dashboard for automation.
+Engineers and agents can diagnose their workspace, inspect context dependencies, and find artifacts before acting,
+without a check quietly repairing what it inspects.
 
 | Epic                                               | Status  |
 | -------------------------------------------------- | ------- |
 | `epic:agent-ready-operation/dependency-graph`      | planned |
 | `epic:agent-ready-operation/workspace-diagnostics` | planned |
 | `epic:agent-ready-operation/context-quality`       | planned |
-| `epic:agent-ready-operation/workspace-dashboard`   | planned |
 | `epic:agent-ready-operation/artifact-space`        | planned |
+
+## Work from a terminal dashboard (milestone:terminal-dashboard)
+
+An engineer keeps a live view of every environment and repository open beside their agents, sees what changed and what
+failed without rerunning commands, and acts from it with the same safety the command line gives. No automation needs the
+dashboard.
+
+| Epic                                  | Status  |
+| ------------------------------------- | ------- |
+| `epic:workspace-dashboard/overview`   | planned |
+| `epic:workspace-dashboard/keymap`     | planned |
+| `epic:workspace-dashboard/agent-view` | planned |
 
 ## Replace the Python Workspace tool (milestone:rust-workspace-parity)
 
@@ -71,3 +82,11 @@ blockers rather than being treated as implicit permission to drop functionality.
 | ---------------------------------------- | ------- |
 | `epic:rust-adoption/workspace-migration` | planned |
 | `epic:rust-adoption/workspace-release`   | planned |
+
+## Future state
+
+Ideas for where Workspace goes next, not yet needed by any milestone.
+
+| Epic                                     | Status  |
+| ---------------------------------------- | ------- |
+| `epic:workspace-dashboard/contributions` | planned |

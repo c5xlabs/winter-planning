@@ -78,10 +78,11 @@ before the exporter starts.
 
 ## Initiatives toward parity (decision:parity-initiative)
 
-The rewrite has four outcome-based investments: `initiative:parallel-workspaces`, `initiative:running-environments`,
-`initiative:agent-ready-operation`, and `initiative:rust-adoption`. Rough parity is their shared
-`milestone:rust-workspace-parity`, not an initiative containing every capability; epic scope and requirements remain
-intact while the folders and references follow these ownership boundaries.
+The rewrite has five outcome-based investments: `initiative:parallel-workspaces`, `initiative:running-environments`,
+`initiative:agent-ready-operation`, `initiative:workspace-dashboard`, and `initiative:rust-adoption`. The dashboard is
+its own investment because its views wait on different capabilities and reach engineers separately. Rough parity is
+their shared `milestone:rust-workspace-parity`, not an initiative containing every capability; epic scope and
+requirements remain intact while the folders and references follow these ownership boundaries.
 
 ## Parity boundary (decision:rough-parity)
 

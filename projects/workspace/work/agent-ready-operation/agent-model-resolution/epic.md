@@ -30,7 +30,7 @@ unrestricted agent.
 
 `epic:agent-ready-operation/harness-projection` owns installed artifacts and their drift;
 `epic:agent-ready-operation/workspace-diagnostics` owns the health-check presentation. Dashboard presentation belongs to
-`epic:agent-ready-operation/workspace-dashboard`.
+`epic:workspace-dashboard/agent-view`.
 
 ## What this epic is not
 
