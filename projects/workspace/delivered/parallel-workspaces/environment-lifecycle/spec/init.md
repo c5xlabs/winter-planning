@@ -41,7 +41,7 @@ Steps that other epics add, each after the step named:
 
 invocation-contract.md is
 [../../../agent-ready-operation/executable-extensions/spec/invocation-contract.md](../../../../work/agent-ready-operation/executable-extensions/spec/invocation-contract.md);
-the nested step is [delegation.md](../../../../work/parallel-workspaces/nested-workspaces/spec/delegation.md).
+the nested step is [delegation.md](../../nested-workspaces/spec/delegation.md).
 
 ## Domain
 

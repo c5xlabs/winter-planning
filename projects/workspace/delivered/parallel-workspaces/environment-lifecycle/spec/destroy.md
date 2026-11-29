@@ -49,8 +49,7 @@ The options those phases read are registered by their owners, each adding its fi
 Until an option's owner lands, a destroy behaves as one without that option: no `--strict`, and provision teardown on.
 The owner that adds a field also sets the matching field of `Forwarded` (teardown.md, Forwarded) from it.
 
-The nested phases are [teardown.md](../../../../work/parallel-workspaces/nested-workspaces/spec/teardown.md);
-invocation-contract.md is
+The nested phases are [teardown.md](../../nested-workspaces/spec/teardown.md); invocation-contract.md is
 [../../../agent-ready-operation/executable-extensions/spec/invocation-contract.md](../../../../work/agent-ready-operation/executable-extensions/spec/invocation-contract.md).
 
 ## Domain

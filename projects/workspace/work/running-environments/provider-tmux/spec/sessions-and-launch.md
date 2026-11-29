@@ -71,7 +71,7 @@ signature and the fields it exposes `pub` beside it. No command reaches `Tmux` u
 Programs the provider starts, each through the program port of
 [child-processes.md](../../../../delivered/parallel-workspaces/repository-catalog/spec/child-processes.md) as
 [value-lookups.md](../../scope-environment/spec/value-lookups.md), Domain, and
-[invocation.md](../../../parallel-workspaces/nested-workspaces/spec/invocation.md) extend it:
+[invocation.md](../../../../delivered/parallel-workspaces/nested-workspaces/spec/invocation.md) extend it:
 
 | Program                          | Port form                      | Environment        | Leaf                    |
 | -------------------------------- | ------------------------------ | ------------------ | ----------------------- |

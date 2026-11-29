@@ -10,9 +10,10 @@ depends-on:
 Adds Dependencies of [sessions-and-launch.md](../spec/sessions-and-launch.md) to step 9 of `up`: each `depends_on` entry
 is polled with `winter service status <pattern> --json` until it is ready or its deadline passes. The poll runs as
 `Program::Winter`, which `epic:parallel-workspaces/nested-workspaces` adds
-([invocation.md](../../../parallel-workspaces/nested-workspaces/spec/invocation.md)). Delivers the cross-provider
-readiness, explicit cross-scope topology, and dependency-timeout bullets of `product:tmux-launch-behavior`; under
-`engineering:tmux-capture-boundaries`, an interrupt kills the poll child and nothing else.
+([invocation.md](../../../../delivered/parallel-workspaces/nested-workspaces/spec/invocation.md)). Delivers the
+cross-provider readiness, explicit cross-scope topology, and dependency-timeout bullets of
+`product:tmux-launch-behavior`; under `engineering:tmux-capture-boundaries`, an interrupt kills the poll child and
+nothing else.
 
 ## Change
 

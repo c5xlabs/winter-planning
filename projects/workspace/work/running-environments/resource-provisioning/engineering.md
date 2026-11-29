@@ -46,8 +46,8 @@ This epic registers `--no-provision-teardown` and `--strict` on `ws destroy` and
 as its System table assigns; its provision teardown phase reads both, and the `on_env_destroy` phase of
 `epic:agent-ready-operation/executable-extensions` later reads `Options.strict`. The same change sets
 `Forwarded.provision_teardown` and `Forwarded.strict` of
-[teardown.md](../../parallel-workspaces/nested-workspaces/spec/teardown.md), Forwarded, from those fields, so each
-nested child's `ws destroy` receives the options, which nested-workspaces leaves to the options' owner. Serves
+[teardown.md](../../../delivered/parallel-workspaces/nested-workspaces/spec/teardown.md), Forwarded, from those fields,
+so each nested child's `ws destroy` receives the options, which nested-workspaces leaves to the options' owner. Serves
 `product:resource-teardown-integration`, `product:destroy-stops-services`, and `product:nested-teardown-preservation`.
 
 Acceptance:

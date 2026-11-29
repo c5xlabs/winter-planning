@@ -80,7 +80,7 @@ Quiet set, added for repository setup commands (`modules/workspace/init_service.
 
 The nested workspace's program, environment, and read-back, and the scrubbed environment a `nested = true` project's
 setup command starts from, are owned by the nested invocation leaf,
-[invocation.md](../../../parallel-workspaces/nested-workspaces/spec/invocation.md), of
+[invocation.md](../../../../delivered/parallel-workspaces/nested-workspaces/spec/invocation.md), of
 `epic:parallel-workspaces/nested-workspaces`; every other setup command starts from the binary's environment unchanged.
 
 ### Execution policy

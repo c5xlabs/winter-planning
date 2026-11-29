@@ -19,7 +19,7 @@ target, and its Provision teardown section: `provision::teardown` called before 
 `--dry-run`, each `ProvisionEvent` mapped to an `InitEvent`, and a failed stage kept as `ProvisionTeardown`. It
 registers the two options `engineering:destroy-teardown-options` assigns this epic, adds `Options.provision_teardown`
 and `Options.strict` as destroy.md, System, gives, and sets `Forwarded.provision_teardown` and `Forwarded.strict` of
-[teardown.md](../../../parallel-workspaces/nested-workspaces/spec/teardown.md), Forwarded, which
+[teardown.md](../../../../delivered/parallel-workspaces/nested-workspaces/spec/teardown.md), Forwarded, which
 `epic:parallel-workspaces/nested-workspaces` lands. Delivers `product:resource-teardown-integration`,
 `engineering:destroy-teardown-options`, the `--no-provision-teardown` and `--strict` bullets of
 `product:destroy-stops-services`, and the forwarding of both options for `product:nested-teardown-preservation`, under

@@ -61,4 +61,4 @@ at creation, and `engineering:lifecycle-step-isolation`, under
 ## Out of scope
 
 - Step 6, the nested delegation, belongs to `epic:parallel-workspaces/nested-workspaces`
-  ([delegation.md](../../../../work/parallel-workspaces/nested-workspaces/spec/delegation.md)).
+  ([delegation.md](../../nested-workspaces/spec/delegation.md)).
