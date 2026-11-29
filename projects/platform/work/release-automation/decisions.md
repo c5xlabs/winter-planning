@@ -1,40 +1,40 @@
 # Winter release automation decisions
 
-## Release build baseline (decision:release-automation/release-build-baseline)
+## First release acceptance (decision:release-automation/first-release-acceptance)
 
-**Decider:** engineering
+**Decider:** product owner and engineering
 
-**Open.** Choose the minimum macOS versions, Linux libc/distribution baselines, and native or emulated CI execution
-environments for the four agreed targets; this blocks finalizing `engineering:release-artifacts` and
-`engineering:homebrew-distribution`. The execution plan must cover packaged-binary smoke tests and isolated Homebrew
-installation, upgrade, and uninstall checks, not only cross-compilation.
-
-## macOS release signing (decision:release-automation/macos-release-signing)
-
-**Decider:** product owner and repository owner
-
-**Open.** Decide whether the first macOS release requires Developer ID signing and notarization or only the signatures
-needed to execute on the target platform; this blocks finalizing `engineering:release-artifacts`. Define the required
-credentials and verification checks, including any difference between Homebrew installation and manually downloaded
-archives.
+This epic publishes the platform's first real release, `v0.1.0` through the candidate `v0.1.0-rc.1`, to GitHub Releases,
+and verifies its Homebrew formula only in a throwaway tap; publishing to the live `c5xlabs/tap` is `epic:homebrew-tap`.
+Component fetching needs real published assets now, while the live tap can follow once the formula is proven, and with
+no earlier release the upgrade smoke test starts from a controlled prior-version fixture.
 
 ## Distribution license (decision:release-automation/distribution-license)
 
 **Decider:** product owner and repository owner
 
-**Open.** Choose the code and binary distribution license for `c5xlabs/winter`, including the notices shipped in release
-archives and the Homebrew formula's license metadata; this blocks `product:publish-platform-release` and
-`engineering:release-artifacts`. The launcher repository currently contains only a README, so the agent must not infer
-licensing from public repository visibility or copy the planning repository's license without approval.
+`c5xlabs/winter` and its released binaries are licensed under FSL-1.1-ALv2, matching the suite's other repositories.
+Each release archive carries the license and the notices of the third-party crates compiled into the binary, and the
+Homebrew formula declares `FSL-1.1-ALv2`.
 
-## First release acceptance (decision:release-automation/first-release-acceptance)
+## macOS release signing (decision:release-automation/macos-release-signing)
 
-**Decider:** product owner and engineering
+**Decider:** product owner and repository owner
 
-**Open.** Under `decision:release-versioning`, decide whether this epic delivers the first public release and live tap
-formula or a verified publication-ready workflow; this blocks delivery of `product:publish-platform-release` and
-`engineering:homebrew-distribution`. Decide whether the first upgrade smoke test uses controlled prior-version fixtures
-or requires two actual published versions, since no platform release exists yet.
+The first macOS releases carry only the ad-hoc signature the Rust toolchain applies, without Developer ID signing or
+notarization, because Homebrew and `winter install` download without the quarantine flag that triggers Gatekeeper's
+check. An archive downloaded through a browser needs one documented step to clear that flag; revisit Developer ID when
+manual download becomes a primary channel.
+
+## Release build baseline (decision:release-automation/release-build-baseline)
+
+**Decider:** engineering
+
+Linux releases are statically linked against musl, so they carry no glibc floor, and the smoke test runs them in a
+minimal and an old-stable distribution container to prove it. The macOS minimum is the oldest GitHub-hosted arm64 image
+the smoke test runs on, fixed as the build's deployment target so the promise never exceeds what is executed; Intel
+macOS builds to the same target and runs on `macos-15-intel`, the last Intel image, with all four targets on native
+runners and no emulation.
 
 ## Homebrew publishing (decision:release-automation/homebrew-publishing)
 
@@ -55,6 +55,6 @@ exclude the development sample; tooling selection does not settle signing, versi
 ## Release targets (decision:release-automation/release-targets)
 
 Initial prebuilt releases and Homebrew installation support macOS and Linux, each on x86_64 (AMD64) and ARM64 (aarch64),
-covering the four developer-machine and server targets without adding Windows or 32-bit support. Intel macOS remains
-included initially despite Homebrew's phase-out, with no Winter retirement date set; every target must run the packaged
-executable's help and version smoke tests, since cross-compilation alone is not sufficient verification.
+covering the four developer-machine and server targets without adding Windows or 32-bit support. Intel macOS is retired
+when GitHub retires its last Intel-hosted macOS runner, because every target must run the packaged executable's help and
+version smoke tests and cross-compilation alone is not sufficient verification.

@@ -13,6 +13,7 @@ writes it; this blocks `product:install-component-version`.
 **Decider:** engineering and repository owner
 
 `winter install` fetches each component from its product repository's GitHub Releases, using the archive and `.sha256`
-asset that `cargo-dist` publishes under `decision:release-automation/release-automation`, and accepts a download on its
-SHA-256 checksum alone. The releases already exist there, so a suite-wide index would be a second record to publish and
-keep in step, and signature checks wait on `decision:release-automation/macos-release-signing`.
+asset laid out under `engineering:release-automation/release-asset-layout`, and accepts a download on its SHA-256
+checksum alone. The releases already exist there, so a suite-wide index would be a second record to publish and keep in
+step, and checking the build attestations each release carries under `decision:release-policy-baseline` waits for a
+later epic.

@@ -132,7 +132,7 @@ on 404 from either:
           -> 200 -> NotPublishedForTarget
 ```
 
-The asset names are `cargo-dist`'s defaults (`decision:release-automation/release-automation`).
+The asset names follow `engineering:release-automation/release-asset-layout`.
 
 ## Flows
 
@@ -175,14 +175,14 @@ winter install                   (cwd = /home/me/ws/alpha/repo)
 $XDG_CACHE_HOME/winter/versions/            # decision:version-cache
   workspace/
     1.4.0/
-      x86_64-unknown-linux-gnu/             # entry: immutable once renamed into place
+      x86_64-unknown-linux-musl/            # entry: immutable once renamed into place
         component.toml
         bin/winter-workspace
-      x86_64-unknown-linux-gnu.lock
-      .staging-x86_64-unknown-linux-gnu-48213/   # present only during a fetch
+      x86_64-unknown-linux-musl.lock
+      .staging-x86_64-unknown-linux-musl-48213/  # present only during a fetch
   runner/
     1.9.2/
-      x86_64-unknown-linux-gnu/
+      x86_64-unknown-linux-musl/
         component.toml
         bin/winter-runner
 ```

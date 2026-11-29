@@ -16,12 +16,12 @@ services, and a CLI migration does not imply a service rewrite.
 Released Rust product CLIs follow `decision:shared-cli-runtime-baseline` using the common target matrix and minimum
 OS/libc baseline owned by shared release enablement, under `decision:platform/release-automation/release-targets` and
 `decision:platform/release-automation/release-build-baseline`, rather than choosing incompatible baselines per product.
-The minimum versions remain open in that shared decision; development CI host images are not release support promises.
+Linux builds are static, so they carry no libc floor; development CI host images are not release support promises.
 
 Acceptance:
 
-- Platform, Workspace, and Rust Fleet CLIs adopt the shared Linux/macOS × x86_64/aarch64 target baseline and the minimum
-  versions once settled, without reopening the same OS/libc choice in each project.
+- Platform, Workspace, and Rust Fleet CLIs adopt the shared Linux/macOS × x86_64/aarch64 target baseline and its minimum
+  macOS version, without reopening the same OS/libc choice in each project.
 - Each CLI's packaged executable is exercised on the agreed release baseline; a successful build on a newer CI host does
   not establish compatibility with the minimum system.
 - Product-specific external tools and service-provider prerequisites are declared separately; they cannot silently

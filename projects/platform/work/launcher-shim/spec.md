@@ -509,11 +509,11 @@ runner = "1.9.0"
 ```
 
 ```toml
-# $XDG_CACHE_HOME/winter/versions/runner/1.9.2/x86_64-unknown-linux-gnu/component.toml
+# $XDG_CACHE_HOME/winter/versions/runner/1.9.2/x86_64-unknown-linux-musl/component.toml
 # decision:launcher-shim/component-discovery
 role = "runner"
 version = "1.9.2"
-target = "x86_64-unknown-linux-gnu"
+target = "x86_64-unknown-linux-musl"
 handoff = 1
 executable = "bin/winter-runner" # relative; normalized result must stay inside this directory
 ```

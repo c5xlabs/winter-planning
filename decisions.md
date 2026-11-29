@@ -4,18 +4,19 @@
 
 **Decider:** product owner and engineering
 
-**Open.** Choose the remaining shared rules for compatibility promises, change notes, candidate promotion, and release
-approval from Blizzard's process under `decision:release-versioning`; this blocks finalizing
-`engineering:platform/release-automation/release-artifacts`. Define which rules are mandatory for initial releases and
-which remain product-specific or are adopted later, without assuming Blizzard's cadence and support windows apply
-everywhere.
+Initial releases adopt from Blizzard's `initiative:fleet/release-engineering` the candidate published first and promoted
+to stable from the same commit, change notes committed with each change and assembled upgrade notes first, build
+provenance attestations on every published asset, and a maintainer's release tag as the approval; compatibility is
+judged against released versions, not the previous commit. The weekly train, per-release branches and patch lines,
+feature flags, and automated compatibility-floor checks stay product-specific, adopted when a product has released users
+to protect, because a product's first release has no earlier release to measure against.
 
 ## Shared CLI runtime baseline (decision:shared-cli-runtime-baseline)
 
 Platform, Workspace, and Rust Fleet CLIs share the release target and minimum OS/libc policy under
-`engineering:cli-runtime-baseline`, rather than choosing separate product baselines. Shared release enablement owns
-settling the still-open minimum versions; product-specific provider prerequisites remain separate, and Foundation's CI
-images do not become minimum supported release systems.
+`engineering:cli-runtime-baseline`, rather than choosing separate product baselines. Shared release enablement settles
+the minimum versions in `decision:platform/release-automation/release-build-baseline`; product-specific provider
+prerequisites remain separate, and Foundation's CI images do not become minimum supported release systems.
 
 ## Shared release capability (decision:shared-release-capability)
 

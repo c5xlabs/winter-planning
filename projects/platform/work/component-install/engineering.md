@@ -4,8 +4,8 @@ For `epic:component-install`.
 
 ## What already holds
 
-- `decision:release-automation/release-automation` publishes Rust CLI archives and checksums as GitHub Release assets
-  through `cargo-dist`, on the four targets of `decision:release-automation/release-targets`.
+- `engineering:release-automation/release-asset-layout` fixes the tag, archive, and checksum asset names every release
+  publishes to GitHub Releases, on the four targets of `decision:release-automation/release-targets`.
 - `decision:launcher-shim/component-discovery` runs a component only from `<role>/<version>/<target>/` in the version
   cache, after its `component.toml` validates. A directory without a valid manifest is never run.
 - The launcher shim's spec resolves a role's selection from the nearest `.winterrc` and the user `config.toml` under
