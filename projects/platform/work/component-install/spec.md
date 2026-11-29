@@ -4,7 +4,7 @@
 
 ```mermaid
 flowchart LR
-    cli["winter-cli"] --> platform["winter-platform"]
+    cli["winter"] --> platform["winter-platform"]
     platform -->|"read"| rc["nearest .winterrc"]
     platform -->|"read"| user["XDG_CONFIG_HOME/winter/config.toml"]
     platform -->|"read, write"| cache["XDG_CACHE_HOME/winter/versions/"]
@@ -35,7 +35,7 @@ never installation targets.
 | `dispatch.rs`                   | `NotCached` diagnostic gains the `winter install <role> <version>` line             |
 | `cli.rs`                        | Registers `install` as a platform command, not a dispatch group                     |
 
-`winter-cli/src/main.rs` injects these with the launcher shim's inputs; install code never calls `std::env` itself.
+`crates/cli/src/main.rs` injects these with the launcher shim's inputs; install code never calls `std::env` itself.
 
 | Input                         | Default                  | Use                                                                                          |
 | ----------------------------- | ------------------------ | -------------------------------------------------------------------------------------------- |
@@ -191,6 +191,10 @@ No garbage collection: entries stay until the person deletes them, and deleting 
 
 ## Open questions
 
+- `engineering:release-automation/release-asset-layout` puts each executable at `{executable}-{target}/{executable}` in
+  its archive, not under `bin/`. Does extraction strip that directory and the manifest's `executable` name the file at
+  the entry's root, or does extraction move it to `bin/`? Component-install engineering answers with
+  `decision:component-install/component-manifest`.
 - Does `c5xlabs/winter-fleet` publish `winter-hub` and `winter-runner` under one `v<version>` tag, as one release unit
   under `decision:release-versioning`, or under per-executable tags? The release-source lookup above assumes one tag per
   repository. Fleet engineering and release automation can answer.

@@ -1,5 +1,30 @@
 # Winter release automation decisions
 
+## Release body (decision:release-automation/release-body)
+
+**Decider:** engineering
+
+Each release keeps the body `cargo-dist` composes, and a post-announce job removes its Homebrew install hint until
+`epic:homebrew-tap` publishes to `c5xlabs/tap`, which deletes that job. `cargo-dist` has no setting to drop the hint,
+and a published release must not tell people to run a `brew install` that fails.
+
+## Per-repository release tooling (decision:release-automation/per-repo-release-tooling)
+
+**Decider:** product owner and engineering
+
+Each command-line product implements its release checks, change-note tooling, and release workflow in its own
+repository, following the policy and asset layout written once in `c5xlabs/winter-context`, rather than calling a shared
+tool or reusable workflow. With only the platform releasing, a shared tool would be designed for one consumer, so the
+duplicated checks are consolidated once a second product's adoption shows what is common.
+
+## Package name (decision:release-automation/package-name)
+
+**Decider:** engineering
+
+The platform's packaged crate is renamed from `winter-cli` to `winter`, so its archive, formula, and executable share
+one name, because `cargo-dist` names archives and formulas after the package rather than the binary. Every product names
+its packaged crate after its executable, keeping the asset layout keyed by one name.
+
 ## First release acceptance (decision:release-automation/first-release-acceptance)
 
 **Decider:** product owner and engineering
@@ -21,10 +46,10 @@ Homebrew formula declares `FSL-1.1-ALv2`.
 
 **Decider:** product owner and repository owner
 
-The first macOS releases carry only the ad-hoc signature the Rust toolchain applies, without Developer ID signing or
-notarization, because Homebrew and `winter install` download without the quarantine flag that triggers Gatekeeper's
-check. An archive downloaded through a browser needs one documented step to clear that flag; revisit Developer ID when
-manual download becomes a primary channel.
+The first macOS releases carry only an ad-hoc signature, without Developer ID signing or notarization, because Homebrew
+and `winter install` download without the quarantine flag that triggers Gatekeeper's check. Apple's linker applies it to
+arm64 output and the x86_64 build requests it explicitly; an archive downloaded through a browser needs one documented
+step to clear the flag, and Developer ID is revisited when manual download becomes a primary channel.
 
 ## Release build baseline (decision:release-automation/release-build-baseline)
 

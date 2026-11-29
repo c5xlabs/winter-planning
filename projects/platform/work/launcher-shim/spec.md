@@ -4,7 +4,7 @@
 
 ```mermaid
 flowchart LR
-    caller["caller argv, cwd, env"] --> cli["winter-cli"]
+    caller["caller argv, cwd, env"] --> cli["winter"]
     cli --> platform["winter-platform"]
     platform -->|"Hub/Runner; Workspace without pin: merge root to cwd"| rc["ancestor .winterrc files"]
     platform -->|"Workspace only: pin"| workspace["nearest .winter/config.toml"]
@@ -27,7 +27,7 @@ flowchart LR
 | `cli.rs`                        | Classifies modern groups, legacy command names, init, and platform controls without parsing tails |
 | `sample.rs`                     | Uses extended `ExecRequest` with inherited cwd; keeps dev-only path and handoff behavior          |
 
-`winter-cli/src/main.rs` injects the environment values below; dispatch code never calls `std::env` itself.
+`crates/cli/src/main.rs` injects the environment values below; dispatch code never calls `std::env` itself.
 
 | Input                 | Source                                      | Default when unset or empty                                  |
 | --------------------- | ------------------------------------------- | ------------------------------------------------------------ |

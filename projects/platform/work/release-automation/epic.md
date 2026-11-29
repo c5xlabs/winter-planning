@@ -1,7 +1,7 @@
 ---
 epic: release-automation
-refinement: outline
-status: planned
+refinement: final
+status: ready
 ---
 
 # Winter release automation
@@ -23,10 +23,11 @@ publication credentials, and release-policy choices have their own delivery boun
 ## The outcome
 
 Maintainers adopt one governed release lifecycle for the suite's command-line products: a candidate published first and
-promoted to stable from the same source, notes written beside each change and gathered at the cut with upgrade notes
-first, and published assets a stranger can trace to the workflow and commit that built them. Every release publishes its
+promoted to stable from that source, notes written beside each change and gathered at the cut with upgrade notes first,
+and published assets a stranger can trace to the workflow and commit that built them. Every release publishes its
 archives in one agreed layout, so `winter install` fetches a Workspace, hub, or runner release exactly as it fetches any
-other. The shared capability carries that lifecycle as reusable tooling and procedures rather than prose.
+other. Each product runs that lifecycle as checks in its own repository, against a policy and layout written once,
+rather than as prose alone.
 
 The platform executable is the first consumer. Its first release, `0.1.0`, reaches GitHub Releases through a candidate,
 as verified archives for macOS and Linux that exclude the development sample, with a Homebrew formula proven in a

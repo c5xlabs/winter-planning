@@ -8,23 +8,21 @@ For `epic:release-automation`.
 - `engineering:cli-runtime-baseline` binds Platform, Workspace, and Rust Fleet CLIs to the target matrix and minimum
   systems this epic settles.
 
-## Product release integration (engineering:release-integration)
+## Product release adoption (engineering:release-integration)
 
-Shared automation declares the inputs and hooks a command-line product supplies for its version, source revision,
-artifacts, verification, approval, and publication. Serves `product:shared-release-path` under
-`decision:shared-release-capability` and `decision:release-policy-baseline`.
+Each command-line product implements the release lifecycle in its own repository under
+`decision:release-automation/per-repo-release-tooling`, following one written policy baseline and asset layout; the
+platform's implementation is the first. Serves `product:shared-release-path` under `decision:shared-release-capability`
+and `decision:release-policy-baseline`.
 
 Acceptance:
 
-- The integration contract separates shared lifecycle checks from product-specific build, package, and publish steps.
-- Documented adoption paths identify how Platform, Workspace, and Fleet connect their CLI release artifacts and checks
-  to that contract without copying the shared release policy into each product.
-- The adopted release policy baseline is written once in `c5xlabs/winter-context` under
-  `decision:shared-release-governance`; product repositories cite it.
-- A controlled fixture product exercises the contract and proves that a failed required check prevents publication,
-  without live product deployments or publishing credentials.
-- Product-specific release integrations adopt the shared capability independently; ordinary feature CI does not depend
-  on the release pipeline or its credentials.
+- `c5xlabs/winter-context` holds, once, the release policy baseline under `decision:shared-release-governance`, the
+  asset layout, and the checks every product release runs; product repositories cite it and do not restate the policy.
+- A product's release checks are its own code with its own tests, and a test proves each failing check stops the release
+  before anything is published, without live deployments or publishing credentials.
+- A product's release needs no other product's repository, workflow, or credentials.
+- Ordinary feature CI does not depend on the release pipeline or its credentials.
 
 ## Release asset layout (engineering:release-asset-layout)
 
@@ -36,11 +34,13 @@ silently. Serves `product:shared-release-path`.
 Acceptance:
 
 - A release is tagged `v{version}`, with `{version}` the full version under `engineering:release-versions`.
-- Each target has one archive named `{executable}-{target}.tar.xz`, with `{target}` the Rust target triple; Linux
+- Each target has one archive named `{executable}-{target}.tar.xz`, with `{executable}` both the packaged crate's name
+  and its executable's under `decision:release-automation/package-name`, and `{target}` the Rust target triple; Linux
   archives use the `x86_64-unknown-linux-musl` and `aarch64-unknown-linux-musl` triples.
 - Each archive has a `{archive}.sha256` asset whose body begins with the archive's 64-character hex SHA-256.
-- Each archive contains the executable, the license, the third-party notices, and the component manifest when
-  `decision:component-install/component-manifest` places it in the archive.
+- Each archive holds one top-level directory `{executable}-{target}/` containing the executable at its root, the
+  license, the third-party notices, and the component manifest when `decision:component-install/component-manifest`
+  places it in the archive.
 - The release workflow fails before publication when any asset name, format, or checksum deviates from the layout.
 - A change to the layout is a breaking change for `winter install` and is made only together with a change to it.
 
@@ -62,7 +62,7 @@ Acceptance:
 ## Verified release artifacts (engineering:release-artifacts)
 
 The release workflow builds versioned prebuilt archives from a recorded source revision and publishes them with
-checksums and build attestations after the required checks pass. Artifact targets follow
+checksums and a build attestation for every asset after the required checks pass. Artifact targets follow
 `decision:release-automation/release-targets` and `decision:release-automation/release-build-baseline`, with automation
 following `decision:release-automation/release-automation`. Release policy follows `decision:shared-release-governance`
 and `decision:release-policy-baseline`. Serves `product:publish-platform-release`.
@@ -71,8 +71,8 @@ Acceptance:
 
 - A documented version/tag operation triggers or prepares the release; the tag, package metadata, executable version,
   and artifact identifiers agree, and an inconsistent version fails the release checks.
-- A candidate tag `vX.Y.Z-rc.N` publishes a prerelease; the stable `vX.Y.Z` builds from the candidate's commit, and the
-  release checks fail when the commits differ.
+- A candidate tag `vX.Y.Z-rc.N` publishes a prerelease; the stable `vX.Y.Z` builds from a commit whose only change from
+  the latest candidate's is the version, and the release checks fail on any other difference.
 - Linux executables are statically linked; the smoke test runs each in a minimal and an old-stable distribution
   container, and a dynamic libc dependency fails the check.
 - macOS executables build with the deployment target set to the release minimum; the smoke test runs `codesign -v` on

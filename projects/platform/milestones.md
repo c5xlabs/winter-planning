@@ -17,7 +17,7 @@ build, verify, and publish the launcher through a repeatable release process.
 | ------------------------- | ----------- |
 | `epic:cli-foundation`     | delivered   |
 | `epic:launcher-shim`      | in-progress |
-| `epic:release-automation` | planned     |
+| `epic:release-automation` | ready       |
 | `epic:component-install`  | planned     |
 
 ## Publish live (milestone:publish-live)

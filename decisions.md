@@ -5,11 +5,11 @@
 **Decider:** product owner and engineering
 
 Initial releases adopt from Blizzard's `initiative:fleet/release-engineering` the candidate published first and promoted
-to stable from the same commit, change notes committed with each change and assembled upgrade notes first, build
-provenance attestations on every published asset, and a maintainer's release tag as the approval; compatibility is
-judged against released versions, not the previous commit. The weekly train, per-release branches and patch lines,
-feature flags, and automated compatibility-floor checks stay product-specific, adopted when a product has released users
-to protect, because a product's first release has no earlier release to measure against.
+to stable from its source with only the version changed, change notes committed with each change and assembled upgrade
+notes first, build provenance attestations on every published asset, and a maintainer's release tag as the approval;
+compatibility is judged against released versions, not the previous commit. The weekly train, per-release branches and
+patch lines, feature flags, and automated compatibility-floor checks stay product-specific, adopted when a product has
+released users to protect, because a product's first release has no earlier release to measure against.
 
 ## Shared CLI runtime baseline (decision:shared-cli-runtime-baseline)
 

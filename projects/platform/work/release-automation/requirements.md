@@ -13,8 +13,8 @@ Acceptance:
 - The shared path covers release preparation, required verification, approval, publication, and confirmation of the
   published result for the platform, Workspace, and Fleet command-line products.
 - Each product supplies its own artifacts and checks without inventing a separate versioning and approval policy.
-- A release is published first as a candidate, and its stable release is promoted from the same source revision with
-  nothing new added.
+- A release is published first as a candidate, and its stable release is promoted from the candidate's source with
+  nothing changed but its version.
 - A release's notes open with what a person upgrading must do, gathered from notes written in the same change as the
   code they describe, rather than reconstructed from the commit log at the cut.
 - Every product's releases publish their archives in the same layout, so `winter install` fetches any of them without
