@@ -43,17 +43,20 @@ It builds the stable owner that holds it, and the owner rebuilds it:
 
 An owner builds its first object when its child opens, from the settings in force at that start, so a bad entry fails
 the start step that reports it today (`compose` or `serve` in the host's runner report); every later pass rebuilds from
-that pass's snapshot. No provider captures one pass's settings into a longer-lived object: a provider takes the settings
-reader, and its owner reads per pass. The owner keeps the last good object when a rebuild fails, as
-`epic:config/runtime` specifies. `HostTick` is itself a rebuilt object: a moved subscription record replaces it, with
-its sample and renewal passes, and a host with no subscriptions runs it with no sample pass, as today. The container
-holds the `HostTickInForce` holder, never a `HostTick`, and the host pass reads the tick from the holder each pass.
-`HostRecordsReconcile` is registered `optional`, `None` for a host keeping no records, as today. A runner's
-`RunnerSettingsReader` reads its stored entries on use and rebuilds nothing; the runner child builds it, at runner
-lifetime, over its own settings store and identity. The per-runner seed builds a seed-time reader of its own, as today,
-because it runs before the child opens and without the child's identity. `RunnerStepper` also carries retention state
-across a rebuild and closes a replaced hub client only once it is idle. A new settings-built object follows this table
-rather than a new container lifetime: it gets a stable owner registered at the owner's lifetime.
+that pass's snapshot. The first `HostTick` is the exception: it is assembled at host open, for a host keeping no records
+too, and `HostRecordsReconcile` owns every rebuild after it. The reconcile reads the host's runners through the host's
+runner roster, which the host scope borrows under a port the usage area declares. No provider captures one pass's
+settings into a longer-lived object: a provider takes the settings reader, and its owner reads per pass. The owner keeps
+the last good object when a rebuild fails, as `epic:config/runtime` specifies. `HostTick` is itself a rebuilt object: a
+moved subscription record replaces it, with its sample and renewal passes, and a host with no subscriptions runs it with
+no sample pass, as today. The container holds the `HostTickInForce` holder, never a `HostTick`, and the host pass reads
+the tick from the holder each pass. `HostRecordsReconcile` is registered `optional`, `None` for a host keeping no
+records, as today. A runner's `RunnerSettingsReader` reads its stored entries on use and rebuilds nothing; the runner
+child builds it, at runner lifetime, over its own settings store and identity. The per-runner seed builds a seed-time
+reader of its own, as today, because it runs before the child opens and without the child's identity. `RunnerStepper`
+also carries retention state across a rebuild and closes a replaced hub client only once it is idle. A new
+settings-built object follows this table rather than a new container lifetime: it gets a stable owner registered at the
+owner's lifetime.
 
 ## Interfaces
 

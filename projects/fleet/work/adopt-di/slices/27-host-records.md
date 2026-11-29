@@ -4,12 +4,12 @@ external: github:paul-gross/blizzard#2481
 depends-on:
   - host-settings
 code:
-  - blizzard/src/blizzard/runner/composition.py::HostRecordsReconcile
+  - blizzard/src/blizzard/runner/host_records_live.py::HostRecordsReconcile
   - blizzard/src/blizzard/runner/environments/workspaces.py::HostWorkspaces
-  - blizzard/src/blizzard/runner/composition.py::build_host_record_services
-  - blizzard/src/blizzard/runner/composition.py::build_workspaces
-  - blizzard/src/blizzard/runner/composition.py::host_report
-  - blizzard/src/blizzard/runner/composition.py::credential_renewal_pass
+  - blizzard/src/blizzard/runner/host_records_live.py::build_host_record_services
+  - blizzard/src/blizzard/runner/host_records_live.py::build_workspaces
+  - blizzard/src/blizzard/runner/host_records_live.py::host_report
+  - blizzard/src/blizzard/runner/host_records_live.py::credential_renewal_pass
 ---
 
 # Host workspace and subscription records
@@ -26,6 +26,8 @@ Moves the host-records row in spec [Mixed ownership](../spec/migration.md#area-o
   in place of the whole `HostProcess`. It sets the rebuilt `WorkspaceRegistry` in `HostWorkspaces`, which keeps locks by
   `workspace_id`, and the rebuilt `HostTick` and served subscriptions in `HostTickInForce`. Register `HostWorkspaces` at
   host lifetime. The container holds none of the rebuilt objects.
+- Keep the first `HostTick` assembled at host open, and give the reconcile the host's runners through the borrowed
+  runner roster ([Objects built from settings](../spec/scopes.md#objects-built-from-settings)).
 - Keep the delivered order ([Flows](../spec/scopes.md#flows)): the records reconcile runs before the runner reconcile
   and the tick in every host pass, and before any runner child opens at boot.
 - Register the workspace and subscription record services (`build_host_record_services`) and the host report built per
