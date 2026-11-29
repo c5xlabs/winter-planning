@@ -33,8 +33,9 @@ Moves the host-settings row in spec [Mixed ownership](../spec/migration.md#area-
   host serves no settings routes and runs no host tick.
 - Narrow `host_pass_stepper` and the timed drivers onto the registered `HostSettingsInForce`, `HostSettingsReader` and
   `WakeSignals`: every driver reads its interval each wait, and no provider captures one pass's settings into a
-  longer-lived object. `host_pass_stepper` registers in `hosted-runners`, once its last collaborator is registered; each
-  runner's drivers hold runner-lifetime objects and register with them.
+  longer-lived object. `host_pass_stepper` registers in `hosted-runners`, once its last collaborator is registered. The
+  timed drivers stay unregistered lifecycle owners that serving starts and stops; `runner-loop` registers each runner's
+  stepper and narrows their construction.
 - Fill the `app.state` slots the host settings routes read from the registered services; the routes themselves migrate
   in `runner-api-settings`, as do the settings apply and export, after the record and runner-settings writers they
   drive.
