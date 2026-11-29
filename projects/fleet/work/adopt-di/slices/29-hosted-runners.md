@@ -8,7 +8,7 @@ depends-on:
   - host-hub-tokens
 code:
   - blizzard/src/blizzard/runner/composition.py::HostRunnerReconcile
-  - blizzard/src/blizzard/runner/loop_wiring.py::host_pass_stepper
+  - blizzard/src/blizzard/runner/host_pass.py::host_pass_stepper
   - blizzard/src/blizzard/runner/composition.py::build_hosted_runner_service
   - blizzard/src/blizzard/runner/composition.py::running_host_runner_service
   - blizzard/src/blizzard/runner/composition.py::_admission_of
@@ -45,8 +45,9 @@ under `decision:adopt-di/after-runtime-config`.
   child's own reader is `runner-identity-harnesses`'. A refusal the seed raises as `click.ClickException` today becomes
   a typed seed refusal that `StoreHostedRunners` turns into the same `HaltedRunner` message.
 - The seed loop (`seed_host`, `seed_hosted_runners`, `hosted_entries`, `seed_runners`) stays in the runner CLI and calls
-  the registered seeder. Its callers migrate with their commands: the stopped-host calls in `tick` (`seed_runners`),
-  `add` and `retire` (`seed_hosted_runners`) in `cli-runner-dual-mode`, and the `host` boot's in `cli-runner-host`.
+  the same seeder, built over the engine it opens through a bounded compatibility entrypoint. Its callers migrate with
+  their commands: the stopped-host calls in `tick` (`seed_runners`), `add` and `retire` (`seed_hosted_runners`) in
+  `cli-runner-dual-mode`, and the `host` boot's in `cli-runner-host`.
 - Keep the stopped-host `HostedRunnerService` that `runner add` and `retire` use, and its admission, on a bounded
   compatibility entrypoint until their commands migrate.
 
