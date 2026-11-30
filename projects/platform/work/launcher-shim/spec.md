@@ -18,16 +18,17 @@ flowchart LR
     legacy -.->|"execve; target-anchored cwd"| python["selected source venv/bin/winter"]
 ```
 
-| Module (`winter-platform/src/`) | Change                                                                                            |
-| ------------------------------- | ------------------------------------------------------------------------------------------------- |
-| `process.rs`                    | Loses its `cfg(dev-sample)` gate; `Process` and `UnixProcess` serve production dispatch           |
-| `dispatch.rs`                   | New: modern version resolution, manifest validation, `ExecRequest` construction                   |
-| `selection.rs`                  | New: ancestor `.winterrc` merge, Workspace pin discovery, version-string validation               |
-| `legacy.rs`                     | New: target/source selection, venv leases/preparation, temporary init; injected effects           |
-| `cli.rs`                        | Classifies modern groups, legacy command names, init, and platform controls without parsing tails |
-| `sample.rs`                     | Uses extended `ExecRequest` with inherited cwd; keeps dev-only path and handoff behavior          |
+| Module (`winter-platform/src/`) | Change                                                                                                                       |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `process.rs`                    | Loses its `cfg(dev-sample)` gate; `Process` and `UnixProcess` serve production dispatch                                      |
+| `dispatch.rs`                   | New: modern version resolution, manifest validation, `ExecRequest` construction                                              |
+| `selection.rs`                  | New: `ConfigFiles` port, `HostFiles` adapter, ancestor `.winterrc` merge, Workspace pin discovery, version-string validation |
+| `legacy.rs`                     | New: target/source selection, venv leases/preparation, temporary init; injected effects                                      |
+| `cli.rs`                        | Classifies modern groups, legacy command names, init, and platform controls without parsing tails                            |
+| `sample.rs`                     | Uses extended `ExecRequest` with inherited cwd; keeps dev-only path and handoff behavior                                     |
 
-`crates/cli/src/main.rs` injects the environment values below; dispatch code never calls `std::env` itself.
+`crates/cli/src/main.rs` injects the environment values below and binds `HostFiles` as `run_dispatch`'s `ConfigFiles`;
+dispatch code never calls `std::env` itself and reads selection files only through that port.
 
 | Input                 | Source                                      | Default when unset or empty                                  |
 | --------------------- | ------------------------------------------- | ------------------------------------------------------------ |
@@ -55,9 +56,19 @@ pub enum Role {
 }
 
 /// Exact release version, e.g. "1.4.0" or "2.0.0-rc.1". No ranges, aliases, or "latest".
-/// Grammar: MAJOR.MINOR.PATCH[-PRERELEASE] with numeric parts lacking leading zeros and PRERELEASE in
-/// [0-9A-Za-z.-]. Validation precedes any path join, so a version can never contain "/" or "..".
+/// Grammar: MAJOR.MINOR.PATCH[-PRERELEASE] with numeric parts lacking leading zeros and PRERELEASE one or
+/// more dot-separated non-empty identifiers over [0-9A-Za-z-].
+/// Validation precedes any path join, so a version can never contain "/" or "..".
 pub struct Version(String);
+
+impl Version {
+    pub fn parse(value: &str) -> Result<Self, VersionError>; // the only constructor
+    pub fn as_str(&self) -> &str;
+}
+
+pub struct VersionError {
+    pub value: String, // the rejected string
+}
 
 pub enum SelectionSource {
     Pin { file: PathBuf },       // nearest .winter/config.toml; Role::Workspace only
@@ -259,10 +270,17 @@ pub enum DispatchError {
     Replacement { selection: Selection, executable: PathBuf, source: std::io::Error }, // 126
 }
 
-pub fn resolve(role: Role, env: &DispatchEnv) -> Result<Selection, DispatchError>;
+// Every selection read; only io::ErrorKind::NotFound means the file is absent.
+pub trait ConfigFiles {
+    fn read(&self, path: &std::path::Path) -> std::io::Result<Vec<u8>>;
+}
+
+pub struct HostFiles; // impl ConfigFiles over std::fs::read
+
+pub fn resolve(role: Role, env: &DispatchEnv, files: &dyn ConfigFiles) -> Result<Selection, DispatchError>;
 pub fn prepare(selection: &Selection, req: DispatchRequest, env: &DispatchEnv) -> Result<ExecRequest, DispatchError>;
-pub fn run_dispatch(req: DispatchRequest, env: &DispatchEnv, process: &mut dyn Process)
-    -> Result<std::convert::Infallible, DispatchError>;
+pub fn run_dispatch(req: DispatchRequest, env: &DispatchEnv, files: &dyn ConfigFiles, process: &mut dyn Process)
+    -> Result<std::convert::Infallible, DispatchError>; // calls resolve with files
 pub fn dispatch_failure_reply(error: DispatchError) -> Reply;
 
 pub enum LegacyError {
@@ -344,7 +362,7 @@ args_os + launcher-entry instant -> classify routing token
   modern group     -> capture cwd, environment snapshot, and XDG directories
        -> DispatchEnv { cwd, config_home, cache_home, target, inherited = captured vars_os snapshot }
        -> DispatchRequest { role, args = unchanged tokens after group }
-      -> resolve(role)
+      -> resolve(role, env, files)
             Workspace only: walk cwd, parent, ... "/" for nearest .winter/config.toml
                          lookup/read/parse error or bad pin -> InvalidConfig
                          found + versions.workspace         -> Pin; skip .winterrc
