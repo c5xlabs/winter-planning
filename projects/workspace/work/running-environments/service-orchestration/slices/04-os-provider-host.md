@@ -1,5 +1,6 @@
 ---
 name: os-provider-host
+external: github:paul-gross/winter#415
 depends-on:
   - provider-interface
 code:

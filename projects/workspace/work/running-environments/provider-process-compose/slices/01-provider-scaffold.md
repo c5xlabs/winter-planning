@@ -1,5 +1,6 @@
 ---
 name: provider-scaffold
+external: github:paul-gross/winter#481
 depends-on:
   - epic:running-environments/service-orchestration
 ---

@@ -1,5 +1,6 @@
 ---
 name: log-probe-regex
+external: github:paul-gross/winter#449
 depends-on:
   - module-scaffold
 ---

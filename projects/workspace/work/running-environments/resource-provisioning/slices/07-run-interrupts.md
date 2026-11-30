@@ -1,5 +1,6 @@
 ---
 name: run-interrupts
+external: github:paul-gross/winter#438
 depends-on:
   - phase-execution
 ---

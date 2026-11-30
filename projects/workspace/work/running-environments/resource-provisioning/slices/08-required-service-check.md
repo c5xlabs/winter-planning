@@ -1,5 +1,6 @@
 ---
 name: required-service-check
+external: github:paul-gross/winter#439
 depends-on:
   - run-interrupts
   - epic:running-environments/service-orchestration

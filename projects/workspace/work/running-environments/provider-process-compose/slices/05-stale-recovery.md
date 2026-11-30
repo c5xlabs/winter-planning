@@ -1,5 +1,6 @@
 ---
 name: stale-recovery
+external: github:paul-gross/winter#485
 depends-on:
   - supervisor-calls
   - epic:running-environments/service-orchestration

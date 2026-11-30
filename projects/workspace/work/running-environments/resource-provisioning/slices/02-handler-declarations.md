@@ -1,5 +1,6 @@
 ---
 name: handler-declarations
+external: github:paul-gross/winter#433
 depends-on:
   - module-scaffold
 ---

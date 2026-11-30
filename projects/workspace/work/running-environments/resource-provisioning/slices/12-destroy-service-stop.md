@@ -1,5 +1,6 @@
 ---
 name: destroy-service-stop
+external: github:paul-gross/winter#443
 depends-on:
   - epic:running-environments/service-orchestration
   - epic:parallel-workspaces/environment-lifecycle

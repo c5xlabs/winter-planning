@@ -1,5 +1,6 @@
 ---
 name: doctor-checks
+external: github:paul-gross/winter#464
 depends-on:
   - declaration-violations
   - tmux-client

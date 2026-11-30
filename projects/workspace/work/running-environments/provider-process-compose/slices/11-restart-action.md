@@ -1,5 +1,6 @@
 ---
 name: restart-action
+external: github:paul-gross/winter#491
 depends-on:
   - declaration-loader
   - socket-and-lock

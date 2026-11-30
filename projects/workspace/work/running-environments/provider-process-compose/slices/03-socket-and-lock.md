@@ -1,5 +1,6 @@
 ---
 name: socket-and-lock
+external: github:paul-gross/winter#483
 depends-on:
   - provider-scaffold
   - epic:running-environments/service-orchestration

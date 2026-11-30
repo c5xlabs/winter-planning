@@ -1,5 +1,6 @@
 ---
 name: service-catalog-command
+external: github:paul-gross/winter#428
 depends-on:
   - activation
   - os-provider-host

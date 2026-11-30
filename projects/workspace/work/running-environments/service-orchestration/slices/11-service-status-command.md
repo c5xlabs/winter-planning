@@ -1,5 +1,6 @@
 ---
 name: service-status-command
+external: github:paul-gross/winter#422
 depends-on:
   - collect-status
   - os-provider-host

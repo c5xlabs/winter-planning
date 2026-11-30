@@ -1,5 +1,6 @@
 ---
 name: process-table
+external: github:paul-gross/winter#452
 depends-on:
   - module-scaffold
 ---

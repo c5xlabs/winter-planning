@@ -1,5 +1,6 @@
 ---
 name: doctor-checks
+external: github:paul-gross/winter#486
 depends-on:
   - supervisor-calls
 ---

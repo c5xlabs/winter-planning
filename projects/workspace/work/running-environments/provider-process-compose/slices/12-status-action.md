@@ -1,5 +1,6 @@
 ---
 name: status-action
+external: github:paul-gross/winter#492
 depends-on:
   - declaration-loader
   - socket-and-lock

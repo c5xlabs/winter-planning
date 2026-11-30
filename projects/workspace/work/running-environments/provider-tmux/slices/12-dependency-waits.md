@@ -1,5 +1,6 @@
 ---
 name: dependency-waits
+external: github:paul-gross/winter#458
 depends-on:
   - up
   - epic:parallel-workspaces/nested-workspaces

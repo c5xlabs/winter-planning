@@ -1,5 +1,6 @@
 ---
 name: collect-status
+external: github:paul-gross/winter#420
 depends-on:
   - ownership
 ---

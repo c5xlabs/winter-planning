@@ -1,5 +1,6 @@
 ---
 name: provider-doctor-checks
+external: github:paul-gross/winter#429
 depends-on:
   - activation
 ---

@@ -1,5 +1,6 @@
 ---
 name: handler-launch
+external: github:paul-gross/winter#436
 depends-on:
   - provision-events
   - epic:running-environments/scope-environment

@@ -1,5 +1,6 @@
 ---
 name: down-action
+external: github:paul-gross/winter#470
 depends-on:
   - up-action
 ---

@@ -1,5 +1,6 @@
 ---
 name: await-ready
+external: github:paul-gross/winter#421
 depends-on:
   - collect-status
 ---

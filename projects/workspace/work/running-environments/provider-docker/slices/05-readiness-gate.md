@@ -1,5 +1,6 @@
 ---
 name: readiness-gate
+external: github:paul-gross/winter#472
 depends-on:
   - up-action
   - status-action

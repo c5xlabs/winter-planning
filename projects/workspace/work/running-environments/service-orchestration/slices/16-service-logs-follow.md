@@ -1,5 +1,6 @@
 ---
 name: service-logs-follow
+external: github:paul-gross/winter#427
 depends-on:
   - service-logs-backlog
   - stream-until

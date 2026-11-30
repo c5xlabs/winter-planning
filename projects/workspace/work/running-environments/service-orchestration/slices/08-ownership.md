@@ -1,5 +1,6 @@
 ---
 name: ownership
+external: github:paul-gross/winter#419
 depends-on:
   - dispatch
 ---

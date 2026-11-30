@@ -1,5 +1,6 @@
 ---
 name: removed-service-keys
+external: github:paul-gross/winter#413
 code:
   - winter-workspace/crates/core/src/config_model/settings.rs::removed_keys
   - winter-workspace/crates/core/src/config_model/settings.rs::capabilities

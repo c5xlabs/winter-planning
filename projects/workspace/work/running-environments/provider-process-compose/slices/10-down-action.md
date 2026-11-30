@@ -1,5 +1,6 @@
 ---
 name: down-action
+external: github:paul-gross/winter#490
 depends-on:
   - declaration-loader
   - socket-and-lock

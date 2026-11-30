@@ -1,5 +1,6 @@
 ---
 name: startup-retries
+external: github:paul-gross/winter#459
 depends-on:
   - up
 ---

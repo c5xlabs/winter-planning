@@ -1,5 +1,6 @@
 ---
 name: service-logs-backlog
+external: github:paul-gross/winter#426
 depends-on:
   - service-restart-command
 ---

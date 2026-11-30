@@ -1,5 +1,6 @@
 ---
 name: capture-writer
+external: github:paul-gross/winter#454
 depends-on:
   - epic:running-environments/service-orchestration
 ---

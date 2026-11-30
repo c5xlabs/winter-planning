@@ -1,5 +1,6 @@
 ---
 name: status-action
+external: github:paul-gross/winter#471
 depends-on:
   - up-action
 ---

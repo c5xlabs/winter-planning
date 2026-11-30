@@ -1,5 +1,6 @@
 ---
 name: fresh-start
+external: github:paul-gross/winter#487
 depends-on:
   - declaration-loader
   - socket-and-lock

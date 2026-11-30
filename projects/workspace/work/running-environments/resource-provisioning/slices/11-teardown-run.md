@@ -1,5 +1,6 @@
 ---
 name: teardown-run
+external: github:paul-gross/winter#442
 depends-on:
   - handler-declarations
   - provision-preview

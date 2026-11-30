@@ -1,5 +1,6 @@
 ---
 name: up-action
+external: github:paul-gross/winter#469
 depends-on:
   - docker-configuration
 ---

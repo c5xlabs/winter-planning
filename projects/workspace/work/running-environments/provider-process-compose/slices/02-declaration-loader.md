@@ -1,5 +1,6 @@
 ---
 name: declaration-loader
+external: github:paul-gross/winter#482
 depends-on:
   - provider-scaffold
 ---

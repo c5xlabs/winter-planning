@@ -1,5 +1,6 @@
 ---
 name: provision-events
+external: github:paul-gross/winter#435
 depends-on:
   - plan-build
 ---

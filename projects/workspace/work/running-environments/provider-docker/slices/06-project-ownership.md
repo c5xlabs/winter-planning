@@ -1,5 +1,6 @@
 ---
 name: project-ownership
+external: github:paul-gross/winter#473
 depends-on:
   - down-action
   - status-action

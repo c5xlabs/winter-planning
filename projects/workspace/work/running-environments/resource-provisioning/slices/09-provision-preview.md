@@ -1,5 +1,6 @@
 ---
 name: provision-preview
+external: github:paul-gross/winter#440
 depends-on:
   - required-service-check
 ---

@@ -1,5 +1,6 @@
 ---
 name: service-down-command
+external: github:paul-gross/winter#423
 depends-on:
   - ownership
   - os-provider-host

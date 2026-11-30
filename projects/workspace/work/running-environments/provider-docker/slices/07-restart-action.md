@@ -1,5 +1,6 @@
 ---
 name: restart-action
+external: github:paul-gross/winter#474
 depends-on:
   - project-ownership
 ---

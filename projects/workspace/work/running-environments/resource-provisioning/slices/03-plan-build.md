@@ -1,5 +1,6 @@
 ---
 name: plan-build
+external: github:paul-gross/winter#434
 depends-on:
   - module-scaffold
 ---

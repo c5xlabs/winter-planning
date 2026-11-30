@@ -1,5 +1,6 @@
 ---
 name: reference-scenarios
+external: github:paul-gross/winter#445
 depends-on:
   - provision-commands
   - destroy-provision-phase

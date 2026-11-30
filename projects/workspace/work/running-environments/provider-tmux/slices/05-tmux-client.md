@@ -1,5 +1,6 @@
 ---
 name: tmux-client
+external: github:paul-gross/winter#451
 depends-on:
   - declaration-load
 ---

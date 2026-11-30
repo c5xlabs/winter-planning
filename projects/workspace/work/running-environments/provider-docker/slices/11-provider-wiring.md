@@ -1,5 +1,6 @@
 ---
 name: provider-wiring
+external: github:paul-gross/winter#478
 depends-on:
   - readiness-gate
   - project-ownership

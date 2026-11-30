@@ -1,5 +1,6 @@
 ---
 name: startup-wait
+external: github:paul-gross/winter#489
 depends-on:
   - fresh-start
 ---

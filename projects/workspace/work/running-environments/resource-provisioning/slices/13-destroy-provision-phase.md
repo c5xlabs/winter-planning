@@ -1,5 +1,6 @@
 ---
 name: destroy-provision-phase
+external: github:paul-gross/winter#444
 depends-on:
   - teardown-run
   - destroy-service-stop

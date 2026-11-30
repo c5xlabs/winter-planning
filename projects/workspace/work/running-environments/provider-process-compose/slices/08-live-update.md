@@ -1,5 +1,6 @@
 ---
 name: live-update
+external: github:paul-gross/winter#488
 depends-on:
   - fresh-start
 ---

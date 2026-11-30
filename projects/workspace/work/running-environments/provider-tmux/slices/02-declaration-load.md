@@ -1,5 +1,6 @@
 ---
 name: declaration-load
+external: github:paul-gross/winter#448
 depends-on:
   - module-scaffold
 ---

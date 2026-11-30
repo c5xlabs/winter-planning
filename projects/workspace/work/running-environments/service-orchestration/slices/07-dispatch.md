@@ -1,5 +1,6 @@
 ---
 name: dispatch
+external: github:paul-gross/winter#418
 depends-on:
   - activation
   - epic:running-environments/scope-environment

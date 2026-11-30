@@ -1,5 +1,6 @@
 ---
 name: provider-wiring
+external: github:paul-gross/winter#495
 depends-on:
   - live-update
   - startup-wait

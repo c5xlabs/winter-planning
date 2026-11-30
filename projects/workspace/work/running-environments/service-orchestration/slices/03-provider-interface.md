@@ -1,5 +1,6 @@
 ---
 name: provider-interface
+external: github:paul-gross/winter#414
 depends-on:
   - epic:running-environments/scope-environment
 ---

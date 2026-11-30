@@ -1,5 +1,6 @@
 ---
 name: service-restart-command
+external: github:paul-gross/winter#425
 depends-on:
   - ownership
   - os-provider-host

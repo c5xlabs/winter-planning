@@ -1,5 +1,6 @@
 ---
 name: supervisor-calls
+external: github:paul-gross/winter#484
 depends-on:
   - socket-and-lock
   - epic:running-environments/service-orchestration

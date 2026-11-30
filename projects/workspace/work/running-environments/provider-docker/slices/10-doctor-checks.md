@@ -1,5 +1,6 @@
 ---
 name: doctor-checks
+external: github:paul-gross/winter#477
 depends-on:
   - docker-configuration
 ---

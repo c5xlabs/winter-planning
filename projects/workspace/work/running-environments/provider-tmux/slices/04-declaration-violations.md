@@ -1,5 +1,6 @@
 ---
 name: declaration-violations
+external: github:paul-gross/winter#450
 depends-on:
   - declaration-load
   - log-probe-regex

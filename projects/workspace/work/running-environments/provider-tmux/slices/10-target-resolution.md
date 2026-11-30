@@ -1,5 +1,6 @@
 ---
 name: target-resolution
+external: github:paul-gross/winter#456
 depends-on:
   - tmux-client
 ---

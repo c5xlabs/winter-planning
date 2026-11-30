@@ -1,5 +1,6 @@
 ---
 name: docker-guidance
+external: github:paul-gross/winter#479
 depends-on:
   - provider-wiring
 ---

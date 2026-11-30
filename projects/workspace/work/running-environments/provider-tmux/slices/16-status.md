@@ -1,5 +1,6 @@
 ---
 name: status
+external: github:paul-gross/winter#462
 depends-on:
   - launch-environment
   - target-resolution

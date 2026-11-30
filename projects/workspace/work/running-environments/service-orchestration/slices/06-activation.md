@@ -1,5 +1,6 @@
 ---
 name: activation
+external: github:paul-gross/winter#417
 depends-on:
   - provider-interface
 ---

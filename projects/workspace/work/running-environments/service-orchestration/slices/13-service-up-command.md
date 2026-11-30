@@ -1,5 +1,6 @@
 ---
 name: service-up-command
+external: github:paul-gross/winter#424
 depends-on:
   - ownership
   - await-ready

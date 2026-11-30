@@ -1,5 +1,6 @@
 ---
 name: restart
+external: github:paul-gross/winter#461
 depends-on:
   - launch-environment
   - target-resolution

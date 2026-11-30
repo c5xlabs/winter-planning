@@ -1,5 +1,6 @@
 ---
 name: module-scaffold
+external: github:paul-gross/winter#447
 depends-on:
   - epic:running-environments/service-orchestration
 ---

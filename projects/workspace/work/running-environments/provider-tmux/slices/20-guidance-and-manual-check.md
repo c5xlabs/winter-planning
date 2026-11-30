@@ -1,5 +1,6 @@
 ---
 name: guidance-and-manual-check
+external: github:paul-gross/winter#466
 depends-on:
   - tmux-provider
 ---

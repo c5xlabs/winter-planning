@@ -1,5 +1,6 @@
 ---
 name: setup-topics
+external: github:paul-gross/winter#430
 depends-on:
   - service-up-command
   - service-down-command

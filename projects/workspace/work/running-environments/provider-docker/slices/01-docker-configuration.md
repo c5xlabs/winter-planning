@@ -1,5 +1,6 @@
 ---
 name: docker-configuration
+external: github:paul-gross/winter#468
 depends-on:
   - epic:running-environments/service-orchestration
 ---

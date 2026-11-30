@@ -1,5 +1,6 @@
 ---
 name: down
+external: github:paul-gross/winter#460
 depends-on:
   - target-resolution
   - process-table

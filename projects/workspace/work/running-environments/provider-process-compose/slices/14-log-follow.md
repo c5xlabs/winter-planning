@@ -1,5 +1,6 @@
 ---
 name: log-follow
+external: github:paul-gross/winter#494
 depends-on:
   - log-backlog
 ---

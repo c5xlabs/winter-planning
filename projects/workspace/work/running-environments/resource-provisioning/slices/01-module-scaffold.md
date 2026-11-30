@@ -1,5 +1,6 @@
 ---
 name: module-scaffold
+external: github:paul-gross/winter#432
 code:
   - winter-workspace/crates/core/src/termination.rs::CommandError
   - winter-workspace/crates/core/src/termination.rs::ConfigError

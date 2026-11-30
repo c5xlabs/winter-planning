@@ -1,5 +1,6 @@
 ---
 name: tmux-provider
+external: github:paul-gross/winter#465
 depends-on:
   - capture-writer
   - dependency-waits

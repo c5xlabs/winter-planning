@@ -1,5 +1,6 @@
 ---
 name: root-surface-removal
+external: github:paul-gross/winter#412
 code:
   - winter-workspace/crates/core/src/parse.rs::RootArgs
   - winter-workspace/crates/core/src/parse.rs::root_values

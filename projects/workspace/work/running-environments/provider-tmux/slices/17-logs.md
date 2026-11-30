@@ -1,5 +1,6 @@
 ---
 name: logs
+external: github:paul-gross/winter#463
 depends-on:
   - target-resolution
 ---

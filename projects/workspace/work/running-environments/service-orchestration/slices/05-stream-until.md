@@ -1,5 +1,6 @@
 ---
 name: stream-until
+external: github:paul-gross/winter#416
 depends-on:
   - os-provider-host
   - epic:running-environments/scope-environment

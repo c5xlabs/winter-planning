@@ -1,5 +1,6 @@
 ---
 name: provision-commands
+external: github:paul-gross/winter#441
 depends-on:
   - handler-declarations
   - provision-preview

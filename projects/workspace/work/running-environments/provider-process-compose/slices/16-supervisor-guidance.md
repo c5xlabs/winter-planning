@@ -1,5 +1,6 @@
 ---
 name: supervisor-guidance
+external: github:paul-gross/winter#496
 depends-on:
   - provider-wiring
 ---

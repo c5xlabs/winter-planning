@@ -1,5 +1,6 @@
 ---
 name: log-backlog
+external: github:paul-gross/winter#493
 depends-on:
   - declaration-loader
   - supervisor-calls

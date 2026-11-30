@@ -1,5 +1,6 @@
 ---
 name: logs-backlog
+external: github:paul-gross/winter#475
 depends-on:
   - restart-action
 ---

@@ -1,5 +1,6 @@
 ---
 name: http-port
+external: github:paul-gross/winter#453
 depends-on:
   - epic:running-environments/service-orchestration
 code:
