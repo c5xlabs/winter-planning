@@ -28,7 +28,7 @@ flowchart LR
 | `sample.rs`                     | Uses extended `ExecRequest` with inherited cwd; keeps dev-only path and handoff behavior                                     |
 
 `crates/cli/src/main.rs` injects the environment values below and binds `HostFiles` as `run_dispatch`'s `ConfigFiles`;
-dispatch code never calls `std::env` itself and reads selection files only through that port.
+dispatch code never calls `std::env` itself and reads selection files and component manifests only through that port.
 
 | Input                 | Source                                      | Default when unset or empty                                  |
 | --------------------- | ------------------------------------------- | ------------------------------------------------------------ |
@@ -263,14 +263,14 @@ component help/version after a routing token belongs to that application, not th
 ```rust
 pub enum DispatchError {
     NoSelection { role: Role, searched: Vec<PathBuf> },                // 127
-    InvalidConfig { file: PathBuf, reason: String },                   // 126
+    InvalidConfig { role: Role, file: PathBuf, reason: String },       // 126; role being resolved
     NotCached { selection: Selection, dir: PathBuf },                  // 127
     InvalidManifest { selection: Selection, file: PathBuf, reason: String }, // 126
     IncompatibleHandoff { selection: Selection, handoff: u32 },        // 126
     Replacement { selection: Selection, executable: PathBuf, source: std::io::Error }, // 126
 }
 
-// Every selection read; only io::ErrorKind::NotFound means the file is absent.
+// Every selection and component-manifest read; only io::ErrorKind::NotFound means the file is absent.
 pub trait ConfigFiles {
     fn read(&self, path: &std::path::Path) -> std::io::Result<Vec<u8>>;
 }
@@ -278,9 +278,10 @@ pub trait ConfigFiles {
 pub struct HostFiles; // impl ConfigFiles over std::fs::read
 
 pub fn resolve(role: Role, env: &DispatchEnv, files: &dyn ConfigFiles) -> Result<Selection, DispatchError>;
-pub fn prepare(selection: &Selection, req: DispatchRequest, env: &DispatchEnv) -> Result<ExecRequest, DispatchError>;
+pub fn prepare(selection: &Selection, req: DispatchRequest, env: &DispatchEnv, files: &dyn ConfigFiles)
+    -> Result<ExecRequest, DispatchError>;
 pub fn run_dispatch(req: DispatchRequest, env: &DispatchEnv, files: &dyn ConfigFiles, process: &mut dyn Process)
-    -> Result<std::convert::Infallible, DispatchError>; // calls resolve with files
+    -> Result<std::convert::Infallible, DispatchError>; // calls resolve and prepare with files
 pub fn dispatch_failure_reply(error: DispatchError) -> Reply;
 
 pub enum LegacyError {
@@ -380,6 +381,7 @@ args_os + launcher-entry instant -> classify routing token
       -> prepare
            dir = cache/winter/versions/<role>/<version>/<target>/
            dir/component.toml missing                  -> NotCached
+           read error other than not-found             -> InvalidManifest
            parse error, role/version/target mismatch   -> InvalidManifest
            handoff not in {1}                          -> IncompatibleHandoff
            executable relative path escapes dir        -> InvalidManifest
