@@ -18,7 +18,7 @@ nested workspaces deliberately. Branch operations protect local work and explain
 | `epic:parallel-workspaces/environment-lifecycle` | delivered   |
 | `epic:parallel-workspaces/coordinated-git`       | delivered   |
 | `epic:parallel-workspaces/safe-history`          | delivered   |
-| `epic:parallel-workspaces/stacked-history`       | in-progress |
+| `epic:parallel-workspaces/stacked-history`       | delivered   |
 | `epic:parallel-workspaces/nested-workspaces`     | delivered   |
 | `epic:running-environments/scope-environment`    | in-progress |
 

@@ -1,7 +1,7 @@
 ---
 epic: parallel-workspaces/stacked-history
 refinement: final
-status: in-progress
+status: delivered
 external: github:paul-gross/winter#309
 ---
 

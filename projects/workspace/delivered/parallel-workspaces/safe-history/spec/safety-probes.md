@@ -2,8 +2,7 @@
 
 The read-only probes `ws checkout` and `ws reset` run before moving a pointer, and the record of where a pointer stood
 before it moved. [checkout.md](./checkout.md) and [reset.md](./reset.md) call them; `ws restack` has its own guards
-([restack-plan.md](../../../../work/parallel-workspaces/stacked-history/spec/restack-plan.md)). Every git call goes
-through the program port of
+([restack-plan.md](../../stacked-history/spec/restack-plan.md)). Every git call goes through the program port of
 [child-processes.md](../../../../delivered/parallel-workspaces/repository-catalog/spec/child-processes.md) with `cwd`
 the worktree's path; a git that cannot be started is `InternalError`. `RepoError` and `Termination` are those of
 [results-and-exit-codes.md](../../../../delivered/parallel-workspaces/component-runtime/spec/results-and-exit-codes.md).
