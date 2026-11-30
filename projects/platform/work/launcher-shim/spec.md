@@ -383,6 +383,7 @@ args_os + launcher-entry instant -> classify routing token
            dir/component.toml missing                  -> NotCached
            read error other than not-found             -> InvalidManifest
            parse error, role/version/target mismatch   -> InvalidManifest
+           handoff missing, not an integer, not u32    -> InvalidManifest
            handoff not in {1}                          -> IncompatibleHandoff
            executable relative path escapes dir        -> InvalidManifest
             -> ExecRequest { executable, args, cwd: None, inherited_fds: [],
