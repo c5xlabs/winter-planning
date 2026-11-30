@@ -18,16 +18,17 @@ flowchart LR
     legacy -.->|"execve; target-anchored cwd"| python["selected source venv/bin/winter"]
 ```
 
-| Module (`winter-platform/src/`) | Change                                                                                            |
-| ------------------------------- | ------------------------------------------------------------------------------------------------- |
-| `process.rs`                    | Loses its `cfg(dev-sample)` gate; `Process` and `UnixProcess` serve production dispatch           |
-| `dispatch.rs`                   | New: modern version resolution, manifest validation, `ExecRequest` construction                   |
-| `selection.rs`                  | New: ancestor `.winterrc` merge, Workspace pin discovery, version-string validation               |
-| `legacy.rs`                     | New: target/source selection, venv leases/preparation, temporary init; injected effects           |
-| `cli.rs`                        | Classifies modern groups, legacy command names, init, and platform controls without parsing tails |
-| `sample.rs`                     | Uses extended `ExecRequest` with inherited cwd; keeps dev-only path and handoff behavior          |
+| Module (`winter-platform/src/`) | Change                                                                                                                       |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `process.rs`                    | Loses its `cfg(dev-sample)` gate; `Process` and `UnixProcess` serve production dispatch                                      |
+| `dispatch.rs`                   | New: modern version resolution, manifest validation, `ExecRequest` construction                                              |
+| `selection.rs`                  | New: `ConfigFiles` port, `HostFiles` adapter, ancestor `.winterrc` merge, Workspace pin discovery, version-string validation |
+| `legacy.rs`                     | New: target/source selection, venv leases/preparation, temporary init; injected effects                                      |
+| `cli.rs`                        | Classifies modern groups, legacy command names, init, and platform controls without parsing tails                            |
+| `sample.rs`                     | Uses extended `ExecRequest` with inherited cwd; keeps dev-only path and handoff behavior                                     |
 
-`crates/cli/src/main.rs` injects the environment values below; dispatch code never calls `std::env` itself.
+`crates/cli/src/main.rs` injects the environment values below and binds `HostFiles` as `run_dispatch`'s `ConfigFiles`;
+dispatch code never calls `std::env` itself and reads selection files only through that port.
 
 | Input                 | Source                                      | Default when unset or empty                                  |
 | --------------------- | ------------------------------------------- | ------------------------------------------------------------ |
@@ -59,6 +60,15 @@ pub enum Role {
 /// more dot-separated non-empty identifiers over [0-9A-Za-z-].
 /// Validation precedes any path join, so a version can never contain "/" or "..".
 pub struct Version(String);
+
+impl Version {
+    pub fn parse(value: &str) -> Result<Self, VersionError>; // the only constructor
+    pub fn as_str(&self) -> &str;
+}
+
+pub struct VersionError {
+    pub value: String, // the rejected string
+}
 
 pub enum SelectionSource {
     Pin { file: PathBuf },       // nearest .winter/config.toml; Role::Workspace only
@@ -264,6 +274,8 @@ pub enum DispatchError {
 pub trait ConfigFiles {
     fn read(&self, path: &std::path::Path) -> std::io::Result<Vec<u8>>;
 }
+
+pub struct HostFiles; // impl ConfigFiles over std::fs::read
 
 pub fn resolve(role: Role, env: &DispatchEnv, files: &dyn ConfigFiles) -> Result<Selection, DispatchError>;
 pub fn prepare(selection: &Selection, req: DispatchRequest, env: &DispatchEnv) -> Result<ExecRequest, DispatchError>;
