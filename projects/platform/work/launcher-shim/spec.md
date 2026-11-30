@@ -55,8 +55,9 @@ pub enum Role {
 }
 
 /// Exact release version, e.g. "1.4.0" or "2.0.0-rc.1". No ranges, aliases, or "latest".
-/// Grammar: MAJOR.MINOR.PATCH[-PRERELEASE] with numeric parts lacking leading zeros and PRERELEASE in
-/// [0-9A-Za-z.-]. Validation precedes any path join, so a version can never contain "/" or "..".
+/// Grammar: MAJOR.MINOR.PATCH[-PRERELEASE] with numeric parts lacking leading zeros and PRERELEASE one or
+/// more dot-separated non-empty identifiers over [0-9A-Za-z-].
+/// Validation precedes any path join, so a version can never contain "/" or "..".
 pub struct Version(String);
 
 pub enum SelectionSource {
@@ -259,10 +260,15 @@ pub enum DispatchError {
     Replacement { selection: Selection, executable: PathBuf, source: std::io::Error }, // 126
 }
 
-pub fn resolve(role: Role, env: &DispatchEnv) -> Result<Selection, DispatchError>;
+// Every selection read; only io::ErrorKind::NotFound means the file is absent.
+pub trait ConfigFiles {
+    fn read(&self, path: &std::path::Path) -> std::io::Result<Vec<u8>>;
+}
+
+pub fn resolve(role: Role, env: &DispatchEnv, files: &dyn ConfigFiles) -> Result<Selection, DispatchError>;
 pub fn prepare(selection: &Selection, req: DispatchRequest, env: &DispatchEnv) -> Result<ExecRequest, DispatchError>;
-pub fn run_dispatch(req: DispatchRequest, env: &DispatchEnv, process: &mut dyn Process)
-    -> Result<std::convert::Infallible, DispatchError>;
+pub fn run_dispatch(req: DispatchRequest, env: &DispatchEnv, files: &dyn ConfigFiles, process: &mut dyn Process)
+    -> Result<std::convert::Infallible, DispatchError>; // calls resolve with files
 pub fn dispatch_failure_reply(error: DispatchError) -> Reply;
 
 pub enum LegacyError {
@@ -344,7 +350,7 @@ args_os + launcher-entry instant -> classify routing token
   modern group     -> capture cwd, environment snapshot, and XDG directories
        -> DispatchEnv { cwd, config_home, cache_home, target, inherited = captured vars_os snapshot }
        -> DispatchRequest { role, args = unchanged tokens after group }
-      -> resolve(role)
+      -> resolve(role, env, files)
             Workspace only: walk cwd, parent, ... "/" for nearest .winter/config.toml
                          lookup/read/parse error or bad pin -> InvalidConfig
                          found + versions.workspace         -> Pin; skip .winterrc
