@@ -24,6 +24,7 @@ runtime.md, and command-registration.md. Lands directly under
 - `parse.rs` no longer declares `--service-orchestrator`: `RootArgs` and `RootOptions` lose `service_orchestrator`, and
   `root_values` reads no `WINTER_SERVICE_ORCHESTRATOR`. The option is then an unknown root option, a usage error with
   exit 2, and the variable is read by nothing.
+- The tests of `process.rs` that assert the `Debug` text of `RootOptions` no longer name `service_orchestrator`.
 - `GROUPS` of `groups.rs` and of `build/discover.rs` lose `ext`; a command file under `commands/ext/` fails the build as
   any other directory outside the groups does.
 - `context/architecture/changes.md`, A command, names three groups, and its example of an option that takes a value is
