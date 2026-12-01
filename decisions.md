@@ -69,3 +69,17 @@ The suite's initial Homebrew channel is `c5xlabs/tap`, backed by `c5xlabs/homebr
 `brew install c5xlabs/tap/<name>` using prebuilt release artifacts rather than compiling on the user's machine. After
 verified assets are published, automation with narrowly scoped credentials submits formula-update PRs for maintainer
 approval, keeping installation updates explicitly reviewed while the release process is established.
+
+## Reference crashes (decision:reference-crashes)
+
+**Decider:** product owner
+
+A Rust product CLI that replaces a Python tool does not reproduce that tool's crashes. Where the Python tool ends a
+command with an unhandled exception and a traceback, the Rust CLI handles the case as one of its own failures: it names
+what failed and why through its ordinary error output, and, when the failing item can be left out without changing
+anything else the command does, it leaves that item out and goes on; otherwise the command fails as its other failures
+do. The spec of the epic that owns the behaviour states which applies, and the difference is a registered deviation of
+that epic under this decision, with no separate question to the product owner. A backtrace is development tooling, not
+output: a Rust CLI shows one only through Rust's own switches, `RUST_BACKTRACE` and `RUST_LIB_BACKTRACE`, after a
+failure it did not expect, as `decision:parallel-workspaces/component-runtime/internal-failure-rendering` gives for
+Workspace.
