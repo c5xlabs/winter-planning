@@ -14,13 +14,13 @@ An engineer can provision a feature environment and run its declared services wi
 process-compose while another environment remains running. Failures identify the affected scope and preserve unrelated
 resources.
 
-| Epic                                                 | Status |
-| ---------------------------------------------------- | ------ |
-| `epic:running-environments/service-orchestration`    | ready  |
-| `epic:running-environments/resource-provisioning`    | ready  |
-| `epic:running-environments/provider-tmux`            | ready  |
-| `epic:running-environments/provider-docker`          | ready  |
-| `epic:running-environments/provider-process-compose` | ready  |
+| Epic                                                 | Status      |
+| ---------------------------------------------------- | ----------- |
+| `epic:running-environments/service-orchestration`    | in-progress |
+| `epic:running-environments/resource-provisioning`    | in-progress |
+| `epic:running-environments/provider-tmux`            | in-progress |
+| `epic:running-environments/provider-docker`          | in-progress |
+| `epic:running-environments/provider-process-compose` | in-progress |
 
 ## Bring the team's harnesses and extensions (milestone:agent-ready-workspace)
 
