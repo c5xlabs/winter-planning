@@ -15,13 +15,12 @@ workspace or extension directory, including symlink targets, before launch. Invo
 workspace/extension context through the external-code boundary, not imported code or the legacy CLI. Serves
 `product:contributed-health-observations`.
 
-## Isolated finite contribution outcomes (engineering:health-contribution-failures)
+## Isolated contribution outcomes (engineering:health-contribution-failures)
 
-Each health contribution has finite execution and output bounds under
-`decision:agent-ready-operation/workspace-diagnostics/contribution-limits`; exceeding a bound, launch failure, invalid
-output, and unsuccessful exit remain attributable outcomes distinct from reported health observations. Failure in one
-contribution cannot erase accepted observations from another. Serves `product:contributed-health-observations` and
-`product:actionable-health-outcomes`.
+Each health contribution runs with no time or output limit, under `decision:agent-ready-operation/execution-policy`;
+launch failure, invalid output, and unsuccessful exit remain attributable outcomes distinct from reported health
+observations. Failure in one contribution cannot erase accepted observations from another. Serves
+`product:contributed-health-observations` and `product:actionable-health-outcomes`.
 
 ## Preserve evidence availability (engineering:health-prerequisite-accounting)
 

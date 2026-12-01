@@ -41,12 +41,13 @@ resources.
 An engineer installs the team's context and executable extensions, chooses the harness and models they use, and gives
 agents the same managed skills and instructions without overwriting personal work.
 
-| Epic                                                | Status  |
-| --------------------------------------------------- | ------- |
-| `epic:agent-ready-operation/executable-extensions`  | planned |
-| `epic:agent-ready-operation/extension-management`   | planned |
-| `epic:agent-ready-operation/agent-model-resolution` | planned |
-| `epic:agent-ready-operation/harness-projection`     | planned |
+| Epic                                                | Status |
+| --------------------------------------------------- | ------ |
+| `epic:agent-ready-operation/extension-declarations` | ready  |
+| `epic:agent-ready-operation/executable-extensions`  | ready  |
+| `epic:agent-ready-operation/extension-management`   | ready  |
+| `epic:agent-ready-operation/agent-model-resolution` | ready  |
+| `epic:agent-ready-operation/harness-projection`     | ready  |
 
 ## Understand the workspace before acting (milestone:operate-with-confidence)
 

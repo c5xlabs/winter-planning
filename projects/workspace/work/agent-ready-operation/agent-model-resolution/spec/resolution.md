@@ -55,6 +55,10 @@ pub fn override_layer(overrides: &[DeclaredOverride], agent: &str, vendor: Vendo
     -> Result<(Option<OverrideModel>, Option<SourcedValue>), ResolutionError>;
 ```
 
+Every `pub` item of this Domain is `pub` inside its private module and re-exported by name from `lib.rs`, each module's
+names on a `pub use` line of its own (`context/architecture/changes.md`, A domain module), so an entry is reachable, and
+passes the gate, before the first reader in the library calls it.
+
 ## Flows
 
 ### Resolving one cell
@@ -102,19 +106,27 @@ no layer checks that a model id or an effort value exists at its vendor
 | ---------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
 | A malformed `[model_tiers]` or `[agent_model_overrides]` entry; a Tier-form override naming no label | configuration load ([configuration model](../../../../delivered/parallel-workspaces/workspace-configuration/spec/configuration-model.md), `ModelTier`, `AgentOverride`) | `ConfigError`; every command exits 1                                                                                   |
 | `[model_tiers]` not a table                                                                          | configuration load                                                                                                                                                      | read as absent, no message                                                                                             |
-| `ResolutionError` or `CodexValue`, `ws init`                                                         | `project_agents`, through `native::project` ([projection contract](./native-fields.md#projection-contract))                                                             | the agent is skipped on every harness and its earlier copies are pruned; the target's success unchanged                |
+| `ResolutionError` or `CodexValue`, `ws init`                                                         | harness-projection's agent pass, through `native::project` ([agents.md](../../harness-projection/spec/agents.md), Failures while projecting)                            | the agent is skipped on every harness and its earlier copies are pruned; the target's success unchanged                |
 | `ResolutionError` or `CodexValue`, `winter agents`                                                   | that agent and harness's cell ([agents-command.md](./agents-command.md))                                                                                                | the cell carries the error; every other cell is kept; exit 0                                                           |
 | An override naming no known agent                                                                    | `check_overrides`, below; `winter agents`                                                                                                                               | one warning event in `ws init`; `matches_installed` false in `winter agents`, and in human mode alone a stderr warning |
 
 ### Overrides naming no agent
 
-`check_overrides` of [activation.md](../../extension-management/spec/activation.md), Pass contracts, called in the
-standalone target after the exclude file, so not when that target is skipped:
+This epic's step of bare `ws init`: `check_overrides`, which runs in the standalone target of
+[reconciliation.md](../../../../delivered/parallel-workspaces/workspace-bootstrap/spec/reconciliation.md) right after
+`workspace_exclude::finalize`, so not when that target is skipped, and under every mode. It reads the set of the second
+resolution in [extension-set.md](../../extension-declarations/spec/extension-set.md). Its event:
 
 ```rust
+// crates/core/src/bootstrap.rs — Action gains; the reference's
+AgentOverrideWarning,  // "agent_override_warning"   text: [<repo>] agent_override_warning <detail>, stdout
+
 // crates/core/src/agent_models/overrides.rs — product:model-precedence
-pub(crate) fn check_overrides(ports: &Ports<'_>, workspace: &Workspace, set: &ExtensionSet, emit: &mut Emit<'_>)
-    -> Result<(), Termination>;
+// diagnostics and sink: the invocation's, which reconcile hands the step (extension-set.md, Domain); the WARNING log
+// records of the flow below are written through diagnostics, and events through sink(&event, diagnostics)
+// (decision:parallel-workspaces/workspace-configuration/domain-reporting)
+pub(crate) fn check_overrides(ports: &Ports<'_>, workspace: &Workspace, set: &ExtensionSet,
+    diagnostics: &mut Diagnostics<'_>, sink: &mut InitSink<'_>) -> Result<(), Termination>;
 ```
 
 ```text
@@ -122,8 +134,10 @@ pub(crate) fn check_overrides(ports: &Ports<'_>, workspace: &Workspace, set: &Ex
 no override configured  -> nothing read, no event
 mode                    the configured mode, except All under "none": the reference reads agents there as under
                         "all" although nothing is projected
-known                   the names of known_agents(set.extensions whose source exists, mode), unreadable files
-                        skipped without a message
+known                   the names of known_agents(set.extensions whose source exists, mode); a file that cannot be
+                        read or parsed skipped without a message, as in the reference; a SourceError::NotUtf8 and
+                        every Uncaught, a WARNING log record naming the extension or file and the cause, and skipped
+                        (decision:reference-crashes: the reference ends ws init, init_service.py:205-208)
 unknown                 the override agents not in known, sorted by code point
 unknown non-empty       one AgentOverrideWarning { repo "agent_model_overrides", location "", detail naming each,
                         quoted, joined by ", " }

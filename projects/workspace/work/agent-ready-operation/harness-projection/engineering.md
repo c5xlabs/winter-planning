@@ -5,17 +5,27 @@ For `epic:agent-ready-operation/harness-projection`.
 ## What already holds
 
 `engineering:concurrent-state-safety` governs accepted updates and recoverable writes. Built-in framework topics and the
-eager safety text belong to `epic:agent-ready-operation/context-navigation`; the resolver in
-`epic:agent-ready-operation/agent-model-resolution` is independent of installed artifacts, avoiding a dependency cycle.
+eager safety text belong to `epic:agent-ready-operation/context-navigation`, and the generated context file to
+`epic:agent-ready-operation/extension-management`; the resolver in `epic:agent-ready-operation/agent-model-resolution`
+is independent of installed artifacts, avoiding a dependency cycle.
 
 ## Destination authority before mutation (engineering:projection-authority)
 
 Projection relies on the manifest load's checks of source directories and prefix under
-`decision:agent-ready-operation/extension-management/manifest-policy` (a registered deviation) and validates destination
-containment before mutation, with prefix ownership under
-`decision:agent-ready-operation/harness-projection/artifact-ownership` and the reference tool's prefix collision checks.
-Symlinks are inspected without writing through them; legacy agent-link replacement cannot modify its canonical target.
-Serves `product:projection-ownership`.
+`decision:agent-ready-operation/extension-declarations/manifest-policy` (a registered deviation) and keeps every
+destination inside its harness directory by name: a validated prefix, an agent name that fails to parse when unsafe
+(`decision:agent-ready-operation/agent-names`), and skill names taken from directory entries. A harness directory that
+is itself a symbolic link is followed, as in the reference tool. Prefix ownership follows
+`decision:agent-ready-operation/artifact-ownership` and the reference tool's prefix collision checks. Symlinks are
+inspected without writing through them; legacy agent-link replacement cannot modify its canonical target. Serves
+`product:projection-ownership`.
+
+## Reconciliation by live prefix (engineering:projection-transitions)
+
+Projection and retraction reconcile by live prefix under `decision:agent-ready-operation/artifact-ownership`, with no
+record of earlier ownership, and never from a malformed manifest's defaults. An incomplete transition remains
+diagnosable, and concurrent runs follow `decision:agent-ready-operation/write-recovery`. Serves
+`product:projection-reconciliation`.
 
 ## Reproducible transformation (engineering:projection-equivalence)
 
@@ -28,19 +38,12 @@ workspace where applicable, and unchanged output produces no timestamp churn. Se
 
 All requested vendor renders for an agent complete before its first write; render preflight is not represented as a
 filesystem transaction. Copy replacement is atomic and interruption leaves what a repeated run repairs, and a malformed
-agent source withdraws its earlier copies under `decision:agent-ready-operation/harness-projection/last-good-policy`.
-Serves `product:projection-recovery`.
+agent source withdraws its earlier copies under `decision:agent-ready-operation/last-good-policy`. Serves
+`product:projection-recovery`.
 
 Acceptance:
 
 - Failure injection covers the first and later vendor writes, and copied-skill replacement.
 - Repeated repair does not write through source links or erase destinations outside live prefixes.
 - Competing processes, not only concurrent tasks in one process, never leave a torn artifact or a half-copied skill,
-  under `decision:agent-ready-operation/harness-projection/write-recovery`.
-
-## Context file boundaries (engineering:context-write-authority)
-
-Context projection edits only its authorized generated file or region and preserves authored entry points and local
-instructions. Malformed declarations and malformed legacy markers never broaden eager imports. With
-`adopt_extensions = "none"`, or when no row renders, context projection changes nothing, under
-`decision:agent-ready-operation/extension-management/context-file-retention`. Serves `product:harness-context-entry`.
+  under `decision:agent-ready-operation/write-recovery`.

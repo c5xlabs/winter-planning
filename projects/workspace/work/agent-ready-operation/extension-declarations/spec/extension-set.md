@@ -37,8 +37,10 @@ pub struct ExtensionSet {
 
 // Reads the configuration and, for each declared repository, whether winter-ext.toml is a file under its source:
 // one is_file per repository, no manifest parse, no git. Not pure: its answer changes when a checkout appears. `ws init`
-// runs it after the projects target, then again after the standalone fan-out, and refreshes a standalone's `manifest`
-// on its worker after its checkout, so a fresh clone is seen (activation.md). Every other command runs it once.
+// runs it after the projects target, then again after the standalone fan-out; harness-projection's worker step
+// refreshes a standalone's `manifest` after its checkout, so a fresh clone is seen. Hook dispatch resolves again at
+// each dispatch (lifecycle-hooks.md), so `ws init --all` and a multi-target `ws destroy` resolve once per dispatch, as
+// the reference does. Every other command runs it once.
 pub fn resolve(files: &dyn ReadFiles, workspace: &Workspace) -> ExtensionSet;
 pub fn refresh_manifest(files: &dyn ReadFiles, extension: &mut Extension);
 
@@ -47,10 +49,37 @@ pub enum Contribution { Skills, Agents, ExcludeGlobs, Retraction, Context, Hooks
 pub fn adopts(mode: AdoptExtensions, extension: &Extension, contribution: Contribution) -> bool;
 ```
 
-`bootstrap::extension`, `bootstrap::eligible`, and the standalone target's `active` test of reconciliation.md, and the
-eligible names of prune.md, are re-expressed over `resolve`: `active` is "any standalone, or any project in one of the
-three lists", and `eligible` is the existing standalones, then the `Project` members of `extensions`. Their observable
-results are unchanged.
+This epic wires both resolutions into `bootstrap::reconcile` and keeps the second set bound there for every later
+extension step of `ws init`, which other epics add. `reconcile_loaded` takes the invocation's `diagnostics` and the
+`sink` in place of `emit`, so that a later step can write WARNING log records
+(`decision:parallel-workspaces/workspace-configuration/domain-reporting`) as well as emit events: a step that writes log
+records takes `diagnostics: &mut Diagnostics<'_>` and `sink: &mut InitSink<'_>` and emits through
+`sink(&event, diagnostics)`; a step that writes none takes an `Emit` built over the two for its call. The delivered
+steps take such an `Emit`, unchanged. `bootstrap::extension`, `bootstrap::eligible`, and the standalone target's
+`active` test of reconciliation.md, the eligible names of prune.md, and the `extensions` of `status::gather` are
+re-expressed over `resolve`:
+
+| Site             | Over `resolve`                                                                         |
+| ---------------- | -------------------------------------------------------------------------------------- |
+| `active`         | any standalone, or any project in one of the three lists                               |
+| `eligible`       | the existing standalones, then the `Project` members of `extensions`                   |
+| prune.md's names | every declared standalone, existing or not, then the `Project` members of `extensions` |
+| `status::gather` | the names of the `Standalone` members of `extensions`, in merged order                 |
+
+Their observable results are unchanged, except `ws status` for a double declaration whose project entry sets
+`extension = false`: the delivered code lists that standalone, and the reference does not
+(`modules/workspace/workspace_snapshot_service.py:323-324`, `modules/workspace/repository_factory.py:128`).
+
+### Shared report event
+
+```rust
+// crates/core/src/bootstrap.rs — Action gains; the reference's. Emitted by the context file step
+// (extension-management) and the skill pass (harness-projection); declared here, upstream of both
+ExtensionWarning,      // "extension_warning"   repo the extension's name, location its source, detail the warning
+```
+
+`extension_warning` is written `[<repo>] extension warning: <detail>` on stderr through `bootstrap::text`, one line per
+event, in the binary's own wording.
 
 ## Data
 
@@ -79,9 +108,9 @@ project entry P, no standalone of its name
 
 An opted-out repository stays in every repository operation (clone, fetch, pull, pins, status); only the extension
 consumers below read this set. A double declaration is one extension, read from the standalone entry, without a message
-(`repository_factory.py:236-261`); dropping the standalone entry makes the project entry's resolution apply on the next
-snapshot. `ws status --json`'s `workspace.extensions` is the names of the standalones in `extensions`, in merged order,
-as [status.md](../../../../delivered/parallel-workspaces/coordinated-git/spec/status.md) gives it.
+(`repository_factory.py:149-159,172-178`); dropping the standalone entry makes the project entry's resolution apply on
+the next snapshot. `ws status --json`'s `workspace.extensions` is the names of the standalones in `extensions`, in
+merged order, as [status.md](../../../../delivered/parallel-workspaces/coordinated-git/spec/status.md) gives it.
 
 ### Adoption
 
@@ -94,19 +123,25 @@ as [status.md](../../../../delivered/parallel-workspaces/coordinated-git/spec/st
 | `ExcludeGlobs`            | `Adopted`      | no     | `m`                                        | yes                 | `modules/workspace/extension_exclude_service.py:199-205`                                                                                 |
 | `Context`                 | not `OptedOut` | no     | `e.load` not `none`, and entry asks or `m` | `e.load` not `none` | `modules/workspace/extension_agentsmd_service.py:120,220-233`                                                                            |
 | `Hooks`, `Doctor`, `Lint` | `Adopted`      | no     | `m`                                        | `m`                 | `modules/workspace/extension_hook_service.py:133-147`, `doctor/extension_probe_service.py:43-50`, `lint/extension_lint_service.py:48-58` |
-| `Requires`                | `Adopted`      | `m`    | `m`                                        | `m`                 | `modules/graph/graph_service.py:36-48`; decision:agent-ready-operation/extension-management/adoption-policy                              |
+| `Requires`                | `Adopted`      | `m`    | `m`                                        | `m`                 | `modules/graph/graph_service.py:36-48`; decision:agent-ready-operation/extension-declarations/adoption-policy                            |
 
 Any other membership answers no. A `ContextOnly` member always has entry asks.
 
-A manifest-less standalone under `all` loads as an empty manifest for the first three rows; nothing executable runs from
-it. `load = "none"` on the entry withholds the context row alone. Workspace skills are not an extension and are
-projected under every mode (`epic:agent-ready-operation/harness-projection`).
+Under `all`, a manifest-less standalone loads as an empty manifest for the first three rows, and a manifest-less
+opted-out repository of either kind, nested projects included, for `Retraction`
+(`modules/workspace/repository_factory.py:276-286`, `agent_install.py:177-185`); nothing executable runs from it.
+`load = "none"` on the entry withholds the context row alone. Workspace skills are not an extension and are projected
+under every mode (`epic:agent-ready-operation/harness-projection`).
 
 ### Consumers
 
+Informative: each row is built by the epic that owns the consumer.
+
 | Consumer                                                                                                                            | Reads                                                                                                                                         | Reference                                                                                     |
 | ----------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| `ws init` activation ([activation.md](./activation.md))                                                                             | `extensions`, `context_only`, `opted_out`                                                                                                     | `modules/workspace/init_service.py:139-221`                                                   |
+| `ws init` projection and retraction ([init-steps.md](../../harness-projection/spec/init-steps.md))                                  | `extensions`, `opted_out`                                                                                                                     | `modules/workspace/init_service.py:139-221`                                                   |
+| `ws init` exclude lines and context file ([activation.md](../../extension-management/spec/activation.md))                           | `extensions`, `context_only`; the opted-out standalones' path-only blocks through `eligible`                                                  | `modules/workspace/init_service.py:139-221`                                                   |
+| `ws init` override check ([resolution.md](../../agent-model-resolution/spec/resolution.md))                                         | `extensions` whose source exists, `adopts` asked under `All` when the mode is `none`, as in the reference                                     | `modules/workspace/init_service.py:196-208`                                                   |
 | Hook dispatch ([lifecycle-hooks.md](../../executable-extensions/spec/lifecycle-hooks.md)): `ws init`, `ws init <env>`, `ws destroy` | `extensions` whose source exists                                                                                                              | `init_service.py:286-292,338-346`, `destroy_service.py:263-268`                               |
 | `winter doctor`, `winter lint`, `winter agents`                                                                                     | `extensions`                                                                                                                                  | `doctor/doctor_service.py:84`, `lint/lint_service.py:50`, `agents/agent_matrix_service.py:64` |
 | Dependency graph                                                                                                                    | `extensions`                                                                                                                                  | `graph/graph_service.py:38`                                                                   |

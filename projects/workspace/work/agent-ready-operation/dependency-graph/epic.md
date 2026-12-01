@@ -23,4 +23,5 @@ use it when checking whether content can travel independently. It does not map a
 
 - `epic:parallel-workspaces/workspace-configuration`
 - `epic:parallel-workspaces/repository-catalog`
-- `epic:agent-ready-operation/extension-management` for installed extension declarations, not executable plugin loading.
+- `epic:agent-ready-operation/extension-declarations` for installed extension declarations, not executable plugin
+  loading.

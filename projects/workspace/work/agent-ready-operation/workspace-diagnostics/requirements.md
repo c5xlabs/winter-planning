@@ -36,8 +36,8 @@ A workspace or extension owner can add project-specific checks without replacing
 Acceptance:
 
 - Contributions identify their owner and run only under the workspace's adopted contribution policy.
-- A missing, non-executable, directory-escaping, unresponsive, or failing contribution is identified without hiding
-  observations from other checks.
+- A missing, non-executable, directory-escaping, or failing contribution is identified without hiding observations from
+  other checks.
 - Invalid contribution output is visible as a contract problem rather than a healthy result; valid observations are
   retained when the same contribution later fails.
 - Contribution execution is described as trusted external program execution, not as a sandbox or a no-write guarantee.

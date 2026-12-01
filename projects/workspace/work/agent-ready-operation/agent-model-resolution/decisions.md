@@ -52,11 +52,24 @@ Failures fall where the reference tool puts them. A malformed shape inside `[mod
 errors, and every command exits 1. A `[model_tiers]` that is not a table is ignored without a message. An unknown tier
 in an agent's own `model`, a tier without a mapping for a harness, and a bare override string whose tier has no mapping
 for a harness are failures of that agent alone: `ws init` warns and skips the agent on every harness, with
-`decision:agent-ready-operation/harness-projection/last-good-policy` pruning its earlier copies, and `winter agents`
-reports the error in that agent's cells, keeps every other cell, and exits 0. An override naming no known agent is a
-warning in `ws init` and listed by `winter agents`. A tier is consulted only when no agent override and no per-harness
-model in the agent applies, so either rescues a broken tier for its harness. A `codex` block value that TOML cannot
-hold, a null at any depth or a key that is not a string, is a per-agent failure too: `ws init` warns, skips the agent,
-and prunes its copies, `winter agents` reports that cell's error and exits 0, and the doctor agent probe reports a
-finding for that agent. This is a registered deviation: the reference tool fails unhandled, ending that extension's
-agent pass and its prune in `ws init` and the whole of `winter agents` and the doctor probe.
+`decision:agent-ready-operation/last-good-policy` pruning its earlier copies, and `winter agents` reports the error in
+that agent's cells, keeps every other cell, and exits 0. An override naming no known agent is a warning in `ws init` and
+listed by `winter agents`. A tier is consulted only when no agent override and no per-harness model in the agent
+applies, so either rescues a broken tier for its harness. A `codex` block value that TOML cannot hold, a null at any
+depth or a key that is not a string, is a per-agent failure too: `ws init` warns, skips the agent, and prunes its
+copies, `winter agents` reports that cell's error and exits 0, and the doctor agent probe reports a finding for that
+agent. This is a registered deviation: the reference tool fails unhandled, ending that extension's agent pass and its
+prune in `ws init` and the whole of `winter agents` and the doctor probe. A canonical agent file that is not UTF-8 is
+read as an unreadable file is: `winter agents` and the override check each log a warning naming it and skip it, and
+harness-projection's agent pass reports it for its extension; the reference tool ends `winter agents` and `ws init`
+unhandled, so this is a registered deviation under `decision:reference-crashes`.
+
+## Recursive frontmatter values (decision:agent-ready-operation/agent-model-resolution/recursive-values)
+
+**Decider:** product owner
+
+An alias inside the node its anchor names, as in `a: &x [1, *x]`, makes a value that contains itself. The reference's
+`safe_load` builds it and its Claude and OpenCode copies write it back with anchors. The binary refuses it as a `Yaml`
+parse error, so the agent is reported and skipped as any malformed frontmatter is. A registered deviation under
+`decision:visible-gap-policy`: no agent definition needs a recursive value, and holding one would make every reader and
+writer of frontmatter values handle cycles.

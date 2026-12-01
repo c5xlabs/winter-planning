@@ -10,12 +10,12 @@ Acceptance:
 
 - Canonical identity, description, model tier, tools, body, and per-harness overrides are recognized with actionable
   diagnostics for malformed input.
-- Agents are the `*.md` files directly in an agents directory other than `README.md`; nested files are not agents and do
-  not appear installed.
+- Agents are the `*.md` files directly in an agents directory other than `README.md`; nested files are not agents and
+  `winter agents` does not list them.
 - Omitted fields, unknown fields, and duplicate names follow
   `decision:agent-ready-operation/agent-model-resolution/canonical-compatibility`.
-- Duplicate canonical identities across extensions are reported by `winter doctor`, owned by
-  `epic:agent-ready-operation/workspace-diagnostics`, not by installation.
+- `winter agents` and the override check keep every agent of a repeated name, in one extension or two, and neither
+  refuse nor report the repeat.
 
 ## Resolve models deliberately (product:model-precedence)
 
@@ -60,12 +60,11 @@ Acceptance:
 - Results identify built-in defaults, configured tier values, canonical harness overrides, agent overrides, and the
   shared/local source of configured values; non-applicable and failed resolution are distinguishable.
 - `winter agents --json` writes one document of `tiers`, `agent_overrides`, and `agents`, with the reference tool's
-  fields and layer and source values (`modules/agents/matrix_reporter.py:140-240`); diagnostics go to stderr.
+  fields and layer and source values (`modules/agents/matrix_reporter.py:139-235`), the installed-copy state aside;
+  diagnostics go to stderr.
 - Editing configuration is visible on the next inspection without restarting a long-lived caller.
 - Inspection remains read-only and can show a cell-level error without hiding other cells or presenting it as a
   configuration-load success for the failed cell.
-- Each agent cell always shows its installed copy's state, as the reference tool does, compared by
-  `epic:agent-ready-operation/harness-projection` without a separate model resolution policy in the drift checker.
 
 ## Expose permission loss (product:permission-loss)
 
@@ -76,7 +75,6 @@ agent declares that harness's own access setting, under
 Acceptance:
 
 - The canonical `tools` list is kept for Claude and dropped for Codex and OpenCode.
-- Dropping it warns, naming the agent and harness, unless the agent's `codex:` block sets `sandbox_mode` or its
-  `opencode:` block sets `permission`; then it is dropped without a warning.
-- The agent is installed either way; a dropped tool list never refuses projection.
+- Dropping it is reported as a `PermissionLoss` naming the agent and harness, unless the agent's `codex:` block sets
+  `sandbox_mode` or its `opencode:` block sets `permission`; then it is dropped without one.
 - Native access settings are copied as written, never invented or translated from the tool list.

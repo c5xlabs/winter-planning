@@ -14,17 +14,16 @@ checks.
 
 Executable contributions cross a subprocess boundary using serializable context and results, not host-language objects,
 mutable domain references, or UI callbacks, in the manifest format
-`decision:agent-ready-operation/executable-extensions/protocol-integration` keeps; no production API shape is selected
-here. Serves `product:read-without-execution`.
+`decision:agent-ready-operation/extension-declarations/manifest-policy` keeps; no production API shape is selected here.
+Serves `product:read-without-execution`.
 
 ## Execution authority (engineering:invocation-authority)
 
 Every executable contribution has explicit cwd, environment inheritance, stdin, interaction, and process-tree cleanup
-policies, and no deadline or output limit of Workspace's own, under
-`decision:agent-ready-operation/executable-extensions/execution-policy`. Every child starts from a copy of the binary's
-own environment, so a managed variable the caller already set, such as an ambient `WINTER_ENV`, reaches a
-workspace-scope invocation as in the reference tool; execution failure cannot contaminate the structured result channel.
-Serves `product:controlled-execution`.
+policies, and no deadline or output limit of Workspace's own, under `decision:agent-ready-operation/execution-policy`.
+Every child starts from a copy of the binary's own environment, so a managed variable the caller already set, such as an
+ambient `WINTER_ENV`, reaches a workspace-scope invocation as in the reference tool; execution failure cannot
+contaminate the structured result channel. Serves `product:controlled-execution`.
 
 Acceptance:
 
@@ -35,9 +34,8 @@ Acceptance:
 ## Hook prerequisites and repeatability (engineering:hook-phase-accounting)
 
 Hook dispatch reports each hook's result alongside, not in place of, structural and provisioning results; no
-prerequisite is recorded or checked, as in the reference tool. Automatic retries are prohibited until the hook's
-repeatability contract permits them, and strict teardown cannot erase already-completed earlier effects from its report.
-Serves `product:lifecycle-contributions`.
+prerequisite is recorded or checked, as in the reference tool. Automatic retries are prohibited, and strict teardown
+cannot erase already-completed earlier effects from its report. Serves `product:lifecycle-contributions`.
 
 Its `on_env_destroy` phase reads `Options.strict` of
 [destroy.md](../../../delivered/parallel-workspaces/environment-lifecycle/spec/destroy.md), Domain, which

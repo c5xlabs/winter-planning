@@ -1,7 +1,7 @@
 # Drift
 
-The read-only inspection of projected skills and agent copies that `winter doctor` reports, and the installed-copy port
-`winter agents` reads. It shares source selection, naming, the transform, the hash, and serialization with
+The read-only inspection of projected skills and agent copies that `winter doctor` reports, and the installed-copy state
+this epic adds to `winter agents`. It shares source selection, naming, the transform, the hash, and serialization with
 [skills.md](./skills.md) and [agents.md](./agents.md), so "in sync" means what `ws init` would leave. It writes nothing,
 runs no hook, and changes no configuration. Its probe rows are the shared contract
 `epic:agent-ready-operation/workspace-diagnostics` links to (Probe rows, below); the agent-name uniqueness and
@@ -44,6 +44,9 @@ pub enum DriftError {
                                             // (skill_probe_service.py:256)
     SkillNotUtf8 { path: PathBuf },         // a SKILL.md the copy hash reads as text: that entry gets no issue
                                             // (skill_probe_service.py:349, extension_skill_install.py:312)
+    SkillUnreadable { path: PathBuf },      // a file or directory of either tree the copy hash cannot list or
+                                            // read: that entry gets no issue
+                                            // (skill_probe_service.py:348-350, extension_skill_install.py:306,316)
     AgentNotUtf8 { extension: String, path: PathBuf },  // a candidate agent file: not in known, so its copies are
                                             // Orphaned (agent_copy_inspector.py:113-121)
 }
@@ -51,13 +54,16 @@ pub enum DriftError {
 // Workspace drift for the three harnesses, then, unless adopt_extensions is "none", extension drift for each
 pub fn skill_drift(files: &dyn ReadFiles, workspace: &Workspace, set: &ExtensionSet)
     -> (Vec<SkillDrift>, Vec<DriftError>);
-// Empty under "none"; known is canonical-agent.md's walk, made once by the caller, whose on_unreadable keeps a source
-// that is not UTF-8 as an AgentNotUtf8 here and logs the rest, as the reference does
+// Empty under "none"; known is canonical-agent.md's walk, made once by the caller, whose on_unreadable keeps a
+// SourceError::NotUtf8 as an AgentNotUtf8 here and logs the rest, as the reference does, and whose on_uncaught logs a
+// WARNING naming the extension and the cause (decision:reference-crashes)
 pub fn agent_drift(files: &dyn ReadFiles, workspace: &Workspace, set: &ExtensionSet, known: &[KnownAgent])
     -> Vec<AgentDrift>;
 
-// crates/core/src/harness/copies.rs — implements agents-command.md's InstalledCopies
+// crates/core/src/harness/copies.rs — the copy comparison agent drift and `winter agents` share
+pub enum CopyStatus { InSync, Stale, Missing }   // "in_sync", "stale", "missing"
 pub struct OnDisk<'f> { pub files: &'f dyn ReadFiles, pub root: PathBuf }
+impl OnDisk<'_> { pub fn status(&self, prefix: &str, native: &NativeAgent) -> CopyStatus; }
 ```
 
 ## Interfaces
@@ -82,7 +88,8 @@ for e in set.extensions where adopts(mode, e, Skills):
     m := manifest::load; Err -> e contributes nothing, not even its prefix
   m.skills_dir not a string -> DriftError::SkillsDirType, and e contributes nothing
   prefixes += m.prefix
-  root := project_skills' root; None, or a root that cannot be listed -> no expected skills
+  root := skills_root(e.source, m.skills_dir.as_ref()) of skills.md, project_skills' root; None, or a root that cannot be
+          listed -> no expected skills
   expected += for each entry of root, sorted, a directory holding SKILL.md: "<m.prefix>-<entry name>"
               # never the bare prefix, so a skill installed as the bare prefix is reported Missing, as the
               # reference does
@@ -103,6 +110,8 @@ check, link harness   not a link -> NotLink; dangling -> Dangling; the source di
 check, copy harness   not a directory, links followed -> CopyMissing;
                                             hash(source, installed) != hash(entry) -> CopyStale (skills.md's hash); else healthy
                       a source SKILL.md that is not UTF-8 -> DriftError::SkillNotUtf8, no issue for the entry
+                      a file or directory of either tree that cannot be listed or read -> DriftError::SkillUnreadable,
+                      no issue for the entry
 ```
 
 ### Agent copies
@@ -112,7 +121,7 @@ check, copy harness   not a directory, links followed -> CopyMissing;
 per harness v:
   expected   for k in known, in walk order: r := resolve(k.agent, v); Err -> failures += (name, the error), where
              name := "<k.prefix>-<k.agent.name><suffix(v)>"; else native(k.agent, v) (its PermissionLoss
-             dropped); CodexValue -> failures likewise; else expected[file_name] := OnDisk.status(k, native)
+             dropped); CodexValue -> failures likewise; else expected[file_name] := OnDisk.status(k.prefix, native)
              # a later agent of the same file name replaces the earlier, as the later write does
   prefixes   the prefix of every e of set.extensions where adopts(mode, e, Agents) and the manifest loads,
              whether or not it has agents
@@ -129,11 +138,23 @@ per harness v:
 ### Installed copies
 
 ```text
-# agents-command.md, Installed-copy port; reference: agent_transform/agent_copy_inspector.py:165-172
-OnDisk.status(k, native)
-  path := <root>/agents_dir(native.vendor)/file_name(k.prefix, native)
+# reference: agent_transform/agent_copy_inspector.py:165-172
+OnDisk.status(prefix, native)
+  path := <root>/agents_dir(native.vendor)/file_name(prefix, native)
   not a file, links followed -> Missing; cannot be read -> Missing
   its bytes == serialize(native) -> InSync; else Stale
+```
+
+### Copy state in `winter agents`
+
+```text
+# product:projection-drift; reference: modules/agents/agent_matrix_service.py:59-165; matrix_reporter.py:49-235
+the command node of agent-model-resolution's agents-command.md, after matrix::build:
+  per agents entry   native Some -> on_disk := OnDisk { files, root: matrix.root }.status(entry.prefix, native);
+                     native None -> on_disk None
+  --json             each agents entry gains "on_disk": "in_sync" | "stale" | "missing" | null; null with "error"
+  human              an agent cell gains "  [stale]" or "  [missing]", yellow, after its effort, when on_disk is either
+# always shown, as in the reference; no resolution is made here beyond the entry's own
 ```
 
 ### Probe rows

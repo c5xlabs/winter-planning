@@ -28,8 +28,8 @@ before the first command of this epic that starts a program, so that command's r
 - `context/verification/scenarios.md` gains how to declare a stub and read a `Calls` difference.
 - Files touched: `crates/test-support/src/scenario.rs`,
   `crates/test-support/src/scenario/{stub,fixture,runner,record,compare}.rs`,
-  `crates/test-support/tests/{scenario_calls,scenario_fixture,scenario_replay}.rs`, `crates/dev/src/record.rs`,
-  `crates/dev/tests/record.rs`, `context/verification/scenarios.md`.
+  `crates/test-support/tests/{scenario_calls,scenario_fixture,scenario_record,scenario_replay}.rs`,
+  `crates/dev/src/record.rs`, `crates/dev/tests/record.rs`, `context/verification/scenarios.md`.
 
 ## Acceptance
 

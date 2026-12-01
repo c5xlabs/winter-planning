@@ -1,11 +1,11 @@
 # Skills
 
 Projecting skill directories into each harness's skill directory: an extension's, through the `project_skills` and
-`retract_skills` pass contracts of [activation.md](../../extension-management/spec/activation.md), and the workspace's
-own, in the projects target. Adoption, the manifest load, prefix overlap with live extensions, and when a pass runs are
-activation's; the manifest and its `skills_dir` are
-[extension-manifest.md](../../extension-management/spec/extension-manifest.md); each write is [writes.md](./writes.md).
-Reference locations are paths under `tools/winter-cli/src/winter_cli/` of `winter-workspace` at `b57b020`.
+`retract_skills` passes of [init-steps.md](./init-steps.md), and the workspace's own, in the projects target. Adoption,
+the manifest load, prefix overlap with live extensions, and when a pass runs are init-steps.md's; the manifest and its
+`skills_dir` are [extension-manifest.md](../../extension-declarations/spec/extension-manifest.md); each write is
+[writes.md](./writes.md). Reference locations are paths under `tools/winter-cli/src/winter_cli/` of `winter-workspace`
+at `b57b020`.
 
 ## System
 
@@ -33,8 +33,14 @@ pub(crate) struct SourceSkill { pub dir: PathBuf, pub installed: String }
 // The skills of `root`, sorted by entry name: each entry that is a directory, links followed, holding a file
 // SKILL.md. installed := prefix when the entry's name is prefix, else "<prefix>-<entry name>".
 pub(crate) fn source_skills(files: &dyn ReadFiles, root: &Path, prefix: &str) -> io::Result<Vec<SourceSkill>>;
+// The source skills directory of an extension, which project_skills and drift.md's extension skills share: the first
+// candidate that is a directory under `source`, links followed: `declared` (the manifest's skills_dir, as
+// extension-manifest.md keeps it) as written, else "skills" then ".claude/skills"; none -> None.
+// Err: `declared` holds a value that is not a string; the type found
+pub(crate) fn skills_root(files: &dyn ReadFiles, source: &Path, declared: Option<&Result<String, ConfigValue>>)
+    -> Result<Option<PathBuf>, ValueType>;
 
-// The project, retract, and workspace passes; PassOutcome and RetractOutcome are activation.md's
+// The project, retract, and workspace passes; PassOutcome and RetractOutcome are init-steps.md's
 pub(crate) fn workspace_skills(ports: &Ports<'_>, workspace: &Workspace, emit: &mut Emit<'_>)
     -> Result<bool, Termination>;                       // false: a RepoError event, repo "workspace", was emitted
 
@@ -48,7 +54,7 @@ pub(crate) enum GuardError {
 ```
 
 ```rust
-// crates/core/src/bootstrap.rs — Action gains, beside activation.md's
+// crates/core/src/bootstrap.rs — Action gains, beside init-steps.md's
 WorkspaceSkillsInstalled,  // "workspace_skills_installed"  repo "workspace", location <root>/<skills_dir>,
                            //                               detail "prefix=<p> skills=<n>"
 ```
@@ -58,7 +64,7 @@ WorkspaceSkillsInstalled,  // "workspace_skills_installed"  repo "workspace", lo
 ### Owned names
 
 ```text
-# decision:agent-ready-operation/harness-projection/artifact-ownership; reference: extension_skill_install.py:105-138,
+# decision:agent-ready-operation/artifact-ownership; reference: extension_skill_install.py:105-138,
 # 248-262
 owned(name, p)   name == p, or name starts with "<p>-"; a name holding ".winter-staging-" is owned only when it
                  starts "<p>-.winter-staging-" (writes.md), so "kit" never prunes "kit-x"'s staging tree
@@ -93,10 +99,10 @@ for each skill of source_skills(root, any prefix):
 ```text
 # engineering:projection-authority; reference: extension_symlink_service.py:55-104
 project_skills(e, m)
-  root      the first candidate that is a directory under e.source, links followed: m.skills_dir as declared, else
-            "skills" then ".claude/skills"; none -> None
-            a skills_dir that is not a string -> RepoError, Abandoned        # the reference's backstop,
-                                                                             # init_service.py:324-331
+  root      skills_root(e.source, m.skills_dir.as_ref()): the first candidate that is a directory under e.source, links
+            followed: m.skills_dir as declared, else "skills" then ".claude/skills"; none -> None
+            Err, a skills_dir that is not a string -> RepoError, Abandoned   # the reference's backstop,
+                                                                             # init_service.py:322-333
     guard     root Some: name_offenders(root), before any harness directory is created
               Io                              -> RepoError, Failed      # extension_symlink_service.py:76,97-100
               NotUtf8                         -> RepoError, Abandoned
@@ -146,15 +152,20 @@ transform(name)   applied to SKILL.md read as text with universal newlines, the 
 hash(tree, name?) SHA-256 over every file of the tree, directories and links followed, sorted by relative path with
                   "/" separators; per file: the path's UTF-8, 0x00, the byte length in ASCII decimal, 0x00, the bytes
                   name Some: the top-level SKILL.md contributes transform(name) of its text, UTF-8 encoded
-                                    name None (the installed tree): every file its bytes as read
+                  name None (the installed tree): every file its bytes as read
+                  # a copy whose SKILL.md kept a source's CRLF line ends, because the transform left its text
+                  # unchanged, never matches, so it is copied again, SkillUpdated, on every run, as the reference
+                  # re-copies it, and winter doctor reports it stale (extension_skill_install.py:251-256,311-316)
                   after links are followed, an entry that is neither file nor directory — a dangling link, a FIFO, a
                   socket — is skipped silently, in either tree (extension_skill_install.py:306-316)
+                  it fails naming the path, two ways drift.md, One entry, tells apart: a SKILL.md it transforms
+                  that is not UTF-8, and a file or directory it cannot list or read
 ```
 
 ### Retracting an opted-out extension's skills
 
 ```text
-# product:extension-reconciliation; reference: extension_symlink_service.py:126-157
+# product:projection-reconciliation; reference: extension_symlink_service.py:126-157
 retract_skills(owner, p)
     for v in HARNESSES: install(v, src := None, p, owner)    # the prune alone; SkillRemoved, repo owner
     a RepoError or io::Error -> Failed, no event, the later harnesses not visited
@@ -183,7 +194,7 @@ workspace_skills()
   false  -> the workspace-skills block is not written this run, and the target's success is false
   true   -> the block is written as reconciliation.md states; then, when the opencode install found any skill,
             WorkspaceSkillsInstalled with n that count, on every run
-# Skill* events cover the extension set (decision:agent-ready-operation/extension-management/reconciliation-report);
+# Skill* events cover the extension set (decision:agent-ready-operation/reconciliation-report);
 # workspace skills keep the reference's one line. Its prune does not spare a live extension whose prefix starts
 # "<p>-", as in the reference: that extension's pass installs those entries again in the standalone target
 ```

@@ -1,10 +1,10 @@
 # Native fields
 
 What one canonical agent carries into each harness's native format: the fields, their order, where the body goes, when a
-tool restriction is dropped with a warning, and the contract `project_agents` answers to.
-`epic:agent-ready-operation/harness-projection` serializes a `NativeAgent` (YAML frontmatter or a TOML document), names
-the file `<prefix>-<file_stem><suffix>`, and writes or compares it; this leaf decides what is in it. Reference locations
-are paths under `tools/winter-cli/src/winter_cli/` of `winter-workspace` at `b57b020`.
+tool restriction is dropped with a warning. `epic:agent-ready-operation/harness-projection` serializes a `NativeAgent`
+(YAML frontmatter or a TOML document), names the file `<prefix>-<file_stem><suffix>`, and writes or compares it; this
+leaf decides what is in it. Reference locations are paths under `tools/winter-cli/src/winter_cli/` of `winter-workspace`
+at `b57b020`.
 
 ## Domain
 
@@ -36,6 +36,10 @@ pub fn project(agent: &CanonicalAgent, tiers: &TierTable, overrides: &[DeclaredO
     warn: &mut dyn FnMut(PermissionLoss)) -> Result<Vec<NativeAgent>, AgentError>;
 ```
 
+Every `pub` item of this Domain is `pub` inside its private module and re-exported by name from `lib.rs`, each module's
+names on a `pub use` line of its own (`context/architecture/changes.md`, A domain module), so an entry is reachable, and
+passes the gate, before the first reader in the library calls it.
+
 ## Interfaces
 
 ### Fields per harness
@@ -58,8 +62,12 @@ opencode  description, model = model.effective, mode = "subagent",
 # a block key the common fields already hold replaces the value in place: the block wins
 # a block key or value is copied as written, whatever its YAML type; another harness's block is never read
 # description and model reach every harness; tools reaches only claude, or a block that writes a key named tools
-codex     a field whose key is not a string, or whose value holds a null at any depth or a mapping with a key that is
-          not a string -> CodexValue        # decision:agent-ready-operation/agent-model-resolution/resolution-failures
+codex     a field whose key is not a string, or whose value holds anything TOML cannot hold, at any depth: a null, a
+          binary, a set, a mapping with a key that is not a string, or an int outside the signed 64-bit range
+          -> CodexValue        # decision:agent-ready-operation/agent-model-resolution/resolution-failures
+          # the reference writes such an int (tomlkit), which TOML 1.0 refuses and the toml crate cannot hold: which
+          # values the library can serialise is the library's, so this one is no registered deviation
+          # (decision:toml-parity, engineering:toml-library); a claude or opencode field holding one is copied as written
 ```
 
 ### Dropped tool restriction
@@ -84,21 +92,12 @@ project(agent)
         (loss, n) := native(agent, vendor, &r);  loss -> warn(loss)
     n Err -> return it
   Ok([claude, codex, opencode])
-# every harness is resolved and built before any copy is written (product:projection-recovery)
+# every harness is resolved and built before any copy is written (decision:agent-ready-operation/last-good-policy)
 ```
 
-## Projection contract
+## Readers
 
-What `project_agents` ([activation.md](../../extension-management/spec/activation.md), Pass contracts) does with the
-values above, declared here for `epic:agent-ready-operation/harness-projection` to implement. Each event goes through
-`emit` and, where marked, with a WARNING log record, which reaches stderr as the message alone when no logging switch is
-set ([output formats](../../../../delivered/parallel-workspaces/component-runtime/spec/output-formats.md), Diagnostics).
-
-| Cause                             | Event                | repo          | location        | detail                                           | Log record | Then                                                                                                          |
-| --------------------------------- | -------------------- | ------------- | --------------- | ------------------------------------------------ | ---------- | ------------------------------------------------------------------------------------------------------------- |
-| `parse` fails                     | `AgentParseWarning`  | the extension | the source file | the `ParseError`                                 | yes        | the agent is not installed; its earlier copies are pruned with the prefix's other stale files                 |
-| `project` returns an `AgentError` | `AgentRenderWarning` | the extension | the source file | the error, naming the agent                      | yes        | the same: no harness is written for it (`decision:agent-ready-operation/harness-projection/last-good-policy`) |
-| `warn(PermissionLoss)`            | `AgentRenderWarning` | the extension | `""`            | naming the agent, the field `tools`, the harness | yes        | the agent is projected; repeated on every `ws init` that renders it                                           |
-
-None of these changes the pass's `PassOutcome` or the target's success. `winter agents` and the drift inspection call
-`native` and drop a `PermissionLoss`; a `CodexValue` there is that cell's error.
+`project`, which calls `native`, is called by harness-projection's agent pass, which writes each `NativeAgent` and
+reports a failed `parse` or `project` as its [agents.md](../../harness-projection/spec/agents.md), Failures while
+projecting, gives; and by `winter agents` and the drift inspection, which drop a `PermissionLoss` and read a
+`CodexValue` as that cell's error.

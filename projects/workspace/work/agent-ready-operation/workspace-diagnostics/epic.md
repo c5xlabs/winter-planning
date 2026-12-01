@@ -29,9 +29,10 @@ service startup remain explicit actions owned by their respective capabilities r
 
 - `epic:parallel-workspaces/workspace-configuration`
 - `epic:parallel-workspaces/repository-catalog`
+- `epic:agent-ready-operation/executable-extensions` for running contributed checks.
 
 Health coverage integrates the facts exposed by `epic:parallel-workspaces/environment-lifecycle`,
-`epic:agent-ready-operation/extension-management`, `epic:agent-ready-operation/harness-projection`,
-`epic:agent-ready-operation/agent-model-resolution`, and `epic:running-environments/resource-provisioning` and
-`epic:running-environments/service-orchestration` as those capabilities arrive; their full delivery is not a
-prerequisite for basic workspace diagnostics.
+`epic:agent-ready-operation/extension-declarations`, `epic:agent-ready-operation/extension-management`,
+`epic:agent-ready-operation/harness-projection`, `epic:agent-ready-operation/agent-model-resolution`, and
+`epic:running-environments/resource-provisioning` and `epic:running-environments/service-orchestration` as those
+capabilities arrive; their full delivery is not a prerequisite for basic workspace diagnostics.

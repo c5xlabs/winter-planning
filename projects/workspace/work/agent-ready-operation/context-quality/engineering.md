@@ -24,9 +24,9 @@ installed graph executable or bundled Python checker. Serves `product:quality-ch
 ## Trusted contribution execution bounds (engineering:quality-program-boundary)
 
 Contributed entry points resolve within their declaring directory, including symlink targets, and run through the
-external-code boundary with explicit selected scope and source attribution. Execution and output have finite bounds;
-launch, output, timeout, and exit failures remain unsuppressible non-file failures, while valid findings survive a later
-program failure. Serves `product:quality-contributed-checks`.
+external-code boundary with explicit selected scope and source attribution. Execution and output have no limit, under
+`decision:agent-ready-operation/execution-policy`; launch, output, and exit failures remain unsuppressible non-file
+failures, while valid findings survive a later program failure. Serves `product:quality-contributed-checks`.
 
 ## Fail-safe exemption matching (engineering:quality-exemption-safety)
 

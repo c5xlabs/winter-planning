@@ -3,23 +3,22 @@
 The three hook steps and their dispatch: where each runs inside the delivered commands, which extensions it starts, the
 events it reports, and how its result reaches the target and the exit code. What a hook is given and what is read back
 is the [invocation contract](./invocation-contract.md), Seams, Script preflight, and Hooks; the set and `adopts` are
-[extension-set.md](../../extension-management/spec/extension-set.md); the hook values are the `hooks` of
-[extension-manifest.md](../../extension-management/spec/extension-manifest.md). The steps are those that
+[extension-set.md](../../extension-declarations/spec/extension-set.md); the hook values are the `hooks` of
+[extension-manifest.md](../../extension-declarations/spec/extension-manifest.md). The steps are those that
 [reconciliation.md](../../../../delivered/parallel-workspaces/workspace-bootstrap/spec/reconciliation.md),
 [init.md](../../../../delivered/parallel-workspaces/environment-lifecycle/spec/init.md), and
 [destroy.md](../../../../delivered/parallel-workspaces/environment-lifecycle/spec/destroy.md) assign to this epic; their
-run order, `InitEvent`, and exit rules hold unchanged. The workspace hook is this epic's by init.md's Steps table and
-[activation.md](../../extension-management/spec/activation.md), System; reconciliation.md's row giving "hooks" to
-`epic:agent-ready-operation/extension-management` is overtaken by both. Reference locations are paths under
-`tools/winter-cli/src/winter_cli/` of `winter-workspace` at `b57b020`.
+run order, `InitEvent`, and exit rules hold unchanged. The workspace hook is this epic's by init.md's Steps table, which
+overtakes reconciliation.md's row giving "hooks" to `epic:agent-ready-operation/extension-management`. Reference
+locations are paths under `tools/winter-cli/src/winter_cli/` of `winter-workspace` at `b57b020`.
 
 ## System
 
 ```text
 bootstrap::reconcile                       bare `ws init`, and the workspace part of `ws init --all`
-  1-3 as reconciliation.md, Running `ws init`, with activation.md's steps inside 3
-  3a. hooks::dispatch(OnWorkspaceReconcile, Scope::Workspace)       after context_file::render, unless the run
-                                                                    ended Stopped
+  1-3 as reconciliation.md, Running `ws init`, with the steps other epics add inside 3, once they land
+  3a. hooks::dispatch(OnWorkspaceReconcile, Scope::Workspace)       after step 3's standalone target, whatever its
+                                                                    last step is; not when the run ended Stopped
   4   agents_md::refresh, as reconciliation.md
       # the reference runs the hook last, after its standalone target; it has no refresh step
       # (modules/workspace/init_service.py:348-358), so the hook's place before 4 is this binary's
@@ -46,15 +45,21 @@ pub enum Scope<'a> { Workspace, Env { name: &'a str, index: i64 } }   // index: 
 
 // Ok(true) when no extension failed, also when nothing ran; Err(the sink's ending) when the sink cannot write: no later
 // hook starts, and a running one is waited for, as reconciliation.md, Fan-out, gives a stopped run
-pub(crate) fn dispatch(ports: &Ports<'_>, env: &ProcessEnv, diagnostics: &mut Diagnostics<'_>, workspace: &Workspace,
-    phase: Phase, scope: Scope<'_>, sink: &mut InitSink<'_>) -> Result<bool, Termination>;
+// emit: bootstrap's Emit, which the caller builds over the invocation's diagnostics and sink, as extension-set.md,
+// Domain, gives a step that writes no log record; dispatch writes none. Re-exported from lib.rs for its component
+// tests, as context/architecture/changes.md, A domain module, has it for an entry no command reaches yet
+pub fn dispatch(ports: &Ports<'_>, env: &ProcessEnv, workspace: &Workspace, phase: Phase, scope: Scope<'_>,
+    emit: &mut Emit<'_>) -> Result<bool, Termination>;
 
 // crates/core/src/termination.rs — RepoMessage gains
 Hook(HookError),                          // HookError of the invocation contract, Hooks; repo: the extension's name
+
+// crates/core/src/bootstrap.rs — Action gains
+HookRan,                                  // "hook_ran"   location: the hook's cwd, detail the phase name
 ```
 
-`HookRan` is the `Action` of [activation.md](../../extension-management/spec/activation.md), Report events: location the
-hook's cwd, detail the phase name.
+`hook_ran` is written `[<repo>] <detail> ran` on stdout through `bootstrap::text`, one line per event, in the binary's
+own wording (reference: `modules/workspace/init_reporter.py:94-95`).
 
 ## Interfaces
 
@@ -76,9 +81,9 @@ dispatch(phase, scope)
     start: the Hook row of the invocation contract, Seams, through the program port's `stream`
             a start error                                    -> RepoError repo e.name, Hook(Spawn); failed; no CmdCompleted
     CmdOutputLine repo e.name per line, as it arrives
-      a read error after the start                     -> the child is killed (invocation contract, Execution policy,
-                                                          process tree); RepoError repo e.name, Hook(Read); failed;
-                                                          no CmdCompleted
+      a read error after the start                     -> the child is killed as the program port's `stream` kills it
+                                                          (invocation contract, Execution policy, process tree);
+                                                          RepoError repo e.name, Hook(Read); failed; no CmdCompleted
     CmdCompleted repo e.name, command "hook <phase>", returncode exit.number()
     exit.number() != 0                                 -> RepoError repo e.name, Hook(Exit { code: exit.number() });
                                                           failed
@@ -93,10 +98,12 @@ order       set.extensions: the standalones not opted out in merged order, then 
 sources     WINTER_EXT_DIR is e's source in every scope: a standalone's clone, or a project extension's source
             checkout <root>/projects/<name>, never the env's worktree of it
 repeat      a hook starts once per dispatch and is never retried; every run starts it again, and HookRan repeats
-            (activation.md, Report events); nothing records that a hook ran
+            (Domain, above); nothing records that a hook ran
 index       Scope::Env's index is WINTER_ENV_INDEX, as the caller supplies it: reconcile_env's from step a, which
             recorded it; ws destroy's from `lookup(name)` of lock-and-state.md, Env index allocation, over the
-            registry it already read (reference: modules/workspace/env_index.py:129-152)
+            registry it already read (reference: modules/workspace/env_index.py:129-152): destroy.md's `destroy`
+            gains `env_index: i64`, which `run` computes per selected name over the registry of its Selection,
+            step 4, since `destroy` itself reads no registry
 lock-and-state.md = ../../../../delivered/parallel-workspaces/workspace-configuration/spec/lock-and-state.md
 ```
 
@@ -108,9 +115,8 @@ lock-and-state.md = ../../../../delivered/parallel-workspaces/workspace-configur
 | g of `reconcile_env`         | The env's target completes with success false (init.md, reconcile_env)                                                                                 |
 | 9 of `ws destroy`            | destroy.md, Per target, step 9: `StrictAbort(Hook)` and stop with `--strict`; else remembered, and the target fails at the end                         |
 
-No hook's RepoError is among activation.md's non-failing RepoError events. A hook's failure is reported beside the
-structural and provisioning results of its target; nothing else is skipped for it, and no hook is skipped for an earlier
-failure (`engineering:hook-phase-accounting`).
+A hook's failure is reported beside the structural and provisioning results of its target; nothing else is skipped for
+it, and no hook is skipped for an earlier failure (`engineering:hook-phase-accounting`).
 
 ## Flows
 

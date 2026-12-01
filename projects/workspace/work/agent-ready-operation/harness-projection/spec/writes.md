@@ -2,10 +2,10 @@
 
 How projection changes a harness directory so that no reader sees a torn file or a half-copied skill, and what an
 interrupted or competing run leaves. Nothing excludes one run from another and no transaction spans harnesses
-(`decision:agent-ready-operation/harness-projection/write-recovery`); every change below is a single rename or the
-port's locked update, and a run that stops between them leaves what the next run repairs. Interruption here is the
-process stopping: written file contents are flushed to the device, as the file port's update already does, but no
-directory is synced, so a crash of the host can lose a rename.
+(`decision:agent-ready-operation/write-recovery`); every change below is a single rename or the port's locked update,
+and a run that stops between them leaves what the next run repairs. Interruption here is the process stopping: written
+file contents are flushed to the device, as the file port's update already does, but no directory is synced, so a crash
+of the host can lose a rename.
 
 ## Domain
 
@@ -29,9 +29,13 @@ fn exchange(&self, a: &Path, b: &Path) -> io::Result<()>;
 /// times kept, as Python's shutil.copytree with copy2. A dangling link in the tree is an error.
 fn copy_tree(&self, source: &Path, dest: &Path) -> io::Result<()>;
 /// Writes `content` to a file created beside `target` and renames it over `target`, whatever is there, without
-/// reading it: a file that cannot be read is replaced, and a symbolic link is replaced by the file, never followed.
-/// Taken under the directory lock update takes. Keeps no permission bits.
-fn replace(&self, target: &Path, content: &[u8]) -> io::Result<()>;
+/// reading it: a symbolic link is replaced by the file, never followed. Taken under the directory lock update takes.
+/// The new file gets `mode` when given, the caller's writable_mode of a file it cannot read, and the default
+/// permission bits otherwise.
+fn replace(&self, target: &Path, content: &[u8], mode: Option<u32>) -> io::Result<()>;
+/// The permission bits of the file at `path`, opened for writing; an error when it cannot be. files.rs's private
+/// writable_mode, which update uses, made a port method.
+fn writable_mode(&self, path: &Path) -> io::Result<u32>;
 ```
 
 ## Interfaces
@@ -44,13 +48,15 @@ staging name  "<p>-.winter-staging-<suffix>" in the destination's own directory,
               containers
               # owned by p (skills.md, Owned names), so the exclude globs cover it; never a Skill* event, never live
               # every error path removes it before the RepoError returns: copy_tree, the transform, each rename
-agent copy    the file port's update when the target is a file it can read; replace when it is a symbolic link or
-              cannot be read (agents.md, One write)
+agent copy    the file port's update when the target is a file it can read; replace when it is a symbolic link, or a
+              file it cannot read but can open for writing, whose mode it keeps (agents.md, One write)
 skill link    replaced: a link made at a staging name, then rename over the destination: the old link or the new
               new:      symlink at the destination itself, so an entry that appeared after the check is an error
 skill copy    new:      copy_tree to a staging name, transform its SKILL.md, then rename_new to the destination
               replaced: copy_tree to a staging name, transform, then exchange with the destination, and remove the
                         staging name, which now holds the old tree
+              rename_new EINVAL or ENOTSUP, where the filesystem takes no rename flag: plain rename, which fails
+                        ENOTEMPTY or ENOTDIR over an entry a competing run put there
               exchange EINVAL or ENOTSUP: rename the destination aside to a second staging name, rename the new tree
                         in, then remove the old one; between the two renames the destination is briefly absent
               the old tree that cannot be removed stays under its staging name, for the prune (skills.md)

@@ -1,7 +1,7 @@
 ---
 epic: agent-ready-operation/harness-projection
-refinement: outline
-status: planned
+refinement: final
+status: ready
 ---
 
 # Deliver agent capabilities without overwriting local work
@@ -11,8 +11,8 @@ supported-harness discovery, workspace initialization, and projection diagnostic
 
 ## The problem
 
-A harness engineer needs the same skills, agents, and context on Claude Code, Codex, and OpenCode, but each discovers
-different files, and generated copies can go stale.
+A harness engineer needs the same skills and agents on Claude Code, Codex, and OpenCode, but each discovers different
+files, and generated copies can go stale.
 
 ## The outcome
 
@@ -22,9 +22,12 @@ differences between harnesses remain visible.
 
 ## Depends on
 
-- `epic:agent-ready-operation/extension-management`
+- `epic:agent-ready-operation/extension-declarations`
 - `epic:agent-ready-operation/agent-model-resolution`
-- `epic:agent-ready-operation/context-navigation`
+- `epic:parallel-workspaces/workspace-bootstrap`, whose `ws init` targets gain the projection steps
+- `epic:parallel-workspaces/component-runtime`, whose `winter agents` gains the copy state
+- `epic:agent-ready-operation/extension-management`, for the recorded scenarios of `ws init` alone: the reference writes
+  an adopted extension's exclude lines and context file in the same run; every other slice lands without it
 
 ## Left for later
 

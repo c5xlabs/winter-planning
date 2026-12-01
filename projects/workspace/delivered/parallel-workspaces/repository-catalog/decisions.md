@@ -31,7 +31,7 @@ Repository identities are the reference tool's: one repository may be declared b
 and extension consumers then take the standalone entry; sources compare as exact strings, so `…/api` and `…/api.git` are
 two sources; and the implicit repositories are the workspace root, `product/` when it is a directory, and
 `context/harness/` when it holds `.git`. Which declarations act as extensions is
-`decision:agent-ready-operation/extension-management/adoption-policy`; a stricter identity rule would refuse
+`decision:agent-ready-operation/extension-declarations/adoption-policy`; a stricter identity rule would refuse
 configurations existing workspaces rely on.
 
 ## Managed locations (decision:parallel-workspaces/repository-catalog/location-policy)

@@ -3,6 +3,7 @@ initiative: agent-ready-operation
 refinement: outline
 epics:
   - context-navigation
+  - extension-declarations
   - executable-extensions
   - extension-management
   - agent-model-resolution
@@ -27,11 +28,12 @@ agent sees or does.
 ## The outcome
 
 `epic:agent-ready-operation/context-navigation` supplies version-matched, progressively disclosed guidance and the
-minimum eager safety text. `epic:agent-ready-operation/executable-extensions` and
-`epic:agent-ready-operation/extension-management` separate acquiring an extension from enabling or trusting its
-contributions, without importing foreign code into Workspace. `epic:agent-ready-operation/agent-model-resolution`
-explains effective model, effort, and permission settings; `epic:agent-ready-operation/harness-projection` delivers
-supported harness artifacts without damaging canonical sources or hand-authored work.
+minimum eager safety text. `epic:agent-ready-operation/extension-declarations` gives one answer to which repositories
+are extensions, what each declares, and which contributions each is adopted for;
+`epic:agent-ready-operation/executable-extensions` and `epic:agent-ready-operation/extension-management` act on that
+answer, without importing foreign code into Workspace. `epic:agent-ready-operation/agent-model-resolution` explains
+effective model, effort, and permission settings; `epic:agent-ready-operation/harness-projection` delivers supported
+harness artifacts without damaging canonical sources or hand-authored work.
 
 `epic:agent-ready-operation/dependency-graph` makes declared module dependencies inspectable.
 `epic:agent-ready-operation/workspace-diagnostics` and `epic:agent-ready-operation/context-quality` distinguish health,

@@ -2,15 +2,17 @@
 
 `AGENTS.winter.md` at the workspace root: one row per extension or context-only repository that delivers context, which
 the workspace's authored `AGENTS.md` imports. Built by `ws init`'s standalone target, after the exclude file
-([activation.md](./activation.md)). The repositories and `adopts` are [extension-set.md](./extension-set.md). How a
-harness reaches this file is `epic:agent-ready-operation/harness-projection`'s; the legacy `CLAUDE.winter.md` is never
-read or written (`decision:agent-ready-operation/harness-projection/legacy-shim`). Reference locations are paths under
-`tools/winter-cli/src/winter_cli/` of `winter-workspace` at `b57b020`.
+([activation.md](./activation.md)). The repositories and `adopts` are
+[extension-set.md](../../extension-declarations/spec/extension-set.md). How a harness reaches this file is
+[context-entry.md](./context-entry.md)'s; the legacy `CLAUDE.winter.md` is never read or written
+(`decision:agent-ready-operation/legacy-shim`). Reference locations are paths under `tools/winter-cli/src/winter_cli/`
+of `winter-workspace` at `b57b020`.
 
 ## Domain
 
 ```rust
-// crates/core/src/extensions/context_file.rs — product:declared-contributions, engineering:contribution-provenance
+// crates/core/src/extensions/context_file.rs — product:declared-contributions,
+// engineering:agent-ready-operation/extension-declarations/contribution-provenance
 pub(crate) const CONTEXT_FILE: &str = "AGENTS.winter.md";
 pub(crate) enum RowKind { Eager, Lazy, Project }
 pub(crate) struct Row { pub name: String, pub kind: RowKind, pub text: String }
@@ -57,7 +59,7 @@ for each r of candidates:
 ### File
 
 ```text
-# product:harness-context-entry of epic:agent-ready-operation/harness-projection
+# product:harness-context-entry, product:declared-contributions
 content := "# Path notation resolution", ""
            Eager rows, sorted by name
            "" when Eager rows exist and Lazy rows exist; Lazy rows, sorted by name
@@ -72,10 +74,7 @@ no row at all  -> the file is left as it was, no event; true
 content equal to the file  -> no write, no event
 otherwise  -> one update of the file through the file port; RepoAction AgentsWinterUpdated, detail every rendered
               name sorted, joined by ", "
-an io::Error -> RepoError repo "winter-extensions", "AGENTS.winter.md — <cause>"; false
+an io::Error, or an existing file that is not UTF-8 -> RepoError repo "winter-extensions", "AGENTS.winter.md —
+              <cause>", no write; false   # not UTF-8: registered deviation, decision:reference-crashes; the
+              reference stops the run with an uncaught error
 ```
-
-## Open questions
-
-- An existing `AGENTS.winter.md` that is not UTF-8 stops the reference's run with an uncaught error. Engineering pins it
-  with a recorded scenario; replacing the file instead needs a registered deviation.

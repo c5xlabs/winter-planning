@@ -1,7 +1,7 @@
 ---
 epic: agent-ready-operation/agent-model-resolution
-refinement: outline
-status: planned
+refinement: final
+status: ready
 ---
 
 # Explain the model selected for each agent
@@ -23,8 +23,10 @@ unless the agent sets that harness's own access setting.
 
 ## Depends on
 
-- `epic:agent-ready-operation/extension-management`
+- `epic:agent-ready-operation/extension-declarations`
 - `epic:parallel-workspaces/workspace-configuration`
+- `epic:parallel-workspaces/workspace-bootstrap`, whose `ws init` standalone target gains the override check
+- `epic:parallel-workspaces/component-runtime`, whose command surface gains `winter agents`
 
 ## Left for later
 

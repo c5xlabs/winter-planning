@@ -26,3 +26,5 @@ actions and their safety belong to `epic:running-environments/resource-provision
 ## Depends on
 
 - `epic:parallel-workspaces/workspace-configuration`
+- `epic:agent-ready-operation/extension-management`, whose exclude lines specify and build `space_dir`, the lookup
+  `winter space` prints

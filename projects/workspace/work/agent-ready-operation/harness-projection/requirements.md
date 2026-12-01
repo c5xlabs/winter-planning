@@ -6,12 +6,12 @@ For `epic:agent-ready-operation/harness-projection`.
 
 An engineer can reconcile generated harness files without risking canonical extension sources or files outside the
 prefixes Winter projects under. Ownership is by prefix, as in the reference tool, under
-`decision:agent-ready-operation/harness-projection/artifact-ownership`.
+`decision:agent-ready-operation/artifact-ownership`.
 
 Acceptance:
 
 - Under a live prefix, an artifact is Winter's whoever wrote it, within what the reference tool removes: symlinks in
-  `.claude/skills` and `.codex/skills`, any directory in `.opencode/skill`, and files or symlinks in the agent
+  `.claude/skills` and `.codex/skills`, any real directory in `.opencode/skill`, and files or symlinks in the agent
   directories are overwritten or pruned, and an edited one is replaced on the next run.
 - A real directory in `.claude/skills` or `.codex/skills`, or any directory in an agent directory, is never pruned.
 - A skill symlink never replaces an existing path that is not a symlink. As in the reference tool, that refusal is the
@@ -23,8 +23,25 @@ Acceptance:
 - A workspace prefix that collides with a standalone entry's configured prefix is a configuration error; prefixes taken
   from manifests or directory names are not cross-checked, as in the reference tool.
 - An extension whose manifest no longer loads has no prefix to prune under, so its earlier artifacts are kept; those of
-  an extension no longer declared are left to `ws prune`, under
-  `decision:agent-ready-operation/extension-management/activation-ownership`.
+  an extension no longer declared are left to `ws prune`, under `decision:agent-ready-operation/activation-ownership`.
+
+## Reconcile projected artifacts with the extension set (product:projection-reconciliation)
+
+An engineer can repeat `ws init` after changing the extension set and read which skills and agents were added or
+withdrawn, without accumulating unexplained projected artifacts.
+
+Acceptance:
+
+- Each run reports every projected skill and agent copy it created, updated, removed, or refused, and nothing it left
+  unchanged, under `decision:agent-ready-operation/reconciliation-report`; repeating an unchanged run reports no skill
+  or agent change, except a copied skill whose `SKILL.md` keeps CRLF line ends the transform left alone, which is copied
+  again on every run, as in the reference tool.
+- After an add or an `extension = false` opt-out, that report shows which skills and agents were added and which
+  withdrawn. Removing an extension or changing its prefix withdraws nothing, since no live extension claims the old
+  prefix; what remains is left to `ws prune` and to removal by hand, as in the reference tool, under
+  `decision:agent-ready-operation/activation-ownership`.
+- Setting `adopt_extensions = "none"` leaves every projected skill and agent copy in place, as in the reference tool;
+  workspace skills are still projected.
 
 ## Discover skills on supported harnesses (product:skill-discovery)
 
@@ -65,25 +82,6 @@ Acceptance:
   `epic:agent-ready-operation/agent-model-resolution` rather than a projection-specific resolver.
 - A dropped tool restriction follows `decision:agent-ready-operation/agent-model-resolution/permission-policy`.
 
-## Deliver the correct context entry point (product:harness-context-entry)
-
-An agent receives the workspace's essential safety guidance and a route to the relevant context without replacing
-project-owned instructions.
-
-Acceptance:
-
-- Harness entry points expose the context selected by `epic:agent-ready-operation/context-navigation`, including eager
-  safety text when the harness cannot execute session-start commands.
-- Eager versus lazy delivery and project worktree routing preserve the selected source and loading intent; a project
-  source checkout is not injected as the active feature copy.
-- Updating generated context leaves authored `AGENTS.md`, the supported Claude shim, optional local instructions, and
-  unrelated harness configuration intact.
-- Setting `adopt_extensions = "none"` leaves the generated context file as it was, as in the reference tool; a run that
-  renders no row also leaves it as it was, under
-  `decision:agent-ready-operation/extension-management/context-file-retention`. It is removed by hand.
-- The legacy `CLAUDE.winter.md` is neither written nor removed, under
-  `decision:agent-ready-operation/harness-projection/legacy-shim`.
-
 ## Recover from incomplete projection (product:projection-recovery)
 
 An engineer can tell what remains installed when a source becomes invalid or projection stops halfway through.
@@ -94,16 +92,15 @@ Acceptance:
   failure cannot silently update only the earlier harnesses.
 - An agent whose source fails to parse, or whose model fails to resolve, is skipped with a warning naming it and the
   cause, and its earlier copies are pruned on every harness with its prefix's other stale artifacts; no previous copy is
-  retained, under `decision:agent-ready-operation/harness-projection/last-good-policy`.
+  retained, under `decision:agent-ready-operation/last-good-policy`.
 - An agent source that cannot be read, such as one denied permission, ends that extension's agent pass with a repository
   error and skips its agent prune, as in the reference tool, and so does a source that is not valid UTF-8.
 - A filesystem failure is reported as that extension's error, the artifacts written before it appear in the run's report
-  under `decision:agent-ready-operation/extension-management/reconciliation-report`, and repeating the run repairs the
-  rest; no all-harness transaction is claimed.
+  under `decision:agent-ready-operation/reconciliation-report`, and repeating the run repairs the rest; no all-harness
+  transaction is claimed.
 - A copied skill is replaced whole, never left half-copied by the process stopping, and never missing except briefly,
   between two renames, on a filesystem that cannot swap two directories in one step; and concurrent runs never leave a
-  torn file; nothing excludes one whole run from another, under
-  `decision:agent-ready-operation/harness-projection/write-recovery`.
+  torn file; nothing excludes one whole run from another, under `decision:agent-ready-operation/write-recovery`.
 
 ## Inspect projection health without repair (product:projection-drift)
 
@@ -111,13 +108,16 @@ A person or agent can find stale, missing, conflicted, and orphaned harness arti
 
 Acceptance:
 
-- Inspection compares the expected transformed content with current installed artifacts, including copied skill assets
-  and agent model/effort changes, as the reference tool's doctor probes do.
+- `skill_drift` and `agent_drift` compare the expected transformed content with current installed artifacts, including
+  copied skill assets and agent model/effort changes, as the reference tool's doctor probes do; how `winter doctor`
+  prints them is `epic:agent-ready-operation/workspace-diagnostics`'.
 - A tier resolution error is reported as its cause, not as an orphaned copy.
-- As in the reference tool, a bare-prefix skill is reported as missing, a skill symlink is checked only for resolving,
-  not for its target, and an agent whose source fails to parse is dropped, so its existing copy is reported as an
-  orphaned copy; with no extension prefix known, every skill entry whose name has a dash, `ws-*` workspace skills
+- As in the reference tool, `skill_drift` reports a bare-prefix skill as missing, a skill symlink is checked only for
+  resolving, not for its target, and an agent whose source fails to parse is dropped, so its existing copy is reported
+  as an orphaned copy; with no extension prefix known, every skill entry whose name has a dash, `ws-*` workspace skills
   included, is reported as an orphan.
 - Otherwise, an unexpected artifact under a live prefix is reported as an orphan, since prefix ownership claims it.
+- `winter agents` shows each agent cell's installed copy as in sync, stale, or missing, as the reference tool does,
+  compared as `ws init` would write it, without a separate model resolution policy.
 - Inspection never repairs artifacts, runs hooks, or rewrites configuration, and exposes results to
   `epic:agent-ready-operation/workspace-diagnostics` and agent-setting inspection.

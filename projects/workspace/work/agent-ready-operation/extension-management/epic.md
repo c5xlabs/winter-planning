@@ -1,42 +1,40 @@
 ---
 epic: agent-ready-operation/extension-management
-refinement: outline
-status: planned
+refinement: final
+status: ready
 ---
 
-# Choose what an installed extension contributes
+# Keep an extension's contributions in step with its declaration
 
 Part of `initiative:agent-ready-operation`; product requirements live in [requirements.md](./requirements.md). Supports
-context delivery, executable contributions, agent configuration, and harness projection.
+context delivery and the harness context entry point.
 
 ## The problem
 
-An engineer can clone a repository for its data without intending to adopt its hooks or agents. Today repository names,
-manifest names, prefixes, and adoption modes give different answers about what is active, leaving stale contributions
-when the configuration changes.
+When an engineer adds an extension, opts one out, or changes adoption, its exclude rules and context rows have to
+follow. Today stale entries stay after the configuration changes, and nothing reports what a run added or withdrew.
 
 ## The outcome
 
-The engineer can inspect and reconcile a declared extension set, distinguish acquisition from activation, and read in
-each run's report which contributions were added or withdrawn. Disabling an extension does not delete its repository or
-silently execute cleanup.
+The engineer can reconcile the declared extension set and read in each run's report which exclude rules and context rows
+were added or withdrawn. Disabling an extension does not delete its repository or silently execute cleanup.
 
 ## Depends on
 
 - `epic:parallel-workspaces/workspace-configuration`
-- `epic:parallel-workspaces/repository-catalog`
-- `epic:parallel-workspaces/reproducible-inputs`
-- `epic:agent-ready-operation/executable-extensions`
+- `epic:parallel-workspaces/workspace-bootstrap`
+- `epic:agent-ready-operation/extension-declarations`
 
 ## Left for later
 
-`epic:parallel-workspaces/repository-catalog` owns declaring and locating repositories and
-`epic:parallel-workspaces/workspace-bootstrap` acquiring them; `epic:parallel-workspaces/reproducible-inputs` owns
-selected refs and locks. `epic:agent-ready-operation/context-navigation` owns the built-in framework context and its
-addressing. `epic:agent-ready-operation/dependency-graph` owns graph inspection and
-`epic:agent-ready-operation/context-quality` owns reference/dependency lint rules.
+`epic:agent-ready-operation/extension-declarations` owns which repositories are extensions and what their manifests
+declare. `epic:agent-ready-operation/harness-projection` projects and withdraws skills and agents, and
+`epic:agent-ready-operation/agent-model-resolution` checks agent overrides, each in its own step of the same run.
+`epic:agent-ready-operation/executable-extensions` owns running hooks and checks.
+`epic:agent-ready-operation/context-navigation` owns the built-in framework context and its addressing.
+`epic:agent-ready-operation/dependency-graph` owns graph inspection and `epic:agent-ready-operation/context-quality`
+owns reference/dependency lint rules.
 
 ## What this epic is not
 
-- A package registry, transitive dependency installer, dependency version solver, or replacement git workflow.
-- Permission to execute an installed repository's code merely because its manifest was discovered.
+- Deleting a disabled extension's repository, writable assets, or external resources.

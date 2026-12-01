@@ -36,6 +36,11 @@ impl TierTable {
 }
 ```
 
+Every `pub` item of this Domain is `pub` inside its private module and re-exported by name from `lib.rs`, each module's
+names on a `pub use` line of its own (`context/architecture/changes.md`, A domain module), so an entry is reachable, and
+passes the gate, before the first reader in the library calls it. `DeclaredTier` and `DeclaredOverride`, below, take
+`ModelTier`'s place among the `config_model` names `lib.rs` re-exports.
+
 The configuration model keeps what was declared, with its source, instead of the merged cells. The built-in cells stay
 in `config_model/agents.rs`, refreshed below, and the load's `UnknownTier` check keeps reading the built-in labels and
 the declared ones there, so it needs no `agent_models` type. Load validation and its refusals are unchanged.
@@ -57,8 +62,8 @@ pub(crate) fn build(merged: &Table, origins: &Origins) -> Result<WorkspaceConfig
 
 ```text
 # discovery-and-loading.md, the load — changed by this epic
+    origins = config_model::origins(&local)                       # before the merge, which consumes local
     merged  = config_merge::merge(shared, local)?
-    origins = config_model::origins(&local)                       # before or after the merge; reads local alone
     config  = config_model::build(&merged, &origins)?            # each DeclaredTier and DeclaredOverride's source
 ```
 

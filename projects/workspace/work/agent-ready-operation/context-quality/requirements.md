@@ -54,10 +54,10 @@ built-in catalog.
 
 Acceptance:
 
-- Contributions identify their owner, accept file and directory scopes, and can query declared module dependencies
-  without recursively starting quality checking.
-- Missing, non-executable, escaping, unresponsive, failing, or malformed contributions are reported without discarding
-  findings from other sources.
+- Contributions identify their owner, run only under the workspace's adopted contribution policy, accept file and
+  directory scopes, and can query declared module dependencies without recursively starting quality checking.
+- Missing, non-executable, escaping, failing, or malformed contributions are reported without discarding findings from
+  other sources.
 - Contribution guidance requires the selected scope to be honored and identifies these as trusted executable programs,
   not filesystem-sandboxed checks or a promise that their code cannot write.
 - Structured and human results distinguish check failures from content findings; warnings alone allow a successful run
