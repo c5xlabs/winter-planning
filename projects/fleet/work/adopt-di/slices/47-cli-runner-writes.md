@@ -5,10 +5,9 @@ depends-on:
   - cli-runner-dual-mode
 code:
   - blizzard/src/blizzard/runner/cli/store.py::reset
-  - blizzard/src/blizzard/runner/cli/runners.py::ingest
-  - blizzard/src/blizzard/runner/composition.py::build_runner_ingest
-  - blizzard/src/blizzard/runner/cli/transcript.py::transcript_reship
-  - blizzard/src/blizzard/runner/cli/transcript.py::transcript_backfill
+  - blizzard/src/blizzard/runner/cli/ingest.py::ingest
+  - blizzard/src/blizzard/runner/cli/transcript_local.py::transcript_reship
+  - blizzard/src/blizzard/runner/cli/transcript_local.py::transcript_backfill
 ---
 
 # Runner local store-write command containers
@@ -19,10 +18,12 @@ Delivers the runner local store-write verbs in spec [Entrypoint resolution](../s
 ## Change
 
 - Migrate `store reset`, `ingest`, `transcript reship` and `transcript backfill` to command roots over the selected
-  store graph, under `store_write_guard`; `reship` and `backfill` keep refusing while a host runs.
+  store graph. `store reset` and `ingest` hold the directory through their own administration; `reship` and `backfill`
+  write under `store_write_guard` and keep refusing while a host runs.
 - Register the ingest graph (`build_runner_ingest` with `HostKeyCiphers` and `DotenvTokenFiles`) in its own area,
   resolved only by `ingest`'s command root.
-- The transcript verbs resolve the loop collaborators `runner-loop` registered in place of `LoopWiring.with_context`.
+- The transcript verbs resolve the loop collaborators `runner-loop` registered from the runner child they open beneath a
+  host of one, with no second host.
 - Retire the compatibility entrypoints whose last callers these verbs are: `build_runner_ingest` (`ingest`), and
   `build_runner_store_files` with the `build_runner_transfer` and `build_runner_removal` it composes (`store reset` and
   `ingest`; its `host_roster` callers moved onto the command root in `cli-runner-dual-mode` and `cli-runner-host`), and
