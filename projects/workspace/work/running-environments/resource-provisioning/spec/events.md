@@ -104,8 +104,8 @@ required   every token the stage requires, "<scope>/<service>"
 satisfied  the tokens running before the check and then ready
 started    [{"service": "<scope>/<service>", "provider": "docker" | "process-compose" | "tmux", "target"}]; each
            started service is left running, in every status
-failure    null, or {"kind", "message", "services"}; kind "no_provider" | "unknown" | "scope" | "start" |
-           "not_ready" | "interrupted"; services the tokens it names
+failure    null, or {"kind", "message", "services"}; kind "no_provider" | "dispatch" | "unknown" | "scope" |
+           "start" | "not_ready" | "interrupted"; services the tokens it names
 text       passed   "  services ready: <required joined ', '>[; started <started joined ', '>, left running]"
            skipped  "  services not checked (--no-service-check): <required joined ', '>"
            failed   stderr "  ✗ services: <message>[; started <started joined ', '>, left running]"
