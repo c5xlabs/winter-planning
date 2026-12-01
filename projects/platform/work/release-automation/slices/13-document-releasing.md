@@ -1,5 +1,6 @@
 ---
 name: document-releasing
+external: github:c5xlabs/winter#48
 depends-on:
   - change-note-owed-gate
   - rehearse-release

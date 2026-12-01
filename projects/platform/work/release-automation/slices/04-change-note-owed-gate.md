@@ -1,5 +1,6 @@
 ---
 name: change-note-owed-gate
+external: github:c5xlabs/winter#39
 depends-on:
   - change-note-check
 code:

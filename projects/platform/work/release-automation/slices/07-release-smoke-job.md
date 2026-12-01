@@ -1,5 +1,6 @@
 ---
 name: release-smoke-job
+external: github:c5xlabs/winter#42
 depends-on:
   - release-workflow
 code:

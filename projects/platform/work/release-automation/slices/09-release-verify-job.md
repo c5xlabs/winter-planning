@@ -1,5 +1,6 @@
 ---
 name: release-verify-job
+external: github:c5xlabs/winter#44
 depends-on:
   - release-workflow
 code:

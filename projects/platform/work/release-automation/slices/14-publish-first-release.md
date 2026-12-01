@@ -1,5 +1,6 @@
 ---
 name: publish-first-release
+external: github:c5xlabs/winter#49
 depends-on:
   - document-releasing
 ---

@@ -1,5 +1,6 @@
 ---
 name: change-note-check
+external: github:c5xlabs/winter#38
 code:
   - winter/crates/test-harness/src/bin/winter-dev/main.rs::parse
   - winter/crates/test-harness/src/bin/winter-dev/checks.rs::all

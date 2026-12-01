@@ -1,5 +1,6 @@
 ---
 name: release-workflow
+external: github:c5xlabs/winter#41
 depends-on:
   - rename-cli-package
   - license-and-notices

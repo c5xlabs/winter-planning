@@ -1,5 +1,6 @@
 ---
 name: release-body-job
+external: github:c5xlabs/winter#45
 depends-on:
   - release-workflow
 code:

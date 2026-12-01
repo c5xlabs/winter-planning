@@ -1,5 +1,6 @@
 ---
 name: rename-cli-package
+external: github:c5xlabs/winter#36
 depends-on:
   - epic:cli-foundation
 code:

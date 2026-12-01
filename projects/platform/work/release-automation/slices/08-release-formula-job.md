@@ -1,5 +1,6 @@
 ---
 name: release-formula-job
+external: github:c5xlabs/winter#43
 depends-on:
   - release-workflow
 code:

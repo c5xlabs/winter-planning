@@ -1,5 +1,6 @@
 ---
 name: license-and-notices
+external: github:c5xlabs/winter#37
 depends-on:
   - rename-cli-package
 code:

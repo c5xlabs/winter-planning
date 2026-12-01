@@ -1,5 +1,6 @@
 ---
 name: release-notes-cut
+external: github:c5xlabs/winter#40
 depends-on:
   - change-note-check
 ---

@@ -1,5 +1,6 @@
 ---
 name: rehearse-release
+external: github:c5xlabs/winter#46
 depends-on:
   - release-smoke-job
   - release-formula-job

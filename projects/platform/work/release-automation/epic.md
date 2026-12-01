@@ -1,7 +1,8 @@
 ---
 epic: release-automation
 refinement: final
-status: ready
+status: in-progress
+external: github:c5xlabs/winter#35
 ---
 
 # Winter release automation

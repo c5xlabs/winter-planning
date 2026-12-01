@@ -1,5 +1,6 @@
 ---
 name: release-governance
+external: github:c5xlabs/winter#47
 ---
 
 # Write the release governance into winter-context
