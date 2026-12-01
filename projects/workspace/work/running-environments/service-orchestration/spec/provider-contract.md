@@ -5,7 +5,7 @@ The built-in service providers: the interface each implements inside the binary,
 (`decision:builtin-service-providers`), so the interface is the binary's own; each provider epic implements it and
 states only what is particular to its backend. Reference locations are paths under `tools/winter-cli/src/winter_cli/` of
 the `winter-workspace` repository at `b57b020`. The environment a provider gives the processes it starts is the launch
-environment of [consumers.md](../../scope-environment/spec/consumers.md).
+environment of [consumers.md](../../../../delivered/running-environments/scope-environment/spec/consumers.md).
 
 ## System
 
@@ -187,7 +187,8 @@ the crate root, and `Ended` on the `programs` line. Until a provider epic constr
 `epic:agent-ready-operation/workspace-diagnostics` call `dispatch_with`, `ReadyRule::RunningAndHealth`, `env_state`, and
 `doctor_checks`, nothing in the binary uses them. The re-export lets the slice that lands each item test it, and lets
 the gate find nothing unused without an `allow` (`context/standards/rust.md`, Lint attributes, of `winter-workspace`),
-as [consumers.md](../../scope-environment/spec/consumers.md), Domain, does for `Launch` and `Observe`.
+as [consumers.md](../../../../delivered/running-environments/scope-environment/spec/consumers.md), Domain, does for
+`Launch` and `Observe`.
 
 ## Flows
 
@@ -489,8 +490,9 @@ scope identity never reaches a launched service
 (`decision:running-environments/scope-environment/inherited-environment`). Standard input is inherited from the binary,
 so an interactive service can read the terminal. A helper the provider runs that carries no scope workload — a backend
 control or observation call, a process-table query, a dependency poll — gets the environment OsPrograms gives every
-child with `MANAGED_NAMES` of [scope-identity.md](../../scope-environment/spec/scope-identity.md) removed, or less where
-its epic states, so a caller's stale scope identity never reaches it either.
+child with `MANAGED_NAMES` of
+[scope-identity.md](../../../../delivered/running-environments/scope-environment/spec/scope-identity.md) removed, or
+less where its epic states, so a caller's stale scope identity never reaches it either.
 
 | Action     | Targets                                 | Scope values                                             |
 | ---------- | --------------------------------------- | -------------------------------------------------------- |
@@ -719,8 +721,9 @@ there; a provider epic that would pass a backend's output to stdout breaks this 
 ### Program port
 
 A provider starts every backend program as `Program::Argv` with `Call.group` and `Call.interrupts` of
-[value-lookups.md](../../scope-environment/spec/value-lookups.md), The child, and reads a long-running one with `stream`
-of [reconciliation.md](../../../../delivered/parallel-workspaces/workspace-bootstrap/spec/reconciliation.md), Commands,
+[value-lookups.md](../../../../delivered/running-environments/scope-environment/spec/value-lookups.md), The child, and
+reads a long-running one with `stream` of
+[reconciliation.md](../../../../delivered/parallel-workspaces/workspace-bootstrap/spec/reconciliation.md), Commands,
 which honours `group` and `interrupts` as `run` does. A follower that must end on request uses:
 
 ```rust

@@ -149,6 +149,9 @@ child-processes.md is
 [../../../../delivered/parallel-workspaces/repository-catalog/spec/child-processes.md](../../../../delivered/parallel-workspaces/repository-catalog/spec/child-processes.md),
 reconciliation.md
 [../../../../delivered/parallel-workspaces/workspace-bootstrap/spec/reconciliation.md](../../../../delivered/parallel-workspaces/workspace-bootstrap/spec/reconciliation.md),
-scope-identity.md [../../scope-environment/spec/scope-identity.md](../../scope-environment/spec/scope-identity.md),
-consumers.md [../../scope-environment/spec/consumers.md](../../scope-environment/spec/consumers.md), and resolution.md
-[../../scope-environment/spec/resolution.md](../../scope-environment/spec/resolution.md).
+scope-identity.md
+[../../../../delivered/running-environments/scope-environment/spec/scope-identity.md](../../../../delivered/running-environments/scope-environment/spec/scope-identity.md),
+consumers.md
+[../../../../delivered/running-environments/scope-environment/spec/consumers.md](../../../../delivered/running-environments/scope-environment/spec/consumers.md),
+and resolution.md
+[../../../../delivered/running-environments/scope-environment/spec/resolution.md](../../../../delivered/running-environments/scope-environment/spec/resolution.md).

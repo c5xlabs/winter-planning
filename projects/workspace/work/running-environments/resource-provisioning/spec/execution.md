@@ -171,7 +171,7 @@ a sink that stopped writes none of them
 
 ```text
 # decision:running-environments/resource-provisioning/handler-environment
-# consumers.md = ../../scope-environment/spec/consumers.md
+# consumers.md = ../../../../delivered/running-environments/scope-environment/spec/consumers.md
 consumer      Launch: lookups run (consumers.md, Failure by consumer, When lookups run)
 when          scopes.launch(scope) before the first command of the scope's first acting leg; never for a phase or
               stage with no acting step, so a run with no handler runs no lookup

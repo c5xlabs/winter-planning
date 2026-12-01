@@ -8,20 +8,6 @@ The milestones are useful destinations across the five initiatives, reached one 
 under the first milestone that needs it: a milestone is reached when its own epics are delivered, and each later
 milestone builds on everything reached before it.
 
-## Work across isolated branches (milestone:parallel-branches)
-
-An engineer can put two agents in separate feature environments, move and inspect work across repositories, and include
-nested workspaces deliberately. Branch operations protect local work and explain any partial completion.
-
-| Epic                                             | Status      |
-| ------------------------------------------------ | ----------- |
-| `epic:parallel-workspaces/environment-lifecycle` | delivered   |
-| `epic:parallel-workspaces/coordinated-git`       | delivered   |
-| `epic:parallel-workspaces/safe-history`          | delivered   |
-| `epic:parallel-workspaces/stacked-history`       | delivered   |
-| `epic:parallel-workspaces/nested-workspaces`     | delivered   |
-| `epic:running-environments/scope-environment`    | in-progress |
-
 ## Run the system in each environment (milestone:running-environments)
 
 An engineer can provision a feature environment and run its declared services with tmux, Docker Compose, or

@@ -70,7 +70,7 @@ signature and the fields it exposes `pub` beside it. No command reaches `Tmux` u
 
 Programs the provider starts, each through the program port of
 [child-processes.md](../../../../delivered/parallel-workspaces/repository-catalog/spec/child-processes.md) as
-[value-lookups.md](../../scope-environment/spec/value-lookups.md), Domain, and
+[value-lookups.md](../../../../delivered/running-environments/scope-environment/spec/value-lookups.md), Domain, and
 [invocation.md](../../../../delivered/parallel-workspaces/nested-workspaces/spec/invocation.md) extend it:
 
 | Program                          | Port form                      | Environment        | Leaf                    |
@@ -268,8 +268,9 @@ Registered deviation, under `decision:running-environments/scope-environment/loo
 (`service_orchestrator/modules/orchestrate/internal/subprocess_environment_source.py`); here `S` is the scope's one
 computation per fan-out. The pane still runs `winter env <scope> --resolve` itself (Launch line), as the reference's
 does. scope-identity.md is
-[../../scope-environment/spec/scope-identity.md](../../scope-environment/spec/scope-identity.md) and consumers.md
-[../../scope-environment/spec/consumers.md](../../scope-environment/spec/consumers.md).
+[../../../../delivered/running-environments/scope-environment/spec/scope-identity.md](../../../../delivered/running-environments/scope-environment/spec/scope-identity.md)
+and consumers.md
+[../../../../delivered/running-environments/scope-environment/spec/consumers.md](../../../../delivered/running-environments/scope-environment/spec/consumers.md).
 
 ```text
 # reference: service_orchestrator/modules/orchestrate/internal/subprocess_environment_source.py:15-125
@@ -313,7 +314,7 @@ scope are never read for it, so an unselected service's bad mapping blocks nothi
 ### Launch line
 
 The text sent with `send-keys … Enter` to the pane's shell. `q(s)` is the `quote` of
-[env-command.md](../../scope-environment/spec/env-command.md), Lines.
+[env-command.md](../../../../delivered/running-environments/scope-environment/spec/env-command.md), Lines.
 
 ```text
 # reference: service_orchestrator/modules/orchestrate/status_report.py:26-187

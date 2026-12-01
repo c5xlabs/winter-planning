@@ -9,8 +9,9 @@ depends-on:
 
 Adds `preview::run` of [preview.md](../spec/preview.md): the plan rendered as events with every check that needs no
 command, lookup, or service call. It applies the boundaries of [execution.md](../spec/execution.md), Failure boundaries,
-the pure `identity` of [scope-identity.md](../../scope-environment/spec/scope-identity.md) at each phase's first acting
-leg, and steps 1 and 2 of [service-check.md](../spec/service-check.md), Check, `services::active` over
+the pure `identity` of
+[scope-identity.md](../../../../delivered/running-environments/scope-environment/spec/scope-identity.md) at each phase's
+first acting leg, and steps 1 and 2 of [service-check.md](../spec/service-check.md), Check, `services::active` over
 `DispatchPorts.providers` and their `declared`, which `required-service-check` lands; it writes one `PlanHandler` per
 leg. Delivers the preview, shared-effect, and sandbox-disclaimer bullets of `product:declared-cleanup-scope` and the
 preview half of `engineering:provision-plan-authority`, under

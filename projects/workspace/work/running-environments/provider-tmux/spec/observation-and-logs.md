@@ -9,7 +9,8 @@ Message wording is the binary's own (`decision:functional-parity`). Every failur
 runtime.md is [runtime.md](../../../../delivered/parallel-workspaces/component-runtime/spec/runtime.md), Interrupts and
 signals; command-registration.md
 [command-registration.md](../../../../delivered/parallel-workspaces/component-runtime/spec/command-registration.md);
-value-lookups.md [value-lookups.md](../../scope-environment/spec/value-lookups.md), The child. repository-layout.md is
+value-lookups.md [value-lookups.md](../../../../delivered/running-environments/scope-environment/spec/value-lookups.md),
+The child. repository-layout.md is
 [repository-layout.md](../../../../delivered/parallel-workspaces/component-runtime/spec/repository-layout.md).
 
 ## Domain

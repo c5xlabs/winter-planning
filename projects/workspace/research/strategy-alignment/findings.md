@@ -93,7 +93,7 @@ Python startup measurements nor exporter timing thresholds establish a new Rust 
 
 The [Platform foundation specs](../../../platform/delivered/cli-foundation/spec/system.md) define a Rust foundation and
 a development-only sample process boundary, not a completed product plugin API. The
-[launcher-shim decisions](../../../platform/work/launcher-shim/decisions.md) settle separate product executables,
+[launcher-shim decisions](../../../platform/delivered/launcher-shim/decisions.md) settle separate product executables,
 cache/manifest discovery, Workspace configuration pins, inherited `.winterrc` selections, and per-role user-selected
 defaults under `decision:platform/launcher-shim/component-discovery` and
 `decision:platform/launcher-shim/version-selection`. Workspace consumes those contracts rather than independently

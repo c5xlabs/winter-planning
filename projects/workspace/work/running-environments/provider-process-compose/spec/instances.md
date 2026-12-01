@@ -226,10 +226,11 @@ pub(crate) enum CallEnvironment<'a> { Launch(&'a LaunchEnvironment), Base }
 
 Every call is `Program::Argv` with `args[0]` `process-compose`, looked up on the child's `PATH` as `find_program` does
 ([child-processes.md](../../../../delivered/parallel-workspaces/repository-catalog/spec/child-processes.md), as
-[value-lookups.md](../../scope-environment/spec/value-lookups.md) extends it); cwd the workspace root; stdin inherited
-(provider-contract.md, Invocation); `Group::Inherit` with no `interrupts` (provider-contract.md, Program port); stdout
-and stderr captured whole; no timeout of the binary's own, as the reference's `subprocess.run` sets none, so a daemon
-that accepts a connection and never answers blocks the call for as long as the supervisor's own client waits
+[value-lookups.md](../../../../delivered/running-environments/scope-environment/spec/value-lookups.md) extends it); cwd
+the workspace root; stdin inherited (provider-contract.md, Invocation); `Group::Inherit` with no `interrupts`
+(provider-contract.md, Program port); stdout and stderr captured whole; no timeout of the binary's own, as the
+reference's `subprocess.run` sets none, so a daemon that accepts a connection and never answers blocks the call for as
+long as the supervisor's own client waits
 (decision:running-environments/provider-process-compose/supervisor-compatibility)
 (`modules/instance/internal/cli_process_compose_client.py:87-91`).
 
@@ -261,8 +262,10 @@ presence        find_program("process-compose", the snapshot's PATH) is None -> 
                 lifecycle-and-recovery.md and observation-and-logs.md say, before the action's first call
 ```
 
-consumers.md is [../../scope-environment/spec/consumers.md](../../scope-environment/spec/consumers.md);
-scope-identity.md is [../../scope-environment/spec/scope-identity.md](../../scope-environment/spec/scope-identity.md).
+consumers.md is
+[../../../../delivered/running-environments/scope-environment/spec/consumers.md](../../../../delivered/running-environments/scope-environment/spec/consumers.md);
+scope-identity.md is
+[../../../../delivered/running-environments/scope-environment/spec/scope-identity.md](../../../../delivered/running-environments/scope-environment/spec/scope-identity.md).
 
 ### Launch
 

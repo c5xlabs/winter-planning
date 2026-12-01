@@ -11,12 +11,13 @@ depends-on:
 Adds the run of one action leg of one handler, [provision-declarations.md](../spec/provision-declarations.md), Launch,
 handed its scope's computed environment: one `sh -c` per command in order, the working directories of its scope, the
 environment, one span per working directory, the merged output read back line by line, and the leg's `HandlerOutcome`.
-The environment is the Launch environment of [consumers.md](../../scope-environment/spec/consumers.md), Launch
-environment, from `launch_environment` of `epic:running-environments/scope-environment`, with the
-`WINTER_WORKSPACE_DIR`, `WINTER_EXT_*`, and trace-context names laid over it, under
-`decision:running-environments/resource-provisioning/handler-environment`, a registered deviation. Delivers the
-command-sequence and per-worktree bullets of `product:preparation-partial-results` and the working-directory bullet of
-`product:ordered-preparation`, at the shell seam `engineering:process-execution` names.
+The environment is the Launch environment of
+[consumers.md](../../../../delivered/running-environments/scope-environment/spec/consumers.md), Launch environment, from
+`launch_environment` of `epic:running-environments/scope-environment`, with the `WINTER_WORKSPACE_DIR`, `WINTER_EXT_*`,
+and trace-context names laid over it, under `decision:running-environments/resource-provisioning/handler-environment`, a
+registered deviation. Delivers the command-sequence and per-worktree bullets of `product:preparation-partial-results`
+and the working-directory bullet of `product:ordered-preparation`, at the shell seam `engineering:process-execution`
+names.
 
 ## Change
 

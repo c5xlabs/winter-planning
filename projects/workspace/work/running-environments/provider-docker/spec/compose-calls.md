@@ -124,14 +124,16 @@ restart and logs calls get no scope environment and no substitution: they name c
 interpolated and no launch-time value is demanded (lifecycle.md, Restart; observation-and-logs.md, Logs)
 ```
 
-scope-identity.md is [../../scope-environment/spec/scope-identity.md](../../scope-environment/spec/scope-identity.md);
-consumers.md is [../../scope-environment/spec/consumers.md](../../scope-environment/spec/consumers.md).
+scope-identity.md is
+[../../../../delivered/running-environments/scope-environment/spec/scope-identity.md](../../../../delivered/running-environments/scope-environment/spec/scope-identity.md);
+consumers.md is
+[../../../../delivered/running-environments/scope-environment/spec/consumers.md](../../../../delivered/running-environments/scope-environment/spec/consumers.md).
 
 ### Calls
 
 Every call is `Program::Argv` with `args[0]` `docker`, looked up on the child's `PATH` as `find_program` does
-([value-lookups.md](../../scope-environment/spec/value-lookups.md), The command line). `cwd` is the workspace root. `P`
-is the project, `F` the compose file, `S…` service names, `ID…` container ids.
+([value-lookups.md](../../../../delivered/running-environments/scope-environment/spec/value-lookups.md), The command
+line). `cwd` is the workspace root. `P` is the project, `F` the compose file, `S…` service names, `ID…` container ids.
 
 | Use            | argv after `docker`                                                                                                                                                                                                                                                                        | Env     | Stdin   | Output                   | Reference              |
 | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------- | ------- | ------------------------ | ---------------------- |

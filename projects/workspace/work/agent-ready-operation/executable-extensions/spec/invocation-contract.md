@@ -102,8 +102,9 @@ Quiet set, added for repository setup commands (`modules/workspace/init_service.
 `NO_COLOR=1`, `FORCE_COLOR=0`, `NPM_CONFIG_PROGRESS=false`, `PNPM_PROGRESS=false`, `PYTHONUNBUFFERED=1`,
 `PIP_PROGRESS_BAR=off`, `DOTNET_NOLOGO=1`, `DOTNET_CLI_TELEMETRY_OPTOUT=1`.
 
-value-lookups.md is [the scope-environment leaf](../../../running-environments/scope-environment/spec/value-lookups.md)
-of `epic:running-environments/scope-environment`, which owns the command entry's child, deadline, and kill. The nested
+value-lookups.md is
+[the scope-environment leaf](../../../../delivered/running-environments/scope-environment/spec/value-lookups.md) of
+`epic:running-environments/scope-environment`, which owns the command entry's child, deadline, and kill. The nested
 workspace's program, environment, and read-back, and the scrubbed environment a `nested = true` project's setup command
 starts from, are owned by the nested invocation leaf,
 [invocation.md](../../../../delivered/parallel-workspaces/nested-workspaces/spec/invocation.md), of

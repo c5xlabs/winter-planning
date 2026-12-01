@@ -76,7 +76,8 @@ winter      looked up on the supervisor's PATH when the process starts; the bina
 So every start of the process, a supervisor restart included, runs `winter env <scope> --resolve` in the process's own
 shell and gets fresh scope values (env-command.md); a failing lookup ends the process with exit 1 before `<cmd>` runs.
 The command text holds no resolved value, so a refreshed lookup changes no definition.
-[env-command.md](../../scope-environment/spec/env-command.md) owns the output the line evaluates.
+[env-command.md](../../../../delivered/running-environments/scope-environment/spec/env-command.md) owns the output the
+line evaluates.
 
 ### Restart precedence
 

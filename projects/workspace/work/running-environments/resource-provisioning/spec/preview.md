@@ -81,4 +81,5 @@ Registered deviations:
 - `decision:running-environments/resource-provisioning/service-precondition-policy`: `service_check_preview` names the
   services the check would start, not their scopes (`provision_service.py:96-113`).
 
-scope-identity.md is [../../scope-environment/spec/scope-identity.md](../../scope-environment/spec/scope-identity.md).
+scope-identity.md is
+[../../../../delivered/running-environments/scope-environment/spec/scope-identity.md](../../../../delivered/running-environments/scope-environment/spec/scope-identity.md).

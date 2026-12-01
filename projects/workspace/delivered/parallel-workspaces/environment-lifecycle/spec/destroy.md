@@ -339,7 +339,7 @@ state      after dispatch returned Ran: for each provider services::active(dispa
 provider-contract.md is
 [../../../running-environments/service-orchestration/spec/provider-contract.md](../../../../work/running-environments/service-orchestration/spec/provider-contract.md),
 and scope-identity.md
-[../../../running-environments/scope-environment/spec/scope-identity.md](../../../../work/running-environments/scope-environment/spec/scope-identity.md).
+[../../../running-environments/scope-environment/spec/scope-identity.md](../../../running-environments/scope-environment/spec/scope-identity.md).
 
 ### Provision teardown
 
