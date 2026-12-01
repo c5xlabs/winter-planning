@@ -124,17 +124,17 @@ a human result of many lines  Results::line calls
 NDJSON event vocabularies. The field set of each event and document belongs to the spec of the epic that owns the
 command.
 
-| Command                 | `type` values, in the order a run can emit them                                                                                                                                                     |
-| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ws init`, `ws destroy` | `target_started`, `repo_action`, `repo_error`, `cmd_started`, `cmd_output_line`, `cmd_completed`, `target_completed`                                                                                |
-| `ws fetch`              | `fetch_started`, `repo_fetched`, `fetch_completed`                                                                                                                                                  |
-| `ws pull`, `ws update`  | `pull_started`, `repo_synced`, `env_skipped`, `pull_completed`                                                                                                                                      |
-| `ws merge`              | `merge_started`, `repo_merged`, `merge_completed`                                                                                                                                                   |
-| `ws reset`              | `reset_started`, `repo_reset`, `reset_completed`                                                                                                                                                    |
-| `ws clean`              | `clean_started`, `repo_clean`, `clean_completed`                                                                                                                                                    |
-| `doctor`                | `started`, `probe_result`, `finished`                                                                                                                                                               |
-| `lint`                  | `started`, `finding`, `ignored`, `finished`                                                                                                                                                         |
-| `provision`, `clean`    | `started`, `subtarget_started`, `no_handlers`, `execution_started`, `execution_output_line`, `execution_completed`, `execution_error`, `handler_result`, `handler_warn`, `plan_handler`, `finished` |
+| Command                 | `type` values, in the order a run can emit them                                                                                                                                                                      |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ws init`, `ws destroy` | `target_started`, `repo_action`, `repo_error`, `cmd_started`, `cmd_output_line`, `cmd_completed`, `target_completed`                                                                                                 |
+| `ws fetch`              | `fetch_started`, `repo_fetched`, `fetch_completed`                                                                                                                                                                   |
+| `ws pull`, `ws update`  | `pull_started`, `repo_synced`, `env_skipped`, `pull_completed`                                                                                                                                                       |
+| `ws merge`              | `merge_started`, `repo_merged`, `merge_completed`                                                                                                                                                                    |
+| `ws reset`              | `reset_started`, `repo_reset`, `reset_completed`                                                                                                                                                                     |
+| `ws clean`              | `clean_started`, `repo_clean`, `clean_completed`                                                                                                                                                                     |
+| `doctor`                | `started`, `probe_result`, `finished`                                                                                                                                                                                |
+| `lint`                  | `started`, `finding`, `ignored`, `finished`                                                                                                                                                                          |
+| `provision`, `clean`    | `started`, `subtarget_started`, `no_handlers`, `service_check`, `execution_started`, `execution_output_line`, `execution_completed`, `execution_error`, `handler_result`, `handler_warn`, `plan_handler`, `finished` |
 
 `cmd_output_line` and `execution_output_line` carry the child's stdout and stderr lines merged in arrival order
 ([invocation contract](../../../../work/agent-ready-operation/executable-extensions/spec/invocation-contract.md)).
