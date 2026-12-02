@@ -1,5 +1,6 @@
 ---
 name: activity-chunks
+external: github:paul-gross/blizzard#2602
 depends-on:
   - graphs-gardening-kinds
   - runners-kind

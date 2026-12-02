@@ -1,5 +1,6 @@
 ---
 name: forge-store
+external: github:paul-gross/blizzard#2592
 depends-on:
   - forge-seed-routes
 code:

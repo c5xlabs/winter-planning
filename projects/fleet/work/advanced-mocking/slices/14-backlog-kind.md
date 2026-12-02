@@ -1,5 +1,6 @@
 ---
 name: backlog-kind
+external: github:paul-gross/blizzard#2601
 depends-on:
   - shell-people
   - forge-seed-routes

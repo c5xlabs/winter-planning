@@ -1,5 +1,6 @@
 ---
 name: reference-timings
+external: github:paul-gross/blizzard#2609
 depends-on:
   - starter
   - scale-proof

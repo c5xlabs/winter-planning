@@ -1,5 +1,6 @@
 ---
 name: runners-kind
+external: github:paul-gross/blizzard#2599
 depends-on:
   - shell-people
   - hub-offline-cutoff

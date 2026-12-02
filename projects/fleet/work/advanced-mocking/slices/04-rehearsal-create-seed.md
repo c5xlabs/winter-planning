@@ -1,5 +1,6 @@
 ---
 name: rehearsal-create-seed
+external: github:paul-gross/blizzard#2591
 code:
   - blizzard/tests/rehearsal/journey.py::Rehearsal.seed_the_baseline
 ---

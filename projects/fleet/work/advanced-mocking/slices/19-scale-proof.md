@@ -1,5 +1,6 @@
 ---
 name: scale-proof
+external: github:paul-gross/blizzard#2606
 depends-on:
   - activity-chunks
   - backlog-kind

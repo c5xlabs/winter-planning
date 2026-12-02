@@ -1,5 +1,6 @@
 ---
 name: hub-offline-cutoff
+external: github:paul-gross/blizzard#2588
 code:
   - blizzard/src/blizzard/hub/domain/runners/registration.py::STALE_AFTER
   - blizzard/src/blizzard/hub/domain/runners/registration.py::RunnerRegistration

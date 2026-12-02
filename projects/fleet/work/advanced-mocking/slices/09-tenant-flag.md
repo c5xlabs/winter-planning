@@ -1,5 +1,6 @@
 ---
 name: tenant-flag
+external: github:paul-gross/blizzard#2596
 depends-on:
   - apply-engine
 ---

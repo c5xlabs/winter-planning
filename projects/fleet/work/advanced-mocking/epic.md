@@ -2,6 +2,7 @@
 epic: advanced-mocking
 refinement: refined
 status: in-progress
+external: github:paul-gross/blizzard#2587
 ---
 
 # Advanced mocking

@@ -1,5 +1,6 @@
 ---
 name: graphs-gardening-kinds
+external: github:paul-gross/blizzard#2598
 depends-on:
   - shell-people
 code:

@@ -1,5 +1,6 @@
 ---
 name: starter
+external: github:paul-gross/blizzard#2607
 depends-on:
   - reset-env
   - shell-people

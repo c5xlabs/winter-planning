@@ -1,5 +1,6 @@
 ---
 name: reset-env
+external: github:paul-gross/blizzard#2595
 depends-on:
   - apply-engine
   - forge-seed-routes

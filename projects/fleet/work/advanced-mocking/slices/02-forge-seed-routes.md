@@ -1,5 +1,6 @@
 ---
 name: forge-seed-routes
+external: github:paul-gross/blizzard#2589
 code:
   - blizzard-mock/src/blizzard_mock/forge/app.py::create_app
   - blizzard-mock/src/blizzard_mock/forge/domain/service.py::ForgeService

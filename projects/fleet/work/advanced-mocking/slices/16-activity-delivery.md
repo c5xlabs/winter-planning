@@ -1,5 +1,6 @@
 ---
 name: activity-delivery
+external: github:paul-gross/blizzard#2603
 depends-on:
   - activity-chunks
   - forge-seed-routes

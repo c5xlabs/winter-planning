@@ -1,5 +1,6 @@
 ---
 name: activity-usage-events
+external: github:paul-gross/blizzard#2605
 depends-on:
   - activity-chunks
 code:

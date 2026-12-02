@@ -1,5 +1,6 @@
 ---
 name: fixture-document
+external: github:paul-gross/blizzard#2590
 code:
   - blizzard-mock/src/blizzard_mock/mock_data/cli.py::fixture
   - blizzard-mock/src/blizzard_mock/mock_data/domain/hub/chunk_seed.py::STATUSES

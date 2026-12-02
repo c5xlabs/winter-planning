@@ -1,5 +1,6 @@
 ---
 name: apply-engine
+external: github:paul-gross/blizzard#2593
 depends-on:
   - fixture-document
   - forge-seed-routes

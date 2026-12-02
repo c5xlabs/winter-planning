@@ -1,5 +1,6 @@
 ---
 name: codebase-kind
+external: github:paul-gross/blizzard#2600
 depends-on:
   - shell-people
   - forge-seed-routes

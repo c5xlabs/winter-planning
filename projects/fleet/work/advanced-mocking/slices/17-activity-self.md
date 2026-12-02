@@ -1,5 +1,6 @@
 ---
 name: activity-self
+external: github:paul-gross/blizzard#2604
 depends-on:
   - activity-chunks
 code:

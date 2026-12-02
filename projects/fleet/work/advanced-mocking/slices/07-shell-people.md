@@ -1,5 +1,6 @@
 ---
 name: shell-people
+external: github:paul-gross/blizzard#2594
 depends-on:
   - apply-engine
 code:

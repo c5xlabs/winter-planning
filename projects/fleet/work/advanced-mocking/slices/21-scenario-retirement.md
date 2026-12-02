@@ -1,5 +1,6 @@
 ---
 name: scenario-retirement
+external: github:paul-gross/blizzard#2608
 depends-on:
   - starter
   - rehearsal-create-seed

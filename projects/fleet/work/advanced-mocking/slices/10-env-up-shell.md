@@ -1,5 +1,6 @@
 ---
 name: env-up-shell
+external: github:paul-gross/blizzard#2597
 depends-on:
   - hub-offline-cutoff
   - forge-store
