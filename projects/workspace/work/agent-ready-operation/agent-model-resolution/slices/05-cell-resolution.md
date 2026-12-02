@@ -1,5 +1,6 @@
 ---
 name: cell-resolution
+external: github:paul-gross/winter#583
 depends-on:
   - module-scaffold
   - tier-table

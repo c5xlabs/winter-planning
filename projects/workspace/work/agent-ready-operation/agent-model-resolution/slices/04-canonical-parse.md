@@ -1,5 +1,6 @@
 ---
 name: canonical-parse
+external: github:paul-gross/winter#582
 depends-on:
   - module-scaffold
   - yaml-reader

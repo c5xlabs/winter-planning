@@ -1,5 +1,6 @@
 ---
 name: program-capture
+external: github:paul-gross/winter#604
 depends-on:
   - epic:rust-adoption/parity-validation
 code:

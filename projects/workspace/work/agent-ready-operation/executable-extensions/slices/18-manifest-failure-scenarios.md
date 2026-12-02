@@ -1,5 +1,6 @@
 ---
 name: manifest-failure-scenarios
+external: github:paul-gross/winter#621
 depends-on:
   - program-capture
   - workspace-hook-phase

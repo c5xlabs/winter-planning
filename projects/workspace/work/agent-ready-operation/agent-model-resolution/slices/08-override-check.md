@@ -1,5 +1,6 @@
 ---
 name: override-check
+external: github:paul-gross/winter#586
 depends-on:
   - agent-walk
   - epic:agent-ready-operation/extension-declarations

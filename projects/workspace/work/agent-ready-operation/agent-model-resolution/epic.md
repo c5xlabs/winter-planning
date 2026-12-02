@@ -2,6 +2,7 @@
 epic: agent-ready-operation/agent-model-resolution
 refinement: final
 status: ready
+external: github:paul-gross/winter#561
 ---
 
 # Explain the model selected for each agent

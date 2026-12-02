@@ -1,5 +1,6 @@
 ---
 name: extension-warning
+external: github:paul-gross/winter#565
 depends-on:
   - epic:parallel-workspaces/workspace-bootstrap
 code:

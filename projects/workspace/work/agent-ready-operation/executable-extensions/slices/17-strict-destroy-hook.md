@@ -1,5 +1,6 @@
 ---
 name: strict-destroy-hook
+external: github:paul-gross/winter#620
 depends-on:
   - env-destroy-hook-phase
   - epic:running-environments/resource-provisioning

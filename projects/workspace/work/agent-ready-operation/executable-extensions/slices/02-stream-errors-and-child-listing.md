@@ -1,5 +1,6 @@
 ---
 name: stream-errors-and-child-listing
+external: github:paul-gross/winter#605
 depends-on:
   - epic:parallel-workspaces/repository-catalog
 code:

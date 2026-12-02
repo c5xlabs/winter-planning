@@ -1,5 +1,6 @@
 ---
 name: context-file
+external: github:paul-gross/winter#576
 depends-on:
   - epic:agent-ready-operation/extension-declarations
 code:

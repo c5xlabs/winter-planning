@@ -1,5 +1,6 @@
 ---
 name: extension-set
+external: github:paul-gross/winter#564
 depends-on:
   - epic:parallel-workspaces/workspace-configuration
   - epic:parallel-workspaces/workspace-bootstrap

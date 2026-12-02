@@ -1,5 +1,6 @@
 ---
 name: agents-command
+external: github:paul-gross/winter#587
 depends-on:
   - agent-walk
   - tier-table

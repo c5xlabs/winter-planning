@@ -1,5 +1,6 @@
 ---
 name: extra-callback
+external: github:paul-gross/winter#573
 code:
   - winter-workspace/crates/core/src/workspace_exclude.rs::Eligible
   - winter-workspace/crates/core/src/workspace_exclude.rs::finalize

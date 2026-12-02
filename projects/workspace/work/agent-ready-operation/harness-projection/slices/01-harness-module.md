@@ -1,5 +1,6 @@
 ---
 name: harness-module
+external: github:paul-gross/winter#588
 code:
   - winter-workspace/crates/core/src/bootstrap.rs::Action
   - winter-workspace/crates/core/src/bootstrap.rs::text

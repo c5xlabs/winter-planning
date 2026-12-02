@@ -1,5 +1,6 @@
 ---
 name: membership-over-set
+external: github:paul-gross/winter#566
 depends-on:
   - extension-set
   - epic:parallel-workspaces/coordinated-git

@@ -1,5 +1,6 @@
 ---
 name: manifest-excludes
+external: github:paul-gross/winter#569
 depends-on:
   - manifest-load
 ---

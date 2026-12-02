@@ -1,5 +1,6 @@
 ---
 name: lint-runners
+external: github:paul-gross/winter#616
 depends-on:
   - finding-protocol
   - script-preflight

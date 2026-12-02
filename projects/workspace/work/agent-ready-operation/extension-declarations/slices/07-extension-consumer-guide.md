@@ -1,5 +1,6 @@
 ---
 name: extension-consumer-guide
+external: github:paul-gross/winter#570
 depends-on:
   - extension-warning
   - membership-over-set

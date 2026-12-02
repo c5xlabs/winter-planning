@@ -1,5 +1,6 @@
 ---
 name: skill-link-install
+external: github:paul-gross/winter#592
 depends-on:
   - harness-module
   - file-port-writes

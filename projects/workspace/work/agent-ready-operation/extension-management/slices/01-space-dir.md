@@ -1,5 +1,6 @@
 ---
 name: space-dir
+external: github:paul-gross/winter#571
 ---
 
 # Resolve an artifact kind's directory from `[space]`

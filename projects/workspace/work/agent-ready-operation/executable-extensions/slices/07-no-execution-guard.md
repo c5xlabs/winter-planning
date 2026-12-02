@@ -1,5 +1,6 @@
 ---
 name: no-execution-guard
+external: github:paul-gross/winter#610
 ---
 
 # Prove that reading commands run no contribution

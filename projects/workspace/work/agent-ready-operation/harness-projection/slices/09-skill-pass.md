@@ -1,5 +1,6 @@
 ---
 name: skill-pass
+external: github:paul-gross/winter#596
 depends-on:
   - epic:agent-ready-operation/extension-declarations
   - skill-sources

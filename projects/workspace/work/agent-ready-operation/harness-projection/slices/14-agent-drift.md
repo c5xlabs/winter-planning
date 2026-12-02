@@ -1,5 +1,6 @@
 ---
 name: agent-drift
+external: github:paul-gross/winter#601
 depends-on:
   - epic:agent-ready-operation/agent-model-resolution
   - epic:agent-ready-operation/extension-declarations

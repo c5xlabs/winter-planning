@@ -1,5 +1,6 @@
 ---
 name: skill-sources
+external: github:paul-gross/winter#590
 depends-on:
   - harness-module
 ---

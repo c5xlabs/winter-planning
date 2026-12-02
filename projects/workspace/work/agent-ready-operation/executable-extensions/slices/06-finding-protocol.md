@@ -1,5 +1,6 @@
 ---
 name: finding-protocol
+external: github:paul-gross/winter#609
 depends-on:
   - probe-protocol
 ---

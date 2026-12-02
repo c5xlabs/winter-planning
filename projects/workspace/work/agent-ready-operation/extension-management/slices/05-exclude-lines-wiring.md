@@ -1,5 +1,6 @@
 ---
 name: exclude-lines-wiring
+external: github:paul-gross/winter#575
 depends-on:
   - extra-callback
   - exclude-lines

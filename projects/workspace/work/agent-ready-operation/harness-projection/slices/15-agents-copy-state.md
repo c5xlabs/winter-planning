@@ -1,5 +1,6 @@
 ---
 name: agents-copy-state
+external: github:paul-gross/winter#602
 depends-on:
   - epic:agent-ready-operation/agent-model-resolution
   - agent-copy-render

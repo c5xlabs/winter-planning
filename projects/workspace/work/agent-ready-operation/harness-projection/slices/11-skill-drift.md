@@ -1,5 +1,6 @@
 ---
 name: skill-drift
+external: github:paul-gross/winter#598
 depends-on:
   - epic:agent-ready-operation/extension-declarations
   - harness-module

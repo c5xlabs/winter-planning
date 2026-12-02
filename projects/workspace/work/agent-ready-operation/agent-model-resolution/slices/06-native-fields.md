@@ -1,5 +1,6 @@
 ---
 name: native-fields
+external: github:paul-gross/winter#584
 depends-on:
   - module-scaffold
   - tier-table

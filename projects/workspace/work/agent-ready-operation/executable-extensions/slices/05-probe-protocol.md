@@ -1,5 +1,6 @@
 ---
 name: probe-protocol
+external: github:paul-gross/winter#608
 ---
 
 # Read a doctor probe's output into results

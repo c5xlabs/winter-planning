@@ -1,5 +1,6 @@
 ---
 name: hook-dispatch
+external: github:paul-gross/winter#611
 depends-on:
   - stream-errors-and-child-listing
   - script-preflight

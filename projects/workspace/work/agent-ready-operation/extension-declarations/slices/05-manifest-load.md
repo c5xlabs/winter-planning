@@ -1,5 +1,6 @@
 ---
 name: manifest-load
+external: github:paul-gross/winter#568
 depends-on:
   - extension-set
   - epic:parallel-workspaces/component-runtime

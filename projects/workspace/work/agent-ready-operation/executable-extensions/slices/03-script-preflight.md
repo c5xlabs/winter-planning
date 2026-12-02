@@ -1,5 +1,6 @@
 ---
 name: script-preflight
+external: github:paul-gross/winter#606
 depends-on:
   - epic:parallel-workspaces/component-runtime
 code:

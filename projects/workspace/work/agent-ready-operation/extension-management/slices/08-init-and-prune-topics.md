@@ -1,5 +1,6 @@
 ---
 name: init-and-prune-topics
+external: github:paul-gross/winter#578
 depends-on:
   - exclude-block-events
   - exclude-lines-wiring

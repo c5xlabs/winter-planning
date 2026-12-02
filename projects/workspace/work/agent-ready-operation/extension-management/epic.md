@@ -2,6 +2,7 @@
 epic: agent-ready-operation/extension-management
 refinement: final
 status: ready
+external: github:paul-gross/winter#560
 ---
 
 # Keep an extension's contributions in step with its declaration

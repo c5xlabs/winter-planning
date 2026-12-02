@@ -1,5 +1,6 @@
 ---
 name: workspace-hook-scenarios
+external: github:paul-gross/winter#618
 depends-on:
   - program-capture
   - workspace-hook-phase

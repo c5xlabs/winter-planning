@@ -1,5 +1,6 @@
 ---
 name: skill-copy-content
+external: github:paul-gross/winter#591
 depends-on:
   - harness-module
 ---

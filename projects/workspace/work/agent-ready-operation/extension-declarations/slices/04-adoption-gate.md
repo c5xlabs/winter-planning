@@ -1,5 +1,6 @@
 ---
 name: adoption-gate
+external: github:paul-gross/winter#567
 depends-on:
   - extension-set
 ---

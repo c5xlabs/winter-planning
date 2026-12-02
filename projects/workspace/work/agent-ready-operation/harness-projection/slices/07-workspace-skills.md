@@ -1,5 +1,6 @@
 ---
 name: workspace-skills
+external: github:paul-gross/winter#594
 depends-on:
   - harness-module
   - skill-sources

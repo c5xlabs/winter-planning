@@ -1,5 +1,6 @@
 ---
 name: probe-runners
+external: github:paul-gross/winter#615
 depends-on:
   - probe-protocol
   - script-preflight

@@ -1,5 +1,6 @@
 ---
 name: workspace-hook-phase
+external: github:paul-gross/winter#612
 depends-on:
   - hook-dispatch
   - epic:parallel-workspaces/workspace-bootstrap

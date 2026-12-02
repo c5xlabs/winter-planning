@@ -1,5 +1,6 @@
 ---
 name: env-destroy-hook-phase
+external: github:paul-gross/winter#614
 depends-on:
   - hook-dispatch
   - epic:parallel-workspaces/environment-lifecycle

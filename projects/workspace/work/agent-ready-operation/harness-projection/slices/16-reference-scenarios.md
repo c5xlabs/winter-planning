@@ -1,5 +1,6 @@
 ---
 name: reference-scenarios
+external: github:paul-gross/winter#603
 depends-on:
   - epic:agent-ready-operation/extension-management
   - workspace-skills

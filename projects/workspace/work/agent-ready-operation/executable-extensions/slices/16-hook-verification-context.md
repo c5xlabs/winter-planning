@@ -1,5 +1,6 @@
 ---
 name: hook-verification-context
+external: github:paul-gross/winter#619
 depends-on:
   - workspace-hook-phase
   - env-init-hook-phase

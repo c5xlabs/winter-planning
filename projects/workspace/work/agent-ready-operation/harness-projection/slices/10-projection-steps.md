@@ -1,5 +1,6 @@
 ---
 name: projection-steps
+external: github:paul-gross/winter#597
 depends-on:
   - epic:agent-ready-operation/extension-declarations
   - skill-pass

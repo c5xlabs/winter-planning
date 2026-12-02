@@ -2,6 +2,7 @@
 epic: agent-ready-operation/executable-extensions
 refinement: final
 status: ready
+external: github:paul-gross/winter#563
 ---
 
 # Run external workspace contributions deliberately

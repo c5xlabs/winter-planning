@@ -1,5 +1,6 @@
 ---
 name: file-port-writes
+external: github:paul-gross/winter#589
 code:
   - winter-workspace/crates/core/src/files.rs::WriteFiles
   - winter-workspace/crates/core/src/files.rs::OsFiles

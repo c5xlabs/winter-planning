@@ -1,5 +1,6 @@
 ---
 name: env-init-hook-phase
+external: github:paul-gross/winter#613
 depends-on:
   - hook-dispatch
   - epic:parallel-workspaces/environment-lifecycle

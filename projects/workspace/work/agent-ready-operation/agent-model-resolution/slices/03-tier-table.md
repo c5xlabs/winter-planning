@@ -1,5 +1,6 @@
 ---
 name: tier-table
+external: github:paul-gross/winter#581
 depends-on:
   - module-scaffold
 code:

@@ -1,5 +1,6 @@
 ---
 name: exclude-lines
+external: github:paul-gross/winter#574
 depends-on:
   - space-dir
   - epic:agent-ready-operation/extension-declarations

@@ -1,5 +1,6 @@
 ---
 name: agent-copy-render
+external: github:paul-gross/winter#599
 depends-on:
   - epic:agent-ready-operation/agent-model-resolution
   - harness-module

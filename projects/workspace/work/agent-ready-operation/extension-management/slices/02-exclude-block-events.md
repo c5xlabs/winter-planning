@@ -1,5 +1,6 @@
 ---
 name: exclude-block-events
+external: github:paul-gross/winter#572
 code:
   - winter-workspace/crates/core/src/workspace_exclude.rs::Finalized
   - winter-workspace/crates/core/src/workspace_exclude.rs::finalize

@@ -1,5 +1,6 @@
 ---
 name: env-hook-scenarios
+external: github:paul-gross/winter#617
 depends-on:
   - program-capture
   - env-init-hook-phase

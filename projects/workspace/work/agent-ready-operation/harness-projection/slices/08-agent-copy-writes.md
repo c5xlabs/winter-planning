@@ -1,5 +1,6 @@
 ---
 name: agent-copy-writes
+external: github:paul-gross/winter#595
 depends-on:
   - harness-module
   - file-port-writes

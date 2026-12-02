@@ -1,5 +1,6 @@
 ---
 name: reference-scenarios
+external: github:paul-gross/winter#577
 depends-on:
   - exclude-block-events
   - exclude-lines-wiring

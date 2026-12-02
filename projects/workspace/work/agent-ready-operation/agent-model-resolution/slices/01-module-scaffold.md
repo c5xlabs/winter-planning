@@ -1,5 +1,6 @@
 ---
 name: module-scaffold
+external: github:paul-gross/winter#579
 ---
 
 # The agent_models module and the canonical agent record

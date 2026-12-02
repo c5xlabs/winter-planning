@@ -2,6 +2,7 @@
 epic: agent-ready-operation/harness-projection
 refinement: final
 status: ready
+external: github:paul-gross/winter#562
 ---
 
 # Deliver agent capabilities without overwriting local work

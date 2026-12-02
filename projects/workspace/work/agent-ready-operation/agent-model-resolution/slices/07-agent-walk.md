@@ -1,5 +1,6 @@
 ---
 name: agent-walk
+external: github:paul-gross/winter#585
 depends-on:
   - canonical-parse
   - epic:agent-ready-operation/extension-declarations

@@ -1,5 +1,6 @@
 ---
 name: script-invocation
+external: github:paul-gross/winter#607
 depends-on:
   - epic:parallel-workspaces/component-runtime
   - epic:parallel-workspaces/workspace-configuration

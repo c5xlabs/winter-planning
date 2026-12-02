@@ -2,6 +2,7 @@
 epic: agent-ready-operation/extension-declarations
 refinement: final
 status: ready
+external: github:paul-gross/winter#559
 ---
 
 # Know which repositories are extensions and what they declare

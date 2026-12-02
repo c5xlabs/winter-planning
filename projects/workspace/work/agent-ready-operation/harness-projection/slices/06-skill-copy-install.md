@@ -1,5 +1,6 @@
 ---
 name: skill-copy-install
+external: github:paul-gross/winter#593
 depends-on:
   - file-port-writes
   - skill-copy-content

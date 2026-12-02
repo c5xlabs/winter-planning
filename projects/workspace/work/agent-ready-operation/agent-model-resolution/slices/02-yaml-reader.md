@@ -1,5 +1,6 @@
 ---
 name: yaml-reader
+external: github:paul-gross/winter#580
 depends-on:
   - module-scaffold
 ---
