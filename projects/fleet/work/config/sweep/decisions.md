@@ -3,7 +3,8 @@
 ## Where each constant belongs (decision:config/sweep/constant-owners)
 
 **Open.** Which constants belong to the hub, which to the runner, and which to a graph node, and which few must stay
-fixed because correctness rests on them; it blocks `product:constants-promoted`.
+fixed because correctness rests on them; it blocks `product:constants-promoted`. The runner offline cutoff is already
+settled as a hub-wide setting by `decision:advanced-mocking/offline-cutoff-setting`.
 
 ## A run's configuration recorded (decision:config/sweep/run-config-recorded)
 

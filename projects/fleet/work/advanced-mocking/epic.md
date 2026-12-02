@@ -1,7 +1,7 @@
 ---
 epic: advanced-mocking
 refinement: refined
-status: planned
+status: in-progress
 ---
 
 # Advanced mocking
@@ -35,8 +35,8 @@ A fixture is a YAML file, not code, that declares one kind of thing an env shoul
 codebase, a backlog of issues with their bodies and threads, graphs, gardening routines, runners, or chunks in every
 state the fleet can reach, each tied to the issue it came from. The file says which kind it is. Fixtures compose by
 being applied one after another to the same env: a tenant's graphs from one file, its gardening from another, its
-backlog from a third. The files the test suite, agents, and the demo share are kept beside the mock fleet that applies
-them.
+backlog from a third. The files are kept beside the mock fleet that applies them, where the test suite and the demo can
+read them too.
 
 A fixture is applied to an env, not run once. Applying it reconciles toward creation: what the fixture declares and the
 env lacks is created, what is already there is left alone, and applying the same fixture twice changes nothing. An
@@ -60,22 +60,13 @@ The `scenario` verbs stop growing. They are kept until fixtures can build what t
 - A mock GitLab forge, and a GitLab work source, belong to `epic:advanced-delivery/gitlab`. This epic's fixtures name a
   forge's issues and pull requests without naming its vendor, so a second forge feeds from the same files.
 - Worlds that play out over time, such as a night that wedges partway through, belong to `epic:demo`
-  (`product:demo-scenarios`). A fixture here is the state a moment starts from.
+  (`product:demo/demo-scenarios`). A fixture here is the state a moment starts from.
 
 ## What this epic is not
 
 - A replacement for `reset` and the `create` verbs. Fixtures are built on them; `reset` is extended to clear the mock
-  forge and what earlier applies recorded, and the `create` verbs stay as they are.
+  forge and what earlier applies recorded and to return the env's repositories to their first state, while keeping the
+  env's packaged graphs, its forge records, and its own runner, and the `create` verbs stay as they are.
 - Real fleet data. Snapshots of the hosted hub's store are already the way to see that, and a fixture never copies from
   one.
 - A way to seed a live fleet. Fixtures are applied to a feature env's own stores and mocks, never to a deployment.
-
-## Depends on
-
-- `product:config/sweep/constants-promoted`, which makes the hub's runner offline cutoff, `STALE_AFTER` today, a setting
-  a feature env can raise, once `decision:config/sweep/constant-owners` does not keep it fixed.
-  `product:runner-presence` waits on both. A feature env that raises the cutoff accepts that its own runner also reads
-  online for up to four hours after it stops.
-- `product:workspace/running-environments/resource-provisioning/required-service-preconditions`, which lets a
-  provisioning step start the services it needs, so `winter provision` can apply the starter world
-  (`product:starter-world`).

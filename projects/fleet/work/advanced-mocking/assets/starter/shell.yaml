@@ -1,28 +1,17 @@
-# Projects, sources, repositories, and urgencies (records of the hub's config document), and the people who use it.
-# This file owns these records: the hub's startup script declares none of them. `${VAR}` is read from the env.
+# The starter world's second project, its urgencies, and the people who use it. It builds on the env shell
+# (fixtures/env/shell.yaml), which every env's hub already holds and which owns the mock forge, its credential, and the
+# toy repositories' sources and repositories, linked to the `default` project.
 fixture: 1
 kind: shell
 name: storefront
 
-forges:
-  - {slug: mock, kind: github, api_base: "http://127.0.0.1:${BZ_FORGE_PORT}"}
-secrets:                          # name in the config document, value through the secret API
-  - {name: mock-forge, value: mock-forge-token}
 work_sources:
-  - {slug: toy-api, name: Storefront API, provider: github, locator: blizzard/toy-api, forge: mock, secret: mock-forge}
-  - {slug: toy-web, name: Storefront Web, provider: github, locator: blizzard/toy-web, forge: mock, secret: mock-forge}
-  - {slug: billing, name: Billing, provider: github, locator: blizzard/billing-service, forge: mock, secret: mock-forge}
+  - {slug: billing, name: Billing, provider: github, locator: blizzard/billing-service, forge: mock,
+     credential: mock-forge}
 repositories:
-  - {slug: toy-api, forge: mock, owner: blizzard, repo: toy-api, base_branch: "${BZ_BASE_BRANCH}",
-     secret_name: mock-forge, landing_policy: merge-on-checks}
-  - {slug: toy-web, forge: mock, owner: blizzard, repo: toy-web, base_branch: "${BZ_BASE_BRANCH}",
-     secret_name: mock-forge, landing_policy: merge-on-checks}
   - {slug: billing-service, forge: mock, owner: blizzard, repo: billing-service, base_branch: main,
-     secret_name: mock-forge, landing_policy: park, park_timeout_hours: 24}
-projects:                        # `default` is the project every new tenant holds, adopted and renamed
-  - {slug: default, name: Storefront, color: teal,
-     description: "The customer-facing shop: catalog, cart, and checkout.",
-     sources: [toy-api, toy-web], repositories: [toy-api, toy-web], landing_order: [toy-api, toy-web]}
+     credential: mock-forge, landing_policy: park, park_timeout_hours: 24}
+projects:
   - {slug: billing, name: Billing, color: violet,
      description: "Invoices, refunds, and the nightly ledger export.",
      sources: [billing], repositories: [billing-service]}

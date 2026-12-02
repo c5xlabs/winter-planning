@@ -19,8 +19,10 @@ chunks:
     history:
       - {node: build, at: -2d}
       - {node: review, at: -2d+40m}
-      - {node: pre-push, at: -2d+55m}
+      - {node: pre-release, at: -2d+55m}
       - {node: deliver, at: -2d+1h}
+      - {node: record-findings, at: -2d+1h10m, choice: recorded}   # three of its choices lead to retrospective
+      - {node: retrospective, at: -2d+1h12m}
     pull_requests:
       - {repo: toy-api, branch: fix/checkout-discontinued-sku, state: merged, at: -2d+1h10m,
          title: Return 409 for discontinued SKUs at checkout, body: {generate: {paragraphs: 2}}}
@@ -79,9 +81,9 @@ chunks:
   - key: order-confirmation
     work: [order-confirmation]
     status: waiting_on_human
-    node: pre-push
+    node: pre-release
     runner: build-box-1
-    decision:                      # a gate the runner imposed, not one the graph declares; choices are pre-push's
+    decision:                      # a gate the runner imposed, not one the graph declares; choices are pre-release's
       imposed_by: build-box-1
 
   - key: drop-v1-orders
