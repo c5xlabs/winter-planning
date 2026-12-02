@@ -12,8 +12,9 @@ Adds `ProcessCompose`, the `ServiceProvider` of [instances.md](../spec/instances
 integration, whole, with the spec's body. Every other method answers a failure until the slice that builds it wires it,
 under `decision:running-environments/service-orchestration/provider-landing`. It builds on `ServiceProvider`,
 `ProviderInvocation`, and `ProviderFailure` of
-[provider-contract.md](../../service-orchestration/spec/provider-contract.md), Domain. No command reaches it until
-`provider-wiring` adds it to `builtin()`. Shaped by `engineering:process-compose-native-control`.
+[provider-contract.md](../../../../delivered/running-environments/service-orchestration/spec/provider-contract.md),
+Domain. No command reaches it until `provider-wiring` adds it to `builtin()`. Shaped by
+`engineering:process-compose-native-control`.
 
 ## Change
 

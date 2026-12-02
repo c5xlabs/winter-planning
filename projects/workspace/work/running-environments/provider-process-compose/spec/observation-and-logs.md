@@ -3,10 +3,10 @@
 The provider's `status` and `logs`: how supervisor facts map onto the common status document, and how per-service log
 files become attributed `LogRecord`s, backlog and follow. `StatusDocument`, `LogOptions`, `LogSink`, the merge, the
 binary's own rendering and time filtering, and the dispatch's deferral of interrupts are
-[provider-contract.md](../../service-orchestration/spec/provider-contract.md), Provider results and Logs; the instance
-and its classification are [instances.md](./instances.md). Reference locations are paths under
-`src/process_compose_orchestrator/` of the `winter-service-process-compose` repository at `7e80304`; the supervisor is
-process-compose 1.122.0.
+[provider-contract.md](../../../../delivered/running-environments/service-orchestration/spec/provider-contract.md),
+Provider results and Logs; the instance and its classification are [instances.md](./instances.md). Reference locations
+are paths under `src/process_compose_orchestrator/` of the `winter-service-process-compose` repository at `7e80304`; the
+supervisor is process-compose 1.122.0.
 
 ## Interfaces
 

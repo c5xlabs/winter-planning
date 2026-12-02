@@ -15,9 +15,9 @@ depends-on:
 # The process-compose entry in `builtin()`
 
 Adds `ProcessCompose` to `services::builtin()` of
-[provider-contract.md](../../service-orchestration/spec/provider-contract.md), Provider set, so Activation reaches it
-whenever `<root>/.winter/config/service-process-compose/config.toml` exists, and proves each action end to end through
-the `service` commands. Every method is wired by an earlier slice, under
+[provider-contract.md](../../../../delivered/running-environments/service-orchestration/spec/provider-contract.md),
+Provider set, so Activation reaches it whenever `<root>/.winter/config/service-process-compose/config.toml` exists, and
+proves each action end to end through the `service` commands. Every method is wired by an earlier slice, under
 `decision:running-environments/service-orchestration/provider-landing`. Delivers the no-Python bullet of
 `product:process-compose-instances` through the binary, and `engineering:service-provider-conformance` for this
 provider.

@@ -15,11 +15,11 @@ depends-on:
 # Adding the tmux provider to the built-in set
 
 The closing step of `decision:running-environments/service-orchestration/provider-landing`: `builtin()` of
-[provider-contract.md](../../service-orchestration/spec/provider-contract.md), Provider set, gains `Box::new(Tmux)` as
-its last entry, so Activation makes the provider active when `<root>/.winter/config/service-tmux/config.toml` exists and
-every `service` command and the dispatch reach it. Proves the provider end to end through the `service` commands against
-stub `tmux`, `pgrep`, and `ps` programs, under the tests row of
-[sessions-and-launch.md](../spec/sessions-and-launch.md), System. Delivers the no-Python and attach bullets of
+[provider-contract.md](../../../../delivered/running-environments/service-orchestration/spec/provider-contract.md),
+Provider set, gains `Box::new(Tmux)` as its last entry, so Activation makes the provider active when
+`<root>/.winter/config/service-tmux/config.toml` exists and every `service` command and the dispatch reach it. Proves
+the provider end to end through the `service` commands against stub `tmux`, `pgrep`, and `ps` programs, under the tests
+row of [sessions-and-launch.md](../spec/sessions-and-launch.md), System. Delivers the no-Python and attach bullets of
 `product:tmux-terminal-services`, `decision:running-environments/provider-tmux/no-entry-points`, and command-level
 evidence of every requirement the earlier slices delivered through `ServiceProvider`.
 

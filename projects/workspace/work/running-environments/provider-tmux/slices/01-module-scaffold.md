@@ -8,9 +8,10 @@ depends-on:
 # The tmux provider type and its module files
 
 Lands the first step of `decision:running-environments/service-orchestration/provider-landing` for tmux: `Tmux` and its
-`ServiceProvider` impl of [provider-contract.md](../../service-orchestration/spec/provider-contract.md), Domain, with
-every action not yet built, and the shared edits `context/architecture/changes.md` of `winter-workspace` requires first
-of work built as parallel changes: every file of the Files table of
+`ServiceProvider` impl of
+[provider-contract.md](../../../../delivered/running-environments/service-orchestration/spec/provider-contract.md),
+Domain, with every action not yet built, and the shared edits `context/architecture/changes.md` of `winter-workspace`
+requires first of work built as parallel changes: every file of the Files table of
 [sessions-and-launch.md](../spec/sessions-and-launch.md), System, declared, present and empty, so each later slice fills
 the file it alone owns. Visibility is that of sessions-and-launch.md. `env_state` of
 [stop-and-recovery.md](../spec/stop-and-recovery.md), Destroy integration, is pure and lands whole. Serves

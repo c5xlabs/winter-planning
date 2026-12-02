@@ -12,10 +12,10 @@ Adds `socket_path` and the scope lock of [instances.md](../spec/instances.md): S
 the `is_writable_dir` that `ProviderHost` gains, and the lock-or-warn entry of Unlocked actions of
 [lifecycle-and-recovery.md](../spec/lifecycle-and-recovery.md) that `down-action` and `restart-action` call. It builds
 on `ProviderHost::lock` and `LockGuard` of
-[provider-contract.md](../../service-orchestration/spec/provider-contract.md), Domain. Delivers the per-scope endpoint,
-missing-root, and concurrent-mutation bullets of `product:process-compose-instances`, the endpoint half of
-`engineering:process-compose-instance-authority`, and the unlocked-fallback bullet of
-`product:process-compose-recovery`, under
+[provider-contract.md](../../../../delivered/running-environments/service-orchestration/spec/provider-contract.md),
+Domain. Delivers the per-scope endpoint, missing-root, and concurrent-mutation bullets of
+`product:process-compose-instances`, the endpoint half of `engineering:process-compose-instance-authority`, and the
+unlocked-fallback bullet of `product:process-compose-recovery`, under
 `decision:running-environments/provider-process-compose/supervisor-compatibility` for the 107-byte limit and
 `decision:running-environments/provider-process-compose/reference-corrections` for the workspace `.gitignore` and the
 unlocked warning.

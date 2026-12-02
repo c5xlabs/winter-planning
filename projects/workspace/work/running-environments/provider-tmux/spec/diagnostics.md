@@ -19,8 +19,8 @@ fn doctor(&self, call: &mut Invocation<'_, '_>) -> Vec<DoctorCheck>;
 ```
 
 provider-contract.md is
-[../../service-orchestration/spec/provider-contract.md](../../service-orchestration/spec/provider-contract.md), Domain
-and Doctor.
+[../../service-orchestration/spec/provider-contract.md](../../../../delivered/running-environments/service-orchestration/spec/provider-contract.md),
+Domain and Doctor.
 
 ## Interfaces
 

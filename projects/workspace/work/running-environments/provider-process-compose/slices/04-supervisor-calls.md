@@ -10,7 +10,8 @@ depends-on:
 
 Adds the `Supervisor` of [instances.md](../spec/instances.md): every call of the Supervisor calls table through the
 program port, the presence check, Launch, and Classification (`inspect`). It builds on the Program port and Invocation
-of [provider-contract.md](../../service-orchestration/spec/provider-contract.md) and the `LaunchEnvironment` of
+of [provider-contract.md](../../../../delivered/running-environments/service-orchestration/spec/provider-contract.md)
+and the `LaunchEnvironment` of
 [consumers.md](../../../../delivered/running-environments/scope-environment/spec/consumers.md). Delivers the control
 half of `engineering:process-compose-native-control`, the no-Python bullet of `product:process-compose-instances`, and
 the stale-versus-malformed distinction of `engineering:process-compose-observation-fidelity`, under

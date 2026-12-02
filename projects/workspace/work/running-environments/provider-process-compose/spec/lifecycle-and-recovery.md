@@ -4,9 +4,9 @@ The provider's `up`, `down`, and `restart`: dependency selection, fresh start an
 instance recovery, session reaping, and the destroy integration. Scopes, the lock, the supervisor calls, and
 classification are [instances.md](./instances.md); the project file is [supervisor-config.md](./supervisor-config.md);
 the dispatch that calls these actions, one `Target` each, is
-[provider-contract.md](../../service-orchestration/spec/provider-contract.md), Fan-out and Restart routing. Reference
-locations are paths under `src/process_compose_orchestrator/` of the `winter-service-process-compose` repository at
-`7e80304`. None of these actions defers interrupts
+[provider-contract.md](../../../../delivered/running-environments/service-orchestration/spec/provider-contract.md),
+Fan-out and Restart routing. Reference locations are paths under `src/process_compose_orchestrator/` of the
+`winter-service-process-compose` repository at `7e80304`. None of these actions defers interrupts
 ([runtime.md](../../../../delivered/parallel-workspaces/component-runtime/spec/runtime.md), Interrupts and signals): a
 SIGINT ends the invocation where it lands, the daemon, in a session of its own, keeps running, and the lock is released
 with the process.

@@ -13,12 +13,12 @@ depends-on:
 
 Adds the provider's `logs` without follow, from [observation-and-logs.md](../spec/observation-and-logs.md), Logs: steps
 1 to 4, Line, Backlog, and `poll` with its reset rules, writing `LogRecord`s to the `LogSink` of
-[provider-contract.md](../../service-orchestration/spec/provider-contract.md), Logs, and wires `ServiceProvider::logs`
-to it. It reuses `parse_pattern` of `restart-action` and `parse_time` of `status-action`. Delivers the
-attributable-timestamp, time-bound, and tail bullets of `product:process-compose-observation` and its part of
-`product:aggregate-service-logs`, under `decision:running-environments/provider-process-compose/reference-corrections`,
-which registers that a wildcard scope is refused, that no scope is taken from the caller's `WINTER_ENV`, and the inode
-and first-line reset of `poll`.
+[provider-contract.md](../../../../delivered/running-environments/service-orchestration/spec/provider-contract.md),
+Logs, and wires `ServiceProvider::logs` to it. It reuses `parse_pattern` of `restart-action` and `parse_time` of
+`status-action`. Delivers the attributable-timestamp, time-bound, and tail bullets of
+`product:process-compose-observation` and its part of `product:aggregate-service-logs`, under
+`decision:running-environments/provider-process-compose/reference-corrections`, which registers that a wildcard scope is
+refused, that no scope is taken from the caller's `WINTER_ENV`, and the inode and first-line reset of `poll`.
 
 ## Change
 

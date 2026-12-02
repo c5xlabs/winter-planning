@@ -14,7 +14,7 @@ reference's `doctor.sh` and its Python validator under `decision:rust-replacemen
 bullet of `product:tmux-terminal-services` and the diagnosis bullet of `product:tmux-owned-recovery`. Checks 8 and 9 are
 registered deviations under `decision:running-environments/provider-tmux/recovery-identity`, and check 7 one under
 `decision:running-environments/provider-tmux/reference-corrections`. `DoctorCheck` and `CheckStatus` are
-[provider-contract.md](../../service-orchestration/spec/provider-contract.md)'s.
+[provider-contract.md](../../../../delivered/running-environments/service-orchestration/spec/provider-contract.md)'s.
 
 ## Change
 

@@ -2,10 +2,9 @@
 
 The one entry point every operation that needs a scope's variables calls, what each kind of consumer gets on failure,
 when lookups run, and the environment a launched process receives. The service fan-out and the provider invocation that
-call it are
-[provider-contract.md](../../../../work/running-environments/service-orchestration/spec/provider-contract.md). Reference
-locations are paths under `tools/winter-cli/src/winter_cli/` of `winter-workspace` at `127cdf2`. Message wording is the
-binary's own (`decision:functional-parity`).
+call it are [provider-contract.md](../../service-orchestration/spec/provider-contract.md). Reference locations are paths
+under `tools/winter-cli/src/winter_cli/` of `winter-workspace` at `127cdf2`. Message wording is the binary's own
+(`decision:functional-parity`).
 
 ## Domain
 

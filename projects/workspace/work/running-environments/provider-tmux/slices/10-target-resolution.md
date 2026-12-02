@@ -14,7 +14,8 @@ any action touches tmux. Delivers the tmux part of `product:precise-service-sele
 each pattern against its own scope's list, are registered deviations under
 `decision:running-environments/provider-tmux/recovery-identity`; `up` adding the transitive local `depends_on` is
 `decision:running-environments/provider-tmux/session-reconciliation`'s. Globs are the fnmatchcase of
-[provider-contract.md](../../service-orchestration/spec/provider-contract.md), Selection.
+[provider-contract.md](../../../../delivered/running-environments/service-orchestration/spec/provider-contract.md),
+Selection.
 
 ## Change
 

@@ -16,10 +16,10 @@ resources.
 
 | Epic                                                 | Status      |
 | ---------------------------------------------------- | ----------- |
-| `epic:running-environments/service-orchestration`    | in-progress |
-| `epic:running-environments/resource-provisioning`    | in-progress |
+| `epic:running-environments/service-orchestration`    | delivered   |
+| `epic:running-environments/resource-provisioning`    | delivered   |
 | `epic:running-environments/provider-tmux`            | in-progress |
-| `epic:running-environments/provider-docker`          | in-progress |
+| `epic:running-environments/provider-docker`          | delivered   |
 | `epic:running-environments/provider-process-compose` | in-progress |
 
 ## Bring the team's harnesses and extensions (milestone:agent-ready-workspace)

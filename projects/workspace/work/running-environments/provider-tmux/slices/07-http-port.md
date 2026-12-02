@@ -19,8 +19,9 @@ Adds `http_get` to `ProviderHost`, with `HttpGet`, `Proxies`, and `HttpError`, a
 ([repository-layout.md](../../../../delivered/parallel-workspaces/component-runtime/spec/repository-layout.md), Library
 rules), so the request is made by the binary's `HttpGet` port in `crates/cli/src/http.rs`. `process::Invocation` carries
 the port, and the OS host that `run` builds for `Context.host`
-([provider-contract.md](../../service-orchestration/spec/provider-contract.md), Provider set) delegates `http_get` to
-it, so `Context.host` stays the one host. `status` is the first caller, for the url probe of `product:tmux-observation`.
+([provider-contract.md](../../../../delivered/running-environments/service-orchestration/spec/provider-contract.md),
+Provider set) delegates `http_get` to it, so `Context.host` stays the one host. `status` is the first caller, for the
+url probe of `product:tmux-observation`.
 
 ## Change
 

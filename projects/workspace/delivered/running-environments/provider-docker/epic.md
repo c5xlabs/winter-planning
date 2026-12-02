@@ -1,7 +1,7 @@
 ---
 epic: running-environments/provider-docker
 refinement: final
-status: in-progress
+status: delivered
 external: github:paul-gross/winter#467
 ---
 

@@ -3,7 +3,8 @@
 One process-compose daemon per scope: where its state lives, how its control endpoint is chosen, the lock that orders
 mutations, the supervisor calls, and how an instance is classified before any action. The actions built on these are
 [lifecycle-and-recovery.md](./lifecycle-and-recovery.md) and [observation-and-logs.md](./observation-and-logs.md); the
-`ServiceProvider` they implement is [provider-contract.md](../../service-orchestration/spec/provider-contract.md).
+`ServiceProvider` they implement is
+[provider-contract.md](../../../../delivered/running-environments/service-orchestration/spec/provider-contract.md).
 Reference locations are paths under `src/process_compose_orchestrator/` of the `winter-service-process-compose`
 repository at `7e80304`; the supervisor is process-compose 1.122.0, the version the reference was observed against.
 
@@ -121,9 +122,10 @@ pub(crate) fn inspect(scope: &PcScope, socket: &Path, sup: &mut Supervisor<'_>)
 ```
 
 Files, the process table, signals, and the clock are `call.host`, the `ProviderHost` of
-[provider-contract.md](../../service-orchestration/spec/provider-contract.md), Domain, with its `FileId`, `ProcStat`,
-`Signal`, and `SignalError`. ProviderHost gains `fn is_writable_dir(&self, path: &Path) -> bool` (a directory and
-access(2) W_OK), for Socket layout's temporary-directory choice.
+[provider-contract.md](../../../../delivered/running-environments/service-orchestration/spec/provider-contract.md),
+Domain, with its `FileId`, `ProcStat`, `Signal`, and `SignalError`. ProviderHost gains
+`fn is_writable_dir(&self, path: &Path) -> bool` (a directory and access(2) W_OK), for Socket layout's
+temporary-directory choice.
 
 ```rust
 // crates/core/src/services/process_compose/lifecycle.rs — every failure of every action; exit 1 each

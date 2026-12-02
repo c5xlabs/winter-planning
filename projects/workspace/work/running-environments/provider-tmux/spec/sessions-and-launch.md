@@ -2,9 +2,9 @@
 
 The tmux provider's sessions on the shared `winter` tmux server, how a target becomes exact owned sessions and panes,
 the environment every process it starts gets, and `declared` and `up`. It implements `ServiceProvider` of
-[provider-contract.md](../../service-orchestration/spec/provider-contract.md) in `crates/core/src/services/tmux.rs`
-(`decision:builtin-service-providers`); dispatch, fan-out, and readiness are that spec's. Declarations are
-[service-declarations.md](./service-declarations.md); status and logs are
+[provider-contract.md](../../../../delivered/running-environments/service-orchestration/spec/provider-contract.md) in
+`crates/core/src/services/tmux.rs` (`decision:builtin-service-providers`); dispatch, fan-out, and readiness are that
+spec's. Declarations are [service-declarations.md](./service-declarations.md); status and logs are
 [observation-and-logs.md](./observation-and-logs.md); `down`, `restart`, and process termination are
 [stop-and-recovery.md](./stop-and-recovery.md). Reference locations are paths under `src/` of the `winter-service-tmux`
 repository at `30b8ce1`; `hooks/` and `workflow/` paths are from its root. Message wording is the binary's own
@@ -66,7 +66,8 @@ flow wires its own trait method. A slice adds only the items, fields, and varian
 that it re-exports; the rest arrive with their first reader. An item whose first non-test reader lands in a later slice
 is `pub` and re-exported by name from `lib.rs`, permanently, as `Tmux<Name>` or `tmux_<name>`, with the types of its
 signature and the fields it exposes `pub` beside it. No command reaches `Tmux` until `builtin()` holds it
-([provider-contract.md](../../service-orchestration/spec/provider-contract.md), Provider set).
+([provider-contract.md](../../../../delivered/running-environments/service-orchestration/spec/provider-contract.md),
+Provider set).
 
 Programs the provider starts, each through the program port of
 [child-processes.md](../../../../delivered/parallel-workspaces/repository-catalog/spec/child-processes.md) as

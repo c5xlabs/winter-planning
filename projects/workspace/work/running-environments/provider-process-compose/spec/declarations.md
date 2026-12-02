@@ -5,11 +5,11 @@ it differs from the shared `[[service]]` vocabulary of
 [service-declarations.md](../../provider-tmux/spec/service-declarations.md), which owns the schema, the `command` alias,
 and the Derived values (port expression, cwd inside scope, `${NAME}` reference). Activation by the file's existence and
 the refusal of the old `winter-service-process-compose` layout are
-[provider-contract.md](../../service-orchestration/spec/provider-contract.md), Activation. Reference locations are paths
-under `src/process_compose_orchestrator/` of the `winter-service-process-compose` repository at `7e80304`, which this
-epic's leaves cite as the reference; `workflow/` and `hooks/` paths are from its root. Message wording is the binary's
-own (`decision:functional-parity`); file content both TOML libraries accept means the same declarations
-(`decision:toml-parity`).
+[provider-contract.md](../../../../delivered/running-environments/service-orchestration/spec/provider-contract.md),
+Activation. Reference locations are paths under `src/process_compose_orchestrator/` of the
+`winter-service-process-compose` repository at `7e80304`, which this epic's leaves cite as the reference; `workflow/`
+and `hooks/` paths are from its root. Message wording is the binary's own (`decision:functional-parity`); file content
+both TOML libraries accept means the same declarations (`decision:toml-parity`).
 
 Registered deviations, under `decision:builtin-service-providers`: services contributed through
 `WINTER_SERVICE_MANIFEST` are not merged into `up` (`modules/manifest/manifest_loader.py:30-51`,
@@ -107,7 +107,8 @@ pub(crate) enum PcViolation {
 [configuration-model.md](../../../../delivered/parallel-workspaces/workspace-configuration/spec/configuration-model.md)
 and [lock-and-state.md](../../../../delivered/parallel-workspaces/workspace-configuration/spec/lock-and-state.md).
 `load` reads through `Invocation.files` and writes through `Invocation.diagnostics`
-([provider-contract.md](../../service-orchestration/spec/provider-contract.md), Domain).
+([provider-contract.md](../../../../delivered/running-environments/service-orchestration/spec/provider-contract.md),
+Domain).
 
 Whichever of `epic:running-environments/provider-tmux` and `epic:running-environments/provider-process-compose` builds
 its loader first adds `crates/core/src/services/declarations.rs` whole in that loader's change: the shared Domain block

@@ -13,7 +13,8 @@ Delivers the graceful-then-escalated termination, the unsent-signal warning, and
 unsupported-system failures of `product:tmux-owned-recovery`, under `engineering:tmux-process-ownership`. The pgrep and
 ps failure readings and the refusal off Linux are registered deviations under
 `decision:running-environments/provider-tmux/recovery-identity`. Signals, sleeps, and the operating system's name,
-`ProviderHost::os()`, are `call.host`'s ([provider-contract.md](../../service-orchestration/spec/provider-contract.md),
+`ProviderHost::os()`, are `call.host`'s
+([provider-contract.md](../../../../delivered/running-environments/service-orchestration/spec/provider-contract.md),
 Domain, `ProviderHost`).
 
 ## Change

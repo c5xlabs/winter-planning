@@ -7,10 +7,10 @@ Data tables, the `command` alias rule (Overlay merge, alias), and the Derived va
 `DeclarationError`, the Load faults, and `validate` are the tmux provider's own; the process-compose provider has its
 own loader, without an overlay, in its spec. The shared module's rule, worded the same in both epics' specs, is Shared
 module, below. Activation by the file's existence, and the refusal of the old `winter-service-<backend>` layout, are
-[provider-contract.md](../../service-orchestration/spec/provider-contract.md), Activation. Reference locations are paths
-under `src/` of the `winter-service-tmux` repository at `30b8ce1`. Message wording is the binary's own
-(`decision:functional-parity`); file content both TOML libraries accept means the same declarations
-(`decision:toml-parity`).
+[provider-contract.md](../../../../delivered/running-environments/service-orchestration/spec/provider-contract.md),
+Activation. Reference locations are paths under `src/` of the `winter-service-tmux` repository at `30b8ce1`. Message
+wording is the binary's own (`decision:functional-parity`); file content both TOML libraries accept means the same
+declarations (`decision:toml-parity`).
 
 Registered deviation, under `decision:builtin-service-providers`: extension-contributed services, which the reference
 merges from `WINTER_SERVICE_MANIFEST` (`service_manifest/modules/manifest/ext_reader.py`), are not read.
@@ -116,7 +116,8 @@ pub(crate) enum Field {
 Domain; `ReadFiles` is that of
 [repository-layout.md](../../../../delivered/parallel-workspaces/component-runtime/spec/repository-layout.md);
 `Diagnostics` is that of `crates/core/src/diagnostics.rs`, which `Invocation.diagnostics` carries
-([provider-contract.md](../../service-orchestration/spec/provider-contract.md), Domain).
+([provider-contract.md](../../../../delivered/running-environments/service-orchestration/spec/provider-contract.md),
+Domain).
 
 ## Shared module
 

@@ -11,10 +11,10 @@ depends-on:
 
 Adds the provider's `status` of [observation-and-logs.md](../spec/observation-and-logs.md), Status: the mapping of the
 supervisor's processes onto the common `EnvStatus` of
-[provider-contract.md](../../service-orchestration/spec/provider-contract.md), Provider results, with Port base, Ports,
-and the time normalization. `ServiceProvider::status` calls it. Delivers the known/unknown mapping and stale-endpoint
-bullets of `product:process-compose-observation`, the inspection bullet of `product:process-compose-instances`, and the
-status half of `engineering:process-compose-observation-fidelity`, under
+[provider-contract.md](../../../../delivered/running-environments/service-orchestration/spec/provider-contract.md),
+Provider results, with Port base, Ports, and the time normalization. `ServiceProvider::status` calls it. Delivers the
+known/unknown mapping and stale-endpoint bullets of `product:process-compose-observation`, the inspection bullet of
+`product:process-compose-instances`, and the status half of `engineering:process-compose-observation-fidelity`, under
 `decision:running-environments/provider-process-compose/reference-corrections`, which registers that a stale instance
 fails and that a computed port outside 1..=65535 is left out.
 

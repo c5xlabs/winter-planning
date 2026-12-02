@@ -337,7 +337,7 @@ state      after dispatch returned Ran: for each provider services::active(dispa
 ```
 
 provider-contract.md is
-[../../../running-environments/service-orchestration/spec/provider-contract.md](../../../../work/running-environments/service-orchestration/spec/provider-contract.md),
+[../../../running-environments/service-orchestration/spec/provider-contract.md](../../../running-environments/service-orchestration/spec/provider-contract.md),
 and scope-identity.md
 [../../../running-environments/scope-environment/spec/scope-identity.md](../../../running-environments/scope-environment/spec/scope-identity.md).
 
@@ -382,9 +382,9 @@ text       every provision_* and would_provision_teardown action: "[<repo>] <act
 ```
 
 teardown.md is
-[../../../running-environments/resource-provisioning/spec/teardown.md](../../../../work/running-environments/resource-provisioning/spec/teardown.md)
+[../../../running-environments/resource-provisioning/spec/teardown.md](../../../running-environments/resource-provisioning/spec/teardown.md)
 and provision-declarations.md
-[../../../running-environments/resource-provisioning/spec/provision-declarations.md](../../../../work/running-environments/resource-provisioning/spec/provision-declarations.md).
+[../../../running-environments/resource-provisioning/spec/provision-declarations.md](../../../running-environments/resource-provisioning/spec/provision-declarations.md).
 
 ## Data
 

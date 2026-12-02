@@ -2,9 +2,10 @@
 
 The process-compose provider's checks for `winter doctor`, which replace the reference's `workflow/doctor.sh`. `doctor`
 is `ServiceProvider::doctor`, and the check record is `DoctorCheck` of
-[provider-contract.md](../../service-orchestration/spec/provider-contract.md), Domain; how `winter doctor` collects the
-checks is that leaf's Doctor. Reference locations are `workflow/doctor.sh` of the `winter-service-process-compose`
-repository at `7e80304`. Message wording is the binary's own (`decision:functional-parity`).
+[provider-contract.md](../../../../delivered/running-environments/service-orchestration/spec/provider-contract.md),
+Domain; how `winter doctor` collects the checks is that leaf's Doctor. Reference locations are `workflow/doctor.sh` of
+the `winter-service-process-compose` repository at `7e80304`. Message wording is the binary's own
+(`decision:functional-parity`).
 
 ## Domain
 

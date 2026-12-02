@@ -190,5 +190,5 @@ contract, stated in its own spec, and is built there:
 | Any other reader                                                                                                               | The repo error propagates to that reader's caller; the owning command's spec states the result.                                                                       |                                                                                                                                                                                                                                                                                   |
 
 The workspace configuration's own `[provision]` table and its faults are
-[provision-declarations.md](../../../running-environments/resource-provisioning/spec/provision-declarations.md) of
-`epic:running-environments/resource-provisioning`.
+[provision-declarations.md](../../../../delivered/running-environments/resource-provisioning/spec/provision-declarations.md)
+of `epic:running-environments/resource-provisioning`.

@@ -7,8 +7,8 @@ name these programs are the [extension manifest](../../extension-declarations/sp
 [configuration model](../../../../delivered/parallel-workspaces/workspace-configuration/spec/configuration-model.md).
 Service providers are part of the binary, not a seam (`decision:builtin-service-providers`), and provision handlers are
 declared by the workspace alone and started as
-[provision-declarations.md](../../../running-environments/resource-provisioning/spec/provision-declarations.md), Launch,
-gives (`decision:workspace-provision-handlers`).
+[provision-declarations.md](../../../../delivered/running-environments/resource-provisioning/spec/provision-declarations.md),
+Launch, gives (`decision:workspace-provision-handlers`).
 
 This is a contract toward other programs, so argument vectors, working directories, environment variable names and
 values, and the two line protocols are fixed exactly. Texts the binary writes about a child — a failure message, a
@@ -42,8 +42,8 @@ Each seam identifies its context to the child by these signals (`product:control
 
 Interaction is not signalled: the child is given the stdin and the `GIT_TERMINAL_PROMPT` of Seams, and the binary
 follows the interaction line of Execution policy. The `WINTER_ENV=workspace` scope of provisioning is the
-[resource-provisioning](../../../running-environments/resource-provisioning/spec/provision-declarations.md) Launch
-environment's.
+[resource-provisioning](../../../../delivered/running-environments/resource-provisioning/spec/provision-declarations.md)
+Launch environment's.
 
 ## Interfaces
 

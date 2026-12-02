@@ -10,7 +10,8 @@ depends-on:
 
 Adds the ownership evidence and the recovery built on it: Daemon identity of [instances.md](../spec/instances.md), and
 Recover and Session reaping of [lifecycle-and-recovery.md](../spec/lifecycle-and-recovery.md), over the process table,
-signals, and `os` of `ProviderHost` ([provider-contract.md](../../service-orchestration/spec/provider-contract.md),
+signals, and `os` of `ProviderHost`
+([provider-contract.md](../../../../delivered/running-environments/service-orchestration/spec/provider-contract.md),
 Domain). Delivers the stale-instance, ownership, reuse, and lost-state bullets of `product:process-compose-recovery` and
 the signalling half of `engineering:process-compose-instance-authority`, under
 `decision:running-environments/provider-process-compose/recovery-platforms`, whose refusal on systems other than Linux

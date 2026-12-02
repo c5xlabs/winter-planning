@@ -3,11 +3,13 @@
 The tmux provider's `status` and `logs`, its health probes and declared ports, and the capture writer that persists a
 file-mode service's output. Sessions, ownership, target resolution, and the environments `B`, `S`, and `R` are
 [sessions-and-launch.md](./sessions-and-launch.md); the merged document, the `--wait` poll, and the rendering of log
-records are [provider-contract.md](../../service-orchestration/spec/provider-contract.md). Reference locations are paths
-under `src/` of the `winter-service-tmux` repository at `30b8ce1`; `hooks/` and `workflow/` paths are from its root.
-Message wording is the binary's own (`decision:functional-parity`). Every failure is a `ProviderFailure` with exit `1`.
-runtime.md is [runtime.md](../../../../delivered/parallel-workspaces/component-runtime/spec/runtime.md), Interrupts and
-signals; command-registration.md
+records are
+[provider-contract.md](../../../../delivered/running-environments/service-orchestration/spec/provider-contract.md).
+Reference locations are paths under `src/` of the `winter-service-tmux` repository at `30b8ce1`; `hooks/` and
+`workflow/` paths are from its root. Message wording is the binary's own (`decision:functional-parity`). Every failure
+is a `ProviderFailure` with exit `1`. runtime.md is
+[runtime.md](../../../../delivered/parallel-workspaces/component-runtime/spec/runtime.md), Interrupts and signals;
+command-registration.md
 [command-registration.md](../../../../delivered/parallel-workspaces/component-runtime/spec/command-registration.md);
 value-lookups.md [value-lookups.md](../../../../delivered/running-environments/scope-environment/spec/value-lookups.md),
 The child. repository-layout.md is
