@@ -1,7 +1,7 @@
 ---
 epic: adopt-di
 refinement: final
-status: in-progress
+status: delivered
 external: github:paul-gross/blizzard#2352
 ---
 

@@ -9,34 +9,34 @@ board. Once a milestone is reached, it moves to the [delivered ledger](./deliver
 Decide for themselves how the fleet behaves: every operational constant theirs to set, when and at what rate each runner
 takes work theirs to declare, and every upgrade taken when they choose and told beforehand what it asks of them.
 
-| Epic                                     | Status      |
-| ---------------------------------------- | ----------- |
-| `epic:runner-host`                       | delivered   |
-| `epic:release-engineering/first-release` | delivered   |
-| `epic:release-engineering/compat-floor`  | delivered   |
-| `epic:release-engineering/notes`         | delivered   |
-| `epic:release-engineering/release-lines` | delivered   |
-| `epic:release-engineering/dark-launch`   | delivered   |
-| `epic:release-engineering/supply-chain`  | delivered   |
-| `epic:storybook`                         | delivered   |
-| `epic:throttling`                        | delivered   |
-| `epic:test-suite/foundation`             | delivered   |
-| `epic:test-suite/hub-tier`               | delivered   |
-| `epic:test-suite/runner-tier`            | delivered   |
-| `epic:test-suite/fleet-tier`             | delivered   |
-| `epic:test-suite/journey`                | delivered   |
-| `epic:architectural-sweep`               | delivered   |
-| `epic:strict-types`                      | delivered   |
-| `epic:strict-mock`                       | delivered   |
-| `epic:test-suite/controlled-clock`       | delivered   |
-| `epic:config/model-resolution`           | planned     |
-| `epic:config/sweep`                      | planned     |
-| `epic:config/runtime`                    | delivered   |
-| `epic:ui-toolkit`                        | delivered   |
-| `epic:cli-context`                       | ready       |
-| `epic:adopt-di`                          | in-progress |
-| `epic:transactions`                      | delivered   |
-| `epic:advanced-forge-auth`               | delivered   |
+| Epic                                     | Status    |
+| ---------------------------------------- | --------- |
+| `epic:runner-host`                       | delivered |
+| `epic:release-engineering/first-release` | delivered |
+| `epic:release-engineering/compat-floor`  | delivered |
+| `epic:release-engineering/notes`         | delivered |
+| `epic:release-engineering/release-lines` | delivered |
+| `epic:release-engineering/dark-launch`   | delivered |
+| `epic:release-engineering/supply-chain`  | delivered |
+| `epic:storybook`                         | delivered |
+| `epic:throttling`                        | delivered |
+| `epic:test-suite/foundation`             | delivered |
+| `epic:test-suite/hub-tier`               | delivered |
+| `epic:test-suite/runner-tier`            | delivered |
+| `epic:test-suite/fleet-tier`             | delivered |
+| `epic:test-suite/journey`                | delivered |
+| `epic:architectural-sweep`               | delivered |
+| `epic:strict-types`                      | delivered |
+| `epic:strict-mock`                       | delivered |
+| `epic:test-suite/controlled-clock`       | delivered |
+| `epic:config/model-resolution`           | planned   |
+| `epic:config/sweep`                      | planned   |
+| `epic:config/runtime`                    | delivered |
+| `epic:ui-toolkit`                        | delivered |
+| `epic:cli-context`                       | ready     |
+| `epic:adopt-di`                          | delivered |
+| `epic:transactions`                      | delivered |
+| `epic:advanced-forge-auth`               | delivered |
 
 ## Autonomy (milestone:autonomy)
 
