@@ -1,11 +1,23 @@
 # Sweep decisions
 
+## A worker past its time limit fails its attempt (decision:config/sweep/time-limit-spends-retry)
+
+**Decider:** engineering
+
+A worker that runs past its node's time limit fails its attempt the way a stalled worker does: the lease closes
+`reaped`, a retry is spent, and the chunk escalates as `retries-exhausted` once the budget is gone. Escalating at once
+was rejected because a fresh session is as likely to finish a run that went long as one that stalled, and the retry
+budget already bounds the cost.
+
 ## Where each knob is set (decision:config/sweep/constant-owners)
 
-**Open.** The level each knob in the inventory is set at: the hub, a host, a workspace, a runner, a harness, a graph
-node, a repository, a forge, or a work source. [spec/inventory.md](./spec/inventory.md) proposes one for each. The
-runner offline cutoff is already settled as a hub-wide setting by `decision:advanced-mocking/offline-cutoff-setting`. It
-blocks `product:constants-promoted`.
+**Decider:** product
+
+Each knob is set at the level [spec/inventory.md](./spec/inventory.md) gives it: the hub, a host, a workspace, a
+subscription, a runner, a harness, a graph node, a repository, a forge, or a work source. A knob sits at the narrowest
+level whose right value can differ from its neighbours', so a slow forge, a repository with no CI, or a long-running
+graph step gets its own value without moving everyone else's. The runner offline cutoff is promoted by
+`epic:advanced-mocking` (`decision:advanced-mocking/offline-cutoff-setting`).
 
 ## Hub settings a runner follows (decision:config/sweep/hub-settings-runners-follow)
 
