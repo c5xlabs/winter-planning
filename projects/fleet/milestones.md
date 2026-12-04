@@ -31,6 +31,7 @@ takes work theirs to declare, and every upgrade taken when they choose and told 
 | `epic:test-suite/controlled-clock`       | delivered |
 | `epic:config/model-resolution`           | planned   |
 | `epic:config/sweep`                      | planned   |
+| `epic:config/shared-settings`            | planned   |
 | `epic:config/runtime`                    | delivered |
 | `epic:ui-toolkit`                        | delivered |
 | `epic:cli-context`                       | ready     |
