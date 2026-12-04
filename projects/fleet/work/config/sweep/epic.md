@@ -6,70 +6,41 @@ status: planned
 
 # Sweep
 
-Part of `initiative:config`; its product requirements are below.
+Part of `initiative:config`; its product requirements are in [requirements.md](./requirements.md).
 
 ## The problem
 
-Every operational constant beyond the model a session runs on is still a number somebody chose once in code, out of
-reach of the harness engineer who wants to move it and see what it cost. A worker's environment is scattered the same
-way: tuning how a worker behaves means setup spread across systemd, a shell profile, and the runner config.
+Most of the numbers that decide how the fleet behaves are still fixed in code: how long the hub waits before it calls a
+runner offline, how many times a GitHub call is retried, how long a worker can go silent before it counts as hung. Each
+was a reasonable guess when it was written. When one turns out wrong for a particular fleet, the operator cannot move
+it; someone has to change the code, review it, and ship a release.
+
+`persona:harness-engineer` feels this most, because their craft is moving one number and watching what changes. A number
+they cannot reach is an experiment they cannot run. And some numbers are wrong at the wrong level: a forge that answers
+slowly, a repository with no CI, or a graph step that runs for hours all need their own value, and today there is only
+one value for everyone.
+
+Worker environment has the same problem in a smaller corner. To give every worker `PYTEST_XDIST_AUTO_NUM_WORKERS=4`
+today, the operator sets the variable on the runner's own process, in a systemd unit or a shell profile, and then names
+it in the runner's config so it is copied through. Half of that setup lives outside blizzard.
 
 ## The outcome
 
-The rest of the configuration surface `initiative:config` promises is opened: every operational constant beyond the
-model a session runs on is inventoried and promoted under one resolution order, and a run's values can be recovered
-after it, so two runs of the same chunk can be compared.
+Every tuning knob in the hub, the runner, and graph execution is listed, and each one can be set by the operator at the
+level it belongs to: the whole hub, a host, a workspace, a runner, a harness, a graph node, a repository, a forge, or a
+work source. Left unset, each keeps today's value, and each says in plain words what moving it does. Where a value can
+be stated in more than one place, one written rule says which wins. A worker's environment variables can be set directly
+in the runner's config.
 
-## Requirements
+## What this epic is not
 
-### The inventory (product:constant-inventory)
+It does not move numbers that correctness depends on, such as key sizes, wire-format limits, and the limits GitHub
+imposes. Nor does it move numbers no operator would change to make the fleet behave differently, such as shutdown waits,
+short internal polls, database tuning, page sizes, and most call timeouts. Those stay in code, and promoting one later
+is a small change when someone has a reason to move it.
 
-A deliberate sweep finds the operational constants across hub, runner, and graph execution, each one named and located.
-The sweep is the work; the plumbing after it is mechanical.
+It does not record which settings a run used. A setting that must not change under a running worker already says so
+through its lifetime, which `epic:config/runtime` delivered, so a worker keeps the values it started with without any
+record of them.
 
-Acceptance:
-
-- A reader finds every operational constant in hub, runner, and graph execution in one list, each with its name and
-  where it lives.
-
-### Every constant promoted (product:constants-promoted)
-
-Each constant the sweep finds becomes configuration, with its current value as its declared default and a written
-account of what moving it does, so a reader can tell a tuning knob from a load-bearing invariant.
-
-Acceptance:
-
-- Each constant in the inventory can be set in configuration, and left unset it keeps today's value.
-- Each constant's account says what moving it does, so a reader can tell a tuning knob from a load-bearing invariant.
-
-### One resolution order (product:one-resolution-order)
-
-Where a value may be stated in more than one place, the precedence is declared once and holds everywhere, so the answer
-to "what is this fleet actually running with" is a lookup rather than an investigation.
-
-Acceptance:
-
-- The precedence between the places a value may be stated is written down once.
-- A value stated in two places resolves the same way wherever it is used.
-
-### A worker's environment in the runner's config (product:worker-env-in-runner-config)
-
-Environment variables a worker should see are set in the runner's toml or an env file it names. Today
-`worker_env_passthrough` only passes through what is already set outside the runner, so tuning worker behavior, test
-parallelism through `PYTEST_XDIST_AUTO_NUM_WORKERS` for instance, means scattered setup across systemd, a shell profile,
-and the runner config.
-
-Acceptance:
-
-- A variable set in the runner's toml, or in an env file it names, is seen by every worker it starts.
-- Tuning a worker, such as its test parallelism, needs no setup outside the runner's config.
-
-### The comparable run (product:comparable-run)
-
-The harness engineer changes one constant, runs the same chunk again, and can attribute the difference, which means the
-values a run used are recoverable after the fact, not only before it.
-
-Acceptance:
-
-- After a run, the harness engineer can see the values it used.
-- Two runs of the same chunk show which constants differed between them.
+It does not reach into the harnesses' own settings, which are theirs to define.
