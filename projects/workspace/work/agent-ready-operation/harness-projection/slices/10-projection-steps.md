@@ -19,9 +19,9 @@ worker and then each adopted project extension, and, after the second resolution
 against the live prefixes. Builds [init-steps.md](../spec/init-steps.md), System, Domain (`project`, `retract`,
 `live_prefixes`), Projecting one extension (its skill pass), Retracting an opted-out repository, Adoption off, and the
 skill lines of Flows, Changing the set, over the two resolutions
-[extension-set.md](../../extension-declarations/spec/extension-set.md) wires into `bootstrap::reconcile`. Delivers
-`product:projection-reconciliation` for skills and retraction, the retraction, prefix, and failed-manifest bullets of
-`product:projection-ownership`, and `engineering:projection-transitions`, under
+[extension-set.md](../../../../delivered/agent-ready-operation/extension-declarations/spec/extension-set.md) wires into
+`bootstrap::reconcile`. Delivers `product:projection-reconciliation` for skills and retraction, the retraction, prefix,
+and failed-manifest bullets of `product:projection-ownership`, and `engineering:projection-transitions`, under
 `decision:agent-ready-operation/activation-ownership` and `decision:agent-ready-operation/reconciliation-report`; a
 failed retraction is silent under `decision:visible-gap-policy`, and a `HooksNotTable` manifest is a warning under
 `decision:reference-crashes`.

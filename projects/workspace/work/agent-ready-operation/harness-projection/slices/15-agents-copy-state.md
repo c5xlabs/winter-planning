@@ -11,9 +11,9 @@ depends-on:
 Adds each agent cell's installed-copy state to `winter agents`: `on_disk` in the `--json` document and a `[stale]` or
 `[missing]` marker in the human table, compared as `ws init` would write the copy. Builds [drift.md](../spec/drift.md),
 Copy state in `winter agents`, on the command node and `matrix::build` of
-[agents-command.md](../../agent-model-resolution/spec/agents-command.md). Delivers the `winter agents` bullet of
-`product:projection-drift` and the inspection bullet of `product:agent-discovery`, which `installed_name` beside `agent`
-shows.
+[agents-command.md](../../../../delivered/agent-ready-operation/agent-model-resolution/spec/agents-command.md). Delivers
+the `winter agents` bullet of `product:projection-drift` and the inspection bullet of `product:agent-discovery`, which
+`installed_name` beside `agent` shows.
 
 ## Change
 

@@ -13,10 +13,11 @@ Builds `project_skills(e, m)`: from an extension and its loaded manifest, take t
 chooses, run the frontmatter name guard under the adoption mode, and install on each harness under the manifest's
 prefix. Builds [skills.md](../spec/skills.md), Projecting an extension's skills, returning the `PassOutcome` of
 [init-steps.md](../spec/init-steps.md), Passes. `Extension`, `ExtensionManifest`, its `skills_dir`, and
-`ExtensionWarning` are [extension-set.md](../../extension-declarations/spec/extension-set.md)'s and
-[extension-manifest.md](../../extension-declarations/spec/extension-manifest.md)'s. Delivers the extension-skill bullets
-of `product:skill-discovery`, the refusal bullet of `product:projection-ownership`, and part of
-`engineering:projection-authority`.
+`ExtensionWarning` are
+[extension-set.md](../../../../delivered/agent-ready-operation/extension-declarations/spec/extension-set.md)'s and
+[extension-manifest.md](../../../../delivered/agent-ready-operation/extension-declarations/spec/extension-manifest.md)'s.
+Delivers the extension-skill bullets of `product:skill-discovery`, the refusal bullet of `product:projection-ownership`,
+and part of `engineering:projection-authority`.
 
 ## Change
 

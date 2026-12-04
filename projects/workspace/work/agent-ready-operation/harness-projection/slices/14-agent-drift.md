@@ -13,11 +13,12 @@ depends-on:
 Builds `agent_drift`, the read-only comparison of each known agent's expected copy with each harness's agent directory,
 which `winter doctor` reports. Builds [drift.md](../spec/drift.md), Domain (`AgentDrift`, `AgentIssue`, and
 `DriftError::AgentNotUtf8`) and Agent copies, over the `known_agents` walk of
-[canonical-agent.md](../../agent-model-resolution/spec/canonical-agent.md) and `resolve` and `native` of
-[resolution.md](../../agent-model-resolution/spec/resolution.md) and
-[native-fields.md](../../agent-model-resolution/spec/native-fields.md). Delivers the agent bullets of
-`product:projection-drift`, the resolution-error bullet included; an agent source that is not UTF-8 follows
-`decision:agent-ready-operation/harness-projection/crash-reports`.
+[canonical-agent.md](../../../../delivered/agent-ready-operation/agent-model-resolution/spec/canonical-agent.md) and
+`resolve` and `native` of
+[resolution.md](../../../../delivered/agent-ready-operation/agent-model-resolution/spec/resolution.md) and
+[native-fields.md](../../../../delivered/agent-ready-operation/agent-model-resolution/spec/native-fields.md). Delivers
+the agent bullets of `product:projection-drift`, the resolution-error bullet included; an agent source that is not UTF-8
+follows `decision:agent-ready-operation/harness-projection/crash-reports`.
 
 ## Change
 

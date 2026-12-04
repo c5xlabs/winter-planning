@@ -6,8 +6,9 @@ this epic adds to `winter agents`. It shares source selection, naming, the trans
 runs no hook, and changes no configuration. Its probe rows are the shared contract
 `epic:agent-ready-operation/workspace-diagnostics` links to (Probe rows, below); the agent-name uniqueness and
 override-target checks the reference probe also runs read
-[canonical-agent.md](../../agent-model-resolution/spec/canonical-agent.md)'s walk and are that epic's. Reference
-locations are paths under `tools/winter-cli/src/winter_cli/` of `winter-workspace` at `b57b020`.
+[canonical-agent.md](../../../../delivered/agent-ready-operation/agent-model-resolution/spec/canonical-agent.md)'s walk
+and are that epic's. Reference locations are paths under `tools/winter-cli/src/winter_cli/` of `winter-workspace` at
+`b57b020`.
 
 ## Domain
 

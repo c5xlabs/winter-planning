@@ -3,7 +3,9 @@
 What the binary gives every external program it runs — argument vector, working directory, standard input, environment —
 and what it reads back. One row per seam; an extension author relies on nothing outside its row. Reference locations are
 paths under `tools/winter-cli/src/winter_cli/` of the `winter-workspace` repository at `b57b020`. The declarations that
-name these programs are the [extension manifest](../../extension-declarations/spec/extension-manifest.md) and the
+name these programs are the
+[extension manifest](../../../../delivered/agent-ready-operation/extension-declarations/spec/extension-manifest.md) and
+the
 [configuration model](../../../../delivered/parallel-workspaces/workspace-configuration/spec/configuration-model.md).
 Service providers are part of the binary, not a seam (`decision:builtin-service-providers`), and provision handlers are
 declared by the workspace alone and started as

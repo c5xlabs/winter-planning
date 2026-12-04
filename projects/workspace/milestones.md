@@ -18,7 +18,7 @@ resources.
 | ---------------------------------------------------- | ----------- |
 | `epic:running-environments/service-orchestration`    | delivered   |
 | `epic:running-environments/resource-provisioning`    | delivered   |
-| `epic:running-environments/provider-tmux`            | in-progress |
+| `epic:running-environments/provider-tmux`            | delivered   |
 | `epic:running-environments/provider-docker`          | delivered   |
 | `epic:running-environments/provider-process-compose` | in-progress |
 
@@ -29,10 +29,10 @@ agents the same managed skills and instructions without overwriting personal wor
 
 | Epic                                                | Status      |
 | --------------------------------------------------- | ----------- |
-| `epic:agent-ready-operation/extension-declarations` | in-progress |
+| `epic:agent-ready-operation/extension-declarations` | delivered   |
 | `epic:agent-ready-operation/executable-extensions`  | in-progress |
-| `epic:agent-ready-operation/extension-management`   | in-progress |
-| `epic:agent-ready-operation/agent-model-resolution` | in-progress |
+| `epic:agent-ready-operation/extension-management`   | delivered   |
+| `epic:agent-ready-operation/agent-model-resolution` | delivered   |
 | `epic:agent-ready-operation/harness-projection`     | in-progress |
 
 ## Understand the workspace before acting (milestone:operate-with-confidence)

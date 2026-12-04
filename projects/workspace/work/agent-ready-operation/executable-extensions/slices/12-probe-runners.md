@@ -16,9 +16,12 @@ includes the preflight refusals, the start failure, and the manifest failure, as
 and Check results give them. Delivers the probe runners of the check-outcome bullet of `product:controlled-execution`
 and its continuation bullet for probes: one extension's failure never hides another's results. Under
 `decision:agent-ready-operation/execution-policy` the probes run with no deadline and no output limit. The membership
-and adoption are those of [extension-set.md](../../extension-declarations/spec/extension-set.md), and the manifest
-failure is that of [extension-manifest.md](../../extension-declarations/spec/extension-manifest.md), Failure handling.
-Nothing calls the runners until `epic:agent-ready-operation/workspace-diagnostics` adds `winter doctor`.
+and adoption are those of
+[extension-set.md](../../../../delivered/agent-ready-operation/extension-declarations/spec/extension-set.md), and the
+manifest failure is that of
+[extension-manifest.md](../../../../delivered/agent-ready-operation/extension-declarations/spec/extension-manifest.md),
+Failure handling. Nothing calls the runners until `epic:agent-ready-operation/workspace-diagnostics` adds
+`winter doctor`.
 
 ## Change
 

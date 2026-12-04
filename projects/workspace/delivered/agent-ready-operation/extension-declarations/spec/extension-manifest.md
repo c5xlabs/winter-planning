@@ -5,7 +5,7 @@ what a failure does. The format is the reference tool's without its provider and
 (`decision:agent-ready-operation/extension-declarations/manifest-policy`). Reference locations are paths under
 `tools/winter-cli/src/winter_cli/` of the `winter-workspace` repository at `b57b020`; the manifest reader is
 `modules/workspace/extension_manifest.py:292-400`. How the declared programs are run is the
-[invocation contract](../../executable-extensions/spec/invocation-contract.md).
+[invocation contract](../../../../work/agent-ready-operation/executable-extensions/spec/invocation-contract.md).
 
 The manifest is a contract toward extension authors: the keys, what is accepted, and what is refused are fixed. The
 wording of a refusal is the binary's own (`decision:functional-parity`); the reference texts are in the files cited per

@@ -3,8 +3,10 @@
 The three hook steps and their dispatch: where each runs inside the delivered commands, which extensions it starts, the
 events it reports, and how its result reaches the target and the exit code. What a hook is given and what is read back
 is the [invocation contract](./invocation-contract.md), Seams, Script preflight, and Hooks; the set and `adopts` are
-[extension-set.md](../../extension-declarations/spec/extension-set.md); the hook values are the `hooks` of
-[extension-manifest.md](../../extension-declarations/spec/extension-manifest.md). The steps are those that
+[extension-set.md](../../../../delivered/agent-ready-operation/extension-declarations/spec/extension-set.md); the hook
+values are the `hooks` of
+[extension-manifest.md](../../../../delivered/agent-ready-operation/extension-declarations/spec/extension-manifest.md).
+The steps are those that
 [reconciliation.md](../../../../delivered/parallel-workspaces/workspace-bootstrap/spec/reconciliation.md),
 [init.md](../../../../delivered/parallel-workspaces/environment-lifecycle/spec/init.md), and
 [destroy.md](../../../../delivered/parallel-workspaces/environment-lifecycle/spec/destroy.md) assign to this epic; their

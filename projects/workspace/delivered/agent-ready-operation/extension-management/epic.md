@@ -1,7 +1,7 @@
 ---
 epic: agent-ready-operation/extension-management
 refinement: final
-status: in-progress
+status: delivered
 external: github:paul-gross/winter#560
 ---
 

@@ -25,8 +25,9 @@ through the command, and the stdin and interaction lines of Execution policy in
   no standalone target ran. It does so before the safety refresh of `AGENTS.md`. The call takes an `Emit` built over the
   invocation's `diagnostics` and `sink`, which `reconcile_loaded` takes since
   `epic:agent-ready-operation/extension-declarations`
-  ([extension-set.md](../../extension-declarations/spec/extension-set.md), Domain). A sink ending stops the run as every
-  other step's does, and a run that ended `Stopped` earlier never reaches the step.
+  ([extension-set.md](../../../../delivered/agent-ready-operation/extension-declarations/spec/extension-set.md),
+  Domain). A sink ending stops the run as every other step's does, and a run that ended `Stopped` earlier never reaches
+  the step.
 - `Ok(false)` makes the run's success false, so `ws init` exits 1 under reconciliation.md's exit rule. No target is
   completed for the hook, and the safety refresh still runs.
 - `ws init --all` runs the step in its workspace part, before `discover`, once per invocation. `ws init <env>` never

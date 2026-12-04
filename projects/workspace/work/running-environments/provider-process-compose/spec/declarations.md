@@ -2,9 +2,9 @@
 
 The process-compose provider's declaration file, `<root>/.winter/config/service-process-compose/config.toml`, and where
 it differs from the shared `[[service]]` vocabulary of
-[service-declarations.md](../../provider-tmux/spec/service-declarations.md), which owns the schema, the `command` alias,
-and the Derived values (port expression, cwd inside scope, `${NAME}` reference). Activation by the file's existence and
-the refusal of the old `winter-service-process-compose` layout are
+[service-declarations.md](../../../../delivered/running-environments/provider-tmux/spec/service-declarations.md), which
+owns the schema, the `command` alias, and the Derived values (port expression, cwd inside scope, `${NAME}` reference).
+Activation by the file's existence and the refusal of the old `winter-service-process-compose` layout are
 [provider-contract.md](../../../../delivered/running-environments/service-orchestration/spec/provider-contract.md),
 Activation. Reference locations are paths under `src/process_compose_orchestrator/` of the
 `winter-service-process-compose` repository at `7e80304`, which this epic's leaves cite as the reference; `workflow/`

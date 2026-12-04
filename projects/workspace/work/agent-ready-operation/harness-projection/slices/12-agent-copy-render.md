@@ -12,11 +12,12 @@ Builds what one agent copy is called and holds, and the comparison of a copy on 
 `serialize` of a `NativeAgent`, and `CopyStatus` with `OnDisk::status`, which agent drift and `winter agents` share.
 Builds [agents.md](../spec/agents.md), Domain and Serializing, and [drift.md](../spec/drift.md), Domain (`copies.rs`)
 and Installed copies. What a `NativeAgent` holds is
-[native-fields.md](../../agent-model-resolution/spec/native-fields.md)'s. Delivers the format, naming, identity, and
-body bullets of `product:agent-discovery` and the agent half of `engineering:projection-equivalence`; the YAML writer is
-checked against the resolver of `engineering:agent-ready-operation/agent-model-resolution/yaml-reading`, and the TOML
-document follows `engineering:toml-library` and `decision:toml-parity`. Native override blocks pass through as written,
-with no harness version check, under `decision:agent-ready-operation/harness-projection/harness-compatibility`.
+[native-fields.md](../../../../delivered/agent-ready-operation/agent-model-resolution/spec/native-fields.md)'s. Delivers
+the format, naming, identity, and body bullets of `product:agent-discovery` and the agent half of
+`engineering:projection-equivalence`; the YAML writer is checked against the resolver of
+`engineering:agent-ready-operation/agent-model-resolution/yaml-reading`, and the TOML document follows
+`engineering:toml-library` and `decision:toml-parity`. Native override blocks pass through as written, with no harness
+version check, under `decision:agent-ready-operation/harness-projection/harness-compatibility`.
 
 ## Change
 

@@ -3,9 +3,10 @@
 Projecting skill directories into each harness's skill directory: an extension's, through the `project_skills` and
 `retract_skills` passes of [init-steps.md](./init-steps.md), and the workspace's own, in the projects target. Adoption,
 the manifest load, prefix overlap with live extensions, and when a pass runs are init-steps.md's; the manifest and its
-`skills_dir` are [extension-manifest.md](../../extension-declarations/spec/extension-manifest.md); each write is
-[writes.md](./writes.md). Reference locations are paths under `tools/winter-cli/src/winter_cli/` of `winter-workspace`
-at `b57b020`.
+`skills_dir` are
+[extension-manifest.md](../../../../delivered/agent-ready-operation/extension-declarations/spec/extension-manifest.md);
+each write is [writes.md](./writes.md). Reference locations are paths under `tools/winter-cli/src/winter_cli/` of
+`winter-workspace` at `b57b020`.
 
 ## System
 

@@ -23,8 +23,10 @@ action. Builds the merged-stream read-back of Seams, with lossy decoding registe
 bullets of `product:controlled-execution` and the hook-order, repeat-run, and sibling-failure bullet of
 `product:lifecycle-contributions`, under `decision:agent-ready-operation/executable-extensions/hook-policy`. Also
 delivers `engineering:hook-phase-accounting`'s rule against retries. The set and the adoption gate are
-`extensions::resolve` and `adopts` of [extension-set.md](../../extension-declarations/spec/extension-set.md). The
-manifest is `manifest::load` of [extension-manifest.md](../../extension-declarations/spec/extension-manifest.md).
+`extensions::resolve` and `adopts` of
+[extension-set.md](../../../../delivered/agent-ready-operation/extension-declarations/spec/extension-set.md). The
+manifest is `manifest::load` of
+[extension-manifest.md](../../../../delivered/agent-ready-operation/extension-declarations/spec/extension-manifest.md).
 Nothing calls `dispatch` until the phase slices land.
 
 ## Change

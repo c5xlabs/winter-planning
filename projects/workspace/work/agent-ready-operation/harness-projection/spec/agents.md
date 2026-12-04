@@ -2,11 +2,13 @@
 
 Writing each canonical agent's rendered copies into the harness agent directories, and pruning the rest: the
 `project_agents` and `retract_agents` passes of [init-steps.md](./init-steps.md). Which files are agents and how one
-parses are [canonical-agent.md](../../agent-model-resolution/spec/canonical-agent.md); what each copy holds is
-[native-fields.md](../../agent-model-resolution/spec/native-fields.md); this leaf serializes, names, writes, prunes, and
-reports a failed render. Harness directories and their order are [skills.md](./skills.md), Domain; each write is
-[writes.md](./writes.md). Reference locations are paths under `tools/winter-cli/src/winter_cli/` of `winter-workspace`
-at `b57b020`.
+parses are
+[canonical-agent.md](../../../../delivered/agent-ready-operation/agent-model-resolution/spec/canonical-agent.md); what
+each copy holds is
+[native-fields.md](../../../../delivered/agent-ready-operation/agent-model-resolution/spec/native-fields.md); this leaf
+serializes, names, writes, prunes, and reports a failed render. Harness directories and their order are
+[skills.md](./skills.md), Domain; each write is [writes.md](./writes.md). Reference locations are paths under
+`tools/winter-cli/src/winter_cli/` of `winter-workspace` at `b57b020`.
 
 ## Domain
 
@@ -71,9 +73,9 @@ project_agents(e, m)
 ### Failures while projecting
 
 What `project_agents` does with a failed `parse` or `project` of
-[canonical-agent.md](../../agent-model-resolution/spec/canonical-agent.md) and
-[native-fields.md](../../agent-model-resolution/spec/native-fields.md). Each event goes through `emit` and, where
-marked, with a WARNING log record, which reconcile's calling thread writes from the event
+[canonical-agent.md](../../../../delivered/agent-ready-operation/agent-model-resolution/spec/canonical-agent.md) and
+[native-fields.md](../../../../delivered/agent-ready-operation/agent-model-resolution/spec/native-fields.md). Each event
+goes through `emit` and, where marked, with a WARNING log record, which reconcile's calling thread writes from the event
 ([init-steps.md](./init-steps.md), Log records) and which reaches stderr as the message alone when no logging switch is
 set ([output formats](../../../../delivered/parallel-workspaces/component-runtime/spec/output-formats.md), Diagnostics).
 

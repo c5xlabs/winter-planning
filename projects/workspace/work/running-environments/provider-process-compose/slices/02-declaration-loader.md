@@ -21,12 +21,13 @@ registers that `declared` validates.
 ## Change
 
 - When absent, `services/declarations.rs` is added whole, as declarations.md, Domain, gives the rule: the shared Domain
-  block of [service-declarations.md](../../provider-tmux/spec/service-declarations.md), every item `pub` and re-exported
-  from `lib.rs` with the `decl_` prefix for a function and `Decl` for a type, so an item this provider never calls, such
-  as the uptime duration or the launch directory, stays live; the module's tests are the acceptance list
-  service-declarations.md gives for it; and `context/architecture/structure.md` gains the row that
-  service-declarations.md, Shared module, gives, exactly as written there. When present, the module and its tests are
-  used unchanged.
+  block of
+  [service-declarations.md](../../../../delivered/running-environments/provider-tmux/spec/service-declarations.md),
+  every item `pub` and re-exported from `lib.rs` with the `decl_` prefix for a function and `Decl` for a type, so an
+  item this provider never calls, such as the uptime duration or the launch directory, stays live; the module's tests
+  are the acceptance list service-declarations.md gives for it; and `context/architecture/structure.md` gains the row
+  that service-declarations.md, Shared module, gives, exactly as written there. When present, the module and its tests
+  are used unchanged.
 - `process_compose/declarations.rs` holds `PcDeclarations`, `PcService`, `Restart`, `PcDeclarationError`, `PcFault`,
   `PcField`, and `PcViolation`, each `pub(crate)`, with only the fields this slice's checks read: `PcService` has no
   `cmd` and `Restart` no `policy` yet. Both are checked under Load faults and then dropped; `fresh-start`, their first

@@ -4,11 +4,13 @@ This epic's steps of bare `ws init`: projecting each adopted extension's skills 
 opted-out repository, with the events that report them. They run inside the standalone target of
 [reconciliation.md](../../../../delivered/parallel-workspaces/workspace-bootstrap/spec/reconciliation.md), whose run
 order, fan-out, `InitEvent`, shape C lines, and exit rule hold unchanged. The set, `adopts`, and the two resolutions
-`ws init` makes are [extension-set.md](../../extension-declarations/spec/extension-set.md); the manifest is
-[extension-manifest.md](../../extension-declarations/spec/extension-manifest.md); the passes are
-[skills.md](./skills.md) and [agents.md](./agents.md). This epic's step in the projects target, workspace skills, is
-skills.md's, Workspace skills. The exclude lines and the generated context file, later in the same target, are
-`epic:agent-ready-operation/extension-management`'s. No projection record is kept
+`ws init` makes are
+[extension-set.md](../../../../delivered/agent-ready-operation/extension-declarations/spec/extension-set.md); the
+manifest is
+[extension-manifest.md](../../../../delivered/agent-ready-operation/extension-declarations/spec/extension-manifest.md);
+the passes are [skills.md](./skills.md) and [agents.md](./agents.md). This epic's step in the projects target, workspace
+skills, is skills.md's, Workspace skills. The exclude lines and the generated context file, later in the same target,
+are `epic:agent-ready-operation/extension-management`'s. No projection record is kept
 (`decision:agent-ready-operation/activation-ownership`). Reference locations are paths under
 `tools/winter-cli/src/winter_cli/` of `winter-workspace` at `b57b020`.
 
@@ -103,7 +105,8 @@ AgentRenderWarning,    // "agent_render_warning"   project_agents
 ```
 
 `ExtensionWarning`, which `project_skills` emits, is
-[extension-set.md](../../extension-declarations/spec/extension-set.md)'s, Shared report event.
+[extension-set.md](../../../../delivered/agent-ready-operation/extension-declarations/spec/extension-set.md)'s, Shared
+report event.
 
 ## Interfaces
 

@@ -450,7 +450,7 @@ closed sets, unknown key -> lint finding, not an error:     [lint], [lint.ignore
 A provision or service entry fault is a `ConfigError` value. In workspace configuration, a malformed `[provision]` entry
 and a malformed `[[service]]` entry each reach the caller as a command error, exit 1, that carries the fault
 (`modules/provision/provision_service.py:494-497`); in an extension manifest they are a manifest failure
-([extension manifest](../../../../work/agent-ready-operation/extension-declarations/spec/extension-manifest.md), Failure
+([extension manifest](../../../agent-ready-operation/extension-declarations/spec/extension-manifest.md), Failure
 handling).
 
 ### Removed keys

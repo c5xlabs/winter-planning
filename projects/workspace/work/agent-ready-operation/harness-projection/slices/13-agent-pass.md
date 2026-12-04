@@ -18,11 +18,13 @@ writing any of its copies, writes them, and prunes the rest, and adds it to `pro
 [agents.md](../spec/agents.md), Projecting an extension's agents and Failures while projecting, the agent pass of
 [init-steps.md](../spec/init-steps.md), Projecting one extension, and the agent lines of its Flows, Changing the set.
 Agents are read through `agents_root`, `candidate_files`, and `read_agent` of
-[canonical-agent.md](../../agent-model-resolution/spec/canonical-agent.md) and rendered by `project` of
-[native-fields.md](../../agent-model-resolution/spec/native-fields.md). Delivers `product:projection-recovery`'s agent
-bullets, the native-format, mode, model, and tool-restriction bullets of `product:agent-discovery`, the agent half of
-`product:projection-reconciliation`, and `engineering:projection-failure-accounting`'s render preflight and vendor-write
-injection, under `decision:agent-ready-operation/last-good-policy`, `decision:agent-ready-operation/agent-names`, and
+[canonical-agent.md](../../../../delivered/agent-ready-operation/agent-model-resolution/spec/canonical-agent.md) and
+rendered by `project` of
+[native-fields.md](../../../../delivered/agent-ready-operation/agent-model-resolution/spec/native-fields.md). Delivers
+`product:projection-recovery`'s agent bullets, the native-format, mode, model, and tool-restriction bullets of
+`product:agent-discovery`, the agent half of `product:projection-reconciliation`, and
+`engineering:projection-failure-accounting`'s render preflight and vendor-write injection, under
+`decision:agent-ready-operation/last-good-policy`, `decision:agent-ready-operation/agent-names`, and
 `decision:agent-ready-operation/agent-model-resolution/permission-policy`.
 
 ## Change
