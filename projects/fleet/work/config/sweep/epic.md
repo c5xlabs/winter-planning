@@ -1,7 +1,7 @@
 ---
 epic: config/sweep
 refinement: outline
-status: planned
+status: ready
 ---
 
 # Sweep
@@ -27,10 +27,10 @@ it in the runner's config so it is copied through. Half of that setup lives outs
 ## The outcome
 
 Every tuning knob in the hub, the runner, and graph execution is listed, and each one can be set by the operator at the
-level it belongs to: the whole hub, a host, a workspace, a runner, a harness, a graph node, a repository, a forge, or a
-work source. Left unset, each keeps today's value, and each says in plain words what moving it does. Where a value can
-be stated in more than one place, one written rule says which wins. A worker's environment variables can be set directly
-in the runner's config.
+level it belongs to: the whole hub, a host, a workspace, a runner, a harness, a graph node, a repository, a forge, a
+work source, or a subscription. Left unset, each keeps today's value, and each says in plain words what moving it does.
+Where a value can be stated in more than one place, one written rule says which wins. A worker's environment variables
+can be set directly in the runner's config.
 
 ## What this epic is not
 

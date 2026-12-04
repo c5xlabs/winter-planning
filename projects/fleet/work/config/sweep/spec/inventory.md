@@ -1,161 +1,166 @@
 # Inventory
 
-Every tuning knob still fixed in code: a number an operator would change to make the fleet behave differently. Each is
-listed by the level it is proposed to be set at (`decision:config/sweep/constant-owners`). Paths are under
-`blizzard/src/blizzard/`. **Lifetime** is filled where `epic:config/runtime` already agreed one
-([settings.md](../../../../delivered/config/runtime/spec/settings.md) §Lifetimes for constants the sweep will promote);
-a blank one is still to be chosen.
+Every tuning knob the epic promotes, by the level it is set at (`decision:config/sweep/constant-owners`), with the key
+or field that replaces it. Code paths are under `blizzard/src/blizzard/`. A key's path is as its daemon's contract
+document spells it (`contracts/config/hub.json`, `contracts/config/host.json`). Every default is today's value
+(`engineering:today-defaults`); every lifetime follows `engineering:config/promoted-constant-lifetime`.
+
+The runner offline cutoff (`STALE_AFTER`) is `runner_offline_after_seconds`, promoted by `epic:advanced-mocking`.
 
 ## Hub
 
-| Knob                                | Where                                | Today  | What it governs                                                     | Lifetime |
-| ----------------------------------- | ------------------------------------ | ------ | ------------------------------------------------------------------- | -------- |
-| `EVENT_DERIVATION_INTERVAL_SECONDS` | `hub/app.py`                         | 60 s   | Time between passes that turn transcripts into events               | `pass`   |
-| `CLOSE_DRAIN_INTERVAL_SECONDS`      | `hub/app.py`                         | 60 s   | Time between passes that close finished work items on the forge     | `pass`   |
-| `TENANT_TEARDOWN_INTERVAL_SECONDS`  | `hub/app.py`                         | 30 s   | Time between passes that delete a removed tenant's rows             | `pass`   |
-| `CADENCE_INTERVAL_SECONDS`          | `hub/app.py`                         | 60 s   | Time between passes that mint scheduled errands                     |          |
-| `TICK_SECONDS`                      | `hub/delivery/flow_driver.py`        | 2 s    | How often delivery runs when nothing wakes it                       | `pass`   |
-| `STALE_AFTER`                       | `hub/domain/runners/registration.py` | 5 min  | How long a runner or host can go unheard before it shows as offline |          |
-| `EXTERNAL_USAGE_STALE_AFTER`        | `hub/domain/runners/registration.py` | 15 min | When a runner's subscription-usage reading counts as stale          |          |
-| `IDLE_TTL`                          | `hub/auth/service.py`                | 24 h   | How long a signed-in session survives without use                   | `pass`   |
-| `ABSOLUTE_MAX_AGE`                  | `hub/auth/service.py`                | 30 d   | Longest a signed-in session lasts at all                            | `pass`   |
+Hub-wide keys in `hub/config_keys.py::HUB_REGISTRY`. The hub holds only `pass` entries.
+
+| Key                                        | Type      | Default   | Replaces                                                                    | `lifetime` |
+| ------------------------------------------ | --------- | --------- | --------------------------------------------------------------------------- | ---------- |
+| `sweeps.event_derivation.interval_seconds` | `INTEGER` | `60`      | `hub/app.py::EVENT_DERIVATION_INTERVAL_SECONDS`                             | `pass`     |
+| `sweeps.close_drain.interval_seconds`      | `INTEGER` | `60`      | `hub/app.py::CLOSE_DRAIN_INTERVAL_SECONDS`; also the close-drain retry base | `pass`     |
+| `sweeps.tenant_teardown.interval_seconds`  | `INTEGER` | `30`      | `hub/app.py::TENANT_TEARDOWN_INTERVAL_SECONDS`                              | `pass`     |
+| `sweeps.cadence.interval_seconds`          | `INTEGER` | `60`      | `hub/app.py::CADENCE_INTERVAL_SECONDS`                                      | `pass`     |
+| `delivery_tick_seconds`                    | `NUMBER`  | `2.0`     | `hub/delivery/flow_driver.py::TICK_SECONDS`                                 | `pass`     |
+| `runner_usage_stale_after_seconds`         | `INTEGER` | `900`     | `hub/domain/runners/registration.py::EXTERNAL_USAGE_STALE_AFTER`            | `pass`     |
+| `auth.session_idle_seconds`                | `INTEGER` | `86400`   | `hub/auth/service.py::IDLE_TTL`                                             | `pass`     |
+| `auth.session_max_age_seconds`             | `INTEGER` | `2592000` | `hub/auth/service.py::ABSOLUTE_MAX_AGE`                                     | `pass`     |
+| `node_defaults.bounce_cap`                 | `INTEGER` | `5`       | `hub/domain/graph/model.py::DEFAULT_BOUNCE_CAP`                             | `pass`     |
+| `node_defaults.poll_interval_seconds`      | `INTEGER` | `30`      | `hub/domain/delivery/flows.py::DEFAULT_POLL_INTERVAL`                       | `pass`     |
+| `node_defaults.poll_timeout_seconds`       | `INTEGER` | `10800`   | `hub/domain/delivery/flows.py::DEFAULT_POLL_TIMEOUT`                        | `pass`     |
+| `node_defaults.stuck_after`                | `INTEGER` | `3`       | `hub/domain/delivery/flows.py::STUCK_AFTER`                                 | `pass`     |
+| `node_defaults.park_poll_floor_seconds`    | `INTEGER` | `120`     | `hub/domain/delivery/flows.py::PARK_POLL_FLOOR`                             | `pass`     |
+| `node_defaults.ci_reruns`                  | `INTEGER` | `1`       | the single rerun in `hub/delivery/actions/landing/checks.py::failed_checks` | `pass`     |
+
+`epic:config/runtime` agreed `session` for `DEFAULT_BOUNCE_CAP`. The hub has no session lifetime and refuses session
+keys as settings, so it is `pass`, the earlier lifetime.
+
+`action_pass_seconds` stays the hub-wide default for a node's `action_timeout` ([graph-nodes.md](./graph-nodes.md)).
 
 ## Graph node
 
-A node already sets `retries.max`, `checks_timeout`, `bounce_cap`, `poll_interval`, and `poll_timeout`; only their
-fallback defaults are fixed. The default stays with the daemon that runs the node: the runner for a runner node, the hub
-for a hub node.
+New keys a graph author writes on a node. Each falls back to its daemon's `node_defaults` key, then to the code default
+(`engineering:node-default-chain`).
 
-| Knob                    | Where                                        | Today | What it governs                                                                                 | Default set on | Lifetime  |
-| ----------------------- | -------------------------------------------- | ----- | ----------------------------------------------------------------------------------------------- | -------------- | --------- |
-| `DEFAULT_RETRIES_MAX`   | `runner/loop/context.py`                     | 2     | Retries for a node that sets none                                                               | runner         | `session` |
-| `DEFAULT_CHECK_TIMEOUT` | `runner/lifecycle/judgement/check_runner.py` | 600 s | Time limit on each check for a node that sets none                                              | runner         | `session` |
-| `DEFAULT_BOUNCE_CAP`    | `hub/domain/graph/model.py`                  | 5     | Times a change may be kicked back before a hub node escalates                                   | hub            | `session` |
-| `DEFAULT_POLL_INTERVAL` | `hub/domain/delivery/flows.py`               | 30 s  | How often a waiting hub node checks again                                                       | hub            | `pass`    |
-| `DEFAULT_POLL_TIMEOUT`  | `hub/domain/delivery/flows.py`               | 3 h   | How long a waiting hub node waits before failing                                                | hub            | `pass`    |
-| `STUCK_AFTER`           | `hub/domain/delivery/flows.py`               | 3     | Hub turns cut short in a row before the node escalates                                          | hub            | `pass`    |
-| `PARK_POLL_FLOOR`       | `hub/domain/delivery/flows.py`               | 2 min | Shortest poll while a change waits to merge, overriding `poll_interval`                         | hub            | `pass`    |
-| `action_pass_seconds`   | `hub/config_defaults.py`                     | 300 s | Time limit on one hub action; already a hub-wide setting                                        | hub            | `pass`    |
-| produces nudge          | `runner/lifecycle/judgement/judgement.py`    | 1     | Reminders a worker gets when it has not produced its declared output                            | runner         |           |
-| inherited CI rerun      | `hub/delivery/actions/landing/checks.py`     | 1     | Times a CI failure inherited from the base branch is rerun                                      | hub            |           |
-| worker time limit       | none                                         | none  | Longest a worker may run; today only `HEARTBEAT_STALENESS_THRESHOLD` (1 h of silence) bounds it | runner         |           |
+| Node key          | Node kind | Falls back to                               | Replaces                                                       |
+| ----------------- | --------- | ------------------------------------------- | -------------------------------------------------------------- |
+| `stuck_after`     | hub       | `node_defaults.stuck_after`                 | `STUCK_AFTER`                                                  |
+| `park_poll_floor` | hub       | `node_defaults.park_poll_floor_seconds`     | `PARK_POLL_FLOOR`                                              |
+| `action_timeout`  | hub       | `action_pass_seconds`                       | the hub-wide action bound                                      |
+| `ci_reruns`       | hub       | `node_defaults.ci_reruns`                   | the single inherited-CI rerun                                  |
+| `nudges`          | runner    | `runner[].node_defaults.nudges`             | the single produces nudge (`runner/lifecycle/judgement/`)      |
+| `time_limit`      | runner    | `runner[].node_defaults.time_limit_seconds` | nothing: today only `HEARTBEAT_STALENESS_THRESHOLD` bounds one |
 
-## Repository
+## Repository, forge, and work source
 
-| Knob    | Where                                      | Today  | What it governs                                                                   |
-| ------- | ------------------------------------------ | ------ | --------------------------------------------------------------------------------- |
-| `GRACE` | `hub/domain/actions/check_observations.py` | 10 min | How long a commit with no CI checks waits before escalating, unless `allow_no_ci` |
+Fields on the hub's tenant records ([records.md](./records.md)). Each is nullable; null is the code default.
 
-## Forge
-
-| Knob                      | Where                                  | Today      | What it governs                                                      | Lifetime |
-| ------------------------- | -------------------------------------- | ---------- | -------------------------------------------------------------------- | -------- |
-| `ATTEMPT_TIMEOUT_SECONDS` | `hub/forge/internal/github_landing.py` | 30 s       | Time limit on one forge call                                         | `pass`   |
-| `RETRY_DELAYS_SECONDS`    | `hub/forge/internal/github_landing.py` | 1 s, 3 s   | Waits before the second and third try when the forge is down         | `pass`   |
-| rate budget thresholds    | `hub/forge/budget.py`                  | 20 %, 40 % | Share of the rate budget that must remain for lower-priority callers |          |
-
-## Work source
-
-| Knob               | Where                                 | Today | What it governs                        |
-| ------------------ | ------------------------------------- | ----- | -------------------------------------- |
-| `HELD_FOR`         | `hub/work_sources/held_reads.py`      | 5 min | How long a fetched work item is reused |
-| `_TIMEOUT_SECONDS` | `hub/work_sources/internal/client.py` | 30 s  | Time limit on one work-source call     |
+| Record      | Field                       | Type           | Default      | Replaces                                                        |
+| ----------- | --------------------------- | -------------- | ------------ | --------------------------------------------------------------- |
+| repository  | `no_ci_grace_seconds`       | integer        | `600`        | `hub/domain/actions/check_observations.py::GRACE`               |
+| forge       | `attempt_timeout_seconds`   | number         | `30.0`       | `hub/forge/internal/github_landing.py::ATTEMPT_TIMEOUT_SECONDS` |
+| forge       | `retry_delays_seconds`      | list of number | `[1.0, 3.0]` | `hub/forge/internal/github_landing.py::RETRY_DELAYS_SECONDS`    |
+| forge       | `rate_reserve_watching_pct` | integer        | `20`         | the `WATCHING` threshold in `hub/forge/budget.py::_admits`      |
+| forge       | `rate_reserve_sweeping_pct` | integer        | `40`         | the `SWEEPING` threshold in `hub/forge/budget.py::_admits`      |
+| work source | `held_for_seconds`          | integer        | `300`        | `hub/work_sources/held_reads.py::HELD_FOR`                      |
+| work source | `timeout_seconds`           | number         | `30.0`       | `hub/work_sources/internal/client.py::_TIMEOUT_SECONDS`         |
 
 ## Host
 
-Shared by every runner on one machine.
+Top-level and table keys in `runner/config_keys.py::_HOST_KEYS`, held in the host record.
 
-| Knob                      | Where                                | Today            | What it governs                                                                                          | Lifetime |
-| ------------------------- | ------------------------------------ | ---------------- | -------------------------------------------------------------------------------------------------------- | -------- |
-| `_HTTP_TIMEOUT`           | `runner/loop_wiring.py`              | 30 s             | Time limit on the runner loop's calls to the hub                                                         | `pass`   |
-| `SHUTDOWN_DRAIN_DEADLINE` | `runner/lifecycle/shutdown_drain.py` | 60 s             | How long shutdown waits for workers before killing them                                                  | `pass`   |
-| store retention windows   | `runner/store/internal/`             | 7 d, 1 d ×4, 8 d | How long sent results, heartbeats, observations, usage samples, renewals, and usage-limit marks are kept | `pass`   |
-| `SESSION_TTL`             | `runner/auth/session.py`             | 8 h              | How long a sign-in to the runner's page lasts                                                            |          |
+| Key                                    | Type      | Default | Replaces                                                                                        | `lifetime` |
+| -------------------------------------- | --------- | ------- | ----------------------------------------------------------------------------------------------- | ---------- |
+| `hub_timeout_seconds`                  | `NUMBER`  | `30.0`  | `runner/loop_wiring.py::_HTTP_TIMEOUT`                                                          | `pass`     |
+| `shutdown_drain_seconds`               | `INTEGER` | `60`    | `runner/lifecycle/shutdown_drain.py::SHUTDOWN_DRAIN_DEADLINE`                                   | `pass`     |
+| `auth.session_seconds`                 | `INTEGER` | `28800` | `runner/auth/session.py::SESSION_TTL`                                                           | `pass`     |
+| `workers.hung_after_seconds`           | `INTEGER` | `3600`  | `runner/leases/activity.py::HEARTBEAT_STALENESS_THRESHOLD`                                      | `pass`     |
+| `workers.no_progress_after_seconds`    | `INTEGER` | `900`   | `runner/leases/activity.py::NO_PROGRESS_THRESHOLD`                                              | `pass`     |
+| `retention.outbound_days`              | `INTEGER` | `7`     | `runner/store/internal/outbound_store.py::_OUTBOUND_RETENTION_WINDOW`                           | `pass`     |
+| `retention.heartbeat_days`             | `INTEGER` | `1`     | `runner/store/internal/lease_liveness_store.py::_HEARTBEAT_RETENTION_WINDOW`                    | `pass`     |
+| `retention.execution_observation_days` | `INTEGER` | `1`     | `runner/store/internal/execution_observation_store.py::_EXECUTION_OBSERVATION_RETENTION_WINDOW` | `pass`     |
+| `retention.usage_sample_days`          | `INTEGER` | `1`     | `runner/store/internal/host_external_usage_store.py::_EXTERNAL_USAGE_SAMPLE_RETENTION_WINDOW`   | `pass`     |
+| `retention.credential_renewal_days`    | `INTEGER` | `1`     | `runner/store/internal/host_external_usage_store.py::_CREDENTIAL_RENEWAL_RETENTION_WINDOW`      | `pass`     |
+
+Worker liveness sits on the host, not on each runner: resume marking judges staleness at startup and shutdown with no
+runner configuration in hand, and the heartbeat retention it pairs with is a host key (`engineering:sweep-pairs`).
 
 ## Workspace
 
-Set on the host's workspace record.
+Keys on the host's workspace record.
 
-| Knob                   | Where                                                     | Today | What it governs                                    | Lifetime  |
-| ---------------------- | --------------------------------------------------------- | ----- | -------------------------------------------------- | --------- |
-| `CLONE_TIMEOUT`        | `runner/environments/internal/basic_provider.py`          | 300 s | Time limit on every git call of the basic provider | `session` |
-| `ENV_GIT_TIMEOUT`      | `runner/environments/internal/git.py`                     | 60 s  | Time limit on git calls of the winter provider     | `session` |
-| `WORKTREE_GIT_TIMEOUT` | `runner/environments/internal/subprocess_worktree_git.py` | 60 s  | Time limit on checking a declared commit exists    | `session` |
-| `WINTER_CLI_TIMEOUT`   | `runner/environments/internal/winter_cli.py`              | 120 s | Time limit on every `winter` call                  | `session` |
+| Key                                  | Type     | Default                         | Replaces                                                                                                                | `lifetime` |
+| ------------------------------------ | -------- | ------------------------------- | ----------------------------------------------------------------------------------------------------------------------- | ---------- |
+| `workspace[].git_timeout_seconds`    | `NUMBER` | unset: `300` basic, `60` winter | `runner/environments/internal/basic_provider.py::CLONE_TIMEOUT`, `runner/environments/internal/git.py::ENV_GIT_TIMEOUT` | `session`  |
+| `workspace[].winter_timeout_seconds` | `NUMBER` | `120`                           | `runner/environments/internal/winter_cli.py::WINTER_CLI_TIMEOUT`                                                        | `session`  |
+
+## Subscription
+
+Keys on the host's subscription record. A usage-limit hold belongs to the subscription it limits.
+
+| Key                                        | Type      | Default | Replaces                                            | `lifetime` |
+| ------------------------------------------ | --------- | ------- | --------------------------------------------------- | ---------- |
+| `subscription[].unconfirmed_grace_seconds` | `INTEGER` | `3600`  | `runner/throttle/floor.py::FLOOR_UNCONFIRMED_GRACE` | `pass`     |
+| `subscription[].assumed_reset_seconds`     | `INTEGER` | `1800`  | `runner/throttle/floor.py::FLOOR_NO_RESET_FALLBACK` | `pass`     |
 
 ## Runner
 
-| Knob                              | Where                                                            | Today           | What it governs                                                              | Lifetime |
-| --------------------------------- | ---------------------------------------------------------------- | --------------- | ---------------------------------------------------------------------------- | -------- |
-| `HEARTBEAT_STALENESS_THRESHOLD`   | `runner/leases/activity.py`                                      | 1 h             | Silence after which a worker counts as hung                                  | `pass`   |
-| `NO_PROGRESS_THRESHOLD`           | `runner/leases/activity.py`                                      | 15 min          | Time without progress before a live worker is flagged                        |          |
-| `ELICITATION_STALENESS_THRESHOLD` | `runner/leases/elicitation.py`                                   | 15 min          | How long a lost verdict request may go before it is relaunched or given up   | `pass`   |
-| overload backoff                  | `runner/leases/overload.py`                                      | 60 s, 15 min, 5 | First wait, longest wait, and tries after the provider reports overload      | `pass`   |
-| `FLOOR_UNCONFIRMED_GRACE`         | `runner/throttle/floor.py`                                       | 1 h             | How long a usage-limit hold waits past its reset for a reading to confirm it | `pass`   |
-| `FLOOR_NO_RESET_FALLBACK`         | `runner/throttle/floor.py`                                       | 30 min          | Reset assumed for a usage limit that names none                              | `pass`   |
-| `_TAIL_MAX_CHARS`                 | `runner/lifecycle/judgement/internal/subprocess_check_runner.py` | 4000            | Characters of check output shown to the judge                                |          |
+Keys in each `[[runner]]` section, held in the runner record.
+
+| Key                                              | Type         | Default | Replaces                                                                          | `lifetime` |
+| ------------------------------------------------ | ------------ | ------- | --------------------------------------------------------------------------------- | ---------- |
+| `runner[].node_defaults.retries_max`             | `INTEGER`    | `2`     | `runner/loop/context.py::DEFAULT_RETRIES_MAX`                                     | `session`  |
+| `runner[].node_defaults.checks_timeout_seconds`  | `INTEGER`    | `600`   | `runner/lifecycle/judgement/check_runner.py::DEFAULT_CHECK_TIMEOUT`               | `session`  |
+| `runner[].node_defaults.nudges`                  | `INTEGER`    | `1`     | the single nudge in `runner/lifecycle/judgement/exit_route.py::route_exit`        | `session`  |
+| `runner[].node_defaults.time_limit_seconds`      | `INTEGER`    | unset   | nothing: unset is no limit                                                        | `session`  |
+| `runner[].judgement.verdict_stale_after_seconds` | `INTEGER`    | `900`   | `runner/leases/elicitation.py::ELICITATION_STALENESS_THRESHOLD`                   | `pass`     |
+| `runner[].judgement.check_output_chars`          | `INTEGER`    | `4000`  | `runner/lifecycle/judgement/internal/subprocess_check_runner.py::_TAIL_MAX_CHARS` | `pass`     |
+| `runner[].overload.backoff_base_seconds`         | `INTEGER`    | `60`    | `runner/leases/overload.py::BACKOFF_BASE_SECONDS`                                 | `pass`     |
+| `runner[].overload.backoff_cap_seconds`          | `INTEGER`    | `900`   | `runner/leases/overload.py::BACKOFF_CAP_SECONDS`                                  | `pass`     |
+| `runner[].overload.attempts`                     | `INTEGER`    | `5`     | `runner/leases/overload.py::BACKOFF_LIMIT`                                        | `pass`     |
+| `runner[].worker.env`                            | `OPEN_TABLE` | empty   | new ([worker-env.md](./worker-env.md))                                            | `session`  |
+| `runner[].worker.env_file`                       | `STRING`     | unset   | new ([worker-env.md](./worker-env.md))                                            | `session`  |
 
 ## Harness
 
-Set on the runner's section for that harness (`decision:config/sweep/adapter-reach`). Paths are under `runner/harness/`.
+Keys in a runner's harness tables (`decision:config/sweep/adapter-reach`).
 
-| Knob                                     | Where                       | Today                | What it governs                                                        |
-| ---------------------------------------- | --------------------------- | -------------------- | ---------------------------------------------------------------------- |
-| `DEFAULT_IDENTITY_AWAIT_TIMEOUT_SECONDS` | `adapter.py`                | 60 s                 | Wait for a new session to report its id; the runner loop waits with it |
-| `DEFAULT_WORKER_MODEL`                   | `claude_code/adapter.py`    | `claude-opus-5`      | Claude Code model used when nothing else names one                     |
-| transcript read limits                   | `claude_code/transcript.py` | 64 MiB, 8 MiB, 1 MiB | Largest transcript file read, batch sent, and tail read for context    |
+| Key                                                  | Type      | Default         | Replaces                                                            | `lifetime` |
+| ---------------------------------------------------- | --------- | --------------- | ------------------------------------------------------------------- | ---------- |
+| `runner[].harness.identity_timeout_seconds`          | `NUMBER`  | `60.0`          | `runner/harness/adapter.py::DEFAULT_IDENTITY_AWAIT_TIMEOUT_SECONDS` | `pass`     |
+| `runner[].claude_code.default_model`                 | `STRING`  | `claude-opus-5` | `runner/harness/claude_code/adapter.py::DEFAULT_WORKER_MODEL`       | `session`  |
+| `runner[].claude_code.transcript.max_file_bytes`     | `INTEGER` | `67108864`      | `runner/harness/claude_code/transcript.py::MAX_FILE_BYTES`          | `session`  |
+| `runner[].claude_code.transcript.max_batch_bytes`    | `INTEGER` | `8388608`       | `runner/harness/claude_code/transcript.py::MAX_BATCH_BYTES`         | `session`  |
+| `runner[].claude_code.transcript.context_tail_bytes` | `INTEGER` | `1048576`       | `runner/harness/claude_code/transcript.py::CONTEXT_TAIL_BYTES`      | `session`  |
 
 ## Hub and runner values that depend on each other
 
-Each pair works only while the rule between them holds, and today nothing checks it. Each side gets its own setting
-whose account states the rule; a hub setting that runners follow is `epic:config/shared-settings`
-(`decision:config/sweep/hub-settings-runners-follow`).
+Each side is its own setting, and each side's account states the rule (`engineering:cross-daemon-accounts`). A hub
+setting that runners follow is `epic:config/shared-settings` (`decision:config/sweep/hub-settings-runners-follow`).
 
-| Hub                                                | Runner                                                      | Rule                                                          |
-| -------------------------------------------------- | ----------------------------------------------------------- | ------------------------------------------------------------- |
-| `STALE_AFTER` (5 min)                              | `tick_seconds` (30 s, a setting)                            | The runner checks in more often than the hub calls it offline |
-| `EXTERNAL_USAGE_STALE_AFTER` (15 min)              | `subscription[].sample_interval_seconds` (5 min, a setting) | The runner reads usage more often than the hub calls it stale |
-| `transcripts.record_max_bytes` (10 MiB, a setting) | `[transcripts] record_max_bytes` (8 MiB, a setting)         | The hub accepts any record the runner sends                   |
-
-## Values inside one daemon that must move together
-
-Checked when either side is changed (`engineering:config/runtime/paired-settings-checked`), or replaced by one value.
-
-| One side                           | Other side                                               | Rule                                                                   |
-| ---------------------------------- | -------------------------------------------------------- | ---------------------------------------------------------------------- |
-| `CLOSE_DRAIN_BACKOFF_BASE_SECONDS` | `CLOSE_DRAIN_INTERVAL_SECONDS`                           | Equal; the backoff reads the interval instead of keeping its own value |
-| heartbeat retention (1 d)          | `HEARTBEAT_STALENESS_THRESHOLD`                          | Rows are kept longer than staleness looks back                         |
-| `SHUTDOWN_DRAIN_DEADLINE`          | parked-survivor threshold in `runner/lifecycle/model.py` | Move together                                                          |
-
-## Already settable in code, never set
-
-These take a value as an argument, but production always passes the default, so they read as configurable and are not:
-the session lifetimes (`AuthService`), `stale_after` (`LocalLeaseService`), `deadline_seconds` (shutdown drain),
-`timeout` (`RunnerStepper`), and `default_retries_max` (`LoopConfig`). The hub's transcript caps take
-`override or default`, so an override of `0` silently becomes the default.
+| Hub                                      | Runner                                         | Rule                                                          |
+| ---------------------------------------- | ---------------------------------------------- | ------------------------------------------------------------- |
+| `runner_offline_after_seconds` (300)     | `tick_seconds` (30)                            | The runner checks in more often than the hub calls it offline |
+| `runner_usage_stale_after_seconds` (900) | `subscription[].sample_interval_seconds` (300) | The runner reads usage more often than the hub calls it stale |
+| `transcripts.record_max_bytes` (10 MiB)  | `transcripts.record_max_bytes` (8 MiB)         | The hub accepts any record the runner sends                   |
 
 ## Left in code
 
-Everything else stays in code. Promoting one later is a small change when someone has a reason to move it.
+Everything else stays in code; promoting one later is a small change when someone has a reason to move it.
 
 - **Load-bearing:** the numbers correctness depends on, as listed in
-  [settings.md](../../../../delivered/config/runtime/spec/settings.md) §Pinned, and the numbers that must match a
-  harness's own behaviour, such as Claude Code's heartbeat period, the admitted versions, and the OpenCode compaction
-  reserve.
+  [settings.md](../../../../delivered/config/runtime/spec/settings.md) §Pinned (the usage-limit retention window among
+  them), and the numbers that must match a harness's own behaviour, such as Claude Code's heartbeat period, the admitted
+  versions, and the OpenCode compaction reserve.
 - **Shutdown waits:** how long the web server, the action loop, and trace sending wait while a daemon stops.
 - **Short internal polls and waits:** the sub-second and few-second polls and settle times throughout, including the
   OpenCode v1 identity poll and almost all of the OpenCode v2 driver, service, and attend waits.
 - **Database and server tuning:** SQLite lock wait and memory sizes, HTTP keep-alive, live-update keepalive.
 - **Housekeeping sizes and floors:** batch and pass limits for drains, teardown, cadence, and transcript sending; how
   often a full pass is forced; how often old rows are pruned; buffered transcript bytes; the trace rate limit.
-- **Retry details:** close-drain backoff cap and pass limit, outage backoff cap, forge rate-limit fallback wait, retry
+- **Retry details:** close-drain retry cap and pass limit, outage backoff cap, forge rate-limit fallback wait, retry
   counts on optimistic writes.
 - **Sign-in flow timings:** how long a browser sign-in or CLI code stays valid, how often session expiry is extended,
   the token the hub hands a runner and the clock difference the runner allows on it.
-- **Other calls' timeouts:** the runner's other calls to the hub (dashboard, analytics, gate decisions, transcript push,
-  forwarded worker calls and their retries), the host's own hub calls, sign-in provider calls, forge app-token,
-  credential-check, and commit-lookup calls, subscription renewal and usage calls, and the harnesses' version, export,
-  and permission calls.
+- **Other calls' timeouts:** the runner's other calls to the hub, the host's own hub calls, the commit check before a
+  claim, sign-in provider calls, forge app-token, credential-check, and commit-lookup calls, subscription renewal and
+  usage calls, and the harnesses' version, export, and permission calls.
 - **Caches and memo windows:** the forge repository check, app-token renewal lead, harness health refresh.
 - **Everything else small:** page sizes, cache sizes, display limits, the transcript shrink algorithm, how often a live
   worker is checked on, how long a failed loop pass waits to retry, the CLI's own timeouts, and selftest and
