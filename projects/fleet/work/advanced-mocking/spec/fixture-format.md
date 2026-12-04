@@ -355,15 +355,14 @@ of a random token that is never issued, so it reads enrolled; a never-connected 
 
 The hub reads a host or runner online while its `last_seen_at` is within the offline cutoff, the hub-wide setting
 `runner_offline_after_seconds` (engineering:offline-cutoff-setting): an `INTEGER` key of pass lifetime in
-`blizzard/src/blizzard/hub/config_keys.py`, default 300. It replaces the constant `STALE_AFTER`
-(`hub/domain/runners/registration.py`), which is deleted. Today the constant is bound as a parameter default when
-`FleetService` and `HostReportService` are built, and the hosts route relies on `Host.online` and `Host.connection`'s
-defaults, so a changed value would reach none of them. Instead each reader takes the cutoff from `HubSettingsReader`
-once per pass or request and passes it as the threshold: `FleetService` (runner liveness, which the runners routes read
-through it, and `RunnerRegistration.registration_changes`), `HostReportService` and `Host.report` (reconnect detection),
-and the hosts route (`Host.online`, `Host.connection`). A feature env's hub sets it to 14400 (see the starter package),
-which is what makes `online` last four hours (product:runner-presence). Step 3 reads the env's value through
-`GET /api/admin/settings` to check an `offline` runner's `last_seen`.
+`blizzard/src/blizzard/hub/config_keys.py`, default 300. It replaced the constant `STALE_AFTER`, which is deleted. Each
+reader takes the cutoff through `LiveOfflineCutoff` (`hub/domain/runners/registration.py`), a seam over the hub's live
+config source that resolves the setting with its default, once per pass or request, and passes it as the threshold:
+`FleetService` (runner liveness, which the runners routes read through it, and
+`RunnerRegistration.registration_changes`), `HostReportService` and `Host.report` (reconnect detection), and the hosts
+route (`Host.online`, `Host.connection`). A feature env's hub sets it to 14400 (see the starter package), which is what
+makes `online` last four hours (product:runner-presence). Step 3 reads the env's value through `GET /api/admin/settings`
+to check an `offline` runner's `last_seen`.
 
 A seeded runner never polls, so nothing it is declared to hold advances: its ready chunks stay ready, and its running
 chunks keep their leases as seeded. The hub never releases a chunk from a runner on its own: no `RouteReleaseCause` is
