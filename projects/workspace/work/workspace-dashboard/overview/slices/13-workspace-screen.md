@@ -36,7 +36,6 @@ the poll rule, and source-checkout marks in every layout are registered deviatio
   `workspace.jump_prev`, and `workspace.jump_next`; not for `workspace.open_agent_matrix`, so M does nothing and the
   footer omits it; `on_key` and `takes` for exactly the list per view and focus, Enter opening the detail of the focused
   table; `own_footer` empty.
-
 - `structure.md`: the `dashboard/workspace` row extended with the modules the screen calls.
 
 ## Acceptance
