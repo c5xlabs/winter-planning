@@ -20,10 +20,10 @@ Engineering requirements for `epic:advanced-mocking`.
   `blizzard-mock/src/blizzard_mock/forge/internal/git_backend.py`).
 - The mock forge provides seed routes and optional metadata persistence; its request journal and rate-limit ledger
   remain in memory (`blizzard-mock/src/blizzard_mock/forge/README.md`).
-- The hub's runner offline cutoff is the constant `STALE_AFTER`, five minutes
-  (`blizzard/src/blizzard/hub/domain/runners/registration.py`). The hub's settings registry declares each hub-wide
-  setting once, and a setting of pass lifetime is changed through `PATCH /api/admin/settings` without a restart
-  (`blizzard/src/blizzard/hub/config_keys.py`, `blizzard/src/blizzard/hub/api/admin_settings.py`).
+- The hub's runner offline cutoff is the hub setting `runner_offline_after_seconds`, default five minutes, read through
+  `LiveOfflineCutoff` (`blizzard/src/blizzard/hub/domain/runners/registration.py`). The hub's settings registry declares
+  each hub-wide setting once, and a setting of pass lifetime is changed through `PATCH /api/admin/settings` without a
+  restart (`blizzard/src/blizzard/hub/config_keys.py`, `blizzard/src/blizzard/hub/api/admin_settings.py`).
 
 ## Bulk apply (engineering:bulk-apply)
 
