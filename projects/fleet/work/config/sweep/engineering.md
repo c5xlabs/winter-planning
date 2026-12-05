@@ -13,7 +13,7 @@ Derives from `epic:config/sweep`.
   repository's landing terms on its first turn (`flow_submission_terms`).
 - A node's fallback defaults are applied where the value is used, never stored in a graph mint. The runner freezes a
   node's retry budget on the lease at mint.
-- The runner offline cutoff is `runner_offline_after_seconds`, promoted by `epic:advanced-mocking`.
+- The runner offline cutoff becomes `runner_offline_after_seconds` in `epic:advanced-mocking`, not here.
 - Adding an optional config key, a nullable column with a working `downgrade()`, an optional wire field, or an optional
   CLI option is additive under `blizzard/docs/versioning.md`.
 
@@ -21,20 +21,21 @@ Derives from `epic:config/sweep`.
 
 - engineering:today-defaults — Every promoted key's default equals the constant it replaces, so a daemon that sets
   nothing behaves as before. Serves `product:constants-promoted`.
-- engineering:unit-suffix — A promoted key's name ends in its unit (`_seconds`, `_days`, `_bytes`, `_pct`); a count has
-  no suffix.
+- engineering:unit-suffix — A key, field, or node key the epic adds ends in its unit (`_seconds`, `_days`, `_bytes`,
+  `_chars`, `_pct`); a count has no suffix. Keys that exist today keep their spelling.
 - engineering:additive-only — Every key, record field, node key, column, and wire field the epic adds is optional, so no
   slice is breaking under `blizzard/docs/versioning.md`.
 
 ## One read path per knob (engineering:one-read-path)
 
-Each promoted value is read through its daemon's settings or record, and its replaced constant survives only as the
-registry default. No module imports a replaced constant to use it, so a value cannot be read one way in one place and
-another way elsewhere. Serves `product:one-resolution-order`.
+Each promoted value is read through its daemon's settings or record, and the constant it replaces is deleted: its value
+moves into the key's registry declaration, or into the one default a null record field or unset node key reads. No
+reader keeps a private copy, so a value cannot be read one way in one place and another way elsewhere. Serves
+`product:one-resolution-order`.
 
 Acceptance:
 
-- A replaced constant is referenced only by its registry declaration and its default's definition.
+- No reference to a replaced constant remains (`blizzard:typecheck` fails on any reader left behind).
 
 ## Node values resolve where used (engineering:node-default-chain)
 
@@ -61,8 +62,10 @@ Acceptance:
 
 ## Pairs inside one daemon (engineering:sweep-pairs)
 
-Each pair below is checked in its daemon's parse, so it holds at boot and at every write of either side, and a write
-that breaks it is refused naming both keys. Serves `engineering:config/runtime/paired-settings-checked`.
+Each pair below is checked where its values are written, so it holds at boot and at every write of either side, and a
+write that breaks it is refused naming both keys: a daemon pair in its daemon's parse, the forge pair in the forge
+record's validation at create, patch, clear, and config apply. A null side reads its default, so the check compares the
+values in force. Serves `engineering:config/runtime/paired-settings-checked`.
 
 | Pair                                                                              | Rule                                                  |
 | --------------------------------------------------------------------------------- | ----------------------------------------------------- |
@@ -81,7 +84,8 @@ Acceptance:
 
 Each side of a hub and runner pair ([inventory.md](./spec/inventory.md) §Hub and runner values that depend on each
 other) states the rule and names the other side's key in its account. Neither daemon checks the other's value
-(`decision:config/sweep/hub-settings-runners-follow`). Serves `product:constants-promoted`.
+(`decision:config/sweep/hub-settings-runners-follow`). The offline-cutoff pair's account waits for
+`epic:advanced-mocking`, which adds the hub side. Serves `product:constants-promoted`.
 
 ## Worker time limit (engineering:worker-time-limit)
 
@@ -109,6 +113,12 @@ Acceptance:
 
 ## The account of a knob (engineering:knob-account)
 
-Every promoted key and field has an entry in its daemon's or record's deployment page, giving its default, its unit, and
-what moving it up or down does. A hub `pass` key also has a web settings catalog entry, which
-`hub-settings-catalog.model.spec.ts` already requires. Serves `product:constants-promoted`.
+Every promoted key and field has an entry in its daemon's or record's deployment page, and every node key one in
+`docs/deployment/graph-node-keys.md`, giving its default, its unit, and what moving it up or down does. Each has a row
+in the knob list ([resolution.md](./spec/resolution.md) §The knob list) linking to that entry. A hub `pass` key also has
+a web settings catalog entry, which `hub-settings-catalog.model.spec.ts` already requires. Serves
+`product:constants-promoted` and `product:constant-inventory`.
+
+Acceptance:
+
+- The knob list guard passes with every key and field the epic adds (`blizzard:docs-references`).
