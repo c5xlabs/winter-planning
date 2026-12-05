@@ -18,10 +18,8 @@ Engineering requirements for `epic:advanced-mocking`.
   scratch directory and creates them again from their seed history; the mock forge serves those origins and keeps each
   repository it has opened cached (`blizzard-mock/src/blizzard_mock/fixture_workspace/`,
   `blizzard-mock/src/blizzard_mock/forge/internal/git_backend.py`).
-- The mock forge holds its issues, pull requests, comments, labels, check runs, commit status histories, GitHub App
-  installations and tokens, levers, request journal, and rate-limit ledger in memory, and has no bulk or create-by-key
-  route (`blizzard-mock/src/blizzard_mock/forge/internal/`,
-  [`research/mock-composition/findings.md`](./research/mock-composition/findings.md)).
+- The mock forge provides seed routes and optional metadata persistence; its request journal and rate-limit ledger
+  remain in memory (`blizzard-mock/src/blizzard_mock/forge/README.md`).
 - The hub's runner offline cutoff is the constant `STALE_AFTER`, five minutes
   (`blizzard/src/blizzard/hub/domain/runners/registration.py`). The hub's settings registry declares each hub-wide
   setting once, and a setting of pass lifetime is changed through `PATCH /api/admin/settings` without a restart
