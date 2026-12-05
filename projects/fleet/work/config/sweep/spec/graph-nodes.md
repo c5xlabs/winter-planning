@@ -5,21 +5,26 @@
 ### Node keys
 
 ```python
-# hub/domain/graph/model.py — NodeDoc gains six optional keys. None means "not authored"; nothing is filled at mint.
+# hub/domain/graph/model.py — NodeDoc and the minted Node (which delivery reads) gain six optional keys.
+# None means "not authored"; nothing is filled at mint.
 @dataclass(frozen=True)
 class NodeDoc:
     ...
-    stuck_after: int | None          # hub node: cut-short turns in a row before it escalates       > 0
-    park_poll_floor_seconds: int | None  # hub node, YAML `park_poll_floor`: shortest awaiting-merge poll  > 0
-    action_timeout_seconds: int | None   # hub node, YAML `action_timeout`: bound on one action pass        > 0
-    ci_reruns: int | None            # hub node: reruns of one inherited CI failure per head commit   >= 0
-    nudges: int | None               # runner node: produces reminders per attempt                   >= 0
-    time_limit_seconds: int | None   # runner node, YAML `time_limit`: wall-clock bound per attempt  > 0
+    stuck_after: int | None              # hub node: cut-short turns in a row before it escalates       > 0
+    park_poll_floor_seconds: int | None  # hub node: shortest awaiting-merge poll                         > 0
+    action_timeout_seconds: int | None   # hub node: bound on one action pass                            > 0
+    ci_reruns: int | None                # hub node: reruns of one inherited CI failure per head commit   >= 0
+    nudges: int | None                   # runner node: produces reminders per attempt                   >= 0
+    time_limit_seconds: int | None       # runner node: wall-clock bound per attempt                     > 0
 ```
 
+The YAML key is the field name (`engineering:unit-suffix`); the existing `poll_interval`, `poll_timeout`, and
+`checks_timeout` keys keep their spelling.
+
 `hub/domain/graph/validation.py` refuses each new key on the wrong node kind and outside its range. Existing keys keep
-today's checks, so no graph that mints today is refused (`engineering:additive-only`). Unknown node keys stay ignored,
-so an older hub drops a new key rather than refusing the graph.
+today's checks, so no graph that mints today is refused (`engineering:additive-only`), except one that already carries a
+new key's name on the wrong node kind, where it meant nothing. Unknown node keys stay ignored, so an older hub drops a
+new key rather than refusing the graph.
 
 ### The default chain
 
@@ -29,38 +34,42 @@ def resolved(node_value: T | None, daemon_default: T) -> T:
     return node_value if node_value is not None else daemon_default
 
 
-# hub: hub/domain/graph/node_defaults.py
+# hub: hub/domain/graph/node_defaults.py. Every field is required: it is built from the pass's bound config, whose
+# registry declaration is the default's one home (engineering:one-read-path).
 @dataclass(frozen=True)
-class HubNodeDefaults:            # from HubConfig.node_defaults, read from the pass's bound config
-    bounce_cap: int = 5
-    poll_interval: timedelta = timedelta(seconds=30)
-    poll_timeout: timedelta = timedelta(hours=3)
-    stuck_after: int = 3
-    park_poll_floor: timedelta = timedelta(minutes=2)
-    ci_reruns: int = 1
-    action_timeout: timedelta = timedelta(seconds=300)  # action_pass_seconds
+class HubNodeDefaults:
+    bounce_cap: int
+    poll_interval: timedelta
+    poll_timeout: timedelta
+    stuck_after: int
+    park_poll_floor: timedelta
+    ci_reruns: int
+    action_timeout: timedelta  # action_pass_seconds
 
 
 # runner: runner/loop/context.py — LoopConfig gains these, filled from RunnerConfig like every other field.
 @dataclass(frozen=True)
 class RunnerNodeDefaults:
-    retries_max: int = 2
-    checks_timeout_seconds: int = 600
-    nudges: int = 1
-    time_limit_seconds: int | None = None  # None: no limit
+    retries_max: int
+    checks_timeout_seconds: int
+    nudges: int
+    time_limit_seconds: int | None  # None: no limit
 ```
 
-| Value                              | Resolved at                                                                                                             |
-| ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| `bounce_cap`                       | `hub/delivery/hub_node.py::_bounce`                                                                                     |
-| poll interval, timeout, park floor | `PollPolicy.of(node, defaults)`; `hub/domain/delivery/lines.py` builds it from defaults alone when no node is in hand   |
-| `stuck_after`                      | `hub/domain/delivery/flows.py::is_stuck(outcomes, threshold)`, called from `flow_turn.py::_build` with the visit's node |
-| `action_timeout`                   | `flow_turn.py::_pass` hands the node's bound to `ActionPassDriver.drive`; `ACTION_PASS_GRACE` is added as today         |
-| `ci_reruns`                        | `hub/delivery/actions/landing/checks.py::failed_checks`, from the node the visit carries                                |
-| `retries_max`                      | `runner/lifecycle/spawn.py::Spawner._mint` via `resolved_retries_max`; frozen on the lease as today                     |
-| `checks_timeout`                   | `runner/lifecycle/judgement/checks.py::CheckPlan.of`                                                                    |
-| `nudges`                           | `runner/lifecycle/judgement/exit_route.py::route_exit(..., nudges_left)`                                                |
-| `time_limit`                       | `Spawner._mint`; frozen on the lease beside `retries_max`                                                               |
+| Value                              | Resolved at                                                                                                                                                                                                                                                                                     |
+| ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `bounce_cap`                       | `hub/delivery/hub_node.py::HubNodeRouter._bounce`                                                                                                                                                                                                                                               |
+| poll interval, timeout, park floor | `PollPolicy.of(node, defaults)`, at each of its callers (`hub/domain/delivery/flows.py`, `hub/delivery/flow_turn.py`'s poll-timeout judgment, `hub/api/chunk_detail.py`, `hub/domain/delivery/lines.py`); `lines.py`'s node-less fallback builds it from the defaults instead of `PollPolicy()` |
+| `stuck_after`                      | `hub/domain/delivery/flows.py::is_stuck(outcomes, threshold)`, called from `flow_turn.py::_build` with the visit's node; the escalation text in `flow_turn.py` names the same value                                                                                                             |
+| `action_timeout_seconds`           | `flow_turn.py::_pass` hands the node's bound to `ActionPassDriver.drive`, and the escalation text names that bound; `ACTION_PASS_GRACE` is added as today                                                                                                                                       |
+| `ci_reruns`                        | `hub/delivery/actions/landing/checks.py::failed_checks`, from the node the visit carries                                                                                                                                                                                                        |
+| `retries_max`                      | `runner/lifecycle/spawn.py::Spawner._mint` via `resolved_retries_max`; frozen on the lease as today                                                                                                                                                                                             |
+| `checks_timeout`                   | `Spawner._mint`; frozen on the lease, and `CheckPlan.of` reads the frozen value                                                                                                                                                                                                                 |
+| `nudges`                           | `Spawner._mint`; frozen on the lease, and `route_exit(..., nudges_left)` reads the frozen value                                                                                                                                                                                                 |
+| `time_limit_seconds`               | `Spawner._mint`; frozen on the lease, and the reap step reads the frozen value                                                                                                                                                                                                                  |
+
+The four runner values are `session` keys, so each is frozen on the lease at mint: a running attempt keeps what it
+launched with. A lease minted before its column existed reads NULL and resolves the value as today.
 
 `VisitNode` (`hub/domain/actions/visit.py`) gains `ci_reruns: int`, resolved when the visit is built, so landing code
 reads it without the graph.
@@ -74,7 +83,15 @@ def route_exit(..., produces_unmet: bool, nudges_left: int) -> ExitRoute:
         return ExitRoute.NUDGE
     ...
 
-# nudges_left = resolved nudges - checks.nudges_fired(lease_id, epoch); 0 restores "no nudge"
+# runner/store/internal/check_store.py — a nudge fact is keyed by its ordinal, so a crash between recording a nudge
+# and resuming the worker re-records the same ordinal rather than spending a second one.
+def record_nudge_fired(lease_id: str, epoch: int, ordinal: int) -> None: ...  # idempotent on (lease, epoch, ordinal)
+def nudges_fired(lease_id: str, epoch: int) -> int: ...                      # distinct ordinals; a NULL row is 1
+
+# nudges_left = frozen nudges - nudges_fired(lease_id, epoch); the next nudge records ordinal nudges_fired + 1 before
+# the resume. 0 restores "no nudge".
+# runner/store/internal/invariants.py: runner:nudge-at-most-once becomes runner:nudges-within-budget — distinct
+# ordinals per (lease, epoch) never exceed the lease's frozen nudges (1 when NULL).
 
 
 # hub/delivery/actions/landing/checks.py — one marker per rerun, numbered from 1.
@@ -100,8 +117,10 @@ sequenceDiagram
 ```
 
 Measured on the wall clock from the attempt's lease mint; heartbeats do not reset it
-(`decision:config/sweep/time-limit-spends-retry`). A taken-over or parked lease is skipped, as `reap_move` skips one
-today. `over_limit` is judged before `stale`, so a lease that is both is reaped once, for its limit.
+(`decision:config/sweep/time-limit-spends-retry`). `reap_move` judges `over_limit` after its unspawned and exited
+branches and before `stale`, so a lease that is both over its limit and stale is reaped once, for its limit. A
+taken-over or parked lease is skipped, as `reap_move` skips one today. `Attempt.fail` (`runner/lifecycle/attempt.py`)
+gains an optional `detail`, recorded on the closure.
 
 ## Interfaces
 
@@ -116,6 +135,8 @@ class NodeConfig(WireModel):
 `wire/graph.py::GraphNodeView` gains the six node keys and `bounce_cap`, `poll_interval_seconds`,
 `poll_timeout_seconds`, which it lacks today, each `None` when not authored. Both changes are additive under
 `docs/versioning.md`; the envelope change extends blizzard-mock's envelope parity (`bzh:wire-change-extends-mock`).
+
+Each node key's account is in `docs/deployment/graph-node-keys.md` (`engineering:knob-account`).
 
 ## Data
 
@@ -136,9 +157,13 @@ Each column lands in the revision of the slice that adds its key, with a working
 ### Runner store
 
 ```sql
--- runner/store/schema.py::lease_context — the limit in force for the attempt, frozen at mint like retries_max.
-ALTER TABLE lease_context ADD COLUMN time_limit_seconds INTEGER NULL;  -- NULL: no limit
+-- runner/store/schema.py::nudge_facts — keyed by ordinal; a row written before the column reads as ordinal 1.
+ALTER TABLE nudge_facts ADD COLUMN ordinal INTEGER NULL;
 
--- runner/store/schema.py — nudge rows gain an ordinal; the existing row reads as ordinal 1.
--- record_nudge_fired(lease_id, epoch) inserts the next ordinal; nudges_fired(lease_id, epoch) -> int counts them.
+-- runner/store/schema.py::lease_context — the values in force for the attempt, frozen at mint like retries_max.
+ALTER TABLE lease_context ADD COLUMN checks_timeout_seconds INTEGER NULL;
+ALTER TABLE lease_context ADD COLUMN nudges INTEGER NULL;
+ALTER TABLE lease_context ADD COLUMN time_limit_seconds INTEGER NULL;  -- NULL on a new lease: no limit
 ```
+
+Each column lands in the revision of the slice that freezes its value, with a working `downgrade()`.

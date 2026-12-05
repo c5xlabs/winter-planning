@@ -8,7 +8,7 @@ default (`engineering:record-field-default`).
 ```python
 # hub/domain/config/repositories.py — RepositoryFields, RepositoryDraft, RepositoryEdit, ResolvedRepository,
 # _LANDING_FIELDS, _DIFF_FIELDS; the same path park_timeout_hours and allow_no_ci take.
-no_ci_grace_seconds: int | None   # > 0; None reads DEFAULT_NO_CI_GRACE_SECONDS = 600
+no_ci_grace_seconds: int | None   # > 0; None reads DEFAULT_NO_CI_GRACE_SECONDS = 600, which replaces GRACE
 
 # hub/domain/delivery/flows.py — LandingTerms captures it with the other landing terms on a visit's first turn,
 # and stamp_terms copies it onto ResolvedRepository, so a change reaches the next visit, not one in flight.
@@ -17,31 +17,37 @@ no_ci_grace_seconds: int | None   # > 0; None reads DEFAULT_NO_CI_GRACE_SECONDS 
 attempt_timeout_seconds: float | None      # > 0; None reads 30.0
 retry_delays_seconds: tuple[float, ...] | None  # each >= 0, at most 5; None reads (1.0, 3.0); () means no retry
 rate_reserve_watching_pct: int | None      # 0..100; None reads 20
-rate_reserve_sweeping_pct: int | None      # 0..100 and >= watching; None reads 40
+rate_reserve_sweeping_pct: int | None      # 0..100; None reads 40
 
 # hub/domain/config/work_sources.py — WorkSourceFields
 held_for_seconds: int | None   # >= 0; None reads 300; 0 holds nothing
-timeout_seconds: float | None  # > 0; None reads 30.0
+timeout_seconds: float | None  # > 0; None reads DEFAULT_WORK_SOURCE_TIMEOUT_SECONDS = 30.0, which replaces _TIMEOUT_SECONDS
 ```
 
 ### Where each is read
 
-| Field                                             | Read by                                                                                                                                                                                          |
-| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `no_ci_grace_seconds`                             | `hub/domain/actions/check_observations.py::eligibility(..., grace)`, called from `landing/checks.py::eligibility` with `repo.record`; the `missing_checks` text names the value in force         |
-| `attempt_timeout_seconds`, `retry_delays_seconds` | `GitHubLanding._send` and `_attempt`, from `ForgeBinding`, which `ForgeRegistry._build_current` fills from the forge record; an edit moves `forge_revision` and rebuilds the adapter on next use |
-| `rate_reserve_*_pct`                              | `ForgeBudgets._admits(key, priority)`, through `ReserveFor = Callable[[str], RateReserve]` looked up by `forge_id` on each admit                                                                 |
-| `held_for_seconds`                                | `HeldReads.binding(adapter, source_id, held_for)` in `WorkSourceEntry.built`                                                                                                                     |
-| `timeout_seconds`                                 | `GitHubWorkSource`, passed as the per-request timeout on each call; the tenant's shared `WorkSourceClient` keeps its own default                                                                 |
+| Field                                             | Read by                                                                                                                                                                                                         |
+| ------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `no_ci_grace_seconds`                             | `hub/domain/actions/check_observations.py::eligibility(..., grace)`, called from `landing/checks.py::eligibility` with `repo.record`; the `missing_checks` text names the value in force                        |
+| `attempt_timeout_seconds`, `retry_delays_seconds` | `GitHubLanding._send` and `_attempt`, from `ForgeBinding`, which `ForgeRegistry._build_current` fills from the forge record; an edit moves `forge_revision` and rebuilds the adapter on next use                |
+| `rate_reserve_*_pct`                              | `ForgeBudgets.admit(key, priority, bucket)` looks up the forge's `RateReserve` by `forge_id` through `ReserveFor = Callable[[str], RateReserve]` and passes it to `_admits(priority, reading, reserve)`         |
+| `held_for_seconds`                                | `HeldReads.binding(adapter, source_id, held_for)` in `WorkSourceEntry.built`; each held entry records its source's hold, and `HeldReads._expire` expires it by that hold rather than one tenant-wide `HELD_FOR` |
+| `timeout_seconds`                                 | `GitHubWorkSource`, passed as the per-request timeout on each call; the tenant's shared `WorkSourceClient` is constructed with `DEFAULT_WORK_SOURCE_TIMEOUT_SECONDS`, the same one default                      |
 
 ```python
 # hub/forge/budget.py
 @dataclass(frozen=True)
 class RateReserve:
-    watching_pct: int = 20   # WATCHING admitted while more than this share of the budget remains
-    sweeping_pct: int = 40   # SWEEPING admitted while more than this share remains
+    watching_pct: int   # WATCHING admitted while more than this share of the budget remains
+    sweeping_pct: int   # SWEEPING admitted while more than this share remains
 
-def _admits(remaining: int, limit: int, priority: Priority, reserve: RateReserve) -> bool:
+DEFAULT_RATE_RESERVE = RateReserve(watching_pct=20, sweeping_pct=40)  # what a null field reads
+
+# hub/domain/config/forges.py — the pair is judged on effective values: a null side reads its DEFAULT_RATE_RESERVE
+# value. The forge draft and edit validation refuses sweeping < watching at create, patch, clear, and config apply,
+# naming both fields (engineering:sweep-pairs).
+
+def _admits(priority: ForgePriority, reading: BudgetReading, reserve: RateReserve) -> bool:
     # remaining * 100 > limit * pct, which equals today's remaining * 5 > limit (20) and > 2 * limit (40)
     ...
 ```

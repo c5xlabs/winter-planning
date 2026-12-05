@@ -1,6 +1,6 @@
 ---
 epic: config/shared-settings
-refinement: outline
+refinement: final
 status: planned
 ---
 

@@ -1,6 +1,6 @@
 ---
 epic: config/sweep
-refinement: outline
+refinement: final
 status: ready
 ---
 
@@ -35,9 +35,9 @@ can be set directly in the runner's config.
 ## What this epic is not
 
 It does not move numbers that correctness depends on, such as key sizes, wire-format limits, and the limits GitHub
-imposes. Nor does it move numbers no operator would change to make the fleet behave differently, such as shutdown waits,
-short internal polls, database tuning, page sizes, and most call timeouts. Those stay in code, and promoting one later
-is a small change when someone has a reason to move it.
+imposes. Nor does it move numbers no operator would change to make the fleet behave differently, such as how long the
+web server waits while a daemon stops, short internal polls, database tuning, page sizes, and most call timeouts. Those
+stay in code, and promoting one later is a small change when someone has a reason to move it.
 
 It does not record which settings a run used. A setting that must not change under a running worker already says so
 through its lifetime, which `epic:config/runtime` delivered, so a worker keeps the values it started with without any

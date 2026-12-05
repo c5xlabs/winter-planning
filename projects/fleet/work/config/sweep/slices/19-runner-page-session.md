@@ -1,8 +1,10 @@
 ---
 name: runner-page-session
+depends-on:
+  - settings-reference
 code:
   - blizzard/src/blizzard/runner/auth/session.py::SESSION_TTL
-  - blizzard/src/blizzard/runner/api/federation.py
+  - blizzard/src/blizzard/runner/api/federation.py::callback
 ---
 
 # Runner page session length
@@ -15,10 +17,13 @@ Delivers part of `product:constants-promoted` and `engineering:one-read-path`.
 - `auth.session_seconds`, a `pass` `INTEGER`, default `28800`, the first live key in the host's `auth` table. Each key
   is declared in `runner/config_keys.py`, parsed in `runner/host_config.py`, carried by `HostSettingsReader._resolve`'s
   copy-forward so a record write reaches it, exported to `contracts/config/host.json`, and given its account in
-  `docs/deployment/runner-settings.md` (`engineering:knob-account`), with a change note.
+  `docs/deployment/runner-settings.md`, a row in the knob list, and a change note (`engineering:knob-account`).
 - The federation callback reads it for the session's expiry and the cookie's `max_age` in place of `SESSION_TTL`.
 
 ## Acceptance
 
 - A session's expiry and cookie `max_age` follow the configured value: `blizzard:unit-test-scoped`.
-- The key is in the host contract: `blizzard:config-contract`, `blizzard:contract-drift`.
+- No code reference to `SESSION_TTL` remains, and comments and tests naming it are updated: `blizzard:typecheck`.
+- The keys are in the host contract: `blizzard:config-contract`, `blizzard:contract-drift`.
+- Each new key has its row and its account, and the knob list guard passes: `blizzard:docs-references`.
+- The change note is present: `blizzard:change-notes`.

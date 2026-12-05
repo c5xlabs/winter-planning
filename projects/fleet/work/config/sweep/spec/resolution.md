@@ -1,7 +1,8 @@
 # Resolution order
 
-The one written order, published as `docs/deployment/settings-resolution.md` and linked from `hub-settings.md`,
-`runner-settings.md`, and each record's deployment page (`product:one-resolution-order`).
+The one written order, published in `docs/deployment/settings-resolution.md` beside the list of every tuning knob, and
+linked from `hub-settings.md`, `runner-settings.md`, `graph-node-keys.md`, and each record's deployment page
+(`product:one-resolution-order`, `product:constant-inventory`).
 
 ## Domain
 
@@ -9,23 +10,42 @@ The one written order, published as `docs/deployment/settings-resolution.md` and
 | ----------------------------------------------- | -------------------------------------------------------------------------------------------- |
 | A `boot` key                                    | CLI flag, then environment variable where the key names one, then the file, then the default |
 | A `pass` or `session` key (an entry)            | The stored entry, then the default; the file only seeds a key with no entry                  |
-| A node value                                    | The node's key, then its daemon's `node_defaults` key, then the code default                 |
-| A record field (repository, forge, work source) | The record's field, then the code default                                                    |
+| A node value                                    | The node's key, then its daemon's `node_defaults` key, then the default                      |
+| A record field (repository, forge, work source) | The record's field, then the default                                                         |
 | A captured landing term                         | The term captured on the visit's first turn, until the visit ends                            |
 | A worker environment variable                   | `worker.env`, then `worker.env_file`, then a passthrough name, then the base allowlist       |
 
-"The default" is the registry's declared default, which equals the constant the key replaced
-(`engineering:today-defaults`).
+A hub node's `action_timeout_seconds` is the one node value whose daemon default is not a `node_defaults` key: it falls
+back to `action_pass_seconds`, the hub-wide bound it narrows.
 
-## Interfaces
+"The default" is the one its key or field declares, which equals the constant it replaced
+(`engineering:today-defaults`). A default that depends on another setting, such as `workspace[].git_timeout_seconds`
+following its workspace's provider, is stated in that key's account.
 
-```python
-# hub/config.py::TranscriptCapsConfig.transcript_caps — only an absent cap takes the default (today: `override or default`).
-def transcript_caps(self) -> TranscriptCaps:
-    return TranscriptCaps(
-        record_max_bytes=self.record_max_bytes if self.record_max_bytes is not None else RECORD_MAX_BYTES,
-        ...
-    )
+## The knob list
+
+```text
+docs/deployment/settings-resolution.md
+§Every tuning knob — one row per knob:
+| Knob | Where it lives | Default | Level | Account |
+  Knob            the key, record field, or node key, as an operator writes it
+  Where it lives  the registry, record, or node kind that declares it
+  Default         the declared default
+  Level           hub, host, workspace, subscription, runner, harness, graph node, repository, forge, or work source
+  Account         a link to the knob's entry (engineering:knob-account)
+§Pairs — one row per pair whose two sides must keep a rule:
+| First | Second | Rule |
+§Left in code — the inventory's "Left in code" list, kept as prose.
 ```
 
-A cap stated as a value is used as that value; only an absent one takes the default, as the table above says.
+An entry is a heading whose text is the knob in backticks, on its daemon's settings page, its record's page, or
+`graph-node-keys.md`, followed by its default, its unit, and what moving it up or down does.
+
+`tests/guards/test_operator_docs.py` (`blizzard:docs-references`) holds the list to the code:
+
+- every `pass` and `session` key in either registry has a row, and an entry, unless it is in the guard's `UNDOCUMENTED`
+  set of live keys whose entry is not written yet; the set may only shrink;
+- every field of `RepositoryFields`, `ForgeFields`, `WorkSourceFields`, and `NodeDoc` either has a row or is named in
+  the guard's set of fields that are not tuning knobs, so a new field cannot land unclassified;
+- every row names a key or field its declarer has, with the default it declares, and its account link resolves;
+- for every row of §Pairs, each side's entry links to the other's.

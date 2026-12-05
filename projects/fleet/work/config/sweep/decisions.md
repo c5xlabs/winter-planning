@@ -1,5 +1,13 @@
 # Sweep decisions
 
+## The hub's node defaults are pass settings (decision:config/sweep/hub-defaults-pass)
+
+**Decider:** engineering
+
+`node_defaults.bounce_cap` is a `pass` key, although `epic:config/runtime` agreed `session` for `DEFAULT_BOUNCE_CAP`.
+The hub has no session lifetime and refuses `session` keys as settings, and a bounce cap is read fresh at each bounce,
+so `pass` is the lifetime the hub can give it. The other hub `node_defaults` keys are `pass` for the same reason.
+
 ## A worker past its time limit fails its attempt (decision:config/sweep/time-limit-spends-retry)
 
 **Decider:** engineering
