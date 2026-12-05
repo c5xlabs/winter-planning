@@ -1,7 +1,7 @@
 ---
 epic: workspace-dashboard/agent-view
 refinement: outline
-status: planned
+status: ready
 ---
 
 # See which agent settings are in effect, and bring copies up to date
@@ -29,3 +29,4 @@ the key again, or quitting never starts a second run or reports an unfinished on
 - `epic:agent-ready-operation/agent-model-resolution`
 - `epic:agent-ready-operation/harness-projection`
 - `epic:parallel-workspaces/workspace-bootstrap`
+- `epic:agent-ready-operation/executable-extensions`

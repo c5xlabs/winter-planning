@@ -37,10 +37,10 @@ their UI code.
 ## Left for later
 
 The observations belong to their owners: repository and environment state to `initiative:parallel-workspaces`, service
-state to `epic:running-environments/service-orchestration`, and agent settings to `initiative:agent-ready-operation`.
-This initiative presents those observations and starts their operations without redefining what they mean.
-`epic:agent-ready-operation/executable-extensions` supplies the external process boundary contributed programs run
-through.
+state to `epic:running-environments/service-orchestration` and its providers, and agent settings to
+`initiative:agent-ready-operation`. This initiative presents those observations and starts their operations without
+redefining what they mean. `epic:agent-ready-operation/executable-extensions` supplies the external process boundary
+contributed programs run through.
 
 ## Stance
 

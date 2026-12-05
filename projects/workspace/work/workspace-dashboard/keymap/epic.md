@@ -1,7 +1,7 @@
 ---
 epic: workspace-dashboard/keymap
 refinement: outline
-status: planned
+status: ready
 ---
 
 # Drive the dashboard with your own keys
