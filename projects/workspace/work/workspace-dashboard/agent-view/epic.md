@@ -1,6 +1,6 @@
 ---
 epic: workspace-dashboard/agent-view
-refinement: outline
+refinement: final
 status: ready
 ---
 

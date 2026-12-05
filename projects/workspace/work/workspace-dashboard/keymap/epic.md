@@ -1,6 +1,6 @@
 ---
 epic: workspace-dashboard/keymap
-refinement: outline
+refinement: final
 status: ready
 ---
 

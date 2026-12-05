@@ -1,6 +1,6 @@
 ---
 epic: workspace-dashboard/overview
-refinement: outline
+refinement: final
 status: ready
 ---
 
