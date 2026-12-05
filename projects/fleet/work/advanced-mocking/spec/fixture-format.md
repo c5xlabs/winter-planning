@@ -625,10 +625,11 @@ sequenceDiagram
   through `config apply` and records the key, after which it is compared like any other. These, the `settings` naming
   the adopted urgency, and the chunk a hub item mints, which an apply finishes creating, are the only records an apply
   writes over.
-- **People.** A person is a `users` row and a `membership_facts` row in the tenant, with `role` and `set_by` `operator`,
-  and no sign-in (`decision:advanced-mocking/people-without-sign-in`). Step 3 resolves a person by `username` against
-  `users`: a user the hub holds is adopted and compared, and a membership the tenant lacks is added. `users.email` is
-  unique where set, so step 3 refuses a person whose email a user under another username holds, naming both usernames.
+- **People.** A person is a `users` row and a `membership_facts` row in the tenant, with the declared `role` and
+  `set_by` `operator`, and no sign-in (`decision:advanced-mocking/people-without-sign-in`). Step 3 resolves a person by
+  `username` against `users`: a user the hub holds is adopted and compared, and a membership the tenant lacks is added.
+  `users.email` is unique where set, so step 3 refuses a person whose email a user under another username holds, naming
+  both usernames.
 - Secrets are created before `config apply`, which refuses a document naming a secret that is not yet active.
 - A key the ledger holds whose record its store or the forge no longer has is dropped and its record created again. A
   fixture workspace minted again by hand, with `blizzard-mock-fixture reset`, deletes the forge's git but not its state,
