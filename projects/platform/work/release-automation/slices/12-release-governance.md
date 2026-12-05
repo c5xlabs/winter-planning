@@ -19,8 +19,8 @@ of `engineering:release-integration` under `decision:shared-release-governance` 
   checks).
 - The leaf states the versioning rules: new products start at `0.1.0`, the pre-1.0 and post-1.0 compatibility rules,
   deprecation before removal, the `vX.Y.Z` and `vX.Y.Z-rc.N` tag forms, and the tag agreeing with the package version.
-- The leaf states the asset layout, including the archive's internal directory, and that a layout change is breaking for
-  `winter install`.
+- The leaf states the asset layout, including the archive's internal directory and a component archive's static
+  `component.toml` declaring `handoff` and `executable`, and that a layout change is breaking for `winter install`.
 - The leaf states the runtime baseline: the four targets, static musl on Linux, the macOS minimum and how it is set,
   ad-hoc signing on both macOS architectures, smoke execution on native runners, and that product-specific tools and
   provider prerequisites are declared separately rather than changing the baseline.

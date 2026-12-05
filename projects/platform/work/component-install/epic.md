@@ -1,13 +1,14 @@
 ---
 epic: component-install
-refinement: outline
-status: planned
+refinement: final
+status: ready
 ---
 
 # Winter component install
 
-A standalone capability epic supporting `epic:launcher-shim` and the Workspace and Fleet releases; its product
-requirements live in [requirements.md](./requirements.md).
+A standalone capability epic supporting `epic:workspace/rust-adoption/workspace-release`: a person obtains the release a
+selection names without assembling the version cache by hand. Hub and runner releases are fetched the same way once
+Fleet plans and publishes them. Its product requirements live in [requirements.md](./requirements.md).
 
 ## The problem
 
@@ -23,17 +24,20 @@ becomes usable, a failed fetch leaves nothing half-installed, and fetching never
 role selects. Running a command stays offline and predictable: an uncached version is still reported, now with the
 command that would fetch it.
 
-## Left for later
-
-- Setting a workspace pin or a role's default version by command; selections stay hand-edited until a later epic.
-- Removing cached releases that no selection uses.
-
 ## What this epic is not
 
+- Setting a workspace pin or a role's default version by command; selections stay hand-edited, and no epic plans that
+  command yet.
+- Removing cached releases that no selection uses; a person deletes an entry by hand, and no epic plans a cleanup
+  command yet.
 - Publishing releases or defining their packaging; `epic:release-automation` and each product's release work own that.
 - Fetching a missing version automatically when a command runs.
 - Updating the `winter` executable itself, which Homebrew installs.
+- Making a component installed by a Homebrew formula reachable through `winter <role>`; how product formulas relate to
+  the version cache is `decision:homebrew-components`.
 - Building a component from source.
+- Checking a release's build attestations; a fetch trusts the published checksum under
+  `decision:component-install/release-source`.
 
 ## Depends on
 

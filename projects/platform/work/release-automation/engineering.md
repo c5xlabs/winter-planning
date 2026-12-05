@@ -39,8 +39,8 @@ Acceptance:
   archives use the `x86_64-unknown-linux-musl` and `aarch64-unknown-linux-musl` triples.
 - Each archive has a `{archive}.sha256` asset whose body begins with the archive's 64-character hex SHA-256.
 - Each archive holds one top-level directory `{executable}-{target}/` containing the executable at its root, the
-  license, the third-party notices, and the component manifest when `decision:component-install/component-manifest`
-  places it in the archive.
+  license, and the third-party notices; a component's archive also holds the static `component.toml` declaring `handoff`
+  and `executable` under `decision:component-install/component-manifest`, and the platform's own archive has none.
 - The release workflow fails before publication when any asset name, format, or checksum deviates from the layout.
 - A change to the layout is a breaking change for `winter install` and is made only together with a change to it.
 

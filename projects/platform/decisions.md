@@ -1,5 +1,15 @@
 # Platform decisions
 
+## Homebrew component formulas (decision:homebrew-components)
+
+**Decider:** product owner and engineering
+
+**Open.** Whether a product's Homebrew formula places its component in the version cache, for example by running
+`winter install`, installs a standalone executable that `winter <role>` does not reach, or is not published, leaving
+`winter install` the only way to obtain a component; `winter <role>` runs only cached releases under
+`decision:launcher-shim/component-discovery`. It blocks `product:homebrew-installation` for the Workspace, hub, and
+runner CLIs, not the platform's own formula or `epic:component-install`.
+
 ## Singleton launcher succession (decision:singleton-launcher-succession)
 
 **Decider:** product owner and engineering
