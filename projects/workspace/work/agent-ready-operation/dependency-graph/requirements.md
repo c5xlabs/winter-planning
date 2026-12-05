@@ -4,33 +4,40 @@ For `epic:agent-ready-operation/dependency-graph`.
 
 ## Inspect declared dependencies (product:declared-module-dependencies)
 
-An author can inspect extension-eligible modules and their declared dependencies without reconstructing the inventory.
+An author can see every installed extension module and the modules it declares it needs, in one listing, without opening
+each `winter-ext.toml`.
 
 Acceptance:
 
-- Installed extension modules and project repositories carrying an eligible module declaration can appear as nodes;
-  ordinary repositories are not invented as modules merely because they are present.
-- Each module's outgoing dependencies reflect its declaration, including references to unavailable targets.
-- A module with no declared dependencies remains visible; an empty inventory is distinguishable from failed discovery.
-- Inspection does not install modules, execute extension code, repair declarations, or change repositories.
+- Each extension of the workspace's extension set whose checkout holds a `winter-ext.toml` is one module, named by its
+  repository name, under every `adopt_extensions` mode; a repository that is no extension, or has no manifest, is not a
+  module.
+- A module's dependencies are its manifest's `requires` in declared order, including names that match no installed
+  module; a module that declares none is still listed.
+- `winter graph` prints one line per module, sorted by name, as `name → dep, dep`, with `—` for a module with no
+  dependencies; with no module it prints `no modules with a winter-ext.toml found`.
+- The command changes nothing on disk, runs no extension program, and exits 0 once the configuration loads.
+- A configuration that cannot be loaded ends the command with the ordinary configuration error and nothing on stdout.
 
-## Reuse the dependency picture (product:dependency-query-consumption)
+## Query the graph from a tool (product:dependency-query-consumption)
 
-People and checks can consume the declared module graph through a non-interactive query.
-
-Acceptance:
-
-- A readable listing and machine-readable consumption are available without opening the dashboard.
-- Repeated queries against unchanged inputs present a deterministic module order and retain declared dependency order.
-- Checks can obtain graph data without invoking content checking again or requiring a separately installed legacy CLI.
-
-## Identify incomplete evidence (product:dependency-evidence-completeness)
-
-An author knows when a missing or unreadable declaration prevents the query from describing all eligible modules. The
-handling choice is owned by `decision:agent-ready-operation/dependency-graph/incomplete-inputs`.
+A script or agent can read the same graph as data instead of parsing the listing.
 
 Acceptance:
 
-- An unreadable eligible declaration identifies its module and cause rather than appearing as an empty dependency list.
-- Consumers can distinguish a complete graph from partial or unavailable evidence.
-- Reporting available nodes does not imply that missing modules have no dependencies or that the workspace passed lint.
+- `winter graph --json` prints one line holding one JSON object that maps each module name to its ordered `requires`
+  list, with keys sorted; an empty graph is `{}`.
+- Unchanged manifests give byte-identical output on every run.
+- `winter lint`'s dependency check sees the same modules and `requires` this command prints.
+
+## Leave out a module that cannot be read (product:dependency-evidence-completeness)
+
+An author whose manifest fails to load still gets the rest of the graph, as
+`decision:agent-ready-operation/dependency-graph/incomplete-inputs` sets.
+
+Acceptance:
+
+- A module whose `winter-ext.toml` fails to load is left out of the listing and of `--json`, and the command still
+  exits 0.
+- A warning on stderr names the module and the load failure, at the default log level and under `-v`; stdout keeps only
+  the graph.

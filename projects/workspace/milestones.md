@@ -40,12 +40,12 @@ agents the same managed skills and instructions without overwriting personal wor
 Engineers and agents can diagnose their workspace, inspect context dependencies, and find artifacts before acting,
 without a check quietly repairing what it inspects.
 
-| Epic                                               | Status  |
-| -------------------------------------------------- | ------- |
-| `epic:agent-ready-operation/dependency-graph`      | planned |
-| `epic:agent-ready-operation/workspace-diagnostics` | planned |
-| `epic:agent-ready-operation/context-quality`       | planned |
-| `epic:agent-ready-operation/artifact-space`        | planned |
+| Epic                                               | Status |
+| -------------------------------------------------- | ------ |
+| `epic:agent-ready-operation/dependency-graph`      | ready  |
+| `epic:agent-ready-operation/workspace-diagnostics` | ready  |
+| `epic:agent-ready-operation/context-quality`       | ready  |
+| `epic:agent-ready-operation/artifact-space`        | ready  |
 
 ## Work from a terminal dashboard (milestone:terminal-dashboard)
 

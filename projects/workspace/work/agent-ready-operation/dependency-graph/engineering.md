@@ -2,21 +2,25 @@
 
 For `epic:agent-ready-operation/dependency-graph`.
 
-## Declaration-only reads (engineering:graph-read-authority)
+## What already holds
 
-Graph discovery reads the effective repository and extension declarations without evaluating contribution programs or
-performing reconciliation. Failed discovery retains a distinct cause from a module that legitimately declares no edges.
-Serves `product:declared-module-dependencies` and `product:dependency-evidence-completeness`.
+`epic:agent-ready-operation/extension-declarations` resolves the extension set and loads each manifest, its `requires`
+included, with typed load failures; the delivered command surface and output formats fix `winter graph [--json]`, its
+stdout, and exit 0. This epic adds the graph built from those and its two renderings.
 
-## Source identity and deterministic evidence (engineering:graph-source-identity)
+## Brief requirements
 
-Graph results retain enough source identity to disambiguate duplicate module names, unavailable targets, and unreadable
-declarations; a name collision cannot silently overwrite a node. Unchanged inputs yield equivalent ordered results
-independently of filesystem enumeration order. Serves `product:dependency-query-consumption`.
+- engineering:graph-read-authority — Building the graph reads configuration, manifests, and checkout path facts only: it
+  runs no extension program, takes no lock, and writes nothing. Serves `product:declared-module-dependencies`.
 
-## Completeness survives consumption (engineering:graph-completeness-propagation)
+## One graph for every consumer (engineering:shared-graph)
 
-Every supported graph-consumption path preserves the completeness outcome selected by
-`decision:agent-ready-operation/dependency-graph/incomplete-inputs`; an incomplete query cannot become successful
-complete evidence inside a check. Dependency rule enforcement remains separate from collecting declared edges. Serves
-`product:dependency-evidence-completeness`.
+The command and `winter lint`'s dependency check obtain the graph from one function over the same extension set and
+manifest load, so they cannot disagree about which modules exist or what they declare. The function returns the left-out
+modules and their load failures alongside the nodes, so each caller decides how to report them. Serves
+`product:dependency-query-consumption` and `product:dependency-evidence-completeness`.
+
+Acceptance:
+
+- A test over one fixture workspace shows the command's `--json` object and the graph lint reads are equal.
+- The order of nodes and of `requires` does not depend on directory enumeration order.

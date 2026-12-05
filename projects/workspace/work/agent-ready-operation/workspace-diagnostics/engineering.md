@@ -2,30 +2,38 @@
 
 For `epic:agent-ready-operation/workspace-diagnostics`.
 
-## Read authority for built-in probes (engineering:builtin-diagnostic-authority)
+## What already holds
 
-Built-in health execution has no implicit reconciliation, write, resource-allocation, or executable-extension discovery
-authority. Reading tool availability or native repository state cannot trigger configured setup actions. Serves
-`product:diagnostic-repair-separation`.
+The probe runners of the executable-extensions invocation contract start the workspace and extension probes and parse
+their output into results; `services::doctor_checks` of the service-orchestration provider contract gives the provider
+results; harness-projection's drift checks give the skill and agent-copy results. This epic orders and reports these,
+builds the name and override results from agent-model-resolution's `known_agents` walk, and builds the core, port,
+env-vars, and provision checks.
 
-## Contribution containment and attribution (engineering:health-contribution-execution)
+## Brief requirements
 
-External health entry points are checked for executable eligibility and resolved containment within their declaring
-workspace or extension directory, including symlink targets, before launch. Invocation supplies the explicit selected
-workspace/extension context through the external-code boundary, not imported code or the legacy CLI. Serves
-`product:contributed-health-observations`.
+- engineering:builtin-diagnostic-authority — The core, port, env-vars, and provision checks read files and run only
+  read-only `git` commands; no check takes a workspace lock or writes a file. Serves
+  `product:diagnostic-repair-separation`.
 
-## Isolated contribution outcomes (engineering:health-contribution-failures)
+## Every check reports, none aborts (engineering:health-result-isolation)
 
-Each health contribution runs with no time or output limit, under `decision:agent-ready-operation/execution-policy`;
-launch failure, invalid output, and unsuccessful exit remain attributable outcomes distinct from reported health
-observations. Failure in one contribution cannot erase accepted observations from another. Serves
-`product:contributed-health-observations` and `product:actionable-health-outcomes`.
+Each check returns its results as values, and a failure inside one check, such as an unreadable directory or a git call
+that cannot start, becomes a result of that check rather than ending the run. Where the reference tool ends
+`winter doctor` with a traceback, the binary reports a result of that check under `decision:reference-crashes`: a
+failing one, except a skill or agent source the reference could not read, which is a warning under
+`decision:agent-ready-operation/harness-projection/crash-reports`. Serves `product:workspace-health-inventory` and
+`product:actionable-health-outcomes`.
 
-## Preserve evidence availability (engineering:health-prerequisite-accounting)
+Acceptance:
 
-The diagnostic result retains unavailable prerequisites and unattempted coverage rather than converting them into empty
-successful collections; projection checks compare against the same effective declarations and rendered intent used by
-their owning capabilities. Startup behavior follows
-`decision:agent-ready-operation/workspace-diagnostics/degraded-startup`. Serves `product:workspace-health-inventory` and
-`product:diagnostic-startup-failure`.
+- A test per check shows a read failure inside it yields a result of that source and the later checks still run.
+
+## Probes judged by their owners (engineering:health-shared-judgement)
+
+The skill, agent-copy, and provider results come from the functions their owning epics give, so `winter doctor` and the
+owning command judge the same artifact the same way. The name and override results are built here from
+agent-model-resolution's `known_agents` walk, so they read the same agents `ws init` reads. The provision, name, and
+override checks keep the reference tool's own judgement: per-violation provision validation, which differs from the
+provisioning commands' first-fault refusal, and the reference doctor's name and override rules over every extension,
+which differ from `ws init`'s override check. Serves `product:workspace-health-inventory`.

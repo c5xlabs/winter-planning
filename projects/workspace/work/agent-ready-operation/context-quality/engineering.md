@@ -2,35 +2,36 @@
 
 For `epic:agent-ready-operation/context-quality`.
 
-## Scope evidence cannot fail silently (engineering:quality-scope-evidence)
+## What already holds
 
-Changed-set discovery preserves native path identity, deduplicates current paths, and treats a failed status/diff or
-unavailable comparison base as unavailable evidence rather than an empty changed set. Conflicting selectors are rejected
-before contribution execution. Serves `product:quality-content-scope` and `product:quality-changed-content`.
+Configuration parses `[core_checks.file_size]` and the workspace's `lint` scripts; `checks::parse_lint_output` reads a
+lint program's findings; and service-orchestration's `services::active` and `declared_index` read the active providers'
+declared services, which `service catalog` merges into scope-qualified names. This epic resolves scopes, builds the
+three built-in checks, applies exemptions, and reports.
 
-## Check-source provenance (engineering:quality-source-provenance)
+## Brief requirements
 
-Every run identifies the checked content revision/location separately from the source of its rules and executable
-contributions. Version-bound framework guidance remains governed by context navigation; inspecting working project
-content must not silently replace it with bundled documentation or a source checkout. Serves
-`product:quality-content-scope` and `product:quality-scoped-exemptions`.
+- engineering:quality-read-authority — Lint takes no workspace lock and writes no file; its only child processes are
+  `git` read-only commands and the lint programs. Serves `product:quality-check-catalog`.
 
-## Built-in availability is independent (engineering:quality-catalog-availability)
+## Built-in checks are first-party code (engineering:quality-builtin-checks)
 
-A missing or failed built-in check cannot disable unrelated built-in checks or turn unavailable coverage into zero clean
-contributors. Built-ins execute as first-party Rust behavior under the project runtime constraint, without a separately
-installed graph executable or bundled Python checker. Serves `product:quality-check-catalog`.
+The three built-in checks run in the binary's own process, with no bundled script, interpreter, or second `winter`
+invocation, under `decision:rust-replacement`; the dependency check takes the graph from dependency-graph's function
+rather than a `graph --json` call. Serves `product:quality-check-catalog`.
 
-## Trusted contribution execution bounds (engineering:quality-program-boundary)
+Acceptance:
 
-Contributed entry points resolve within their declaring directory, including symlink targets, and run through the
-external-code boundary with explicit selected scope and source attribution. Execution and output have no limit, under
-`decision:agent-ready-operation/execution-policy`; launch, output, and exit failures remain unsuppressible non-file
-failures, while valid findings survive a later program failure. Serves `product:quality-contributed-checks`.
+- A test over the reference tool's `tools/winter-lint/test_extractability.py` cases gives the same findings.
 
 ## Fail-safe exemption matching (engineering:quality-exemption-safety)
 
-Exemption matching is relative to the owning checked repository or explicitly declared workspace surface, uses complete
-segment-aware matches, and resolves unusable rules to no suppression. Rule auditing cannot recurse indefinitely through
-symlinked directories; partial scopes are accounted for before judging a live rule stale. Serves
-`product:quality-scoped-exemptions` and `product:quality-exemption-accountability`.
+Pattern compilation is total: any declared text compiles to a matcher or to a warning, never to an error that ends the
+run, and a rule that cannot be used suppresses nothing. The stale-rule walk records a symbolic link to a directory
+without descending it, so it terminates on any tree. Serves `product:quality-scoped-exemptions` and
+`product:quality-exemption-accountability`.
+
+Acceptance:
+
+- A property test over arbitrary pattern text shows compilation never fails.
+- A stale-rule walk over a tree with a symlink cycle terminates.

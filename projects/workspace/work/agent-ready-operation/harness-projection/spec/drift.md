@@ -56,8 +56,8 @@ pub enum DriftError {
 pub fn skill_drift(files: &dyn ReadFiles, workspace: &Workspace, set: &ExtensionSet)
     -> (Vec<SkillDrift>, Vec<DriftError>);
 // Empty under "none"; known is canonical-agent.md's walk, made once by the caller, whose on_unreadable keeps a
-// SourceError::NotUtf8 as an AgentNotUtf8 here and logs the rest, as the reference does, and whose on_uncaught logs a
-// WARNING naming the extension and the cause (decision:reference-crashes)
+// SourceError::NotUtf8 as an AgentNotUtf8 here and logs the rest, as the reference does; its on_uncaught is the
+// caller's (workspace-diagnostics, borrowed-results.md, Agents) (decision:reference-crashes)
 pub fn agent_drift(files: &dyn ReadFiles, workspace: &Workspace, set: &ExtensionSet, known: &[KnownAgent])
     -> Vec<AgentDrift>;
 

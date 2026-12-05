@@ -1,38 +1,43 @@
 ---
 epic: agent-ready-operation/workspace-diagnostics
-refinement: outline
-status: planned
+refinement: final
+status: ready
 ---
 
 # Diagnose a workspace before repairing it
 
-Part of `initiative:agent-ready-operation`; product requirements live in `requirements.md`.
+Part of `initiative:agent-ready-operation`; product requirements live in [requirements.md](./requirements.md).
 
 ## The problem
 
-An engineer facing a failed agent workflow cannot readily distinguish missing repositories, stale harness guidance,
-invalid resource declarations, or a broken service-provider binding. Guessing at repairs risks unrelated work and makes
-an unattended agent repeat setup without knowing what was wrong.
+An engineer whose agent workflow just failed cannot readily tell a missing repository from a worktree on the wrong
+branch, stale harness guidance, an invalid provision declaration, or a service provider that cannot run. Guessing at a
+repair risks unrelated work, and an unattended agent repeats setup without learning what was wrong.
 
 ## The outcome
 
-The engineer receives named health observations, their severity and source, and usable repair guidance without a
-built-in check applying that repair. Optional trusted contributions can add project-specific checks while their
-execution and failures remain visible.
-
-## What this epic is not
-
-Content convention checking belongs to `epic:agent-ready-operation/context-quality`. Reconciliation, provisioning, and
-service startup remain explicit actions owned by their respective capabilities rather than diagnostic side effects.
+`winter doctor` runs the reference tool's checks in its order and reports each result with its source, status, message,
+and, on failure, a remediation; it repairs nothing. Workspace and extension owners add their own checks through the
+probe programs that `epic:agent-ready-operation/executable-extensions` runs. Three of the reference's checks change with
+the platform: the Python version check is gone, the service providers built into the binary report their own checks in
+place of the capability check, and only the workspace's own `[provision]` table is validated.
 
 ## Depends on
 
 - `epic:parallel-workspaces/workspace-configuration`
 - `epic:parallel-workspaces/repository-catalog`
-- `epic:agent-ready-operation/executable-extensions` for running contributed checks.
+- `epic:parallel-workspaces/environment-lifecycle`, for the environment registry the port checks compare
+- `epic:agent-ready-operation/extension-declarations`, for the extension set and the manifest load
+- `epic:agent-ready-operation/executable-extensions`, whose probe runners start the workspace and extension probes
+- `epic:agent-ready-operation/harness-projection`, whose drift checks give the skill and agent results
+- `epic:agent-ready-operation/agent-model-resolution`, whose walk of the known agents the agent name and override
+  results are built from; those two results, like the provision result, keep the reference tool's own judgement
+- `epic:running-environments/resource-provisioning`, whose `[provision]` table the provision check reads
+- `epic:running-environments/service-orchestration`, whose providers' doctor checks take the capability check's place
+- `epic:parallel-workspaces/component-runtime`, whose command surface and output formats fix `winter doctor [--json]`
+  and its event names
 
-Health coverage integrates the facts exposed by `epic:parallel-workspaces/environment-lifecycle`,
-`epic:agent-ready-operation/extension-declarations`, `epic:agent-ready-operation/extension-management`,
-`epic:agent-ready-operation/harness-projection`, `epic:agent-ready-operation/agent-model-resolution`, and
-`epic:running-environments/resource-provisioning` and `epic:running-environments/service-orchestration` as those
-capabilities arrive; their full delivery is not a prerequisite for basic workspace diagnostics.
+## What this epic is not
+
+Content convention checking belongs to `epic:agent-ready-operation/context-quality`. Reconciliation, provisioning, and
+service startup remain explicit commands, never a side effect of a check.

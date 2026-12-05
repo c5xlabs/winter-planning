@@ -36,9 +36,9 @@ effective model, effort, and permission settings; `epic:agent-ready-operation/ha
 harness artifacts without damaging canonical sources or hand-authored work.
 
 `epic:agent-ready-operation/dependency-graph` makes declared module dependencies inspectable.
-`epic:agent-ready-operation/workspace-diagnostics` and `epic:agent-ready-operation/context-quality` distinguish health,
-convention findings, suppressed findings, and incomplete evidence. `epic:agent-ready-operation/artifact-space` gives
-tools a configurable destination without creating or claiming ownership of its contents during lookup.
+`epic:agent-ready-operation/workspace-diagnostics` and `epic:agent-ready-operation/context-quality` separate workspace
+health from content conventions, and show what an exemption suppressed. `epic:agent-ready-operation/artifact-space`
+gives tools a configurable destination without creating or claiming ownership of its contents during lookup.
 
 ## Left for later
 

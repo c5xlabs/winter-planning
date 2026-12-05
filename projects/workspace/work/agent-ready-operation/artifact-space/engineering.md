@@ -2,20 +2,17 @@
 
 For `epic:agent-ready-operation/artifact-space`.
 
-## Resolution has no write authority (engineering:artifact-resolution-purity)
+## What already holds
 
-Destination resolution depends only on effective path configuration, the workspace location, and home expansion; it does
-not require destination existence or writable access, create metadata, or allocate cleanup ownership. Serves
-`product:artifact-destination` and `product:artifact-materialization-ownership`.
+`config_model::space_dir`, delivered by `epic:agent-ready-operation/extension-management`, is the pure lookup from the
+loaded `[space]`, the workspace root, and the home directories, including its registered handling of an unknown `~user`;
+`winter space` prints it and rebuilds none of it.
 
-## Validate the operand before joining (engineering:artifact-operand-containment)
+## Brief requirements
 
-The kind operand must satisfy the entire single-name restriction before any path joining; control characters and
-trailing unvalidated input are rejected. Trusted path configuration is evaluated separately rather than forced through
-the kind restriction. Serves `product:artifact-kind-safety`.
-
-## No ambient destination discovery (engineering:artifact-path-determinism)
-
-Relative path evaluation uses the selected workspace and effective root, not process cwd or a harness-specific home
-directory. Home expansion cannot execute a command, and any normalization choice follows
-`decision:agent-ready-operation/artifact-space/path-normalization`. Serves `product:artifact-location-overrides`.
+- engineering:artifact-resolution-purity — The command reads only loaded configuration and the home directories, and
+  touches no file at the destination. Serves `product:artifact-destination`.
+- engineering:artifact-lexical-path — The command normalizes `space_dir`'s answer lexically before printing it, since
+  that lookup joins without normalizing. Serves `product:artifact-location-overrides`.
+- engineering:artifact-operand-check — The kind is matched in full before any join, with no character after the last
+  allowed one. Serves `product:artifact-kind-safety`.
