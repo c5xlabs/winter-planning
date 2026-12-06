@@ -335,7 +335,9 @@ An absent tenant is planned against what every new tenant holds: its `default` p
 head of the order, settings naming it the default, and the built-in `hub` source. `check` reports it as a prospective
 tenant and creates nothing. `apply` makes every refusal from that plan first. Its first write creates the tenant, and
 its ledger row follows. Then it plans again against the real tenant and applies that plan. A `422` refusal of the name
-exits 2, because nothing has been created.
+exits 2, because nothing has been created. This is the one exception to "nothing is written until steps 0 to 4 pass":
+the second plan reads the real tenant, so a refusal there comes after the tenant exists and exits 4, as does any other
+failure after the creation. A rerun adopts the tenant by name and records it.
 
 ### Variables
 
