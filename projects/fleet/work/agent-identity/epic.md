@@ -21,16 +21,22 @@ can.
 ## The outcome
 
 Work can be queued to run as a different kind of agent: not a builder, but an agent-operator, carrying a hub credential
-of its own at a declared altitude, such as project or tenant. An agent at project altitude may add a scope to its
-project; one at tenant altitude may add a project. The person who queues the work bounds it: an admin can queue work
-that acts as an admin, and a contributor cannot. With that, the factory can set up a new project on its own, and begin
-to build its own products.
+of its own. It acts either on behalf of the person it answers to, reaching what they reach, or as a named automation
+identity such as `blizzard-gardener`, reaching only that identity's role in its area (`epic:access-model`). Either way a
+person stands behind it: their grants bound what it may do, and once they leave the tenant nothing of theirs starts
+again. With that, the factory can set up a new project on its own, and begin to build its own products.
 
 ## What this epic is not
 
 - A loosening of the builder. A worker's confinement stays exactly as it is, and an agent-operator's credential never
   reaches a builder's session.
 - A way across the tenant wall. No agent acts in a tenant other than the one its work was queued in.
+- A second permission model. What an agent may do is stated in the verbs, roles, and areas `epic:access-model` defines
+  for people.
+
+## Depends on
+
+- `epic:access-model`, for the grant an agent-operator holds and the check that holds it to it.
 
 ## Requirements
 
@@ -44,26 +50,41 @@ Acceptance:
 - Work declared to run as an agent-operator acts on the hub through its own credential.
 - Work declared to run as a builder cannot act on the hub, exactly as today.
 
-### Altitudes (product:altitudes)
+### On behalf of a person, or as an identity (product:run-modes)
 
-An agent-operator's reach is a declared altitude, each a ceiling on what it may change: a project altitude reaches only
-its project, and a tenant altitude reaches the tenant's projects and settings (`decision:agent-identity/altitudes`).
-
-Acceptance:
-
-- A project-altitude agent adds a scope to its project and is refused when it reaches for anything in its tenant beyond
-  that project.
-- A tenant-altitude agent adds a project to its tenant.
-
-### Never above the person who queued it (product:bounded-by-queuer)
-
-An agent-operator's authority is borrowed from the person who queued its work and can never exceed theirs. A person may
-queue work at their own altitude or below it, never above (`decision:agent-identity/queuer-leaves`).
+Work that acts on the hub declares how: on behalf of its person, reaching what that person reaches, or as an automation
+identity (`product:access-model/automation-identities`), reaching only what the identity's grant allows. Either way the
+work answers to its person (`product:access-model/accountable-user`).
 
 Acceptance:
 
-- A tenant admin queues tenant-altitude work, and it runs.
-- A contributor's attempt to queue tenant-altitude work is refused.
+- Work queued on behalf of a `blizzard` admin adds a scope to `blizzard`.
+- Work running as an identity holding `contributor` in `blizzard` is refused a change to `blizzard`'s configuration,
+  even when its person is an admin there, and does not see `winter`.
+- An identity holding `admin` across the tenant adds a project to its tenant.
+
+### Never above the person it answers to (product:bounded-by-queuer)
+
+An agent-operator's authority is borrowed from its person and can never exceed theirs: work starts only while that
+person holds every grant it runs with, and work an agent-operator queues answers to the same person and reaches no
+further than the agent itself (`decision:agent-identity/queuer-leaves`).
+
+Acceptance:
+
+- A tenant admin queues work as an identity holding `admin` across the tenant, and it runs.
+- A contributor's attempt to queue work as an identity holding `admin` anywhere is refused.
+- A person who is `admin` of `blizzard` and a guest elsewhere may queue work as a `blizzard` admin identity, and is
+  refused a tenant-wide one.
+- Work an agent-operator queues shows the same person as the agent's own work, and is refused any grant the agent lacks.
+
+### Only someone who holds its reach changes it (product:edits-held-to-reach)
+
+Changing what a standing automation does, its instructions, its graph, its schedule, or the identity it runs as, takes
+the grant the automation runs with, checked against whoever makes the change at the moment they make it.
+
+Acceptance:
+
+- A person demoted below what their automation runs as can no longer change it, and it does not start for them.
 
 ### The credential lives with the work (product:scoped-credential)
 
@@ -76,19 +97,21 @@ Acceptance:
 
 ### Every act on the record (product:attributed-acts)
 
-What an agent-operator changes is recorded as the agent's act, on behalf of the person who queued its work, so the
-operator can always answer who changed a setting and why.
+What an agent-operator changes is recorded as the agent's act, under the identity it ran as if any, on behalf of the
+person its work answers to, so the operator can always answer who changed a setting and why.
 
 Acceptance:
 
-- A change an agent made shows the agent, the work it was doing, and the person who queued that work.
+- A change an agent made shows the agent, the identity it ran as, the work it was doing, and the person it answers to.
+
+## Left for later
+
+- Ending work already running when its person is removed or demoted; for now that work finishes its step.
+- Handing a departed person's automations to someone else, who would then answer for them.
 
 ## Open questions
 
-- **Product owner:** Whether any agent may stand at hub altitude, creating tenants as a hub administrator can, or
-  whether that altitude stays reserved to people.
-- **Product owner:** Which acts an altitude grants: whether a tenant-altitude agent may manage memberships and roles, or
-  only the tenant's configuration.
-- **Product owner:** How `epic:sentinel-agents` takes its authority from this epic. A sentinel agent declared per
-  project would run at project altitude and never reach the tenant, but its wakes are queued by events, not people, so
-  whose authority bounds it: perhaps the admin who defined it.
+- **Product owner:** Whether an agent may ever hold hub administrator, creating tenants as a person in that role can, or
+  whether that stays reserved to people.
+- **Product owner:** Which verbs an agent may never be granted, whatever its person holds: whether managing the tenant's
+  members and their roles stays with people alone.

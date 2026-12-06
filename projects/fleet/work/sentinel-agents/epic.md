@@ -124,6 +124,7 @@ Acceptance:
 
 - **Product owner:** What an agent may do on its own authority versus propose for a human, starting with the escalation
   agent: whether it may requeue, stop, or re-route a chunk, or only diagnose. `epic:agent-identity` would answer it with
-  an altitude per agent.
+  an automation identity per agent, a role in the tenant or in the agent's project, and its wakes answer to the person
+  who defined it (`epic:access-model`).
 - **Product owner:** Whether blizzard ships the escalation agent and the stall check as built-in roles or as examples a
   tenant copies.

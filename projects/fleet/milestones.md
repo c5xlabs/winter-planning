@@ -57,6 +57,7 @@ choreographing any of it.
 | `epic:chokepoint/chokepoint` | planned   |
 | `epic:chokepoint/epic-dwf`   | planned   |
 | `epic:sentinel-agents`       | planned   |
+| `epic:access-model`          | planned   |
 | `epic:agent-identity`        | planned   |
 
 ## Foundational seams (milestone:foundational-seams)

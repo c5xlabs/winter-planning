@@ -41,8 +41,8 @@ what keep the provider thin.
 ### A resource for every configured record (product:record-resources)
 
 Every record an operator configures on the hub is a Terraform resource with a data source to read it: tenants and
-memberships, projects, work sources, repositories, and secrets. Landing policies and deployment declarations join them
-as the epics that own them give them a home.
+memberships with the role each holds in the tenant and its projects, projects, work sources, repositories, and secrets.
+Landing policies and deployment declarations join them as the epics that own them give them a home.
 
 Acceptance:
 
