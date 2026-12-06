@@ -31,6 +31,8 @@ brake's `by` names a person.
 - A hosted runner takes its host, one subscription of the host's roster, its bindings, and its agent count; a host-less
   runner takes its own roster (absent or declared empty), its projects, and its own usage samples and misses. A host's
   samples and misses are the ones its hosted runners read.
+- The runners API reports each runner's declared roster as `declared_subscriptions`, so an empty roster and an absent
+  one read differently ([Presence](../spec/fixture-format.md#presence)).
 - Step 3 refuses a hosted runner setting a host-less field and the reverse, a subscription outside its holder's roster,
   a binding to a workspace its host does not declare, and an offline `last_seen` no older than the env's cutoff, read
   through `GET /api/admin/settings`.
@@ -43,7 +45,8 @@ brake's `by` names a person.
   offline at once; how long online lasts is `hub-offline-cutoff`'s window, proven there.
 - An offline runner whose `last_seen` is younger than the cutoff, a hosted runner naming a subscription outside its
   host's roster, and a host-less runner setting `bindings` are each refused at their line before any write.
-- A runner with a declared empty roster and one with none read differently through the runners API.
+- A runner with a declared empty roster and one with none read differently through the runners API: its
+  `declared_subscriptions` is `[]` for the first and `null` for the second.
 - A runner the env holds, declared with a different presence or brake, is reported unreconciled naming that field, and
   nothing is written for it.
 - A second apply writes nothing; writing N runners takes one insert per table per batch, read by the round-trip counter
