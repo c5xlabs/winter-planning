@@ -37,6 +37,7 @@ takes work theirs to declare, and every upgrade taken when they choose and told 
 | `epic:cli-context`                       | ready     |
 | `epic:adopt-di`                          | delivered |
 | `epic:transactions`                      | delivered |
+| `epic:runner-transactions`               | ready     |
 | `epic:advanced-forge-auth`               | delivered |
 
 ## Autonomy (milestone:autonomy)
