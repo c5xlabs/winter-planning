@@ -33,3 +33,8 @@ are classic SaaS: a control to measure the others against, and two variations on
 product. The brief, each concept, its mocks, and a comparison of the eight sit in
 [`research/redesign-proposals/`](./research/redesign-proposals/comparison.md), and the first design as captured from the
 live hub in [`assets/baseline/`](./assets/baseline/).
+
+## Depends on
+
+- `epic:ui-design-language`, which moves every screen onto role tokens and kit parts so a new visual language lands in
+  the token layer and the kit.
