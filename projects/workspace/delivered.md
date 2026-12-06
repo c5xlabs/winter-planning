@@ -3,6 +3,33 @@
 The record of the destinations Winter Workspace has reached, newest first, each with the epics that carried it there. It
 is a record of what people can now do, not a status board.
 
+## Bring the team's harnesses and extensions (milestone:agent-ready-workspace)
+
+An engineer installs the team's context and executable extensions, chooses the harness and models they use, and gives
+agents the same managed skills and instructions without overwriting personal work.
+
+| Epic                                                | Notes                                                                                                     |
+| --------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `epic:agent-ready-operation/extension-declarations` | One answer to which repositories are extensions and what each declares, without running their code (#559) |
+| `epic:agent-ready-operation/executable-extensions`  | Extension hooks and checks run at their declared points, each failure saying how it failed (#563)         |
+| `epic:agent-ready-operation/extension-management`   | Reconcile the declared extension set, reporting the exclude rules and context rows it changed (#560)      |
+| `epic:agent-ready-operation/agent-model-resolution` | `winter agents`: each harness's resolved model, effort, and winning source before installing (#561)       |
+| `epic:agent-ready-operation/harness-projection`     | Skills and agents projected into each harness without overwriting local work, drift inspectable (#562)    |
+
+## Run the system in each environment (milestone:running-environments)
+
+An engineer can provision a feature environment and run its declared services with tmux, Docker Compose, or
+process-compose while another environment remains running. Failures identify the affected scope and preserve unrelated
+resources.
+
+| Epic                                                 | Notes                                                                                                          |
+| ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `epic:running-environments/service-orchestration`    | One provider contract: consistent selection, partial starts and stops, attributable status, fair logs (#411)   |
+| `epic:running-environments/resource-provisioning`    | `winter provision`: apply, reset, destroy, and clean declared targets, with a preview of their reach (#431)    |
+| `epic:running-environments/provider-tmux`            | Native tmux provider with interactive access, logs, and recovery confined to its scope (#446)                  |
+| `epic:running-environments/provider-docker`          | Native Docker Compose provider with precise targeting, trustworthy health, and kept volumes (#467)             |
+| `epic:running-environments/provider-process-compose` | One isolated process-compose instance per scope, unchanged processes kept on `up`, stale ones recovered (#480) |
+
 ## Work across isolated branches (milestone:parallel-branches)
 
 An engineer can put two agents in separate feature environments, move and inspect work across repositories, and include

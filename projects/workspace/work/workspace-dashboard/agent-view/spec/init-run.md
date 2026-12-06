@@ -9,10 +9,10 @@ quitting are [runtime.md](../../overview/spec/runtime.md); the roots are
 [error-history.md](../../overview/spec/error-history.md). `bootstrap::reconcile`, its events, and its sink are
 [reconciliation.md](../../../../delivered/parallel-workspaces/workspace-bootstrap/spec/reconciliation.md), Running
 `ws init` and Events and text. The dashboard rows of the stdin and `GIT_TERMINAL_PROMPT` seams of
-[invocation-contract.md](../../../agent-ready-operation/executable-extensions/spec/invocation-contract.md), Seams, are
-built here. The program port is `crates/core/src/programs.rs` of `winter-workspace`. Reference locations are paths under
-`tools/winter-cli/src/winter_cli/` of the `winter-dev` repository at `6c2eca0`; "TUI" is `modules/tui/` and "AM" is
-`modules/tui/screens/agent_matrix/`. Message wording follows the reference.
+[invocation-contract.md](../../../../delivered/agent-ready-operation/executable-extensions/spec/invocation-contract.md),
+Seams, are built here. The program port is `crates/core/src/programs.rs` of `winter-workspace`. Reference locations are
+paths under `tools/winter-cli/src/winter_cli/` of the `winter-dev` repository at `6c2eca0`; "TUI" is `modules/tui/` and
+"AM" is `modules/tui/screens/agent_matrix/`. Message wording follows the reference.
 
 ## Domain
 

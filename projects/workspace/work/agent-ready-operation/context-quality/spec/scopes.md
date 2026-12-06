@@ -4,9 +4,9 @@ How `winter lint`'s arguments become the ordered scopes of one run, and the `--c
 SCOPES and `WINTER_INVOCATION_CWD` are
 [command-surface.md](../../../../delivered/parallel-workspaces/component-runtime/spec/command-surface.md)'s (Combination
 rules, Process inputs); `LintScope` and `LintScopeKind` are
-[invocation-contract.md](../../executable-extensions/spec/invocation-contract.md)'s, Check results; the run that
-consumes the scopes is [lint.md](./lint.md). Reference locations are paths under `tools/winter-cli/src/winter_cli/` of
-`winter-workspace` at `b57b020`.
+[invocation-contract.md](../../../../delivered/agent-ready-operation/executable-extensions/spec/invocation-contract.md)'s,
+Check results; the run that consumes the scopes is [lint.md](./lint.md). Reference locations are paths under
+`tools/winter-cli/src/winter_cli/` of `winter-workspace` at `b57b020`.
 
 ## Domain
 

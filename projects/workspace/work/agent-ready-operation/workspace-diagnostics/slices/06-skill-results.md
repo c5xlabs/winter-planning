@@ -10,11 +10,11 @@ depends-on:
 Adds `doctor::borrowed::skills` and calls it as step 8 of `run`, after `provision`. Builds
 [borrowed-results.md](../spec/borrowed-results.md), Skills, and its Adoption gate for skills, over
 `harness::drift::skill_drift`, `SkillDrift`, and `DriftError` of the harness-projection
-[drift spec](../../harness-projection/spec/drift.md), whose Probe rows give each row's name, status, and message.
-Delivers the `skills` source of the first bullet of `product:workspace-health-inventory`, the workspace-skills half of
-its adoption bullet, the skill part of `engineering:health-shared-judgement`, and the `skills` part of
-`engineering:health-result-isolation`. A `DriftError` row is a registered deviation of
-`decision:agent-ready-operation/harness-projection/crash-reports`.
+[drift spec](../../../../delivered/agent-ready-operation/harness-projection/spec/drift.md), whose Probe rows give each
+row's name, status, and message. Delivers the `skills` source of the first bullet of
+`product:workspace-health-inventory`, the workspace-skills half of its adoption bullet, the skill part of
+`engineering:health-shared-judgement`, and the `skills` part of `engineering:health-result-isolation`. A `DriftError`
+row is a registered deviation of `decision:agent-ready-operation/harness-projection/crash-reports`.
 
 ## Change
 

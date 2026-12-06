@@ -40,7 +40,7 @@ Steps that other epics add, each after the step named:
 | `on_workspace_reconcile` once, in the workspace part of --all | the workspace's standalones | `epic:agent-ready-operation/executable-extensions` |
 
 invocation-contract.md is
-[../../../agent-ready-operation/executable-extensions/spec/invocation-contract.md](../../../../work/agent-ready-operation/executable-extensions/spec/invocation-contract.md);
+[../../../agent-ready-operation/executable-extensions/spec/invocation-contract.md](../../../agent-ready-operation/executable-extensions/spec/invocation-contract.md);
 the nested step is [delegation.md](../../nested-workspaces/spec/delegation.md).
 
 ## Domain

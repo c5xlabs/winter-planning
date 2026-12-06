@@ -8,33 +8,6 @@ The milestones are useful destinations across the five initiatives, reached one 
 under the first milestone that needs it: a milestone is reached when its own epics are delivered, and each later
 milestone builds on everything reached before it.
 
-## Run the system in each environment (milestone:running-environments)
-
-An engineer can provision a feature environment and run its declared services with tmux, Docker Compose, or
-process-compose while another environment remains running. Failures identify the affected scope and preserve unrelated
-resources.
-
-| Epic                                                 | Status      |
-| ---------------------------------------------------- | ----------- |
-| `epic:running-environments/service-orchestration`    | delivered   |
-| `epic:running-environments/resource-provisioning`    | delivered   |
-| `epic:running-environments/provider-tmux`            | delivered   |
-| `epic:running-environments/provider-docker`          | delivered   |
-| `epic:running-environments/provider-process-compose` | in-progress |
-
-## Bring the team's harnesses and extensions (milestone:agent-ready-workspace)
-
-An engineer installs the team's context and executable extensions, chooses the harness and models they use, and gives
-agents the same managed skills and instructions without overwriting personal work.
-
-| Epic                                                | Status      |
-| --------------------------------------------------- | ----------- |
-| `epic:agent-ready-operation/extension-declarations` | delivered   |
-| `epic:agent-ready-operation/executable-extensions`  | in-progress |
-| `epic:agent-ready-operation/extension-management`   | delivered   |
-| `epic:agent-ready-operation/agent-model-resolution` | delivered   |
-| `epic:agent-ready-operation/harness-projection`     | in-progress |
-
 ## Understand the workspace before acting (milestone:operate-with-confidence)
 
 Engineers and agents can diagnose their workspace, inspect context dependencies, and find artifacts before acting,

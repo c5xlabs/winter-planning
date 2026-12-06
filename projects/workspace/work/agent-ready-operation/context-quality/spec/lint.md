@@ -9,7 +9,7 @@ Seams, Script preflight, and Finding protocol, with no deadline and no output li
 `tools/winter-cli/src/winter_cli/` of `winter-workspace` at `b57b020`.
 
 invocation-contract.md is
-[../../executable-extensions/spec/invocation-contract.md](../../executable-extensions/spec/invocation-contract.md);
+[../../../../delivered/agent-ready-operation/executable-extensions/spec/invocation-contract.md](../../../../delivered/agent-ready-operation/executable-extensions/spec/invocation-contract.md);
 command-surface.md, output-formats.md, and results-and-exit-codes.md are those of
 [../../../../delivered/parallel-workspaces/component-runtime/spec/](../../../../delivered/parallel-workspaces/component-runtime/spec/);
 extension-set.md is

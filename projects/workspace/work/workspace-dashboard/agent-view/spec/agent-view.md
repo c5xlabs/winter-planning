@@ -9,9 +9,10 @@ every open view makes after it, are [init-run.md](./init-run.md). The event loop
 [workspace-screen.md](../../overview/spec/workspace-screen.md); the keymap's list of the keys a screen takes is
 [actions.md](../../keymap/spec/actions.md). `matrix::build` and the human table of `winter agents` are
 [agents-command.md](../../../../delivered/agent-ready-operation/agent-model-resolution/spec/agents-command.md); the copy
-state is [drift.md](../../../agent-ready-operation/harness-projection/spec/drift.md), Installed copies and Copy state in
-`winter agents`. Reference locations are paths under `tools/winter-cli/src/winter_cli/` of the `winter-dev` repository
-at `6c2eca0`; "AM" is `modules/tui/screens/agent_matrix/`; "Textual" is Textual 8.2.4, the reference's locked version.
+state is [drift.md](../../../../delivered/agent-ready-operation/harness-projection/spec/drift.md), Installed copies and
+Copy state in `winter agents`. Reference locations are paths under `tools/winter-cli/src/winter_cli/` of the
+`winter-dev` repository at `6c2eca0`; "AM" is `modules/tui/screens/agent_matrix/`; "Textual" is Textual 8.2.4, the
+reference's locked version.
 
 ## System
 

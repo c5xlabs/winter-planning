@@ -7,7 +7,7 @@ invocation-contract.md's, Check results. Reference locations are paths under `to
 `winter-workspace` at `b57b020`, or under `tools/winter-lint/` where marked.
 
 invocation-contract.md is
-[../../executable-extensions/spec/invocation-contract.md](../../executable-extensions/spec/invocation-contract.md),
+[../../../../delivered/agent-ready-operation/executable-extensions/spec/invocation-contract.md](../../../../delivered/agent-ready-operation/executable-extensions/spec/invocation-contract.md),
 dependency-graph's spec [../../dependency-graph/spec.md](../../dependency-graph/spec.md), provider-contract.md
 [../../../../delivered/running-environments/service-orchestration/spec/provider-contract.md](../../../../delivered/running-environments/service-orchestration/spec/provider-contract.md),
 and configuration-model.md

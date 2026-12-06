@@ -16,10 +16,10 @@ When it ends, After a run, Quitting during a run, and Runtime seams, with the ca
 [runtime.md](../../overview/spec/runtime.md), The session; the `seen_runs` field and the post-run load of
 [agent-view.md](../spec/agent-view.md), Domain and Load; and its `agent_matrix.ws_init` row of Actions. The dashboard
 rows of the stdin and `GIT_TERMINAL_PROMPT` seams of
-[invocation-contract.md](../../../agent-ready-operation/executable-extensions/spec/invocation-contract.md), Seams, are
-built here. Delivers `product:dashboard-deliberate-actions` but its never-mutates bullet's opening and refreshing half,
-`engineering:dashboard-init-isolation`, `engineering:dashboard-action-authority`, and the `WS_INIT` root of
-`engineering:dashboard-session-tracing`. Quitting waits for the run, a registered deviation under
+[invocation-contract.md](../../../../delivered/agent-ready-operation/executable-extensions/spec/invocation-contract.md),
+Seams, are built here. Delivers `product:dashboard-deliberate-actions` but its never-mutates bullet's opening and
+refreshing half, `engineering:dashboard-init-isolation`, `engineering:dashboard-action-authority`, and the `WS_INIT`
+root of `engineering:dashboard-session-tracing`. Quitting waits for the run, a registered deviation under
 `decision:workspace-dashboard/agent-view/action-concurrency`, which also leaves a program that opens the terminal itself
 outside the promise. `NonInteractive` is crate-private, so its checks are unit tests over a recording port; that the OS
 port reads end of file under `Stdin::Null` and lays `env` after `remove` is already held by the component tests

@@ -59,10 +59,10 @@ deviation of the three spec files has its own scenario, save those that Out of s
   `decision:parallel-workspaces/workspace-configuration/state-read-failures`; an extension manifest declaring
   `[provision]`, under `decision:workspace-provision-handlers`; a `skills_dir` that is not a string, an extension skill
   whose `SKILL.md` is not UTF-8 with its copy installed on `opencode`, the copy harness of the harness-projection
-  [skills spec](../../harness-projection/spec/skills.md), which `SkillNotUtf8` of its
-  [drift spec](../../harness-projection/spec/drift.md), One entry, reports, and an agent file that is not UTF-8, under
-  `decision:agent-ready-operation/harness-projection/crash-reports`; an `agents_dir` that is not a string, under
-  `decision:reference-crashes`.
+  [skills spec](../../../../delivered/agent-ready-operation/harness-projection/spec/skills.md), which `SkillNotUtf8` of
+  its [drift spec](../../../../delivered/agent-ready-operation/harness-projection/spec/drift.md), One entry, reports,
+  and an agent file that is not UTF-8, under `decision:agent-ready-operation/harness-projection/crash-reports`; an
+  `agents_dir` that is not a string, under `decision:reference-crashes`.
 - `cargo dev gate full` exits 0 (`workspace:full-gate`).
 
 ## Out of scope

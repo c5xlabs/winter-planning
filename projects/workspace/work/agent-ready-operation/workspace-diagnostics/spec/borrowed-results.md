@@ -2,12 +2,13 @@
 
 Steps 6, 8, and 9 of [doctor.md](./doctor.md), Run order (`engineering:health-shared-judgement`): the mapping of each
 owner's values into `checks::ProbeResult`, and the adoption gate. Steps 4 and 5 already answer `ProbeResult`s
-([invocation-contract.md](../../executable-extensions/spec/invocation-contract.md), Check results).
+([invocation-contract.md](../../../../delivered/agent-ready-operation/executable-extensions/spec/invocation-contract.md),
+Check results).
 
 | Owner                                                                                                                                  | What doctor takes                                                                                         |
 | -------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
 | [provider-contract.md](../../../../delivered/running-environments/service-orchestration/spec/provider-contract.md), Doctor             | `services::doctor_checks`: position, sources, the removed-layout, `configuration`, and `providers` checks |
-| [drift.md](../../harness-projection/spec/drift.md)                                                                                     | `skill_drift`, `agent_drift`, `DriftError`, and their Probe rows: name, status, message                   |
+| [drift.md](../../../../delivered/agent-ready-operation/harness-projection/spec/drift.md)                                               | `skill_drift`, `agent_drift`, `DriftError`, and their Probe rows: name, status, message                   |
 | [canonical-agent.md](../../../../delivered/agent-ready-operation/agent-model-resolution/spec/canonical-agent.md), Walking known agents | `known_agents` and its two callbacks                                                                      |
 | [resolution.md](../../../../delivered/agent-ready-operation/agent-model-resolution/spec/resolution.md)                                 | `DeclaredOverride`, and what an override naming no known agent is                                         |
 

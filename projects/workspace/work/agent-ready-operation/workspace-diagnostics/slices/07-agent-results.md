@@ -13,7 +13,7 @@ Adds `doctor::borrowed::agents` and calls it as step 9 of `run`, the last. Build
 for agents. The walk is `known_agents` of
 [canonical-agent.md](../../../../delivered/agent-ready-operation/agent-model-resolution/spec/canonical-agent.md),
 Walking known agents; the copy and tier rows are `agent_drift`, `AgentDrift`, and `DriftError::AgentNotUtf8` of the
-harness-projection [drift spec](../../harness-projection/spec/drift.md), which
+harness-projection [drift spec](../../../../delivered/agent-ready-operation/harness-projection/spec/drift.md), which
 `epic:agent-ready-operation/harness-projection` builds; an unknown override target is that of
 [resolution.md](../../../../delivered/agent-ready-operation/agent-model-resolution/spec/resolution.md). Delivers the
 `agents` source of the first bullet of `product:workspace-health-inventory`, the agent half of its adoption bullet, the

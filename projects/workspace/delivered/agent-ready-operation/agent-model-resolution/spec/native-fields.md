@@ -98,7 +98,6 @@ project(agent)
 ## Readers
 
 `project`, which calls `native`, is called by harness-projection's agent pass, which writes each `NativeAgent` and
-reports a failed `parse` or `project` as its
-[agents.md](../../../../work/agent-ready-operation/harness-projection/spec/agents.md), Failures while projecting, gives;
-and by `winter agents` and the drift inspection, which drop a `PermissionLoss` and read a `CodexValue` as that cell's
-error.
+reports a failed `parse` or `project` as its [agents.md](../../harness-projection/spec/agents.md), Failures while
+projecting, gives; and by `winter agents` and the drift inspection, which drop a `PermissionLoss` and read a
+`CodexValue` as that cell's error.

@@ -1,7 +1,7 @@
 ---
 epic: running-environments/provider-process-compose
 refinement: final
-status: in-progress
+status: delivered
 external: github:paul-gross/winter#480
 ---
 

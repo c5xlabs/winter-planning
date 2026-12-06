@@ -15,8 +15,8 @@ of [doctor.md](../spec/doctor.md), Domain and Flows; `Registry` and `env_dirs` o
 [borrowed-results.md](../spec/borrowed-results.md), Providers. `run` holds the order of doctor.md, Run order, and calls
 the three steps whose results come whole from their owners' functions: steps 4 and 5, `checks::run_workspace_probe` and
 `checks::run_extension_probes` of the executable-extensions
-[invocation contract](../../executable-extensions/spec/invocation-contract.md), Check results, and step 6,
-`services::doctor_checks` of
+[invocation contract](../../../../delivered/agent-ready-operation/executable-extensions/spec/invocation-contract.md),
+Check results, and step 6, `services::doctor_checks` of
 [provider-contract.md](../../../../delivered/running-environments/service-orchestration/spec/provider-contract.md),
 Doctor. Each other step lands at its position in its own slice. Delivers the probe, provider, and adoption bullets of
 `product:workspace-health-inventory` for steps 4 to 6, `product:contributed-health-observations`, the counts of
