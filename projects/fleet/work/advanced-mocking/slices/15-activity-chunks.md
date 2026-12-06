@@ -32,8 +32,8 @@ kind, and its graph may be one the graphs kind posts, such as the human-gated gr
   any other record.
 - Every history step and the current node carry their own lease epoch, owned by the chunk's runner, or by the hub
   coordinator at a node with `executor: hub`.
-- Asset artifacts are written. A done chunk gets its `delivery_landed` row and one `work_item_closures` row per work
-  ref.
+- Asset artifacts are written. A done chunk gets its `delivery_landed` row and one `work_item_closures` row per forge
+  issue; a done hub item gets a pending close intent the hub's drain closes.
 - A chunk whose `work` is one hub item adopts the chunk the hub minted for it and writes its declared status, node, and
   runner onto it; an apply stopped between the two finishes on a rerun.
 - Step 3 refuses a node or choice its graph lacks, a runner that does not serve the chunk's project, an open issue

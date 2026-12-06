@@ -262,6 +262,13 @@ Checks made in step 3, beyond the models:
 - A pull request's state agrees with the chunk's status and node: a merged pull request belongs to a chunk at or past
   its land node; an open one to a chunk at its land node, with checks `pending`. Failed checks are shown as a bounce in
   a chunk's history, never held on an open pull request, because the hub's land node answers a failed check at once.
+- A `waiting_on_human` chunk has an open question, a decision, or both, since an answered question no longer holds the
+  status; a `running` chunk sits at a runner node. A chunk at a runner node, or `needs_human`, names a runner, except an
+  unclaimed `paused` or `stopped` chunk at the graph's entry node. A `choice` leads to the next visit, and a done
+  chunk's last step has a choice leading to `done`. History times strictly ascend and no status fact is dated before its
+  visit. An artifact sits at a node the chunk visits, and an asset has `content`.
+- An issue's repository has exactly one work source linked to the chunk's project; a hub item is named alone; and no
+  issue is held by two live chunks, in the apply or the env.
 - A chunk adopting a hub item declares the graph and project the hub mints it on (the tenant's effective
   `default-delivery`, the item's `project`) and the item's urgency; a difference is refused.
 - A `self` chunk's runner is the env's own; `transcript` and `takeover` are accepted on `self` chunks only, since only
@@ -672,9 +679,23 @@ sequenceDiagram
   artifact whose data is `<branch>:<head_sha>`, using the `head_sha` the forge returned, with `forge` the repository's
   origin URL and `repo` its `owner/repo`, translated from the fixture's repository slug. A repository whose pull request
   is merged also gets its `delivery_repo_landed` row and its merged marker, an asset artifact named `merged/<repo>`
-  holding the sha; a done chunk gets its `delivery_landed` row and one `work_item_closures` row per work ref. Each
-  bounce writes the land node's `bounce-envelope` artifact. The forge holds the open pull requests' checks pending, as
-  in Presence.
+  holding the sha; a done chunk gets its `delivery_landed` row, and one `work_item_closures` row per forge issue. A done
+  hub item gets a pending `close_intents` row instead, which the hub's close drain takes to close the item and write its
+  closure; a closure row alone would leave the item open beside a terminal closure. Each bounce writes the land node's
+  `bounce-envelope` artifact. The forge holds the open pull requests' checks pending, as in Presence.
+- **A held issue is located by its ledger row,** whose `minted_id` is `<owner>/<repo>#<number>`, since forge issue
+  numbers repeat across repositories. A bare-number row an older build left is rewritten by the next backlog apply that
+  declares the issue; a chunk naming one its apply does not declare is refused, saying to re-apply the backlog. Issues
+  the ledger holds are probed through `POST /_seed/batch` with `check`, one request per batch and only for chunks about
+  to be created, so a done or stopped chunk is refused when the forge holds its issue open.
+- **Mint instant.** A chunk is minted at its first dated fact, or the apply instant when it has none. If its first
+  source's link is newer than that and its project is not, an undated chunk is minted at the link's instant, and a dated
+  one just before its project was created, which keeps its history in order and which `hub:chunk-sources-linked` does
+  not judge. The instants are read after `config apply`.
+- **Adoption writes only onto a chunk still as the hub minted it.** With no `done` ledger row for the chunk's key, a
+  minted chunk untouched since gets its declared state, one that already matches is recorded, and any other is
+  unreconciled. This covers a stop before or after the store commit and a person having moved the chunk, without an
+  extra marker; a pending row is no proof, because the hub made the chunk before the apply wrote anything.
 - **Hub-item adoption is part of creation.** The hub item's key is recorded when the hub confirms it, with the minted
   chunk's id. The adopting chunk's key is recorded only with the store batch that writes its declared state. A rerun
   that finds the hub item's key without the chunk's finds the minted chunk through it and writes the state then, so an
@@ -706,7 +727,7 @@ CREATE TABLE fixture_keys (
   kind       TEXT NOT NULL,          -- tenant, issue, chunk, runner, ...
   key        TEXT NOT NULL,          -- prefix included
   store      TEXT NOT NULL,          -- hub | runner | forge
-  minted_id  TEXT,                   -- ch_..., an issue number, ...; null only on a pending hub item
+  minted_id  TEXT,                   -- ch_..., an issue's <owner>/<repo>#<number>, ...; null only on a pending hub item
   after_ref  INTEGER,                -- a pending hub item: the tenant's hub counter read before its POST
   state      TEXT NOT NULL CHECK (state IN ('pending', 'done')),
   created_at TEXT NOT NULL,
