@@ -378,6 +378,11 @@ route (`Host.online`, `Host.connection`). A feature env's hub sets it to 14400 (
 makes `online` last four hours (product:runner-presence). Step 3 reads the env's value through `GET /api/admin/settings`
 to check an `offline` runner's `last_seen`.
 
+A host-less runner's roster is read back through the runners API's `declared_subscriptions` (`GET /api/runners`): `null`
+when the runner declared none, `[]` for a declared empty roster, and the declared roster otherwise. Its usage views
+cannot tell the two apart, since both yield none while the runner has no samples, and step 3 refuses samples on a runner
+with no roster.
+
 A seeded runner never polls, so nothing it is declared to hold advances: its ready chunks stay ready, and its running
 chunks keep their leases as seeded. The hub never releases a chunk from a runner on its own: no `RouteReleaseCause` is
 driven by a runner's liveness, so a running chunk on a runner that reads offline stays running until someone acts. The
