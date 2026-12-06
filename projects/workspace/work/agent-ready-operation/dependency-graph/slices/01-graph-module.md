@@ -44,7 +44,8 @@ and `epic:agent-ready-operation/context-quality` do.
 - A component test: the same two standalones declared in `config.toml` in either order give the same nodes in the same
   order.
 - A component test: no file of the fixture changes across the runs above.
-- The architecture tests (`workspace:architecture`) pass with the `graph` row.
+- `context/architecture/structure.md` holds the `graph` row (`grep`), and the architecture tests
+  (`workspace:architecture`) pass with `graph.rs` in place.
 - `cargo dev gate slice` exits 0 (`workspace:slice-gate`).
 
 ## Out of scope

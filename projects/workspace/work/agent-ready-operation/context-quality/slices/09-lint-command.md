@@ -72,9 +72,9 @@ reference's cumulative reprint is layout under `decision:functional-parity`. Bui
   `✓ no findings / 1 ignored`.
 - A component test: `lint alpha` and `lint alpha/x` each record the command attribute `winter.env` = `alpha`, the second
   though it is refused.
-- A component test with the stand-in git of the support package: every git call of a `--changed` run is `rev-parse`,
-  `status` with `--no-optional-locks`, `diff --name-only`, or `check-ignore`, and no file of the fixture changes and no
-  lock file appears across the runs above.
+- A component test with the stand-in git of `crates/core/tests/support/stand_in_git.rs`: every git call of a `--changed`
+  run is `rev-parse`, `status` with `--no-optional-locks`, `diff --name-only`, or `check-ignore`, and no file of the
+  fixture changes and no lock file appears across the runs above.
 - A component test: a candidate environment directory that cannot be listed ends the run as `Termination::Internal`,
   exit 1, with stdout empty and one error line on stderr.
 - The topic coverage and command-span tests, and the exact-list root help test of `crates/core/tests/root.rs`, pass with

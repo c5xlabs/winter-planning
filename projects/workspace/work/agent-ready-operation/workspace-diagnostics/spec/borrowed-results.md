@@ -19,6 +19,8 @@ Check results).
 // Stands on services::doctor_checks, SourcedCheck, DispatchPorts; harness::drift::skill_drift, SkillDrift, DriftError;
 // agent_models::canonical::known_agents, KnownAgent, SourceError, Uncaught. agent_drift, AgentDrift, and
 // DriftError::AgentNotUtf8 are drift.md's, built by harness-projection. services::CheckStatus is checks::CheckStatus.
+// The harness labels of the rows, claude-code, codex, and opencode, are this file's own mapping of config_model::Vendor:
+// no delivered function names a Vendor so, and the `claude` of `winter agents` is not reused.
 pub(super) fn providers(ports: &DispatchPorts<'_>, diagnostics: &mut Diagnostics<'_>) -> Vec<ProbeResult>;
 pub(super) fn skills(files: &dyn ReadFiles, workspace: &Workspace, set: &ExtensionSet) -> Vec<ProbeResult>;
 // Empty under adopt_extensions = "none", with no walk made.

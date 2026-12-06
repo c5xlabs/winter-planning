@@ -44,7 +44,7 @@ fn lexical(path: &Path) -> PathBuf;
 `context/architecture/changes.md`, An error; this overtakes the `Termination::Space` row of
 [results-and-exit-codes.md](../../../delivered/parallel-workspaces/component-runtime/spec/results-and-exit-codes.md).
 `context/architecture/structure.md` gains a `space` row: it may call `config_load`, `config_model`, `process` for
-`Homes`, the error types of `termination`, and the file port it is handed.
+`Homes`, the error types of `termination` and its `repr`, and the file port it is handed.
 
 ## Interfaces
 

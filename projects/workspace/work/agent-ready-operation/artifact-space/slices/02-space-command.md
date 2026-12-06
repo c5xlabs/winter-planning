@@ -53,8 +53,9 @@ Layering; the command row and its one-line stdout are the delivered
   `/srv/x`.
 - A component test: with `root` naming a symbolic link to a directory and `kinds.scores = "../out"`, the printed path
   keeps `<link>/../out`.
-- The topic coverage and command-span tests, the exact-list root help test of `crates/core/tests/root.rs`
-  (`workspace:component-test`), and the architecture tests (`workspace:architecture`) pass with `space`.
+- The topic coverage and command-span unit tests of `crates/core/src/topics.rs` (`workspace:unit-test`), the exact-list
+  root help test of `crates/core/tests/root.rs` (`workspace:component-test`), and the architecture tests
+  (`workspace:architecture`) pass with `space`.
 - `cargo dev gate slice` exits 0 (`workspace:slice-gate`).
 
 ## Out of scope

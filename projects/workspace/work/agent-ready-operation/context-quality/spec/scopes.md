@@ -103,7 +103,7 @@ set          the envs for which fnmatchcase holds against some segment; exactly 
 every call   git::run(ports.programs, cwd, ["-C", <dir>, …]), `status` alone with --no-optional-locks first; stdout read as UTF-8 with U+FFFD for invalid bytes;
              Err (git not started) or a non-zero exit is "no answer"; a non-zero exit writes nothing; an Err writes
              one Debug record (lint.md, Domain): "git <the arguments after <dir>, joined by " "> failed in <dir>:
-             <the GitFailure>"                                                               (scope_resolver.py:263)
+             <the InternalError's text>"                                                               (scope_resolver.py:263)
 top          git -C <invocation, as given> rev-parse --show-toplevel; T := stdout trimmed (checks::strip)
              no answer, or T empty -> LintScopeError::NotInRepository { cwd: invocation as given }
 dirty        git --no-optional-locks -C T status --porcelain -z, so no index lock is taken

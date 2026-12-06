@@ -44,9 +44,13 @@ under `decision:agent-ready-operation/workspace-diagnostics/hidden-until-complet
 - `context/standards/testing.md`, Tiers, which lists the component tests calling an entry a command does reach, adds
   `crates/core/tests/doctor_probes.rs`, now that the command reaches `run_workspace_probe` and `run_extension_probes`
   through `run`: that test calls them directly, to run real scripts under the bounded fixture the section grants them.
-- `context/architecture/structure.md`, the paragraph on the doctor probe runners, ends "…by name, so component tests
-  call them directly (testing.md, Tiers); `winter doctor` reaches them through `doctor::run`." in place of "before
-  `winter doctor` reaches them".
+- `context/standards/testing.md`, Tiers, the first bullet no longer says the probe-runner test runs "without wiring a
+  command to it": that remains true of the hook-dispatch test alone.
+- `context/architecture/structure.md`, the paragraph on the doctor probe runners and the lint runners, ends "…by name,
+  so component tests call them directly (testing.md, Tiers); `winter doctor` reaches the probe runners through
+  `doctor::run`, and `winter lint` the lint runners once it lands." in place of "so component tests call them before
+  `winter doctor` and `winter lint` reach them." Its `checks.rs`, `checks/` row ends "No command file names them;
+  `doctor` calls the probe runners." in place of "No command file names them yet."
 
 ## Acceptance
 

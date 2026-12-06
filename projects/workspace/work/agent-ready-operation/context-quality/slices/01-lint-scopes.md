@@ -64,8 +64,8 @@ environment directory that cannot be listed. The scope value is `LintScope` with
 - A component test: in a fixture with an environment named `api`, the name `api` is `Ambiguous` with the message
   `` `api` matches both a repo and an env — rename one to disambiguate ``; a repository declared as both a project and a
   standalone resolves as `Repo`.
-- A component test with the stand-in git of the support package on the pinned `PATH`: `api` with `--all` is `Exclusive`
-  with the message `a scope name, --all are mutually exclusive`, and all three give
+- A component test with the stand-in git of `crates/core/tests/support/stand_in_git.rs` on the pinned `PATH`: `api` with
+  `--all` is `Exclusive` with the message `a scope name, --all are mutually exclusive`, and all three give
   `a scope name, --all, --changed are mutually exclusive`; the stand-in records no call.
 - Component tests with git, in a repository whose branch tracks an upstream one commit behind: a staged file, an
   unstaged edit, an untracked file, an untracked directory `notes/` holding a file, a staged rename `old.md` to

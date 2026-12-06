@@ -41,8 +41,11 @@ Delivers the listing, empty, exit, and configuration-error bullets of `product:d
 - An executable test (`workspace:executable-test`): a module whose manifest has `hooks = 1` is absent from stdout under
   both forms, stderr holds the WARNING line naming it without `-v`, and the exit is 0; a configuration that does not
   parse exits 1 with nothing on stdout.
-- The topic coverage and command-span tests, and the exact-list root help test of `crates/core/tests/root.rs`
-  (`workspace:component-test`), pass with `graph` among the visible commands.
+- The topic coverage and command-span unit tests of `crates/core/src/topics.rs` (`workspace:unit-test`) and the
+  exact-list root help test of `crates/core/tests/root.rs` (`workspace:component-test`) pass with `graph` among the
+  visible commands.
+- `reading_commands_run_no_contribution` of `crates/cli/tests/read_without_execution.rs` (`workspace:executable-test`)
+  passes with `["graph"]` and `["graph", "--json"]` added to its reading commands.
 - `cargo dev gate slice` exits 0 (`workspace:slice-gate`).
 
 ## Out of scope

@@ -40,9 +40,9 @@ an `AgentsDir` row one of `decision:reference-crashes`.
   `all <n> override(s) target known agents`, or one `warn` naming each unknown agent, by code point, with the override
   remediation. It is not `agent_models::overrides::check_overrides`.
 - It reads files alone and writes nothing.
-- `context/standards/testing.md`, Tiers, adds the component test of `agent_drift` that harness-projection adds to the
-  component tests that call an entry a command does reach: it asserts on the typed `AgentDrift` values, which doctor's
-  rows only render.
+- `context/standards/testing.md`, Tiers, adds `crates/core/tests/agent_drift.rs`, harness-projection's component test of
+  `agent_drift`, to the component tests that call an entry a command does reach: it asserts on the typed `AgentDrift`
+  values, which doctor's rows only render.
 
 ## Acceptance
 

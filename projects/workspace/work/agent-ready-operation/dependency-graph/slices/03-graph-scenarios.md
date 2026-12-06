@@ -28,5 +28,5 @@ deviation of `decision:agent-ready-operation/extension-declarations/manifest-pol
   `requires = ["a", "", 1]` and `requires = "x"`; a project extension beside a standalone; a repository declared as both
   a project and a standalone; a repository declared with `extension = false`; `adopt_extensions = "none"` with a
   manifest-bearing standalone; a manifest that does not parse; a configuration that does not load; a module declaring
-  `[provides]`, with its deviation.
+  `[provides]`, with its deviation; a module whose manifest has `hooks = 1`, with its deviation under the same decision.
 - `cargo dev gate full` exits 0 (`workspace:full-gate`).

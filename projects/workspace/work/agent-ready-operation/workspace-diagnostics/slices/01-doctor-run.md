@@ -30,10 +30,10 @@ Doctor. Each other step lands at its position in its own slice. Delivers the pro
 
 - `lib.rs` gains `mod doctor`, carrying `#[allow(dead_code, reason = "the doctor command calls run")]`: nothing calls
   `run` yet and the gate's `clippy` step denies warnings, so `context/standards/rust.md`, Lint attributes, records the
-  allowance beside the `harness` and `checks` ones, a shared seam landing before the change that uses it, to be removed
-  when the command calls `run`. `doctor.rs` declares `workspace`, `envs`, `provision`, and `borrowed`;
-  `doctor/workspace.rs` and `doctor/provision.rs` land present and empty, as `context/architecture/changes.md`, What
-  stays a shared edit, has it for work built as parallel changes.
+  allowance as a shared seam landing before the change that uses it, under the sentence that permits one, to be removed
+  when the command calls `run`; no other module carries such an allowance today. `doctor.rs` declares `workspace`,
+  `envs`, `provision`, and `borrowed`; `doctor/workspace.rs` and `doctor/provision.rs` land present and empty, as
+  `context/architecture/changes.md`, What stays a shared edit, has it for work built as parallel changes.
 - `run` loads the workspace with `config_load::load(ports.files, start)`. A load error answers `DoctorEnd::Config`, and
   the sink is never called. Otherwise `run` calls the sink with `Started`, resolves the extension set once with
   `extensions::resolve`, reads the registry once into `Registry`, keeping an `Err` rather than reading it as empty, and
