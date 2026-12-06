@@ -1,5 +1,6 @@
 ---
 name: ignore-staleness
+external: github:paul-gross/winter#723
 depends-on:
   - ignore-rules
   - extractability

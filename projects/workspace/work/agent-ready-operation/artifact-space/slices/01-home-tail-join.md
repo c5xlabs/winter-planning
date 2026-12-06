@@ -1,5 +1,6 @@
 ---
 name: home-tail-join
+external: github:paul-gross/winter#728
 depends-on:
   - epic:agent-ready-operation/extension-management
 code:

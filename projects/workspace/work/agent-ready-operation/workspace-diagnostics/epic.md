@@ -2,6 +2,7 @@
 epic: agent-ready-operation/workspace-diagnostics
 refinement: final
 status: ready
+external: github:paul-gross/winter#706
 ---
 
 # Diagnose a workspace before repairing it

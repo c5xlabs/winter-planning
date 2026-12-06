@@ -1,5 +1,6 @@
 ---
 name: space-command
+external: github:paul-gross/winter#729
 code:
   - winter-workspace/crates/core/src/termination.rs::CommandError
 depends-on:

@@ -2,6 +2,7 @@
 epic: agent-ready-operation/dependency-graph
 refinement: final
 status: ready
+external: github:paul-gross/winter#702
 ---
 
 # Inspect declared module dependencies

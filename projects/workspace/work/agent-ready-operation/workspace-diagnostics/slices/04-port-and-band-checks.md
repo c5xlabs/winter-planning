@@ -1,5 +1,6 @@
 ---
 name: port-and-band-checks
+external: github:paul-gross/winter#710
 depends-on:
   - doctor-run
   - doctor-command

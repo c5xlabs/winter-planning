@@ -1,5 +1,6 @@
 ---
 name: graph-command
+external: github:paul-gross/winter#704
 depends-on:
   - graph-module
 ---

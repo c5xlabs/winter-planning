@@ -1,5 +1,6 @@
 ---
 name: skill-results
+external: github:paul-gross/winter#712
 depends-on:
   - doctor-run
   - epic:agent-ready-operation/harness-projection

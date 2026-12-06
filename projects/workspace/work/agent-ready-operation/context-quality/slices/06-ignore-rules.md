@@ -1,5 +1,6 @@
 ---
 name: ignore-rules
+external: github:paul-gross/winter#722
 depends-on:
   - ignore-glob
   - epic:agent-ready-operation/executable-extensions

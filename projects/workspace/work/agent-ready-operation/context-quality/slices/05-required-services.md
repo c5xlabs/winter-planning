@@ -1,5 +1,6 @@
 ---
 name: required-services
+external: github:paul-gross/winter#721
 depends-on:
   - extractability
 code:

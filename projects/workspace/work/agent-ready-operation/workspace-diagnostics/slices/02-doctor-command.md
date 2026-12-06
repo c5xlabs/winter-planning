@@ -1,5 +1,6 @@
 ---
 name: doctor-command
+external: github:paul-gross/winter#708
 depends-on:
   - doctor-run
   - epic:parallel-workspaces/component-runtime

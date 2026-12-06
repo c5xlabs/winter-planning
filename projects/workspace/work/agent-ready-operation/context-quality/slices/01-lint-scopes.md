@@ -1,5 +1,6 @@
 ---
 name: lint-scopes
+external: github:paul-gross/winter#717
 depends-on:
   - epic:agent-ready-operation/executable-extensions
 code:

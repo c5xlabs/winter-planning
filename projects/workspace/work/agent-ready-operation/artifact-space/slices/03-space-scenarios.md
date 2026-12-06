@@ -1,5 +1,6 @@
 ---
 name: space-scenarios
+external: github:paul-gross/winter#730
 depends-on:
   - space-command
 ---

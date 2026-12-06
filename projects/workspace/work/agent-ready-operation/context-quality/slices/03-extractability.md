@@ -1,5 +1,6 @@
 ---
 name: extractability
+external: github:paul-gross/winter#719
 depends-on:
   - lint-scopes
 code:

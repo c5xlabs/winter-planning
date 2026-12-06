@@ -1,5 +1,6 @@
 ---
 name: doctor-visible
+external: github:paul-gross/winter#714
 depends-on:
   - doctor-command
   - core-checks

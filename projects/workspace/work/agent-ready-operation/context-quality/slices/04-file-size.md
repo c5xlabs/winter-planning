@@ -1,5 +1,6 @@
 ---
 name: file-size
+external: github:paul-gross/winter#720
 depends-on:
   - extractability
 ---

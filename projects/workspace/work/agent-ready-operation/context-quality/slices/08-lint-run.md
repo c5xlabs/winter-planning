@@ -1,5 +1,6 @@
 ---
 name: lint-run
+external: github:paul-gross/winter#724
 depends-on:
   - lint-scopes
   - extractability

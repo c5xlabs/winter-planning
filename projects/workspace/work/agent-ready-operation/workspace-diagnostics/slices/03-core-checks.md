@@ -1,5 +1,6 @@
 ---
 name: core-checks
+external: github:paul-gross/winter#709
 depends-on:
   - doctor-run
   - doctor-command

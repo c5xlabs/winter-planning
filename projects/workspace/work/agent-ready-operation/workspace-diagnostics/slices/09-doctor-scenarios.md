@@ -1,5 +1,6 @@
 ---
 name: doctor-scenarios
+external: github:paul-gross/winter#715
 depends-on:
   - doctor-command
   - core-checks

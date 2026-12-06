@@ -1,5 +1,6 @@
 ---
 name: lint-command
+external: github:paul-gross/winter#725
 depends-on:
   - lint-run
   - ignore-staleness

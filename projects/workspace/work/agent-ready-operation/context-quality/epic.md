@@ -2,6 +2,7 @@
 epic: agent-ready-operation/context-quality
 refinement: final
 status: ready
+external: github:paul-gross/winter#716
 ---
 
 # Check the guidance and declarations being changed

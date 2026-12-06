@@ -1,5 +1,6 @@
 ---
 name: doctor-run
+external: github:paul-gross/winter#707
 depends-on:
   - epic:parallel-workspaces/workspace-configuration
   - epic:agent-ready-operation/extension-declarations

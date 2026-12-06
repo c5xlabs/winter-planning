@@ -1,5 +1,6 @@
 ---
 name: provision-check
+external: github:paul-gross/winter#711
 depends-on:
   - doctor-run
   - epic:running-environments/resource-provisioning

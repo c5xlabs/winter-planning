@@ -1,5 +1,6 @@
 ---
 name: graph-scenarios
+external: github:paul-gross/winter#705
 depends-on:
   - graph-command
 ---

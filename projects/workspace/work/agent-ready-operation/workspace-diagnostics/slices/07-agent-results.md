@@ -1,5 +1,6 @@
 ---
 name: agent-results
+external: github:paul-gross/winter#713
 depends-on:
   - doctor-run
   - epic:agent-ready-operation/agent-model-resolution

@@ -1,5 +1,6 @@
 ---
 name: lint-scenarios
+external: github:paul-gross/winter#726
 depends-on:
   - lint-command
 ---

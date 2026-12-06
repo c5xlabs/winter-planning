@@ -2,6 +2,7 @@
 epic: agent-ready-operation/artifact-space
 refinement: final
 status: ready
+external: github:paul-gross/winter#727
 ---
 
 # Give generated work a configurable home

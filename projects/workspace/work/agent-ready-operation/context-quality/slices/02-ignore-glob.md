@@ -1,5 +1,6 @@
 ---
 name: ignore-glob
+external: github:paul-gross/winter#718
 depends-on:
   - lint-scopes
 code:

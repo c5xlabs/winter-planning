@@ -1,5 +1,6 @@
 ---
 name: graph-module
+external: github:paul-gross/winter#703
 depends-on:
   - epic:agent-ready-operation/extension-declarations
 ---
