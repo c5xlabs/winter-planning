@@ -687,9 +687,10 @@ sequenceDiagram
   does today.
 - **Batching.** Rows reach a store in multi-row inserts of at most the store's parameter limit, inside one transaction
   per store; what the env already holds is read with one query per table; the schema is checked once per table; the
-  forge takes each batch in one request; counters a write must advance, such as a runner's outbox sequence, are reserved
-  for the whole batch at once. Secrets, graphs, and hub items are posted one per request, as the hub's routes take them
-  (engineering:bulk-apply).
+  forge takes each batch in one request, a batch holding at most a fixed number of items and an issue travelling with
+  all its comments, so an issue whose own thread exceeds that number travels alone in a request of its own; counters a
+  write must advance, such as a runner's outbox sequence, are reserved for the whole batch at once. Secrets, graphs, and
+  hub items are posted one per request, as the hub's routes take them (engineering:bulk-apply).
 
 ## Data
 
