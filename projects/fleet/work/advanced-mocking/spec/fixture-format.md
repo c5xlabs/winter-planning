@@ -325,6 +325,18 @@ a rerun. Every tenant call of the apply, into the env's first tenant included, s
 `X-Blizzard-Tenant` header: once a hub holds more than one open tenant, a tenant route called without it answers
 `409 tenant_required`. A new tenant's `default` project and `standard` urgency are adopted as in Flows.
 
+The apply resolves the name in order. First, the ledger's `tenant` row under that name, when its id is still an open
+tenant. Next, the open tenants holding that name: exactly one is adopted and recorded, and more than one is refused,
+naming their ids, since the apply never picks among them. Last, a tenant created under that name. The name lookup also
+adopts a tenant a `reset --env` left behind once it deleted the ledger, and one an apply created but crashed before
+recording. A ledger row whose tenant is no longer open is ignored.
+
+An absent tenant is planned against what every new tenant holds: its `default` project, its `standard` urgency at the
+head of the order, settings naming it the default, and the built-in `hub` source. `check` reports it as a prospective
+tenant and creates nothing. `apply` makes every refusal from that plan first. Its first write creates the tenant, and
+its ledger row follows. Then it plans again against the real tenant and applies that plan. A `422` refusal of the name
+exits 2, because nothing has been created.
+
 ### Variables
 
 A string may hold `${NAME}`, replaced at parse time with the env variable of that name as `winter env --resolve <env>`
@@ -682,16 +694,23 @@ sequenceDiagram
 ```sql
 -- $BZ_HUB_RUNTIME/fixtures/ledger.db
 CREATE TABLE fixture_keys (
-  kind       TEXT NOT NULL,          -- issue, chunk, runner, ...
+  tenant_id  TEXT NOT NULL,          -- the tenant owning the row; '' for an env-global row
+  kind       TEXT NOT NULL,          -- tenant, issue, chunk, runner, ...
   key        TEXT NOT NULL,          -- prefix included
   store      TEXT NOT NULL,          -- hub | runner | forge
   minted_id  TEXT,                   -- ch_..., an issue number, ...; null only on a pending hub item
   after_ref  INTEGER,                -- a pending hub item: the tenant's hub counter read before its POST
   state      TEXT NOT NULL CHECK (state IN ('pending', 'done')),
   created_at TEXT NOT NULL,
-  PRIMARY KEY (kind, key, store)
+  PRIMARY KEY (tenant_id, kind, key, store)
 );
 ```
+
+A hub-store row carries the id of the tenant it was applied into, so two tenants' rows under the same key coexist. The
+mock forge is shared by every tenant, so its rows carry `''`. So does a `tenant` row (`kind = tenant`, `key` the name,
+`minted_id` the tenant's id), since it names a tenant rather than belonging to one. A ledger written before the
+`tenant_id` column is read unchanged: its hub rows belong to the env's first tenant and its forge rows to `''`. An apply
+migrates the ledger to this shape in one transaction before its first ledger write.
 
 `reset` deletes the ledger with the stores and calls the forge's `/_seed/reset`, so an empty env holds no record of
 earlier applies (product:starter-world).
