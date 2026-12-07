@@ -435,11 +435,12 @@ class UsageFiller(Model):       generate: UsageSpec
 class UsageSpec(Model):         every: str; for_: str = Field(alias="for"); models: list[str]
                                 cost_per_call: tuple[float, float]    # each row's cost drawn uniformly in the range
                                 # one row per `every` across `for`, ending at the apply instant; kind spawn for the
-                                # first row and resume after; node the chunk's `node`; input_tokens 20,000-200,000 and
+                                # first row and resume after; node the last runner node the chunk visited (its `node`
+                                # whenever that is one); input_tokens 20,000-200,000 and
                                 # output_tokens 1,000-20,000 drawn uniformly; cache tokens 0; models taken in turn
 class EventFiller(Model):       count: int; over: str; severities: dict[EventLogSeverity, float]   # weights, sum 1
                                 # each event's severity drawn by weight, then a kind of that severity drawn
-                                # uniformly; `at` drawn uniformly over `over`, ending at the apply instant; no chunk
+                                # uniformly among the tenant log's kinds, never a hub-level one (Flows); `at` drawn uniformly over `over`, ending at the apply instant; no chunk
                                 # or runner; message the kind's own phrase
 class Turn(Model):              role: Literal["user", "assistant"]; text: str
 class TranscriptSpec(Model):    turns: int; tool_use: float = 0.3     # share of assistant turns that call a tool
@@ -765,6 +766,18 @@ sequenceDiagram
   lists the chunk's pull requests not landed by the bounce, and `action` is `land` with the choice and no log artifact,
   or null with the hub's timeout text as `diagnostic` for `poll-timeout`; an event with no message is written with its
   kind's phrase.
+- **Usage placement.** A written-out usage row belongs to the chunk's last visit at its `node`, taking that visit's
+  epoch and runner, dated when the visit began. Generated usage sits at the last runner node the chunk visited and ends
+  at the apply instant. A row's runner is required and the hub runs no model, so usage at a node the chunk never visits
+  or one with `executor: hub`, and generated usage on a chunk with no runner visit, are refused at their line, as is a
+  filler with an invalid or zero `every` or an invalid or negative `for`. Usage never moves a chunk's mint instant.
+- **Event log.** An event naming a chunk or runner, and every kind a tenant logs, goes to `event_log`; a hub-level kind
+  naming neither goes to `hub_event_log`. The filler draws no hub-level kind: its events name nothing, the hub's events
+  API reads `event_log` alone, and the hub reads `hub_event_log`'s newest export rows back as its own export state.
+- **A held event is located by its `detail`.** Both event tables number their rows themselves, so no row id can be
+  recorded before the store commit. The ledger's `minted_id` is a minted `evt_` id, and the row carries it as its whole
+  `detail`, `{"fixture_event":"<id>"}`. A pending ledger row whose event the store holds is adopted, one it lacks is
+  written under the same id, and a `done` row whose event is gone is written again under a new id.
 - An apply that names `self` and has a hub-store or mirror write to make engages the env runner's local pause before any
   other effect, `config apply` included, unless it is already engaged, so the runner claims none of the chunks the apply
   creates. The pause and its report to the hub are one write, as the runner's own pause makes them. The pause stays
