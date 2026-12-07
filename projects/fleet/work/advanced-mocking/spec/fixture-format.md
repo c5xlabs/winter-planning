@@ -266,7 +266,9 @@ Checks made in step 3, beyond the models:
   status; a `running` chunk sits at a runner node. A chunk at a runner node, or `needs_human`, names a runner, except an
   unclaimed `paused` or `stopped` chunk at the graph's entry node. A `choice` leads to the next visit, and a done
   chunk's last step has a choice leading to `done`. History times strictly ascend and no status fact is dated before its
-  visit. An artifact sits at a node the chunk visits, and an asset has `content`.
+  visit. An artifact sits at a node the chunk visits, and an asset has `content`. A named runner is one the chunk's rows
+  record, by a live route (every claimed status, `paused` among them) or a visit at a runner node; `work` and `after`
+  name nothing twice.
 - An issue's repository has exactly one work source linked to the chunk's project; a hub item is named alone; and no
   issue is held by two live chunks, in the apply or the env.
 - A chunk adopting a hub item declares the graph and project the hub mints it on (the tenant's effective
