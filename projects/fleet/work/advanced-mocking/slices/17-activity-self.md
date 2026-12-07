@@ -29,8 +29,9 @@ sub-module and its interim refusal.
   chunk into the runner store after it, as `scenario fleet` does: its lease, an ask parked on an open question, and its
   env binding, in batches through the store writer. A runner-store record the env holds is compared like any other.
 - A takeover is written open on a `needs_human` `self` chunk.
-- A transcript is written as `transcript_segments` rows, one segment per lease, generated turns followed by the turns it
-  spells out; a finalized one is closed with its final marker acknowledged.
+- A transcript's turns, generated ones followed by the ones it spells out, are written to a session file under the env's
+  transcripts root, named by a `transcript_segments` row, one segment per lease; a finalized one is closed with its
+  final marker acknowledged.
 - Step 3 refuses `transcript` or `takeover` on a chunk not run by `self`.
 
 ## Acceptance

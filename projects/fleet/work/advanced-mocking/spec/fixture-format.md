@@ -18,15 +18,15 @@ Nothing is written, the ledger included, until steps 0 to 4 pass for every file 
 its records are written to, so a shell with no people, such as the env shell (see the starter package), needs neither
 store and applies before the env's runner has first started.
 
-| Kind      | Holds                                                                                      | Written to                                                                                |
-| --------- | ------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------- |
-| shell     | forges, credentials, secrets, sources, repositories, projects, urgencies, settings; people | hub `config apply` (version 3) and secret API; hub store (people, invitations)            |
-| codebase  | a repository's files and commit history                                                    | mock forge `POST /_seed/repos`                                                            |
-| backlog   | labels, issues and their threads; hub-authored work items                                  | mock forge `POST /_seed/batch`; hub `POST /api/work-sources/hub/items`                    |
-| graphs    | graph definitions                                                                          | hub `POST /api/graphs`                                                                    |
-| gardening | scopes, routines, cadences; garden proposals                                               | hub `config apply`; hub store (proposals)                                                 |
-| runners   | hosts and runners, their presence, brakes, usage samples                                   | hub store                                                                                 |
-| activity  | chunks and their history; the event log                                                    | hub store; mock forge (pull requests, branches); runner store (`self` mirror, transcript) |
+| Kind      | Holds                                                                                      | Written to                                                                               |
+| --------- | ------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------- |
+| shell     | forges, credentials, secrets, sources, repositories, projects, urgencies, settings; people | hub `config apply` (version 3) and secret API; hub store (people, invitations)           |
+| codebase  | a repository's files and commit history                                                    | mock forge `POST /_seed/repos`                                                           |
+| backlog   | labels, issues and their threads; hub-authored work items                                  | mock forge `POST /_seed/batch`; hub `POST /api/work-sources/hub/items`                   |
+| graphs    | graph definitions                                                                          | hub `POST /api/graphs`                                                                   |
+| gardening | scopes, routines, cadences; garden proposals                                               | hub `config apply`; hub store (proposals)                                                |
+| runners   | hosts and runners, their presence, brakes, usage samples                                   | hub store                                                                                |
+| activity  | chunks and their history; the event log                                                    | hub store; mock forge (pull requests, branches); runner store and session files (`self`) |
 
 The engine runs steps 0, 2, and 5 and the ledger for every kind. Each kind's step-3 checks, step-4 plan, and writer sit
 in a module of their own, which the engine calls by kind, so adding a kind changes no other kind's code.
@@ -262,19 +262,23 @@ Checks made in step 3, beyond the models:
 - A pull request's state agrees with the chunk's status and node: a merged pull request belongs to a chunk at or past
   its land node; an open one to a chunk at its land node, with checks `pending`. Failed checks are shown as a bounce in
   a chunk's history, never held on an open pull request, because the hub's land node answers a failed check at once.
-- A `waiting_on_human` chunk has an open question, a decision, or both, since an answered question no longer holds the
-  status; a `running` chunk sits at a runner node. A chunk at a runner node, or `needs_human`, names a runner, except an
-  unclaimed `paused` or `stopped` chunk at the graph's entry node. A `choice` leads to the next visit, and a done
-  chunk's last step has a choice leading to `done`. History times strictly ascend and no status fact is dated before its
-  visit. An artifact sits at a node the chunk visits, and an asset has `content`. A named runner is one the chunk's rows
-  record, by a live route (every claimed status, `paused` among them) or a visit at a runner node; `work` and `after`
-  name nothing twice.
+- A `waiting_on_human` chunk has an open question or a decision, exactly one, since an answered question no longer holds
+  the status; a `running` chunk sits at a runner node. A chunk at a runner node, or `needs_human`, names a runner,
+  except an unclaimed `paused` or `stopped` chunk at the graph's entry node. A `choice` leads to the next visit, and a
+  done chunk's last step has a choice leading to `done`. History times strictly ascend and no status fact is dated
+  before its visit. An artifact sits at a node the chunk visits, and an asset has `content`. A named runner is one the
+  chunk's rows record, by a live route (every claimed status, `paused` among them) or a visit at a runner node; `work`
+  and `after` name nothing twice.
 - An issue's repository has exactly one work source linked to the chunk's project; a hub item is named alone; and no
   issue is held by two live chunks, in the apply or the env.
 - A chunk adopting a hub item declares the graph and project the hub mints it on (the tenant's effective
   `default-delivery`, the item's `project`) and the item's urgency; a difference is refused.
 - A `self` chunk's runner is the env's own; `transcript` and `takeover` are accepted on `self` chunks only, since only
-  the env's runner serves them.
+  the env's runner serves them. `self` is refused when the env has no host file, runner id or runner store, when the
+  runner has not registered with the target tenant (a tenant the apply would create included) or does not serve the
+  chunk's project, or when the host file binds that project no workspace. A `transcript` or `takeover` needs a visit at
+  a runner node to hang from. The transcripts root a `transcript` writes under is the host file's `transcripts_root`,
+  refused when blank or outside `$BLIZZARD_MOCK_SCRATCH_ROOT/<env>/` (engineering:env-only-targets).
 
 The models export a JSON Schema, published beside the library with a guide to writing fixtures, so an editor or an agent
 validates a fixture while writing it.
@@ -447,9 +451,11 @@ generate:                                # activity's event filler
 
 - Each generator's seed is `hash(seed, prefix, key, field)`; `--seed N` sets the first, default 1. Same inputs, same
   output, byte for byte.
-- A transcript is written to the env's runner store as `transcript_segments` rows, the way `scenario fleet` writes them
+- A transcript's turns are written to one session file under the env's transcripts root, which the runner panel reads
+  them from; the store holds no turns. Its `transcript_segments` row is written the way `scenario fleet` writes one
   (`mock_data/domain/runner/transcript_segment_seed.py`): one segment per lease, a finalized one closed with its final
-  marker acknowledged. The runner panel serves it from there.
+  marker acknowledged. The session id, which names the file, derives from the chunk's, and the file's content from the
+  filler's inputs, the chunk id and the ledger's `created_at`, so a retry rebuilds the same bytes.
 
 ## Interfaces
 
@@ -710,15 +716,36 @@ sequenceDiagram
   apply skips them.
 - A bounce row's envelope, which the store requires, is written as the land node's answer for its cause, with the
   chunk's pull requests; an event with no message is written with its kind's phrase.
-- An apply that names `self` writes the env runner's local pause before its first hub store write, so the runner claims
-  none of the chunks the apply creates, and mirrors `self` chunks into the runner store after it, as `scenario fleet`
-  does today.
+- An apply that names `self` and has a hub-store or mirror write to make engages the env runner's local pause before any
+  other effect, `config apply` included, unless it is already engaged, so the runner claims none of the chunks the apply
+  creates. The pause stays engaged. The runner store's shape is checked in the plan, before any write.
+- **The `self` mirror** is written after the hub store batch; its rows are under The `self` mirror, below.
 - **Batching.** Rows reach a store in multi-row inserts of at most the store's parameter limit, inside one transaction
   per store; what the env already holds is read with one query per table; the schema is checked once per table; the
   forge takes each batch in one request, a batch holding at most a fixed number of items and an issue travelling with
   all its comments, so an issue whose own thread exceeds that number travels alone in a request of its own; counters a
   write must advance, such as a runner's outbox sequence, are reserved for the whole batch at once. Secrets, graphs, and
   hub items are posted one per request, as the hub's routes take them (engineering:bulk-apply).
+
+### The `self` mirror
+
+The mirror is written after the hub store batch, each session file before the rows that name it. Each `self` chunk with
+a visit at a runner node leaves one lease at its newest such visit, with a session id and an env binding naming the host
+file's workspace for its project (as its hub route does) and an environment no workspace declares:
+
+| Status                          | Lease                            | Beside it                                             | Env binding |
+| ------------------------------- | -------------------------------- | ----------------------------------------------------- | ----------- |
+| `waiting_on_human`, questions   | open                             | an ask and park per open question, under the hub's id | held        |
+| `waiting_on_human`, decision    | closed `parked`                  |                                                       | held        |
+| `needs_human`                   | closed `escalated`, with a cause | the declared takeover, open                           | held        |
+| `running`, `paused`             | open, with no process            | an open pause park                                    | held        |
+| `done`                          | closed `transitioned`            |                                                       | released    |
+| `stopped`, `ready`, `not_ready` | closed `released`                |                                                       | released    |
+
+A mirror has a ledger row of its own (`kind` `chunk`, `store` `runner`, `minted_id` the lease's), so a stop at any
+boundary is finished by a rerun. A held mirror that differs is reported on the `chunk` record as `transcript.finalized`,
+`transcript`, `takeover` or `takeover.at`, and nothing is written for that chunk. A mirror or session file the env has
+lost is written again, only while the chunk's hub side matches its declaration.
 
 ## Data
 
