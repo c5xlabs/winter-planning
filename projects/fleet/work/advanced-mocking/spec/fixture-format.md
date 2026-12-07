@@ -262,10 +262,11 @@ Checks made in step 3, beyond the models:
   `imposed_by` names a runner, at a node among that runner's `gates`. A packaged graph whose node is renamed therefore
   refuses the fixture rather than seeding a chunk at a node that does not exist.
 - A pull request's state agrees with the chunk's status and node: a merged pull request belongs to a chunk at or past
-  its land node; an open one to a chunk at its land node that is not `done`, with checks absent or `pending`, in a
-  repository that does not land `fast-forward`, which lands through no pull request; a closed one to a chunk neither
-  `delivering` nor `done`. A merged or closed pull request has no `pending` checks. Failed checks are shown as a bounce
-  in a chunk's history, never held on an open pull request, because the hub's land node answers a failed check at once.
+  its land node, dated no sooner than the chunk first enters it; an open one to a chunk at its land node that is not
+  `done`, with checks absent or `pending`, in a repository that does not land `fast-forward`, which lands through no
+  pull request; a closed one to a chunk neither `delivering` nor `done`. A merged or closed pull request has no
+  `pending` checks. Failed checks are shown as a bounce in a chunk's history, never held on an open pull request,
+  because the hub's land node answers a failed check at once.
 - A pull request's repository is linked to the chunk's project; a chunk has at most one per repository, and no
   repository and branch is declared twice in the apply. A `git_commit` artifact names the repository and branch of one
   of the chunk's pull requests, whose `head_sha` it takes.
@@ -583,11 +584,13 @@ POST /_seed/repos     {owner, name, default_branch, history: [{message, author, 
                       # merge commits on the first-parent line after the declared history are not a difference
                       # with check, nothing is written, and the route answers the code it would
 POST /_seed/batch     {items: [Item], check?: bool}
-                      200 {results: [{key, number?, head_sha?, created: bool, differs?: {field: held}}]}; an item whose
-                      key exists is skipped, and its result still carries the number, and a pull's branch head_sha, the
-                      key holds, and maps in differs each field it holds otherwise to the value it holds (an issue's
-                      comments compared as one thread, in order, whose held value is the issue's comment count; `at`
-                      never). With check, nothing is written: an absent item answers created
+                      200 {results: [{key, number?, head_sha?, merge_commit_sha?, created: bool,
+                      differs?: {field: held}}]}; a pull's result carries its branch head_sha and, once merged, the
+                      merge_commit_sha its merge put on base. An item whose key exists is skipped, and its result still
+                      carries the number, head_sha and merge_commit_sha the key holds, and maps in differs each field
+                      it holds otherwise to the value it holds (an issue's comments compared as one thread, in order,
+                      whose held value is the issue's comment count; `at` never). With check, nothing is written: an
+                      absent item answers created
 POST /_seed/reset     empties the forge's state: every issue, pull request, comment, label, check run, commit status,
                       App installation and token, lever, and seed key, whoever made them; each repository's issue and
                       pull request counter, so numbering starts again at 1; and its cache of opened repositories.
@@ -606,18 +609,19 @@ Item = {op: "label",   repo, name, color?}
 An issue's and a pull's key is its `key`, and a label's is `<repo>/<name>`. An activity pull request's key is
 `<chunk key>/<repository>`, which no fixture key can spell, so it never meets an issue's key in the repository's one
 seed-key namespace. It has no ledger row: the forge's seed key is authoritative, and an apply stopped between the forge
-write and the store write finishes on a rerun, taking `number` and `head_sha` from the `check` answer. A pull request is
-created only with its chunk. A comment has no key of its own: it travels in the same request as its issue, and its
-result is its issue's. The forge writes each request whole or not at all, a `pull`'s branch and commits included, so a
-request that fails leaves none of its items.
+write and the store write finishes on a rerun, taking `number`, `head_sha` and `merge_commit_sha` from the `check`
+answer. A pull request is created only with its chunk. A comment has no key of its own: it travels in the same request
+as its issue, and its result is its issue's. The forge writes each request whole or not at all, a `pull`'s branch and
+commits included, so a request that fails leaves none of its items.
 
 For `pull`, the forge writes `commits` onto `branch` in the bare origin, starting from `base`'s head, so the branch and
 the pull request agree (product:one-world), and returns the branch's `head_sha`. A merged pull request is merged into
-`base` by the forge's own merge. When an activity chunk declares no commits for a pull request, the apply writes one
-commit touching `.blizzard-fixture/<chunk key>`, so every branch has a change to show. Its title defaults to the branch,
-and its body and author to constants, so a later apply compares it the same. Its `base` is the project's
-`repository_branches` override, else the repository's `base_branch`, and every open pull request is sent with
-`checks: pending`, declared or not, since the forge's default is `passed` and the hub would merge it.
+`base` by the forge's own merge, and its result also carries that merge's `merge_commit_sha`. When an activity chunk
+declares no commits for a pull request, the apply writes one commit touching `.blizzard-fixture/<chunk key>`, so every
+branch has a change to show. Its title defaults to the branch, and its body and author to constants, so a later apply
+compares it the same. Its `base` is the project's `repository_branches` override, else the repository's `base_branch`,
+and every open pull request is sent with `checks: pending`, declared or not, since the forge's default is `passed` and
+the hub would merge it.
 
 All three routes are new, and are mounted on the forge's control plane beside `/_levers`. The forge's issue, pull
 request, comment, label, check run, commit status, App installation and token, lever, and seed-key state, with each
@@ -706,15 +710,19 @@ sequenceDiagram
   `forge` the origin URL `<api_base>/<owner>/<repo>.git` under the `api_base` of the repository's forge record, and
   `repo` its `owner/repo`, translated from the fixture's repository slug. Each also gets its `delivery-pr/<repo>/<n>`
   marker, whose `url` is `<api_base>/<owner>/<repo>/pull/<n>`, since the board lists pull requests only from those. A
-  merged one also gets its `delivery_repo_landed` row and its merged marker, an asset artifact named `merged/<repo>`
-  holding the sha, landed at its `at`, else when its chunk left the land visit, else when it entered it. A done chunk
-  gets its `delivery_landed` row, and one `work_item_closures` row per forge issue. A done hub item gets a pending
+  merged one also gets its `delivery_repo_landed` row and its merged marker, an asset artifact named `merged/<repo>`,
+  each holding the `merge_commit_sha` the forge returned, the landed revision a real hub records, never the branch tip.
+  It lands at its `at`, else when its chunk left the land visit, else when it entered it. A merged pull request's `at`
+  falls in a land visit: a chunk with no history enters its current node no later than its earliest one, and one dated
+  before its chunk first enters a land node, its bounces placed, is refused at its line. A done chunk gets its
+  `delivery_landed` row, and one `work_item_closures` row per forge issue. A done hub item gets a pending
   `close_intents` row instead, which the hub's close drain takes to close the item and write its closure; a closure row
   alone would leave the item open beside a terminal closure. A chunk with a landing that is not done, `stopped`
   included, gets a `skipped` closure per forge issue, with the hub's own "no closer" reason, as a hub with close writes
-  off leaves it: a pending intent would close an issue the fixture declares open. A delivering chunk keeps its route
-  live. Each bounce writes the land node's `bounce-envelope` artifact at the land node. The forge holds the open pull
-  requests' checks pending, as in Presence.
+  off leaves it: a pending intent would close an issue the fixture declares open. A hub item it works gets a pending
+  `close_intents` row instead, as on a done chunk, since the hub always binds a hub item's closer; the drain then closes
+  that item. A delivering chunk keeps its route live. Each bounce writes the land node's `bounce-envelope` artifact at
+  the land node. The forge holds the open pull requests' checks pending, as in Presence.
 - **Bounce epochs.** A bounce takes a lease epoch the hub owns and synthesizes no transition. It shares the epoch of the
   declared land visit it falls in when that visit left by its choice (`failure` for `poll-timeout`), and a `bounce-cap`
   chunk's last bounce shares the escalation's. Any other bounce takes its own epoch, in date order among the visits. The

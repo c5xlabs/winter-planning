@@ -24,8 +24,8 @@ sub-module and its interim refusal.
   through the same route with `check`.
 - Each open or merged pull request, whatever its chunk's status, gets a `git_commit` artifact whose data is
   `<branch>:<head_sha>`, with `forge` the repository's origin URL and `repo` its `owner/repo`. A merged one also gets
-  its `delivery_repo_landed` row and its `merged/<repo>` asset artifact. A landing dated before the apply is written
-  with no `repository_id`.
+  its `delivery_repo_landed` row and its `merged/<repo>` asset artifact, each naming the merge commit the forge put on
+  the base. Every landing is written with no `repository_id`.
 - Chunks in `delivering` are written. Each open pull request is held with checks pending, so the land node polls in
   place until its `poll_timeout`.
 - Bounces are written with the land node's `bounce-envelope` artifact for their cause, carrying the chunk's pull
