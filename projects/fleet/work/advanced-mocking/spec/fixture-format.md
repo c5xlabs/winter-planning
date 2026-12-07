@@ -291,6 +291,9 @@ Checks made in step 3, beyond the models:
   `transcript` or `takeover` needs a visit at a runner node to hang from, and a `waiting_on_human`, `needs_human` or
   `paused` `self` chunk at a hub node is refused, having left its runner lease. A `transcript` is refused when
   `transcripts_root` is blank or outside `$BLIZZARD_MOCK_SCRATCH_ROOT/<env>/` (engineering:env-only-targets).
+- An event may name `self` too: it is written under the env runner's id and read back as `self`, and refused on the host
+  file, runner id, runner store and registration conditions above. An event has no project, so the project and workspace
+  conditions do not apply to it.
 
 The models export a JSON Schema, published beside the library with a guide to writing fixtures, so an editor or an agent
 validates a fixture while writing it.
@@ -435,12 +438,13 @@ class UsageFiller(Model):       generate: UsageSpec
 class UsageSpec(Model):         every: str; for_: str = Field(alias="for"); models: list[str]
                                 cost_per_call: tuple[float, float]    # each row's cost drawn uniformly in the range
                                 # one row per `every` across `for`, ending at the apply instant; kind spawn for the
-                                # first row and resume after; node the chunk's `node`; input_tokens 20,000-200,000 and
+                                # first row and resume after; node the last runner node the chunk visited (its `node`
+                                # whenever that is one); input_tokens 20,000-200,000 and
                                 # output_tokens 1,000-20,000 drawn uniformly; cache tokens 0; models taken in turn
 class EventFiller(Model):       count: int; over: str; severities: dict[EventLogSeverity, float]   # weights, sum 1
                                 # each event's severity drawn by weight, then a kind of that severity drawn
-                                # uniformly; `at` drawn uniformly over `over`, ending at the apply instant; no chunk
-                                # or runner; message the kind's own phrase
+                                # uniformly among the kinds the tenant log records (Flows); `at` drawn
+                                # uniformly over `over`, ending at the apply instant; no chunk or runner; message the kind's own phrase
 class Turn(Model):              role: Literal["user", "assistant"]; text: str
 class TranscriptSpec(Model):    turns: int; tool_use: float = 0.3     # share of assistant turns that call a tool
 class Transcript(Model):        generate: TranscriptSpec | None = None; then: list[Turn] = []; finalized: bool = False
@@ -765,10 +769,24 @@ sequenceDiagram
   lists the chunk's pull requests not landed by the bounce, and `action` is `land` with the choice and no log artifact,
   or null with the hub's timeout text as `diagnostic` for `poll-timeout`; an event with no message is written with its
   kind's phrase.
-- An apply that names `self` and has a hub-store or mirror write to make engages the env runner's local pause before any
-  other effect, `config apply` included, unless it is already engaged, so the runner claims none of the chunks the apply
-  creates. The pause and its report to the hub are one write, as the runner's own pause makes them. The pause stays
-  engaged. The runner store's shape is checked in the plan, before any write.
+- **Usage placement.** A written-out usage row belongs to the chunk's last visit at its `node`, taking that visit's
+  epoch and runner, dated when the visit began. Generated usage sits at the last runner node the chunk visited and ends
+  at the apply instant. A row's runner is required and the hub runs no model, so usage at a node the chunk never visits
+  or one with `executor: hub`, and generated usage on a chunk with no runner visit, are refused at their line, as is a
+  filler with an invalid or zero `every` or an invalid or negative `for`. Usage never moves a chunk's mint instant.
+- **Event log.** An event naming a chunk or runner, and every kind a tenant logs, goes to `event_log`; a hub-level kind
+  naming neither goes to `hub_event_log`. The filler draws no hub-level kind: its events name nothing, the hub's events
+  API reads `event_log` alone, and the hub reads `hub_event_log`'s newest export rows back as its own export state. Nor
+  does it draw `needs-human`, which the hub only projects from open escalations and never records. An event naming a
+  chunk the ledger records and the store has lost is refused at its line.
+- **A held event is located by its `detail`.** Both event tables number their rows themselves, so no row id can be
+  recorded before the store commit. The ledger's `minted_id` is a minted `evt_` id, and the row carries it as its whole
+  `detail`, `{"fixture_event":"<id>"}`. A pending ledger row whose event the store holds is adopted, one it lacks is
+  written under the same id, and a `done` row whose event is gone is written again under a new id.
+- An apply that names `self`, on a chunk or an event, and has a hub-store or mirror write to make engages the env
+  runner's local pause before any other effect, `config apply` included, unless it is already engaged, so the runner
+  claims none of the chunks the apply creates. The pause and its report to the hub are one write, as the runner's own
+  pause makes them. The pause stays engaged. The runner store's shape is checked in the plan, before any write.
 - **The `self` mirror** is written after the hub store batch; its rows are under The `self` mirror, below.
 - **Batching.** Rows reach a store in multi-row inserts of at most the store's parameter limit, inside one transaction
   per store; what the env already holds is read with one query per table; the schema is checked once per table; the
