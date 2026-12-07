@@ -440,8 +440,8 @@ class UsageSpec(Model):         every: str; for_: str = Field(alias="for"); mode
                                 # output_tokens 1,000-20,000 drawn uniformly; cache tokens 0; models taken in turn
 class EventFiller(Model):       count: int; over: str; severities: dict[EventLogSeverity, float]   # weights, sum 1
                                 # each event's severity drawn by weight, then a kind of that severity drawn
-                                # uniformly among the tenant log's kinds, never a hub-level one (Flows); `at` drawn uniformly over `over`, ending at the apply instant; no chunk
-                                # or runner; message the kind's own phrase
+                                # uniformly among the kinds the tenant log records (Flows); `at` drawn
+                                # uniformly over `over`, ending at the apply instant; no chunk or runner; message the kind's own phrase
 class Turn(Model):              role: Literal["user", "assistant"]; text: str
 class TranscriptSpec(Model):    turns: int; tool_use: float = 0.3     # share of assistant turns that call a tool
 class Transcript(Model):        generate: TranscriptSpec | None = None; then: list[Turn] = []; finalized: bool = False
@@ -773,7 +773,9 @@ sequenceDiagram
   filler with an invalid or zero `every` or an invalid or negative `for`. Usage never moves a chunk's mint instant.
 - **Event log.** An event naming a chunk or runner, and every kind a tenant logs, goes to `event_log`; a hub-level kind
   naming neither goes to `hub_event_log`. The filler draws no hub-level kind: its events name nothing, the hub's events
-  API reads `event_log` alone, and the hub reads `hub_event_log`'s newest export rows back as its own export state.
+  API reads `event_log` alone, and the hub reads `hub_event_log`'s newest export rows back as its own export state. Nor
+  does it draw `needs-human`, which the hub only projects from open escalations and never records. An event naming a
+  chunk the ledger records and the store has lost is refused at its line.
 - **A held event is located by its `detail`.** Both event tables number their rows themselves, so no row id can be
   recorded before the store commit. The ledger's `minted_id` is a minted `evt_` id, and the row carries it as its whole
   `detail`, `{"fixture_event":"<id>"}`. A pending ledger row whose event the store holds is adopted, one it lacks is
