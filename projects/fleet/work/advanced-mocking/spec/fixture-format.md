@@ -291,6 +291,9 @@ Checks made in step 3, beyond the models:
   `transcript` or `takeover` needs a visit at a runner node to hang from, and a `waiting_on_human`, `needs_human` or
   `paused` `self` chunk at a hub node is refused, having left its runner lease. A `transcript` is refused when
   `transcripts_root` is blank or outside `$BLIZZARD_MOCK_SCRATCH_ROOT/<env>/` (engineering:env-only-targets).
+- An event may name `self` too: it is written under the env runner's id and read back as `self`, and refused on the host
+  file, runner id, runner store and registration conditions above. An event has no project, so the project and workspace
+  conditions do not apply to it.
 
 The models export a JSON Schema, published beside the library with a guide to writing fixtures, so an editor or an agent
 validates a fixture while writing it.
@@ -780,10 +783,10 @@ sequenceDiagram
   recorded before the store commit. The ledger's `minted_id` is a minted `evt_` id, and the row carries it as its whole
   `detail`, `{"fixture_event":"<id>"}`. A pending ledger row whose event the store holds is adopted, one it lacks is
   written under the same id, and a `done` row whose event is gone is written again under a new id.
-- An apply that names `self` and has a hub-store or mirror write to make engages the env runner's local pause before any
-  other effect, `config apply` included, unless it is already engaged, so the runner claims none of the chunks the apply
-  creates. The pause and its report to the hub are one write, as the runner's own pause makes them. The pause stays
-  engaged. The runner store's shape is checked in the plan, before any write.
+- An apply that names `self`, on a chunk or an event, and has a hub-store or mirror write to make engages the env
+  runner's local pause before any other effect, `config apply` included, unless it is already engaged, so the runner
+  claims none of the chunks the apply creates. The pause and its report to the hub are one write, as the runner's own
+  pause makes them. The pause stays engaged. The runner store's shape is checked in the plan, before any write.
 - **The `self` mirror** is written after the hub store batch; its rows are under The `self` mirror, below.
 - **Batching.** Rows reach a store in multi-row inserts of at most the store's parameter limit, inside one transaction
   per store; what the env already holds is read with one query per table; the schema is checked once per table; the
