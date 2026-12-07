@@ -274,11 +274,13 @@ Checks made in step 3, beyond the models:
 - A chunk adopting a hub item declares the graph and project the hub mints it on (the tenant's effective
   `default-delivery`, the item's `project`) and the item's urgency; a difference is refused.
 - A `self` chunk's runner is the env's own; `transcript` and `takeover` are accepted on `self` chunks only, since only
-  the env's runner serves them. `self` is refused when the env has no host file, runner id or runner store, when the
-  runner has not registered with the target tenant (a tenant the apply would create included) or does not serve the
-  chunk's project, or when the host file binds that project no workspace. A `transcript` or `takeover` needs a visit at
-  a runner node to hang from. The transcripts root a `transcript` writes under is the host file's `transcripts_root`,
-  refused when blank or outside `$BLIZZARD_MOCK_SCRATCH_ROOT/<env>/` (engineering:env-only-targets).
+  the env's runner serves them. Its project bindings and `transcripts_root` are the host file's, replaced by the
+  runner's stored settings once it keeps them, as the runner reads them. `self` is refused when the env has no readable
+  host file, runner id or runner store, when the runner has not registered with the target tenant (a tenant the apply
+  would create included) or does not serve the chunk's project, or when it binds that project no workspace. A
+  `transcript` or `takeover` needs a visit at a runner node to hang from, and a `waiting_on_human`, `needs_human` or
+  `paused` `self` chunk at a hub node is refused, having left its runner lease. A `transcript` is refused when
+  `transcripts_root` is blank or outside `$BLIZZARD_MOCK_SCRATCH_ROOT/<env>/` (engineering:env-only-targets).
 
 The models export a JSON Schema, published beside the library with a guide to writing fixtures, so an editor or an agent
 validates a fixture while writing it.
@@ -718,7 +720,8 @@ sequenceDiagram
   chunk's pull requests; an event with no message is written with its kind's phrase.
 - An apply that names `self` and has a hub-store or mirror write to make engages the env runner's local pause before any
   other effect, `config apply` included, unless it is already engaged, so the runner claims none of the chunks the apply
-  creates. The pause stays engaged. The runner store's shape is checked in the plan, before any write.
+  creates. The pause and its report to the hub are one write, as the runner's own pause makes them. The pause stays
+  engaged. The runner store's shape is checked in the plan, before any write.
 - **The `self` mirror** is written after the hub store batch; its rows are under The `self` mirror, below.
 - **Batching.** Rows reach a store in multi-row inserts of at most the store's parameter limit, inside one transaction
   per store; what the env already holds is read with one query per table; the schema is checked once per table; the
@@ -744,8 +747,9 @@ file's workspace for its project (as its hub route does) and an environment no w
 
 A mirror has a ledger row of its own (`kind` `chunk`, `store` `runner`, `minted_id` the lease's), so a stop at any
 boundary is finished by a rerun. A held mirror that differs is reported on the `chunk` record as `transcript.finalized`,
-`transcript`, `takeover` or `takeover.at`, and nothing is written for that chunk. A mirror or session file the env has
-lost is written again, only while the chunk's hub side matches its declaration.
+`transcript`, `takeover` or `takeover.at`, and nothing is written for that chunk; a `transcript` or `takeover` declared
+`null` differs from a held one. A mirror or session file the env has lost is written again, only while the chunk's hub
+side matches its declaration.
 
 ## Data
 
