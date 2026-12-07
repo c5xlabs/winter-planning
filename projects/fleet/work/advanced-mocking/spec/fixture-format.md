@@ -186,6 +186,7 @@ class Step(Model):          node: str; at: When                       # node che
 class PullRequest(Model):
     repo: Key; branch: str; state: Literal["open", "merged", "closed"]; at: When | None = None
     checks: Literal["pending", "passed"] | None = None; title: str | None = None; body: Text | None = None
+    commits: list[Commit] = []        # the codebase Commit; none declared: the apply writes one
 class Artifact(Model):      name: str; kind: Literal["git_commit", "asset"]; node: str
                             repo: Key | None = None; branch: str | None = None; content: Text | None = None
 class Usage(Model):         kind: UsageKind; node: str; model: str
@@ -251,17 +252,25 @@ Checks made in step 3, beyond the models:
   none of `subscription`, `bindings`, or `agents`. A usage sample or miss names a subscription of its holder's roster.
 - A chunk's runner serves the chunk's project, through its `projects` or its `bindings`.
 - An issue's labels are declared for its repository in the same apply or an earlier one.
-- A `bounce-cap` escalation follows more bounces than the land node's cap (five unless the graph says otherwise).
-- A delivering chunk has a pull request in every one of its repositories. A chunk's repositories default to its work
-  items' repositories.
+- A `bounce-cap` escalation stands at the land node and follows more bounces, dated no later than it, than the land
+  node's `bounce_cap` (five unless the graph says otherwise).
+- A delivering chunk stands at the land node and has a pull request in every one of its repositories, at least one of
+  them open. A chunk's repositories default to its work items' repositories.
 - Every `node`, `history[].node`, and artifact `node` names a node of the chunk's graph, and every `history[].choice` a
   choice of its node; a bounce cause is a choice name of the graph's node with `action: land`, or `poll-timeout`, which
   the land node records when its poll times out. A decision sits at a human-judged node of the graph, or, when
   `imposed_by` names a runner, at a node among that runner's `gates`. A packaged graph whose node is renamed therefore
   refuses the fixture rather than seeding a chunk at a node that does not exist.
 - A pull request's state agrees with the chunk's status and node: a merged pull request belongs to a chunk at or past
-  its land node; an open one to a chunk at its land node, with checks `pending`. Failed checks are shown as a bounce in
-  a chunk's history, never held on an open pull request, because the hub's land node answers a failed check at once.
+  its land node; an open one to a chunk at its land node that is not `done`, with checks absent or `pending`, in a
+  repository that does not land `fast-forward`, which lands through no pull request; a closed one to a chunk neither
+  `delivering` nor `done`. A merged or closed pull request has no `pending` checks. Failed checks are shown as a bounce
+  in a chunk's history, never held on an open pull request, because the hub's land node answers a failed check at once.
+- A pull request's repository is linked to the chunk's project; a chunk has at most one per repository, and no
+  repository and branch is declared twice in the apply. A `git_commit` artifact names the repository and branch of one
+  of the chunk's pull requests, whose `head_sha` it takes.
+- A bounce is dated no later than a `needs_human` chunk's escalation or a `done` chunk's end, and, on a chunk that is
+  neither, no later than the facts of the visit it stands at, since the bounce's lease would supersede them.
 - A `waiting_on_human` chunk has an open question, a decision, or both, since an answered question no longer holds the
   status; a `running` chunk sits at a runner node. A chunk at a runner node, or `needs_human`, names a runner, except an
   unclaimed `paused` or `stopped` chunk at the graph's entry node. A `choice` leads to the next visit, and a done
@@ -311,18 +320,19 @@ apply. A reference to a record the apply does not declare is not rewritten and r
 | graphs    | graph `name` (packaged names are never rewritten)                                                                                                                                                                                    |
 | gardening | slugs of scopes, routines, cadences; proposal `key`                                                                                                                                                                                  |
 | runners   | host and runner `key` and `name`; subscription slugs                                                                                                                                                                                 |
-| activity  | chunk and event `key`                                                                                                                                                                                                                |
+| activity  | chunk and event `key`; a pull request's and a `git_commit` artifact's `branch`                                                                                                                                                       |
 
 `urgency_order` and `settings` belong to the tenant, not to a record, so they have no key. An apply appends the
 fixture's new urgencies to the end of the tenant's live order, in the fixture's order, and sends the whole live order;
 it never reorders urgencies it did not create. `settings` is sent only by an apply with no prefix and only when the
 fixture adopts the urgency it names; otherwise a declared setting that differs from the export is reported unreconciled.
 
-Forges, `api_base`, repository `owner`, and the reserved `self` are never rewritten, so every copy shares the env's one
-mock forge and its one runner (product:fixture-targets). A prefixed repository therefore names its own forge repository,
-`blizzard/p17-toy-api`, which its prefixed source reads; when no codebase fixture in the apply creates it, the apply
-creates it with one initial commit. Issues, labels, pull requests, and artifacts name a repository by slug, so they
-follow it.
+A branch takes the prefix because every copy pushes to the env's shared repositories, where two copies would otherwise
+collide on it. Forges, `api_base`, repository `owner`, and the reserved `self` are never rewritten, so every copy shares
+the env's one mock forge and its one runner (product:fixture-targets). A prefixed repository therefore names its own
+forge repository, `blizzard/p17-toy-api`, which its prefixed source reads; when no codebase fixture in the apply creates
+it, the apply creates it with one initial commit. Issues, labels, pull requests, and artifacts name a repository by
+slug, so they follow it.
 
 ### Tenants
 
@@ -400,10 +410,10 @@ it stops. A usage sample reads stale fifteen minutes after its `at` (`EXTERNAL_U
 subscription shows its utilization as stale after that.
 
 The hub, not a runner, takes a chunk's turns at a node with `executor: hub`, every two seconds. A delivering chunk
-therefore advances on its own: the apply arms the mock forge's `checks_pending` lever on each of its open pull requests,
-scoped by repository and number and with no expiry. The lever reads the pull request as `mergeable_state: blocked`,
-which the land node answers with `pending`, so it polls in place. It does so until the node's `poll_timeout` (three
-hours on `bas-dwf`), then answers `failure` and the chunk bounces as a real one would.
+therefore advances on its own: the apply arms the mock forge's `checks_pending` lever on every open pull request, scoped
+by repository and number and with no expiry. The lever reads the pull request as `mergeable_state: blocked`, which the
+land node answers with `pending`, so it polls in place. It does so until the node's `poll_timeout` (three hours on
+`bas-dwf`), then answers `failure` and the chunk bounces as a real one would.
 
 ### Generated filler
 
@@ -556,7 +566,12 @@ which writes nothing and maps each field the forge holds otherwise to the value 
 forge batch twice, with `check` in step 4 and with its absent items in step 5, and a rerun that finds every key sends
 only the `check`. A graph is compared against the tenant's effective graph of that name: `GET /api/graphs` marks the
 newest non-retired version of each name `effective`, and `GET /api/graphs/{graph_id}` reads it. A repository is compared
-on its commit history, by each commit's message, author, and files, through `POST /_seed/repos` with `check`.
+on its commit history, by each commit's message, author, and files, through `POST /_seed/repos` with `check`. A pull
+request is compared through the same `check` as the forge's other items. One the forge holds otherwise on a chunk still
+to be written leaves that chunk, and every new chunk `after` it, unwritten and unreconciled; on a held chunk, a declared
+pull request the forge lacks is a difference. A held chunk's bounces are compared by cause and absolute time, and only
+when the fixture declares `bounces`; the commit pointers and hub-node assets the hub's polling or the apply adds are not
+differences.
 
 ### Mock forge seed routes
 
@@ -564,7 +579,8 @@ on its commit history, by each commit's message, author, and files, through `POS
 POST /_seed/repos     {owner, name, default_branch, history: [{message, author, at, files: {path: content}}],
                        check?: bool}
                       201 created | 200 the repo exists with the same history | 409 it exists with a different history
-                      # history is each commit's message, author, and files, in order; dates are not compared
+                      # history is each commit's message, author, and files, in order; dates are not compared;
+                      # merge commits on the first-parent line after the declared history are not a difference
                       # with check, nothing is written, and the route answers the code it would
 POST /_seed/batch     {items: [Item], check?: bool}
                       200 {results: [{key, number?, head_sha?, created: bool, differs?: {field: held}}]}; an item whose
@@ -587,14 +603,21 @@ Item = {op: "label",   repo, name, color?}
                        checks?: pending|passed}         # pending sets the checks_pending lever on it
 ```
 
-An issue's and a pull's key is its `key`, and a label's is `<repo>/<name>`. A comment has no key of its own: it travels
-in the same request as its issue, and its result is its issue's. The forge writes each request whole or not at all, a
-`pull`'s branch and commits included, so a request that fails leaves none of its items.
+An issue's and a pull's key is its `key`, and a label's is `<repo>/<name>`. An activity pull request's key is
+`<chunk key>/<repository>`, which no fixture key can spell, so it never meets an issue's key in the repository's one
+seed-key namespace. It has no ledger row: the forge's seed key is authoritative, and an apply stopped between the forge
+write and the store write finishes on a rerun, taking `number` and `head_sha` from the `check` answer. A pull request is
+created only with its chunk. A comment has no key of its own: it travels in the same request as its issue, and its
+result is its issue's. The forge writes each request whole or not at all, a `pull`'s branch and commits included, so a
+request that fails leaves none of its items.
 
 For `pull`, the forge writes `commits` onto `branch` in the bare origin, starting from `base`'s head, so the branch and
 the pull request agree (product:one-world), and returns the branch's `head_sha`. A merged pull request is merged into
 `base` by the forge's own merge. When an activity chunk declares no commits for a pull request, the apply writes one
-commit touching `.blizzard-fixture/<chunk key>`, so every branch has a change to show.
+commit touching `.blizzard-fixture/<chunk key>`, so every branch has a change to show. Its title defaults to the branch,
+and its body and author to constants, so a later apply compares it the same. Its `base` is the project's
+`repository_branches` override, else the repository's `base_branch`, and every open pull request is sent with
+`checks: pending`, declared or not, since the forge's default is `passed` and the hub would merge it.
 
 All three routes are new, and are mounted on the forge's control plane beside `/_levers`. The forge's issue, pull
 request, comment, label, check run, commit status, App installation and token, lever, and seed-key state, with each
@@ -677,14 +700,28 @@ sequenceDiagram
   `locator` is the issue's repository's `owner/repo`. Nothing ingests a forge issue unprompted, so an issue no chunk
   names stays uningested.
 - **Delivery.** The hub finds what to land through a chunk's `git_commit` artifacts, each `branch:<sha>`; a chunk with
-  none lands as having no code. So for every pull request of a delivering or done chunk the apply writes a `git_commit`
-  artifact whose data is `<branch>:<head_sha>`, using the `head_sha` the forge returned, with `forge` the repository's
-  origin URL and `repo` its `owner/repo`, translated from the fixture's repository slug. A repository whose pull request
-  is merged also gets its `delivery_repo_landed` row and its merged marker, an asset artifact named `merged/<repo>`
-  holding the sha; a done chunk gets its `delivery_landed` row, and one `work_item_closures` row per forge issue. A done
-  hub item gets a pending `close_intents` row instead, which the hub's close drain takes to close the item and write its
-  closure; a closure row alone would leave the item open beside a terminal closure. Each bounce writes the land node's
-  `bounce-envelope` artifact. The forge holds the open pull requests' checks pending, as in Presence.
+  none lands as having no code. So for every open or merged pull request, whatever its chunk's status, the apply writes
+  a `git_commit` artifact whose data is `<branch>:<head_sha>`, unless a declared one names its repository and branch, at
+  the last runner visit before the land visit, else at the land visit. It uses the `head_sha` the forge returned, with
+  `forge` the origin URL `<api_base>/<owner>/<repo>.git` under the `api_base` of the repository's forge record, and
+  `repo` its `owner/repo`, translated from the fixture's repository slug. Each also gets its `delivery-pr/<repo>/<n>`
+  marker, whose `url` is `<api_base>/<owner>/<repo>/pull/<n>`, since the board lists pull requests only from those. A
+  merged one also gets its `delivery_repo_landed` row and its merged marker, an asset artifact named `merged/<repo>`
+  holding the sha, landed at its `at`, else when its chunk left the land visit, else when it entered it. A done chunk
+  gets its `delivery_landed` row, and one `work_item_closures` row per forge issue. A done hub item gets a pending
+  `close_intents` row instead, which the hub's close drain takes to close the item and write its closure; a closure row
+  alone would leave the item open beside a terminal closure. A chunk with a landing that is not done, `stopped`
+  included, gets a `skipped` closure per forge issue, with the hub's own "no closer" reason, as a hub with close writes
+  off leaves it: a pending intent would close an issue the fixture declares open. A delivering chunk keeps its route
+  live. Each bounce writes the land node's `bounce-envelope` artifact at the land node. The forge holds the open pull
+  requests' checks pending, as in Presence.
+- **Bounce epochs.** A bounce takes a lease epoch the hub owns and synthesizes no transition. It shares the epoch of the
+  declared land visit it falls in when that visit left by its choice (`failure` for `poll-timeout`), and a `bounce-cap`
+  chunk's last bounce shares the escalation's. Any other bounce takes its own epoch, in date order among the visits. The
+  visit a chunk not done stands at always holds the newest epoch, or the hub never polls it, so it is entered at the
+  latest bounce of an epoch of its own when that is later than declared, and a bounce that would push it past the
+  chunk's own status facts is refused at its line. A chunk is minted no later than its first bounce or merged pull
+  request.
 - **A held issue is located by its ledger row,** whose `minted_id` is `<owner>/<repo>#<number>`, since forge issue
   numbers repeat across repositories. A bare-number row an older build left is rewritten by the next backlog apply that
   declares the issue; a chunk naming one its apply does not declare is refused, saying to re-apply the backlog. Issues
@@ -703,13 +740,15 @@ sequenceDiagram
   that finds the hub item's key without the chunk's finds the minted chunk through it and writes the state then, so an
   apply cut short between the two is finished by running it again.
 - **Invariants.** An applied world passes `blizzard dev check-invariants`. Every history step and the current node carry
-  their own lease epoch, owned by the chunk's runner, or by the hub coordinator at a node with `executor: hub`. A
-  landing dated before the apply is written with no `repository_id`, because its project's link to the repository is
-  newer than it.
+  their own lease epoch, owned by the chunk's runner, or by the hub coordinator at a node with `executor: hub`. Every
+  landing is written with no `repository_id`: none is dated after the apply instant, and its project's link to the
+  repository may be newer than it.
 - A failure in one writer stops the apply with exit 4. Writes already made stay, with their ledger rows, and the next
   apply skips them.
-- A bounce row's envelope, which the store requires, is written as the land node's answer for its cause, with the
-  chunk's pull requests; an event with no message is written with its kind's phrase.
+- A bounce row's envelope, which the store requires, is written as the land node's answer for its cause: `unlanded`
+  lists the chunk's pull requests not landed by the bounce, and `action` is `land` with the choice and no log artifact,
+  or null with the hub's timeout text as `diagnostic` for `poll-timeout`; an event with no message is written with its
+  kind's phrase.
 - An apply that names `self` writes the env runner's local pause before its first hub store write, so the runner claims
   none of the chunks the apply creates, and mirrors `self` chunks into the runner store after it, as `scenario fleet`
   does today.
