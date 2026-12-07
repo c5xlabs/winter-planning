@@ -789,6 +789,7 @@ file's workspace for its project (as its hub route does) and an environment no w
 | `waiting_on_human`, decision    | closed `parked`                  |                                                       | held        |
 | `needs_human`                   | closed `escalated`, with a cause | the declared takeover, open                           | held        |
 | `running`, `paused`             | open, with no process            | an open pause park                                    | held        |
+| `delivering`                    | closed `transitioned`            |                                                       | held        |
 | `done`                          | closed `transitioned`            |                                                       | released    |
 | `stopped`, `ready`, `not_ready` | closed `released`                |                                                       | released    |
 
