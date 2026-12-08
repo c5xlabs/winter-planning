@@ -11,7 +11,7 @@ How a copy between runner databases and a removal from one run on the unit of wo
 | `transfer/ingest.py:365` (ingest), then `:383` removal                                 | another host file | this host's store  | `ingest.after-copy.before-config` (`:87`), `ingest.after-config.before-removal` (`:91`) |
 | `runtime.py:293` (`Runtime.reset_runner`, `store reset --runner`), then `:298` removal | this host's store | a new archive file | none; `crash-correctness/runner.md` records the reset as no-window                      |
 
-Both reach the stores through `transfer/runner_stores.py:74,89` and `store/store_files.py:89-113`, which open the two
+Both reach the stores through `transfer/runner_stores.py:74,89` and `store/store_files.py:88-109`, which open the two
 engines per call while the host is stopped. Source and destination are different engines, so no unit spans them. The
 source may be a store behind the schema's head, which is why the removal reflects the tables it holds
 (`runner_transfer_store.py:145-147`) and guards its host drops on the table existing.
@@ -114,4 +114,4 @@ ingest:        copy_runner ─ [ingest.after-copy.before-config] ─ config edit
 
 The ingest record lands in the destination unit with the rows it describes, so a restart at either crash point finds the
 copy whole or absent and resumes as today. The removal is one unit on the source: a raise after any delete leaves the
-source unchanged, as `tests/component/runner/transfer/test_transfer.py:393` pins today.
+source unchanged, as `tests/component/runner/transfer/test_transfer.py:399` pins today.

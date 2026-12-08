@@ -40,7 +40,7 @@ method are rewritten onto the domain opener and the plain methods, asserting the
 (`test_an_admission_that_fails_part_way_writes_nothing`, `component/runner/store/test_hosted_runner_store.py:100`, which
 patches `seal_admitted_locked`), the removal rollback
 (`test_a_removal_that_fails_after_the_token_delete_leaves_every_row_in_place`,
-`component/runner/transfer/test_transfer.py:393`, which patches `drop_removed_locked`), the declaration race
+`component/runner/transfer/test_transfer.py:399`, which patches `drop_removed_locked`), the declaration race
 (`test_an_admission_on_another_thread_waits_for_the_open_capture_unit_and_is_refused`,
 `component/runner/test_declaration_admission_races.py:233`), the takeover race
 (`test_a_second_open_that_passed_admission_waits_for_the_first_and_is_refused`,
