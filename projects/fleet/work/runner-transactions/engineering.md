@@ -7,9 +7,10 @@ Engineering requirements for `epic:runner-transactions`.
 Measured on `master` at `a62906fbe`:
 
 - One host daemon serves one runner database, SQLite or Postgres by `db_url` alone, through one `Engine` per process
-  (`runner/store/host_resources.py:20`). Every runner the host holds reads and writes that database through its own
-  `RunnerStoreConnections`, bound to the runner over the shared engine (`runner/store/runner_bound.py:21`). The offline
-  CLI opens the store only while the host is stopped and its directory is held (`runner/cli/store_guard.py:91`).
+  (`runner/store/internal/host_infrastructure.py:19`). Every runner the host holds reads and writes that database
+  through its own `RunnerStoreConnections`, bound to the runner over the shared engine
+  (`runner/store/runner_bound.py:20`). The offline CLI opens the store only while the host is stopped and its directory
+  is held (`runner/cli/store_guard.py:91`).
 - Seven families share a transaction between repositories. Five pass a handle each member recovers with an unchecked
   `cast` and no liveness, store, or coverage check: admission, settings apply, transfer, removal, and the pause brakes.
   Two pass a checked unit: the lease unit, checked for liveness, minting store, and the lease it locked
@@ -31,7 +32,7 @@ Measured on `master` at `a62906fbe`:
   [adapters.md](./spec/adapters.md) lists them.
 - Every outbox and sequenced-fact row is inserted through `base.py`'s seam, which advances its counter on the caller's
   connection; `test_every_outbox_row_is_inserted_through_the_seam` and
-  `test_every_sequenced_fact_row_is_inserted_through_the_seam` (`tests/guards/test_layering.py:1072,1080`) pin it.
+  `test_every_sequenced_fact_row_is_inserted_through_the_seam` (`tests/guards/test_layering.py:1166,1174`) pin it.
 - No runner store adapter publishes an event; a lease-unit caller announces its outbound facts after the unit commits
   (`runner/lifecycle/judgement/judgement.py:699`).
 - `bzh:transaction-participation` scopes itself to the hub and names the runner store outside it;
