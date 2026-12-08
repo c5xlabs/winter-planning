@@ -32,7 +32,7 @@ Measured on `master` at `a62906fbe`:
   [adapters.md](./spec/adapters.md) lists them.
 - Every outbox and sequenced-fact row is inserted through `base.py`'s seam, which advances its counter on the caller's
   connection; `test_every_outbox_row_is_inserted_through_the_seam` and
-  `test_every_sequenced_fact_row_is_inserted_through_the_seam` (`tests/guards/test_layering.py:1153,1161`) pin it.
+  `test_every_sequenced_fact_row_is_inserted_through_the_seam` (`tests/guards/test_layering.py:1166,1174`) pin it.
 - No runner store adapter publishes an event; a lease-unit caller announces its outbound facts after the unit commits
   (`runner/lifecycle/judgement/judgement.py:699`).
 - `bzh:transaction-participation` scopes itself to the hub and names the runner store outside it;
