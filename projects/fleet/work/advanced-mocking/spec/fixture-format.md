@@ -469,8 +469,8 @@ generate:                                # activity's event filler
 - Each generator's seed is `hash(seed, prefix, key, field)`; `--seed N` sets the first, default 1. Same inputs, same
   output, byte for byte.
 - A transcript's turns are written to one session file under the env's transcripts root, which the runner panel reads
-  them from; the store holds no turns. Its `transcript_segments` row is written the way `scenario fleet` writes one
-  (`mock_data/domain/runner/transcript_segment_seed.py`): one segment per lease, a finalized one closed with its final
+  them from; the store holds no turns. Its `transcript_segments` row is written by
+  `mock_data/domain/runner/transcript_segment_seed.py`: one segment per lease, a finalized one closed with its final
   marker acknowledged. The session id, which names the file, derives from the chunk's, and the file's content from the
   filler's inputs, the chunk id and the ledger's `created_at`, so a retry rebuilds the same bytes.
 
