@@ -8,18 +8,6 @@ The milestones are useful destinations across the five initiatives, reached one 
 under the first milestone that needs it: a milestone is reached when its own epics are delivered, and each later
 milestone builds on everything reached before it.
 
-## Understand the workspace before acting (milestone:operate-with-confidence)
-
-Engineers and agents can diagnose their workspace, inspect context dependencies, and find artifacts before acting,
-without a check quietly repairing what it inspects.
-
-| Epic                                               | Status |
-| -------------------------------------------------- | ------ |
-| `epic:agent-ready-operation/dependency-graph`      | ready  |
-| `epic:agent-ready-operation/workspace-diagnostics` | ready  |
-| `epic:agent-ready-operation/context-quality`       | ready  |
-| `epic:agent-ready-operation/artifact-space`        | ready  |
-
 ## Work from a terminal dashboard (milestone:terminal-dashboard)
 
 An engineer keeps a live view of every environment and repository open beside their agents, sees what changed and what

@@ -1,7 +1,7 @@
 ---
 epic: agent-ready-operation/dependency-graph
 refinement: final
-status: ready
+status: delivered
 external: github:paul-gross/winter#702
 ---
 

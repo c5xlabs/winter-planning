@@ -3,6 +3,18 @@
 The record of the destinations Winter Workspace has reached, newest first, each with the epics that carried it there. It
 is a record of what people can now do, not a status board.
 
+## Understand the workspace before acting (milestone:operate-with-confidence)
+
+Engineers and agents can diagnose their workspace, inspect context dependencies, and find artifacts before acting,
+without a check quietly repairing what it inspects.
+
+| Epic                                               | Notes                                                                                                         |
+| -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `epic:agent-ready-operation/dependency-graph`      | `winter graph`: every installed extension module and its declared dependencies, the picture lint reads (#702) |
+| `epic:agent-ready-operation/workspace-diagnostics` | `winter doctor`: each check's source, status, and remediation, repairing nothing (#706)                       |
+| `epic:agent-ready-operation/context-quality`       | `winter lint`: guidance and declarations checked by scope or change, exemptions counted and shown (#716)      |
+| `epic:agent-ready-operation/artifact-space`        | `winter space`: one configurable directory for each kind of generated work, created by its caller (#727)      |
+
 ## Bring the team's harnesses and extensions (milestone:agent-ready-workspace)
 
 An engineer installs the team's context and executable extensions, chooses the harness and models they use, and gives

@@ -1,7 +1,7 @@
 ---
 epic: agent-ready-operation/artifact-space
 refinement: final
-status: ready
+status: delivered
 external: github:paul-gross/winter#727
 ---
 

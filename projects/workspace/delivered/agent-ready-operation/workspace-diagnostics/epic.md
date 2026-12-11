@@ -1,7 +1,7 @@
 ---
 epic: agent-ready-operation/workspace-diagnostics
 refinement: final
-status: ready
+status: delivered
 external: github:paul-gross/winter#706
 ---
 
