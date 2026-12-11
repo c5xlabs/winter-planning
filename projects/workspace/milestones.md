@@ -14,11 +14,11 @@ An engineer keeps a live view of every environment and repository open beside th
 failed without rerunning commands, and acts from it with the same safety the command line gives. No automation needs the
 dashboard.
 
-| Epic                                  | Status |
-| ------------------------------------- | ------ |
-| `epic:workspace-dashboard/overview`   | ready  |
-| `epic:workspace-dashboard/keymap`     | ready  |
-| `epic:workspace-dashboard/agent-view` | ready  |
+| Epic                                  | Status      |
+| ------------------------------------- | ----------- |
+| `epic:workspace-dashboard/overview`   | in-progress |
+| `epic:workspace-dashboard/keymap`     | in-progress |
+| `epic:workspace-dashboard/agent-view` | in-progress |
 
 ## Replace the Python Workspace tool (milestone:rust-workspace-parity)
 
