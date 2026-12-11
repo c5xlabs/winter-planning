@@ -1,5 +1,6 @@
 ---
 name: screens-and-work
+external: github:paul-gross/winter#760
 depends-on:
   - terminal-port
   - session-state

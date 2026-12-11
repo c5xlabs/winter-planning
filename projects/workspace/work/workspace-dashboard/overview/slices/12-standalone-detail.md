@@ -1,5 +1,6 @@
 ---
 name: standalone-detail
+external: github:paul-gross/winter#768
 depends-on:
   - overview-collection
   - status-marks

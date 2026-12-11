@@ -1,5 +1,6 @@
 ---
 name: history-screen
+external: github:paul-gross/winter#764
 depends-on:
   - session-state
   - default-keys

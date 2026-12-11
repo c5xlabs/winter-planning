@@ -1,5 +1,6 @@
 ---
 name: root-spans
+external: github:paul-gross/winter#759
 depends-on:
   - terminal-port
 code:

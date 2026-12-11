@@ -1,5 +1,6 @@
 ---
 name: terminal-port
+external: github:paul-gross/winter#757
 code:
   - winter-workspace/crates/core/src/process.rs::Invocation
   - winter-workspace/crates/core/src/context.rs::Context

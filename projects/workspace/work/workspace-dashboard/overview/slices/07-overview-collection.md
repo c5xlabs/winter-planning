@@ -1,5 +1,6 @@
 ---
 name: overview-collection
+external: github:paul-gross/winter#763
 depends-on:
   - shared-probes
   - screens-and-work

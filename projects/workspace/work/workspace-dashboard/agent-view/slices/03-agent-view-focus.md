@@ -1,5 +1,6 @@
 ---
 name: agent-view-focus
+external: github:paul-gross/winter#783
 depends-on:
   - agent-view-screen
 ---

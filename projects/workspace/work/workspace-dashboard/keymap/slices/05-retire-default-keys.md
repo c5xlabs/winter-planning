@@ -1,5 +1,6 @@
 ---
 name: retire-default-keys
+external: github:paul-gross/winter#778
 depends-on:
   - session-keymap
 ---

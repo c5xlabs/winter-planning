@@ -1,5 +1,6 @@
 ---
 name: guidance-and-manual-check
+external: github:paul-gross/winter#785
 depends-on:
   - agent-view-focus
   - init-run

@@ -1,5 +1,6 @@
 ---
 name: layout-cycle
+external: github:paul-gross/winter#770
 depends-on:
   - workspace-screen
 ---

@@ -2,6 +2,7 @@
 epic: workspace-dashboard/agent-view
 refinement: final
 status: ready
+external: github:paul-gross/winter#780
 ---
 
 # See which agent settings are in effect, and bring copies up to date

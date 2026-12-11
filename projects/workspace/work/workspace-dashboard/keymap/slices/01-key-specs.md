@@ -1,5 +1,6 @@
 ---
 name: key-specs
+external: github:paul-gross/winter#774
 depends-on:
   - epic:workspace-dashboard/overview
 ---

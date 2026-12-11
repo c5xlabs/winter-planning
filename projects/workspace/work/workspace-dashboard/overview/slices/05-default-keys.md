@@ -1,5 +1,6 @@
 ---
 name: default-keys
+external: github:paul-gross/winter#761
 depends-on:
   - terminal-port
   - screens-and-work

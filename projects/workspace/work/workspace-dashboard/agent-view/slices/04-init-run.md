@@ -1,5 +1,6 @@
 ---
 name: init-run
+external: github:paul-gross/winter#784
 depends-on:
   - agent-view-screen
   - agent-view-focus

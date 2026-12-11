@@ -1,5 +1,6 @@
 ---
 name: chord-engine
+external: github:paul-gross/winter#776
 depends-on:
   - keymap-build
   - epic:workspace-dashboard/overview

@@ -1,5 +1,6 @@
 ---
 name: shared-probes
+external: github:paul-gross/winter#762
 depends-on:
   - terminal-port
 code:

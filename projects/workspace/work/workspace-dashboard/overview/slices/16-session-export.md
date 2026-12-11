@@ -1,5 +1,6 @@
 ---
 name: session-export
+external: github:paul-gross/winter#772
 depends-on:
   - root-spans
   - dashboard-command

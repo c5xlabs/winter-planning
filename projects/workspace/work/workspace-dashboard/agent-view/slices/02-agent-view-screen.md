@@ -1,5 +1,6 @@
 ---
 name: agent-view-screen
+external: github:paul-gross/winter#782
 depends-on:
   - agent-cells
   - epic:workspace-dashboard/overview

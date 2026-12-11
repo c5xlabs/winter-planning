@@ -1,5 +1,6 @@
 ---
 name: workspace-screen
+external: github:paul-gross/winter#769
 depends-on:
   - overview-collection
   - status-marks

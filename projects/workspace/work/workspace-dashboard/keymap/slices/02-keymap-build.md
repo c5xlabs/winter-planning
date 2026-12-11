@@ -1,5 +1,6 @@
 ---
 name: keymap-build
+external: github:paul-gross/winter#775
 depends-on:
   - key-specs
   - epic:workspace-dashboard/overview

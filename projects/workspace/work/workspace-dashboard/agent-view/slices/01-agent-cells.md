@@ -1,5 +1,6 @@
 ---
 name: agent-cells
+external: github:paul-gross/winter#781
 depends-on:
   - epic:agent-ready-operation/harness-projection
 code:

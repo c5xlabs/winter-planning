@@ -1,5 +1,6 @@
 ---
 name: repository-detail
+external: github:paul-gross/winter#766
 depends-on:
   - session-state
   - screens-and-work

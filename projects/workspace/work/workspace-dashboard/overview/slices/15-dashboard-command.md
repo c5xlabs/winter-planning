@@ -1,5 +1,6 @@
 ---
 name: dashboard-command
+external: github:paul-gross/winter#771
 depends-on:
   - workspace-screen
   - layout-cycle

@@ -1,5 +1,6 @@
 ---
 name: worktree-detail
+external: github:paul-gross/winter#767
 depends-on:
   - overview-collection
   - status-marks

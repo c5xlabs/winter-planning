@@ -2,6 +2,7 @@
 epic: workspace-dashboard/overview
 refinement: final
 status: ready
+external: github:paul-gross/winter#756
 ---
 
 # Inspect the workspace without losing your place

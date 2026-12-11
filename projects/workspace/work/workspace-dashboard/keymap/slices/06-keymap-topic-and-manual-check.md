@@ -1,5 +1,6 @@
 ---
 name: keymap-topic-and-manual-check
+external: github:paul-gross/winter#779
 depends-on:
   - session-keymap
   - epic:workspace-dashboard/overview

@@ -1,5 +1,6 @@
 ---
 name: session-state
+external: github:paul-gross/winter#758
 depends-on:
   - terminal-port
 code:

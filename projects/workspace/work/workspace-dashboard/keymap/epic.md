@@ -2,6 +2,7 @@
 epic: workspace-dashboard/keymap
 refinement: final
 status: ready
+external: github:paul-gross/winter#773
 ---
 
 # Drive the dashboard with your own keys

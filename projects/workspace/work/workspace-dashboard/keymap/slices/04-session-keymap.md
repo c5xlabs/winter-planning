@@ -1,5 +1,6 @@
 ---
 name: session-keymap
+external: github:paul-gross/winter#777
 depends-on:
   - chord-engine
   - epic:workspace-dashboard/overview
