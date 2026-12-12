@@ -19,8 +19,8 @@ The rule edits and mechanical gates that hold the runner to the unit of work onc
 ### Gates
 
 Guard tests in `tests/guards/test_layering.py`, run in the unit tier.
-`test_runner_store_adapters_do_not_import_one_another` (`:982`) already fails on an adapter importing another; two are
-added:
+`test_runner_store_adapters_do_not_import_one_another` (`:1076`) already fails on an adapter importing another; three
+are added:
 
 | Gate                                           | Scans                                                                 | Fails on                                                                                                                                                                                                                                                               |
 | ---------------------------------------------- | --------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

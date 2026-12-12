@@ -1,8 +1,8 @@
 ---
 name: cross-daemon-accounts
 depends-on:
-  - settings-reference
-  - epic:advanced-mocking
+  - hub-settings-accounts
+  - host-settings-accounts
 code:
   - blizzard/src/blizzard/hub/config_keys.py::HUB_REGISTRY
   - blizzard/src/blizzard/runner/config_keys.py::HOST_REGISTRY
@@ -11,8 +11,8 @@ code:
 # Offline cutoff pair account
 
 Writes the rule between the hub's offline cutoff and the runner's tick into both sides' entries
-([inventory.md](../spec/inventory.md) §Hub and runner values that depend on each other). Completes
-`engineering:cross-daemon-accounts`; it waits for `epic:advanced-mocking`, which adds `runner_offline_after_seconds`
+([inventory.md](../spec/inventory.md) §Hub and runner values that depend on each other). Completes the offline pair of
+`engineering:cross-daemon-accounts`. `epic:advanced-mocking` delivered `runner_offline_after_seconds`
 (`decision:advanced-mocking/offline-cutoff-setting`).
 
 ## Change

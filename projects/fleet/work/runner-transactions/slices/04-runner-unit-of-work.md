@@ -33,4 +33,6 @@ the mechanism of `engineering:one-write-entry`, `engineering:database-scoped-uni
   graduation after a statement or twice, coverage of a key and a lease, a lease lock on the host opener, a lease of
   another runner, the offline unit, a read unit refused for a write, a write unit accepted for a read, and one snapshot
   across two reads ([proof.md](../spec/proof.md#component-tests-sqlite-every-pull-request)) (`blizzard:component-test`).
-- Each refusal raises before a statement and writes nothing (`blizzard:component-test`).
+- Invalid tokens and declarations fail before the refused operation issues SQL. A missing or other runner's lease fails
+  on the unmatched lock `UPDATE`; the unit rolls back, including any newly created lock rows
+  (`blizzard:component-test`).

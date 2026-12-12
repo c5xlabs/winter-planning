@@ -14,12 +14,14 @@ Adds the nightly driver that proves on Postgres what SQLite's writer lock makes 
 
 ## Change
 
-- `scripts/check_runner_uow_postgres.py` runs each case in the spec's driver table on two connections against a migrated
-  runner store, the three unique-key first writes included.
+- `scripts/check_runner_uow_postgres.py` runs each case in the spec's driver table on independent connections against a
+  migrated runner store, including hosting exclusion, runner settings compare-and-set with history, and the three
+  unique-key first writes.
 - `.github/workflows/postgres-uow-concurrency.yml` runs it beside the hub driver, daily and on dispatch, never on a pull
   request or a `master` push.
 - The verification matrix declares it as `blizzard:postgres-runner-uow-concurrency`; each gap it closes is removed from
-  `gaps.md`. A mechanism found broken is fixed here.
+  `gaps.md` only to the extent proven. Keep unrelated migration and runtime gaps. A mechanism found broken is fixed
+  here.
 
 ## Acceptance
 

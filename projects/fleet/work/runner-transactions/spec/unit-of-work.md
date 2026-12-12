@@ -190,6 +190,7 @@ block. `LeaseUnitMisuse` and `TakeoverUnitMisuse` are removed with their units.
 with self._transactions.begin() as transaction:
     locked = transaction.lock_set(keys=[runner_lock(self._runner_id)])            # before any statement
     refuse_open_takeover(chunk_id, self._takeover.open_takeover_for_chunk(chunk_id, transaction=locked))
+    ...  # refuse pending recovery or changed scope; re-evaluate admission and fence on locked reads (locks.md)
     opened = self._takeover.record_takeover(..., transaction=locked)
     self._tokens.record_lease_token(..., transaction=locked)                      # adapters.md: out of record_takeover
 # commit; crash point takeover.after-open.before-kill is reached after this block, as today

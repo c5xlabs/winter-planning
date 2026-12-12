@@ -13,7 +13,7 @@ Derives from `epic:config/sweep`.
   repository's landing terms on its first turn (`flow_submission_terms`).
 - A node's fallback defaults are applied where the value is used, never stored in a graph mint. The runner freezes a
   node's retry budget on the lease at mint.
-- The runner offline cutoff becomes `runner_offline_after_seconds` in `epic:advanced-mocking`, not here.
+- `epic:advanced-mocking` delivered `runner_offline_after_seconds` as a hub `pass` key.
 - Adding an optional config key, a nullable column with a working `downgrade()`, an optional wire field, or an optional
   CLI option is additive under `blizzard/docs/versioning.md`.
 
@@ -84,8 +84,7 @@ Acceptance:
 
 Each side of a hub and runner pair ([inventory.md](./spec/inventory.md) §Hub and runner values that depend on each
 other) states the rule and names the other side's key in its account. Neither daemon checks the other's value
-(`decision:config/sweep/hub-settings-runners-follow`). The offline-cutoff pair's account waits for
-`epic:advanced-mocking`, which adds the hub side. Serves `product:constants-promoted`.
+(`decision:config/sweep/hub-settings-runners-follow`). Serves `product:constants-promoted`.
 
 ## Worker time limit (engineering:worker-time-limit)
 
@@ -96,7 +95,8 @@ limit. Serves `product:constants-promoted`.
 
 Acceptance:
 
-- A lease past its limit with a fresh heartbeat is reaped within one tick.
+- A live, spawned lease past its limit with a fresh heartbeat is reaped on the first tick when it is neither taken over
+  nor parked and the reap brake is off.
 - With no limit set, reap behaves as today.
 
 ## Worker environment refusals (engineering:worker-env-refusals)

@@ -72,8 +72,8 @@ The list is the union of the layers the runner writes, each imported from the mo
 runner starts writing is refused without a second edit.
 
 `worker.env` is judged at the runner record's write and at boot through the parse, so a refused name is a refused write
-naming the key. `env_file` is read at each worker launch: an unreadable file or a refused name in it fails that launch
-as a spawn failure naming the file and line.
+naming the key. `env_file` is read at each worker launch. An unreadable file fails the spawn naming the path; a refused
+name in the file fails the spawn naming the path and line.
 
 A `MODEL_OVERRIDES` name in `env_passthrough`, accepted today, is dropped with a startup warning, as an `OTEL_*` name
 is, rather than refused, so an existing host file still loads. A record write adding one is accepted and dropped the

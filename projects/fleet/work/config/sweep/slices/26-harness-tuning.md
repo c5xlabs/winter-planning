@@ -29,8 +29,8 @@ Makes the session-id wait, Claude Code's fallback model, and its transcript read
   `ClaudeCodeSection`, the harness-section seam `runner/config_keys.py` composes. `ClaudeCodeDeclaration.assemble`
   passes them to `ClaudeCodeAdapter(model=...)` and `ClaudeCodeTranscriptSource`. A change builds a new harness set; a
   running worker keeps the one it launched under. `default_model` is the binding default `epic:config/model-resolution`
-  reports as `adapter-fallback`, so that source keeps its meaning. Each is exported to `contracts/config/host.json` and
-  given its account in `docs/deployment/runner-settings.md`, a row in the knob list, and a change note.
+  plans to report as `adapter-fallback`. Each is exported to `contracts/config/host.json` and given its account in
+  `docs/deployment/runner-settings.md`, a row in the knob list, and a change note.
 
 ## Acceptance
 

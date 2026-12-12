@@ -1,5 +1,7 @@
 ---
 name: unique-key-writes
+depends-on:
+  - sqlite-writer-lock
 code:
   - blizzard/src/blizzard/runner/store/internal/host_graph_artifact_store.py::GraphArtifactStore
   - blizzard/src/blizzard/runner/store/internal/token_store.py::TokenStore.record_lease_token
@@ -19,9 +21,9 @@ unique-key rows of `engineering:decisions-covered`. Spec [locks.md](../spec/lock
 
 ## Acceptance
 
-- With a row for the key inserted on another connection after the write's select or update misses and before its insert,
-  each of the three writes settles on the key without raising `IntegrityError`: the graph artifact keeps the row, the
-  token and prompt end as the second writer's (`blizzard:component-test`).
+- On SQLite inject the competing row on the same connection after the miss but before the insert savepoint. The real
+  duplicate insert rolls back only that savepoint: the artifact keeps the competing row, the token and prompt take the
+  retrying writer's values, and a subsequent write in the unit commits (`blizzard:component-test`).
 - The full crash sweep passes, and the crash-point id guard passes unchanged (`blizzard:crash-sweep`,
   `blizzard:unit-test`).
 

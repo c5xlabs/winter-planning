@@ -42,8 +42,9 @@ limit). Delivers `engineering:worker-time-limit` and part of `product:constants-
 
 ## Acceptance
 
-- A lease past its limit with a fresh heartbeat is reaped on the next tick and spends a retry; the last one escalates
-  `retries-exhausted`: `blizzard:unit-test-scoped` under the controlled clock.
+- A live, spawned lease past its limit with a fresh heartbeat is reaped on the first eligible tick (no takeover, park,
+  or reap brake) and spends a retry; the last one escalates `retries-exhausted`: `blizzard:unit-test-scoped` under the
+  controlled clock.
 - A taken-over lease and a parked lease past their limit are not reaped: `blizzard:unit-test-scoped`.
 - With no limit set, the existing reap tests pass unchanged: `blizzard:unit-test-scoped`.
 - `time_limit_seconds` on a hub node is refused: `blizzard:unit-test-scoped`.

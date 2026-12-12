@@ -10,10 +10,10 @@ Part of `initiative:config`; its product requirements are in [requirements.md](.
 
 ## The problem
 
-Most of the numbers that decide how the fleet behaves are still fixed in code: how long the hub waits before it calls a
-runner offline, how many times a GitHub call is retried, how long a worker can go silent before it counts as hung. Each
-was a reasonable guess when it was written. When one turns out wrong for a particular fleet, the operator cannot move
-it; someone has to change the code, review it, and ship a release.
+Most of the numbers that decide how the fleet behaves are still fixed in code: how long the hub trusts a usage reading,
+how many times a GitHub call is retried, how long a worker can go silent before it counts as hung. Each was a reasonable
+guess when it was written. When one turns out wrong for a particular fleet, the operator cannot move it; someone has to
+change the code, review it, and ship a release.
 
 `persona:harness-engineer` feels this most, because their craft is moving one number and watching what changes. A number
 they cannot reach is an experiment they cannot run. And some numbers are wrong at the wrong level: a forge that answers

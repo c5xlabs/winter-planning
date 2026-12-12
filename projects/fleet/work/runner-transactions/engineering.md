@@ -4,7 +4,12 @@ Engineering requirements for `epic:runner-transactions`.
 
 ## What already holds
 
-Measured on `master` at `a62906fbe`:
+The original inventory and its line references are from `a62906fbe`. The publication baseline is `master` at
+`9b29215a1`: binding recovery now joins existing units, asks and requeues also lock the identity row, and the runner
+migration chain reaches `20261210_1000_usage_effort`. The current participation and exclusion changes are in
+[handles.md](./spec/handles.md) and [locks.md](./spec/locks.md).
+
+Original measurements:
 
 - One host daemon serves one runner database, SQLite or Postgres by `db_url` alone, through one `Engine` per process
   (`runner/store/internal/host_infrastructure.py:19`). Every runner the host holds reads and writes that database
@@ -111,8 +116,8 @@ Acceptance:
 Every runner write that decides from a read taken in its own transaction either declares a lock covering what it read or
 conditions its write on a version or monotonic token it read (`bzh:write-reestablishes-read`); none relies on SQLite's
 writer lock alone. A write with one writer by construction (one runner's serialized tick, the host tick) needs neither;
-[locks.md](./spec/locks.md) names its writer. [locks.md](./spec/locks.md) lists every decision audited at `a62906fbe`
-and what covers it. Serves `product:postgres-writes-hold`.
+[locks.md](./spec/locks.md) names its writer and records the decision audit through `9b29215a1`, including recovery,
+release, asks, and requeues. Serves `product:postgres-writes-hold`.
 
 Acceptance:
 
@@ -173,10 +178,10 @@ Acceptance:
 
 ## Crash points preserved (engineering:crash-points-preserved)
 
-Every runner crash point registered at `a62906fbe` keeps its id, its reach site relative to the commits around it, and
-its recovery, and every write `crash-correctness/runner.md` records as no-window stays inside one unit. A conversion
-that moves a write into a domain-composed unit keeps every row the old transaction committed inside the new one. Serves
-`product:recovery-unchanged`.
+Every runner crash point registered at `9b29215a1` or added before conversion keeps its id, its reach site relative to
+the commits around it, and its recovery, and every write `crash-correctness/runner.md` records as no-window stays inside
+one unit. A conversion that moves a write into a domain-composed unit keeps every row the old transaction committed
+inside the new one. Serves `product:recovery-unchanged`.
 
 Acceptance:
 

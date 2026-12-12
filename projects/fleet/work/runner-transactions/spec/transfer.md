@@ -28,7 +28,6 @@ narrowed to opening engines:
 # transfer/runner_stores.py — the port RunnerMove depends on             engineering:transfer-two-units
 class IRunnerStoreFile(Protocol):
     units: IRunnerOfflineUnits                       # locks.md#offline-units
-    transfer: IRunnerTransfer | None                 # set when opened as a copy's destination, bound to the source too
     removal: IRunnerRowRemoval
     host_ingest: IWriteHostIngestRepository
     carried: IReadCarriedHostRows
@@ -36,10 +35,17 @@ class IRunnerStoreFile(Protocol):
     hub_tokens: IWriteCarriedHubTokenRepository
     names: IReadRunnerNames
 
+class IRunnerCopyFiles(Protocol):
+    source: IRunnerStoreFile
+    destination: IRunnerStoreFile
+    transfer: IRunnerTransfer  # bound to this exact pair of engines
+
 class IRunnerStoreFiles(Protocol):
-    def open(self, url: str, runner_id: str, *, source: str | None = None) -> AbstractContextManager[IRunnerStoreFile]:
-        """The store at url, bound to runner_id, its engine open for the block and disposed after it; with source,
-        also the source engine, so transfer reads one and writes the other."""
+    def open(self, url: str, runner_id: str) -> AbstractContextManager[IRunnerStoreFile]:
+        """Open one bound store for removal; dispose its engine on exit."""
+
+    def open_copy(self, source_url: str, destination_url: str, runner_id: str) -> AbstractContextManager[IRunnerCopyFiles]:
+        """Open each engine once, bind its repositories and units, and dispose both on exit."""
 ```
 
 ```python
@@ -79,25 +85,32 @@ class CarriedHostRows:
 
 ```python
 # transfer/moving.py — the domain composition                          engineering:transfer-two-units
-with source_units.read() as source, destination_transactions.begin() as locked:  # offline unit: locked, no lock taken
-    copy, workspaces = transfer.copy_runner_tables(workspace_ids=…, bound_workspaces=…, source=source, transaction=locked)
-    rows = source_host.carried_host_rows(transaction=source)
-    host_ingest.merge_host_rows(copy, rows, workspaces=workspaces, transaction=locked)  # today merge_host_rows_locked
-    if ingest is not None:
-        host_ingest.record_host_ingest(ingest, transaction=locked)            # today record_host_ingest_locked
-        hosted.host([runner_id], hosting, alongside=alongside, transaction=locked)  # today host_carried_locked
-        if hub_token is not None:
-            hub_tokens.seal_if_absent(runner_id, hub_token, at=…, transaction=locked)  # today seal_carried_locked
+with files.open_copy(source_url, destination_url, runner_id) as pair:
+    src, dst = pair.source, pair.destination
+    with src.units.read() as source, dst.units.begin() as locked:
+        alongside = dst.names.named_runners(transaction=locked) if arrival is not None else ()
+        copy, workspaces = pair.transfer.copy_runner_tables(
+            workspace_ids=…, bound_workspaces=…, source=source, transaction=locked
+        )
+        rows = src.carried.carried_host_rows(transaction=source)
+        dst.host_ingest.merge_host_rows(copy, rows, workspaces=workspaces, transaction=locked)
+        if arrival is not None:
+            dst.host_ingest.record_host_ingest(arrival.ingest, transaction=locked)
+            dst.hosted.host([runner_id], arrival.hosting, alongside=alongside, transaction=locked)
+            if arrival.hub_token is not None:
+                dst.hub_tokens.seal_if_absent(runner_id, arrival.hub_token, at=arrival.ingest.ingested_at, transaction=locked)
 
-with transactions.begin() as locked:                                          # the removal, on one store
-    removal.remove_runner_rows(keep_counters=…, transaction=locked)
+with files.open(url, runner_id) as store, store.units.begin() as locked:
+    store.removal.remove_runner_rows(keep_counters=…, transaction=locked)
     if drop_host:
-        hub_tokens.drop(runner_id, transaction=locked)                        # today drop_removed_locked
-        hosted.drop(runner_id, transaction=locked)
+        store.hub_tokens.drop(runner_id, transaction=locked)
+        store.hosted.drop(runner_id, transaction=locked)
 ```
 
-`alongside` is read inside the destination unit, through `named_runners` joining it. Every adapter here resolves a token
-against its own store, so a source read token handed to a destination adapter is refused as another database's.
+`open_copy` preserves the pair in `store/store_files.py:118–121` at `9b29215a1`. The source reader and the bulk
+adapter's source side resolve the same token against the same engine. A token from reopening even the same URL on a
+different engine is refused. Preserve `route_workspace` exclusions, workspace filtering and remapping, reference order,
+batched host merges and conflict rollback (`runner_transfer_store.py:87–103`, `host_ingest_store.py:72–92`).
 
 Neither unit takes a store lock (`decision:runner-transactions/one-daemon-per-database`): both run while the host is
 stopped, and a removal from a source store behind head must not touch `store_locks`, which that store may lack.
