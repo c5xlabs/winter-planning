@@ -6,6 +6,7 @@ code:
   - blizzard/src/blizzard/runner/store/internal/host_settings_apply_store.py::HostSettingsApplyStore
   - blizzard/src/blizzard/runner/store/internal/apply_handle.py::ApplyHandle
   - blizzard/src/blizzard/runner/settings/authoring.py::HostSettingsApplication
+external: github:paul-gross/blizzard#2749
 ---
 
 # Settings apply

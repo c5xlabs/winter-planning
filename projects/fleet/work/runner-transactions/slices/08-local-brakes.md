@@ -7,6 +7,7 @@ code:
   - blizzard/src/blizzard/runner/store/internal/pause_store.py::PauseStore.locked_brakes
   - blizzard/src/blizzard/runner/store/internal/base.py::lock_identity_row
   - blizzard/src/blizzard/runner/throttle/pause.py::PauseService
+external: github:paul-gross/blizzard#2747
 ---
 
 # Local brakes

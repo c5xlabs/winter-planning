@@ -11,6 +11,7 @@ code:
   - blizzard/src/blizzard/hub/delivery/flow_turn.py::TurnRunner
   - blizzard/src/blizzard/hub/delivery/action_pass.py::ActionPassDriver
   - blizzard/src/blizzard/wire/graph.py::GraphNodeView
+external: github:paul-gross/blizzard#2765
 ---
 
 # Hub node keys

@@ -9,6 +9,7 @@ code:
   - blizzard/src/blizzard/runner/store/internal/lease_liveness_store.py::LeaseLivenessStore
   - blizzard/src/blizzard/runner/store/internal/execution_observation_store.py::ExecutionObservationStore
   - blizzard/src/blizzard/runner/store/internal/host_external_usage_store.py::ExternalUsageStore
+external: github:paul-gross/blizzard#2777
 ---
 
 # Host retention windows

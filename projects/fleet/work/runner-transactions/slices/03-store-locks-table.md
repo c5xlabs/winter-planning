@@ -2,6 +2,7 @@
 name: store-locks-table
 code:
   - blizzard/src/blizzard/runner/store/schema.py::metadata
+external: github:paul-gross/blizzard#2742
 ---
 
 # Store locks table

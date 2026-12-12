@@ -9,6 +9,7 @@ code:
   - blizzard/src/blizzard/runner/store/internal/host_record_store.py::HostWorkspaceStore
   - blizzard/src/blizzard/runner/settings/authoring.py::RunnerSettingsAuthoring
   - blizzard/src/blizzard/runner/host_records/service.py::HostRecordService
+external: github:paul-gross/blizzard#2748
 ---
 
 # Settings records

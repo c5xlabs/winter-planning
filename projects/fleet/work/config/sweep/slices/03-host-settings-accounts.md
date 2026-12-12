@@ -4,6 +4,7 @@ depends-on:
   - settings-reference
 code:
   - blizzard/src/blizzard/runner/config_keys.py::HOST_REGISTRY
+external: github:paul-gross/blizzard#2759
 ---
 
 # Host settings accounts

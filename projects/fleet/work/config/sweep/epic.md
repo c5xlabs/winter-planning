@@ -2,6 +2,7 @@
 epic: config/sweep
 refinement: final
 status: ready
+external: github:paul-gross/blizzard#2756
 ---
 
 # Sweep

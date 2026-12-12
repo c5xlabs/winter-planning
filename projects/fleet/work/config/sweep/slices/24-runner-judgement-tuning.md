@@ -8,6 +8,7 @@ code:
   - blizzard/src/blizzard/runner/lifecycle/judgement/judgement.py::elicitation_still_pending
   - blizzard/src/blizzard/runner/lifecycle/judgement/internal/subprocess_check_runner.py::SubprocessCheckRunner
   - blizzard/src/blizzard/runner/loop_wiring.py::LoopContextFactory
+external: github:paul-gross/blizzard#2780
 ---
 
 # Runner judgement tuning

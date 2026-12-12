@@ -5,6 +5,7 @@ depends-on:
 code:
   - blizzard/src/blizzard/runner/auth/session.py::SESSION_TTL
   - blizzard/src/blizzard/runner/api/federation.py::callback
+external: github:paul-gross/blizzard#2775
 ---
 
 # Runner page session length

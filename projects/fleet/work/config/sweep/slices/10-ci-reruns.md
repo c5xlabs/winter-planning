@@ -9,6 +9,7 @@ code:
   - blizzard/src/blizzard/hub/domain/actions/visit.py::VisitNode
   - blizzard/src/blizzard/hub/domain/graph/model.py::NodeDoc
   - blizzard/src/blizzard/wire/graph.py::GraphNodeView
+external: github:paul-gross/blizzard#2766
 ---
 
 # Inherited CI reruns

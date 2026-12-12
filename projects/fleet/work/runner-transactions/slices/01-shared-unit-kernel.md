@@ -4,6 +4,7 @@ code:
   - blizzard/src/blizzard/hub/store/transactions.py::_Unit
   - blizzard/src/blizzard/hub/store/transactions.py::create_in_unit
   - blizzard/src/blizzard/hub/domain/kernel/transactions.py::TransactionMisuse
+external: github:paul-gross/blizzard#2740
 ---
 
 # Shared unit kernel

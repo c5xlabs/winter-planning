@@ -10,6 +10,7 @@ code:
   - blizzard/src/blizzard/runner/lifecycle/attempt.py::Attempt
   - blizzard/src/blizzard/runner/lifecycle/dormant.py::DormantSession
   - blizzard/src/blizzard/runner/lifecycle/spawn.py::Spawner
+external: github:paul-gross/blizzard#2752
 ---
 
 # Transcript segments

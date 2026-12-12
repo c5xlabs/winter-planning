@@ -9,6 +9,7 @@ depends-on:
   - transfer-and-removal
   - transcript-segments
   - served-projects-and-usage-attempt
+external: github:paul-gross/blizzard#2755
 ---
 
 # Final-form rules

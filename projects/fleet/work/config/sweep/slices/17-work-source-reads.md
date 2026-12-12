@@ -7,6 +7,7 @@ code:
   - blizzard/src/blizzard/hub/work_sources/internal/client.py::WorkSourceClient
   - blizzard/src/blizzard/hub/work_sources/internal/factory.py::WorkSourceEntry
   - blizzard/src/blizzard/hub/domain/config/work_sources.py::WorkSourceFields
+external: github:paul-gross/blizzard#2773
 ---
 
 # Work-source read tuning

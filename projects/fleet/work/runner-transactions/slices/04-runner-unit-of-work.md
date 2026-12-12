@@ -4,6 +4,7 @@ depends-on:
   - shared-unit-kernel
   - sqlite-writer-lock
   - store-locks-table
+external: github:paul-gross/blizzard#2743
 ---
 
 # Runner unit of work

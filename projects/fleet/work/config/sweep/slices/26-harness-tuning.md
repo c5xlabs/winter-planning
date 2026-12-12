@@ -8,6 +8,7 @@ code:
   - blizzard/src/blizzard/runner/harness/claude_code/section.py::ClaudeCodeSectionKind
   - blizzard/src/blizzard/runner/harness/claude_code/declaration.py::ClaudeCodeDeclaration
   - blizzard/src/blizzard/runner/harness/claude_code/transcript.py::ClaudeCodeTranscriptSource
+external: github:paul-gross/blizzard#2782
 ---
 
 # Harness tuning

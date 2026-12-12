@@ -6,6 +6,7 @@ code:
   - blizzard/src/blizzard/runner/leases/overload.py::OverloadStreak
   - blizzard/src/blizzard/runner/leases/overload.py::backoff_delay
   - blizzard/src/blizzard/runner/throttle/overload.py::OverloadContext
+external: github:paul-gross/blizzard#2781
 ---
 
 # Overload backoff

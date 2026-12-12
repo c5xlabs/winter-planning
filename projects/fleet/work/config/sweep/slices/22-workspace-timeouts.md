@@ -7,6 +7,7 @@ code:
   - blizzard/src/blizzard/runner/environments/factory.py::_build_winter
   - blizzard/src/blizzard/runner/environments/internal/winter_cli.py::SubprocessWinterCli
   - blizzard/src/blizzard/runner/host_config.py::_workspace
+external: github:paul-gross/blizzard#2778
 ---
 
 # Workspace provisioning timeouts

@@ -9,6 +9,7 @@ code:
   - blizzard/src/blizzard/runner/lifecycle/resume_intents.py::ResumeIntents
   - blizzard/src/blizzard/runner/lifecycle/execution_observation.py::ExecutionObservationSweep
   - blizzard/src/blizzard/runner/api/leases.py::_view
+external: github:paul-gross/blizzard#2776
 ---
 
 # Worker liveness cutoffs

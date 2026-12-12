@@ -7,6 +7,7 @@ code:
   - blizzard/src/blizzard/runner/store/internal/host_lane_store.py::HostLaneStore.record_host_external_usage_attempt
   - blizzard/src/blizzard/runner/lifecycle/registration.py::Registration
   - blizzard/src/blizzard/runner/usage/external_usage_sample.py::ExternalUsageAttemptLane
+external: github:paul-gross/blizzard#2753
 ---
 
 # Served projects and usage attempt

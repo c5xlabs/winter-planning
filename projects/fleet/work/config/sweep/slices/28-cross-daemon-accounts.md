@@ -6,6 +6,7 @@ depends-on:
 code:
   - blizzard/src/blizzard/hub/config_keys.py::HUB_REGISTRY
   - blizzard/src/blizzard/runner/config_keys.py::HOST_REGISTRY
+external: github:paul-gross/blizzard#2784
 ---
 
 # Offline cutoff pair account

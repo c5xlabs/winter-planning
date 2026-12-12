@@ -4,6 +4,7 @@ depends-on:
   - unique-key-writes
   - lease-unit
   - settings-records
+external: github:paul-gross/blizzard#2754
 ---
 
 # Postgres proof
