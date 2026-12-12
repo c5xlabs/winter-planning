@@ -5,6 +5,8 @@ depends-on:
   - runner-node-defaults
 code:
   - blizzard/src/blizzard/runner/lifecycle/judgement/exit_route.py::route_exit
+  - blizzard/src/blizzard/runner/lifecycle/judgement/judgement.py::Judgement
+  - blizzard/src/blizzard/runner/store/internal/lease_liveness_store.py::LeaseLivenessStore.lease_generation
   - blizzard/src/blizzard/runner/lifecycle/spawn.py::Spawner
   - blizzard/src/blizzard/runner/store/internal/check_store.py::CheckStore
   - blizzard/src/blizzard/runner/store/internal/invariants.py::NudgeAtMostOnce
@@ -29,14 +31,14 @@ default ([graph-nodes.md](../spec/graph-nodes.md) §Nudges and reruns). Delivers
   parsed in `runner/host_config.py::_own_tables` onto `RunnerConfig`, projected in `settings_values()`, carried to
   `LoopConfig` by `LoopContextFactory.build`, exported to `contracts/config/host.json`, and given its account in
   `docs/deployment/runner-settings.md`, a row in the knob list, and a change note (`engineering:knob-account`).
-- `Spawner._mint` freezes the resolved count in `lease_context.nudges`, and `nudge_facts` gains a nullable `ordinal`,
-  both in one runner revision.
-- `record_nudge_fired` takes an ordinal and is idempotent on `(lease, epoch, ordinal)`; `nudges_fired` counts distinct
-  ordinals, a row from before the column reading as 1; `route_exit` nudges while nudges are left, recording ordinal
-  `nudges_fired + 1` before the resume ([graph-nodes.md](../spec/graph-nodes.md) §Nudges and reruns).
-- `NudgeAtMostOnce` becomes `runner:nudges-within-budget`, distinct ordinals per `(lease, epoch)` never exceeding the
-  frozen count, with its test; blizzard-context's crash-correctness note for the nudge says the same in the same change
-  (`bzh:owed-claims-landed`).
+- `Spawner._mint` freezes the resolved count in `lease_context.nudges`, and `nudge_facts` gains a nullable
+  `exit_generation`, both in one runner revision.
+- `Judgement` checks the exited worker's durable spawn generation before routing. `record_nudge_fired` is idempotent on
+  `(lease, epoch, exit_generation)` and commits before resume. A recorded exit or legacy NULL goes to elicitation
+  ([graph-nodes.md](../spec/graph-nodes.md) §Nudges and reruns).
+- `NudgeAtMostOnce` becomes `runner:nudges-within-budget`, one fact per exited generation and the total per
+  `(lease, epoch)` never exceeding the frozen count, with its test; blizzard-context's crash-correctness note for the
+  nudge says the same in the same change (`bzh:owed-claims-landed`).
 - blizzard-mock's envelope parity carries the field (`bzh:wire-change-extends-mock`).
 - The key's account goes in `docs/deployment/graph-node-keys.md` with a row in the knob list, and
   `blizzard-context:/domain/` states it in the same change (`bzh:owed-claims-landed`).
@@ -47,8 +49,10 @@ default ([graph-nodes.md](../spec/graph-nodes.md) §Nudges and reruns). Delivers
   verdict: `blizzard:unit-test-scoped`.
 - An envelope without the field resolves to the setting, and `nudges` on a hub node is refused:
   `blizzard:unit-test-scoped`.
-- A crash after a nudge is recorded and before the resume re-records the same ordinal and spends no second nudge, and
-  the invariant holds: `blizzard:component-test-scoped`.
+- With budget two, recovery after the first fact but before resume judges the same exit without another resume or spend.
+  A later recorded spawn's exit can spend the second nudge. A legacy NULL fact suppresses another resume. The invariant
+  holds: `blizzard:component-test-scoped` on `test_nudge.py` and `test_invariants.py`.
+- `nudge.after-fired-fact.before-resume` still recovers with one landing at the default: `blizzard:crash-sweep`.
 - For `nudges`, one test shows the node value winning, one the daemon default, and one the code default:
   `blizzard:unit-test-scoped`.
 - A graph minted before the default moves runs with the moved default: `blizzard:component-test-scoped`.

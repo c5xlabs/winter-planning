@@ -22,8 +22,9 @@ Spec [handles.md](../spec/handles.md#standalone-locked-writes) and
 
 - `write` and `seed` on the runner and host settings stores, and `apply` on the host record stores, take a required
   `LockedRunnerTransaction` and check coverage of their key.
-- Each standalone caller in the spec's table opens the unit and declares the key; the offline record write opens the
-  offline unit.
+- Each standalone caller in the spec's table opens the unit and declares the key. Stopped-host record writes use the
+  ordinary host opener after the store check; only transfer and removal use offline units. Include
+  `HostSettingsSeeder.seed` and preserve `SettingsWrites` validation, seed and history behavior.
 - A runner settings write keeps refusing a runner with no identity row, by a read under the lock; a host settings write
   inserts its row at revision 0 when absent, under the lock; a host record create reads existence under the lock and
   refuses `RecordExists`.

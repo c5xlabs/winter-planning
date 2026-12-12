@@ -26,7 +26,7 @@ Lets a runner's config set the environment variables its workers see ([worker-en
   checks, and probes do not see the values ([worker-env.md](../spec/worker-env.md)).
 - The refused names are the union of the layers the runner writes, imported from the modules that write them; a refused
   name in `worker.env` is a refused write, and an unreadable env file or a refused name in it fails the launch naming
-  the file and line.
+  the file and, for a refused name, the line.
 - An `OTEL_*` name in `worker.env` or the env file is dropped with a warning at launch while runner tracing is on; a
   model-override name in `env_passthrough` is dropped with one startup warning, as an `OTEL_*` name is.
 - blizzard-context states the worker-only layer and its refusals in `architecture/system-shape/worker-boundary.md` in
@@ -39,7 +39,7 @@ Lets a runner's config set the environment variables its workers see ([worker-en
   `worker.env` wins a name both state: `blizzard:unit-test-scoped`.
 - `ANTHROPIC_MODEL` in `worker.env` is refused; in `env_passthrough` it reaches no worker and startup warns once:
   `blizzard:unit-test-scoped`.
-- An unreadable env file, and one stating `PATH`, each fail the launch with a spawn failure naming the file and line:
+- An unreadable env file fails the spawn naming the path; a file stating `PATH` fails it naming the path and line:
   `blizzard:unit-test-scoped`.
 - `OPENCODE_CONFIG` and a telemetry name the runner writes are refused in `worker.env`: `blizzard:unit-test-scoped`.
 - With tracing on, an `OTEL_*` name in `worker.env` reaches no worker and the launch warns: `blizzard:unit-test-scoped`.

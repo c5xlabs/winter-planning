@@ -5,8 +5,8 @@ or field that replaces it. Code paths are under `blizzard/src/blizzard/`. A key'
 document spells it (`contracts/config/hub.json`, `contracts/config/host.json`). Every default is today's value
 (`engineering:today-defaults`); every lifetime follows `engineering:config/promoted-constant-lifetime`.
 
-The runner offline cutoff (`STALE_AFTER`) is promoted to `runner_offline_after_seconds` by `epic:advanced-mocking`
-(`decision:advanced-mocking/offline-cutoff-setting`), not here; this epic's account for its pair depends on that epic.
+`epic:advanced-mocking` delivered the runner offline cutoff as `runner_offline_after_seconds`
+(`decision:advanced-mocking/offline-cutoff-setting`). This epic documents its pairing with `tick_seconds`.
 
 ## Hub
 
@@ -127,8 +127,8 @@ Keys in a runner's harness tables (`decision:config/sweep/adapter-reach`).
 | `runner[].claude_code.transcript.max_batch_bytes`    | `INTEGER` | `8388608`       | `runner/harness/claude_code/transcript.py::MAX_BATCH_BYTES`         | `session`  | > 0       |
 | `runner[].claude_code.transcript.context_tail_bytes` | `INTEGER` | `1048576`       | `runner/harness/claude_code/transcript.py::CONTEXT_TAIL_BYTES`      | `session`  | > 0       |
 
-`runner[].claude_code.default_model` is the binding's own default that `epic:config/model-resolution` reports as
-`adapter-fallback`: that source keeps its meaning, and its default is this key's value.
+`runner[].claude_code.default_model` sets the binding's own default. `epic:config/model-resolution` plans to report that
+source as `adapter-fallback`; this key works independently of that reporting.
 `runner[].harness.identity_timeout_seconds` is also read by the selftest, which has no runner settings and reads the
 key's declared default.
 
@@ -137,11 +137,11 @@ key's declared default.
 Each side is its own setting, and each side's account states the rule (`engineering:cross-daemon-accounts`). A hub
 setting that runners follow is `epic:config/shared-settings` (`decision:config/sweep/hub-settings-runners-follow`).
 
-| Hub                                                                      | Runner                                         | Rule                                                          |
-| ------------------------------------------------------------------------ | ---------------------------------------------- | ------------------------------------------------------------- |
-| `runner_offline_after_seconds` (300), once `epic:advanced-mocking` lands | `tick_seconds` (30)                            | The runner checks in more often than the hub calls it offline |
-| `runner_usage_stale_after_seconds` (900)                                 | `subscription[].sample_interval_seconds` (300) | The runner reads usage more often than the hub calls it stale |
-| `transcripts.record_max_bytes` (10 MiB)                                  | `transcripts.record_max_bytes` (8 MiB)         | The hub accepts any record the runner sends                   |
+| Hub                                      | Runner                                         | Rule                                                          |
+| ---------------------------------------- | ---------------------------------------------- | ------------------------------------------------------------- |
+| `runner_offline_after_seconds` (300)     | `tick_seconds` (30)                            | The runner checks in more often than the hub calls it offline |
+| `runner_usage_stale_after_seconds` (900) | `subscription[].sample_interval_seconds` (300) | The runner reads usage more often than the hub calls it stale |
+| `transcripts.record_max_bytes` (10 MiB)  | `transcripts.record_max_bytes` (8 MiB)         | The hub accepts any record the runner sends                   |
 
 ## Left in code
 

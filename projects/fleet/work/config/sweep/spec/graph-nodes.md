@@ -83,15 +83,9 @@ def route_exit(..., produces_unmet: bool, nudges_left: int) -> ExitRoute:
         return ExitRoute.NUDGE
     ...
 
-# runner/store/internal/check_store.py — a nudge fact is keyed by its ordinal, so a crash between recording a nudge
-# and resuming the worker re-records the same ordinal rather than spending a second one.
-def record_nudge_fired(lease_id: str, epoch: int, ordinal: int) -> None: ...  # idempotent on (lease, epoch, ordinal)
-def nudges_fired(lease_id: str, epoch: int) -> int: ...                      # distinct ordinals; a NULL row is 1
-
-# nudges_left = frozen nudges - nudges_fired(lease_id, epoch); the next nudge records ordinal nudges_fired + 1 before
-# the resume. 0 restores "no nudge".
-# runner/store/internal/invariants.py: runner:nudge-at-most-once becomes runner:nudges-within-budget — distinct
-# ordinals per (lease, epoch) never exceed the lease's frozen nudges (1 when NULL).
+# runner/store/internal/check_store.py — one fact per exited worker generation, not per pass through judgement.
+def record_nudge_fired(*, lease_id: str, epoch: int, exit_generation: int, at: datetime) -> None: ...
+def nudged_generations(lease_id: str, epoch: int) -> frozenset[int | None]: ...
 
 
 # hub/delivery/actions/landing/checks.py — one marker per rerun, numbered from 1.
@@ -99,6 +93,16 @@ def rerun_marker(repo: str, check: str, head_sha: str, ordinal: int) -> str: ...
 # A failed inherited check is rerun while markers for (repo, check, head_sha) number fewer than ci_reruns.
 # The existing marker name reads as ordinal 1, so a visit in flight across the upgrade never reruns twice.
 ```
+
+`Judgement._enter` reads the exited worker's `lease_generation(lease_id)` (the durable spawn count, not
+`Spawner.generation`, which names the next start). For this lease and epoch, `nudges_left` is zero if that generation
+already has a fact or a legacy NULL fact exists; otherwise it is the frozen budget minus the number of facts.
+`Judgement._nudge` records the exit generation idempotently before the resume, at the existing crash boundary.
+
+On recovery the same exit goes straight to verdict elicitation, even with budget left. Only a later `record_spawn`
+advances the generation and makes a subsequent exit eligible. Unrelated wakes advance the generation without spending a
+nudge. `runner:nudges-within-budget` replaces `runner:nudge-at-most-once`: no duplicate generation per lease and epoch,
+and the fact count never exceeds the frozen budget (one for a legacy lease).
 
 ## Flows
 
@@ -157,8 +161,8 @@ Each column lands in the revision of the slice that adds its key, with a working
 ### Runner store
 
 ```sql
--- runner/store/schema.py::nudge_facts — keyed by ordinal; a row written before the column reads as ordinal 1.
-ALTER TABLE nudge_facts ADD COLUMN ordinal INTEGER NULL;
+-- runner/store/schema.py::nudge_facts — a legacy NULL spends the old lease's only nudge.
+ALTER TABLE nudge_facts ADD COLUMN exit_generation INTEGER NULL;
 
 -- runner/store/schema.py::lease_context — the values in force for the attempt, frozen at mint like retries_max.
 ALTER TABLE lease_context ADD COLUMN checks_timeout_seconds INTEGER NULL;

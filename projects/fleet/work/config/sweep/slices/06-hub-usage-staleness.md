@@ -1,7 +1,7 @@
 ---
 name: hub-usage-staleness
 depends-on:
-  - settings-reference
+  - host-settings-accounts
 code:
   - blizzard/src/blizzard/hub/domain/runners/registration.py::EXTERNAL_USAGE_STALE_AFTER
 ---

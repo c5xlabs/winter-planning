@@ -50,16 +50,32 @@ plain repository methods taking `transaction` ([unit-of-work.md](./unit-of-work.
 | `unit: ITakeoverUnit` on `record_takeover`; `ITakeoverUnit \| None` on `open_takeover_for_chunk`                                                                               | `takeover_store.py:105,67`                                                                                           | `transaction: LockedRunnerTransaction`; `RunnerReadTransaction \| None`                                                                                                                                                        |
 
 A twin whose plain method already exists folds into it; the private `*_locked(conn, …)` helpers that twins share
-(`seal_if_absent_locked`, `_write_locked`, `_hosts_any_locked`, `_host_locked`, `_drop_locked`, `_append_fact_locked`)
-are renamed without the marker in the change that converts their callers.
+(`seal_if_absent_locked`, `_write_locked`, `_hosts_any_locked`, `_host_all_locked`, `_host_locked`,
+`_insert_hosted_locked`, `_drop_locked`, `_append_fact_locked`) are renamed without the marker in the change that
+converts their callers.
+
+### Binding recovery participants
+
+At `9b29215a1`, `IRecoveryUnit` (`environments/recovery.py`) is a participant in the existing families, not another
+opener. `base.py:96–103` accepts either old unit, but all production callers in `lifecycle/binding_recovery.py` use
+`locked_takeover`. When the lease unit goes, narrow `recovery_unit_conn` to checked takeover units only; reject a
+foreign or lease-only token with `TransactionMisuse`. When the takeover unit goes, remove the bridge altogether.
+
+`identified_held_bindings` takes an optional read transaction. `record_binding_release` and `record_binding_recovery`
+require a `LockedRunnerTransaction` covering the bound runner. `complete_binding_release` joins that same locked
+transaction for the guarded completion; standalone completions retain their conditional updates and short writes.
+`binding_recovery_pending`, `takeover_scope_current`, `recovery_lease_ask_clear`, and `lease_less_release_allowed` take
+the caller's locked runner transaction. The decisions and their competing writers are in
+[locks.md](./locks.md#decisions-and-their-cover).
 
 ### Types removed
 
 `IAdmissionHandle`, `AdmissionHandle`, `admission_of`, `IApplyHandle`, `ApplyHandle`, `apply_of`,
 `IRunnerTransferHandle`, `IRunnerRemovalHandle`, `TransferHandle`'s handle role, `RemovalHandle`, `handle_of`,
 `removal_of`, `ILockedBrakes`, `_LockedBrakes`, `_conn_of`, `ILeaseUnit`, `IWriteLeaseLock`, `LeaseUnit`, `unit_conn`,
-`LeaseUnitMisuse`, `ITakeoverUnit`, `TakeoverUnit`, `takeover_unit_conn`, `TakeoverUnitMisuse`, `lock_identity_row`,
-`LeaseLockStore`, `RunnerAdmissionStore`, `HostSettingsApplyStore`, `IRunnerAdmission`, `IApplyHostSettings`.
+`LeaseUnitMisuse`, `ITakeoverUnit`, `TakeoverUnit`, `takeover_unit_conn`, `TakeoverUnitMisuse`, `IRecoveryUnit`,
+`recovery_unit_conn`, `lock_identity_row`, `LeaseLockStore`, `RunnerAdmissionStore`, `HostSettingsApplyStore`,
+`IRunnerAdmission`, `IApplyHostSettings`.
 
 `TransferHandle`'s `issued` map (source key to destination key, per table) is copy state, not a transaction: it becomes
 `RowCopy`, declared in `transfer/rows.py`, which the bulk copy returns and the domain hands to `merge_host_rows`, whose
@@ -80,6 +96,10 @@ unit and declares the key in its place:
 | `host` with `alongside`                                                                                                                  | the admission and join ([The admission](#the-admission-in-target-form)); the transfer copy, on the offline unit                                                                    | `hosting_lock()`          |
 | `host` without `alongside`                                                                                                               | `HostFileRunners.host` (`host_file_runners.py:29`), at start (`cli/runtime.py:1153`) and from `cli/runners_stopped.py:94,136` and `cli/tick_stopped.py:129`; passes `alongside=()` | `hosting_lock()`          |
 | `record_retired(runner_id, hosting, *, transaction: LockedRunnerTransaction)`, `append_fact(…, *, transaction: LockedRunnerTransaction)` | `HubNoticedRetirement.record_retired` (`hosting/retirement.py:42`), `HostedRunnerService.retire` (`hosting/service.py:172`)                                                        | `hosting_lock()`          |
+
+At `9b29215a1` the host settings seed caller is `HostSettingsSeeder.seed` (`host_seeding.py:72`), and the runner seed
+calls the store in `settings/seed.py:57`. Both keep `SettingsWrites` validation, revision and history behavior on the
+unit's connection (`settings/writes.py`).
 
 A stopped-host CLI path that calls one of these (`cli/host_records_stopped.py`, `cli/runners_stopped.py`,
 `cli/tick_stopped.py`, the join) reaches it through the same domain service, over the ordinary host opener: its store is

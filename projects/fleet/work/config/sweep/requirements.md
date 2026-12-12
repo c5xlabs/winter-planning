@@ -39,7 +39,7 @@ Acceptance:
 ## A worker's environment in the runner's config (product:worker-env-in-runner-config)
 
 Environment variables a worker should see are set in the runner's config, or in an env file it names. Today
-`worker_env_passthrough` only copies what is already set on the runner's own process, so tuning a worker, such as its
+`worker.env_passthrough` only copies what is already set on the runner's own process, so tuning a worker, such as its
 test parallelism through `PYTEST_XDIST_AUTO_NUM_WORKERS`, means setup scattered across systemd, a shell profile, and the
 runner config.
 

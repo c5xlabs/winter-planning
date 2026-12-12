@@ -32,8 +32,8 @@ Makes how long the runner keeps sent results, heartbeats, observations, usage sa
 
 ## Acceptance
 
-- Rows older than each configured window are pruned, and the newest row per key is kept as today:
-  `blizzard:component-test-scoped`.
+- Each configured window prunes only rows eligible under that store's existing rules, preserving newest rows where
+  required, the outbound pending floor, and submissions for unclosed leases: `blizzard:component-test-scoped`.
 - A host write that puts heartbeat retention at or below the hung cutoff is refused naming both keys:
   `blizzard:unit-test-scoped`.
 - No code reference to `_OUTBOUND_RETENTION_WINDOW`, `_HEARTBEAT_RETENTION_WINDOW`,

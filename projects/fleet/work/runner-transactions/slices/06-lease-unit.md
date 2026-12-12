@@ -5,6 +5,7 @@ depends-on:
 code:
   - blizzard/src/blizzard/runner/store/internal/lease_lock_store.py::LeaseLockStore.locked
   - blizzard/src/blizzard/runner/store/internal/base.py::LeaseUnit
+  - blizzard/src/blizzard/runner/store/internal/base.py::recovery_unit_conn
   - blizzard/src/blizzard/runner/lifecycle/judgement/judgement.py::Judgement
   - blizzard/src/blizzard/runner/lifecycle/judgement/git_commit_declaration.py::GitCommitDeclarationService
   - blizzard/src/blizzard/runner/operator/attachments.py::AttachmentService
@@ -24,6 +25,8 @@ Delivers `engineering:one-write-entry` and `engineering:declared-locks` for the 
 - Every `unit: ILeaseUnit` keyword becomes `transaction`: a required `LockedRunnerTransaction` where the write needs the
   lease, resolved with `connection_for(…, lease=)`, and an optional read or write token elsewhere.
 - `ILeaseUnit`, `LeaseUnit`, `unit_conn`, `LeaseUnitMisuse`, `IWriteLeaseLock`, and `LeaseLockStore` are removed.
+- Narrow `recovery_unit_conn` to checked takeover units until `epoch-fence` replaces it. No production recovery call
+  uses the lease branch ([handles.md](../spec/handles.md#binding-recovery-participants)).
 - The capture still announces its outbound facts after the unit commits.
 
 ## Acceptance
@@ -34,5 +37,7 @@ Delivers `engineering:one-write-entry` and `engineering:declared-locks` for the 
 - An attachment or declaration write given a unit that locked another lease, or none, raises `TransactionMisuse`, and
   its `transaction` parameter has no default (`blizzard:unit-test`).
 - No runner store adapter takes a publisher (`blizzard:unit-test`).
+- In `store/test_binding_recovery.py`, a foreign token and a lease-only transaction on an existing lease are refused
+  with `TransactionMisuse` without inserting an intent; takeover rollback still passes (`blizzard:component-test`).
 - The full crash sweep passes, and the crash-point id guard passes unchanged (`blizzard:crash-sweep`,
   `blizzard:unit-test`).

@@ -24,7 +24,7 @@ budget already bounds the cost.
 Each knob is set at the level [spec/inventory.md](./spec/inventory.md) gives it: the hub, a host, a workspace, a
 subscription, a runner, a harness, a graph node, a repository, a forge, or a work source. A knob sits at the narrowest
 level whose right value can differ from its neighbours', so a slow forge, a repository with no CI, or a long-running
-graph step gets its own value without moving everyone else's. The runner offline cutoff is promoted by
+graph step gets its own value without moving everyone else's. The runner offline cutoff was promoted by
 `epic:advanced-mocking` (`decision:advanced-mocking/offline-cutoff-setting`).
 
 ## Hub settings a runner follows (decision:config/sweep/hub-settings-runners-follow)
@@ -40,11 +40,10 @@ each one's account states the rule it must keep with the other side.
 
 **Decider:** product
 
-The inventory takes in every number blizzard chose inside the harness adapters: its waits, timeouts, polls, and read
-limits, and the model it falls back to. Only numbers that must match a harness's own behaviour stay in code, because
-moving one would make blizzard misread the harness: Claude Code's heartbeat period, the harness versions blizzard
-admits, the error codes and messages it reads for overload and usage limits, the OpenCode compaction reserve, and the
-Anthropic credential renewal lead. The harness's own settings stay with the harness.
+Operators can set how long the runner waits for a worker's identity, Claude Code's fallback model, and three Claude Code
+transcript limits: file size, batch size, and context tail size. These five settings govern session startup and how much
+transcript the runner reads. Internal polls, service timeouts, diagnostic limits, and protocol constants stay in code.
+The harness's own settings stay with the harness.
 
 ## A run's configuration is not recorded (decision:config/sweep/run-config-recorded)
 

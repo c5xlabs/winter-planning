@@ -12,8 +12,9 @@ code:
 # Local brakes
 
 Moves the local pause, lift, and the ceiling's self-engagement onto a unit declaring the runner lock, and removes the
-last identity-row lock. Delivers `engineering:one-write-entry` and `engineering:declared-locks` for the brake family.
-Spec [handles.md](../spec/handles.md#members-folded-into-plain-methods) and
+last `lock_identity_row` caller after takeover, recovery, asks and requeues have moved. Delivers
+`engineering:one-write-entry` and `engineering:declared-locks` for the brake family. Spec
+[handles.md](../spec/handles.md#members-folded-into-plain-methods) and
 [locks.md](../spec/locks.md#decisions-and-their-cover).
 
 ## Change
