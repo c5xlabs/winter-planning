@@ -99,6 +99,7 @@ Ideas for where the fleet goes next, not yet needed by any milestone.
 | Epic                                           | Status  |
 | ---------------------------------------------- | ------- |
 | `epic:preview`                                 | planned |
+| `epic:runner-checks`                           | ready   |
 | `epic:provider-kit`                            | planned |
 | `epic:terraform-provider`                      | planned |
 | `epic:tenant-telemetry`                        | planned |
