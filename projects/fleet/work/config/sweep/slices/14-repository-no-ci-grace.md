@@ -7,6 +7,7 @@ code:
   - blizzard/src/blizzard/hub/domain/config/repositories.py::RepositoryFields
   - blizzard/src/blizzard/hub/domain/delivery/flows.py::LandingTerms
   - blizzard/src/blizzard/hub/api/config.py::export_config
+external: github:paul-gross/blizzard#2770
 ---
 
 # Repository no-CI grace

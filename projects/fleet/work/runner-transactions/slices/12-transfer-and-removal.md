@@ -9,6 +9,7 @@ code:
   - blizzard/src/blizzard/runner/store/internal/row_transfer.py::TransferHandle
   - blizzard/src/blizzard/runner/store/internal/host_ingest_store.py::HostIngestStore.merge_host_rows_locked
   - blizzard/src/blizzard/runner/transfer/runner_stores.py::IRunnerBoundStores
+external: github:paul-gross/blizzard#2751
 ---
 
 # Transfer and removal

@@ -6,6 +6,7 @@ code:
   - blizzard/src/blizzard/runner/process/child_env.py::AllowlistedEnv
   - blizzard/src/blizzard/runner/config.py::RunnerConfig
   - blizzard/src/blizzard/runner/host_config.py::_own_tables
+external: github:paul-gross/blizzard#2783
 ---
 
 # Worker environment values

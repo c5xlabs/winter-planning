@@ -9,6 +9,7 @@ code:
   - blizzard/src/blizzard/runner/lifecycle/judgement/checks.py::CheckPlan
   - blizzard/src/blizzard/runner/host_config.py::_own_tables
   - blizzard/src/blizzard/runner/store/schema.py::lease_context
+external: github:paul-gross/blizzard#2767
 ---
 
 # Runner node defaults

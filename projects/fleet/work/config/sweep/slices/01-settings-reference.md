@@ -6,6 +6,7 @@ code:
   - blizzard/src/blizzard/hub/domain/config/forges.py::ForgeFields
   - blizzard/src/blizzard/hub/domain/config/work_sources.py::WorkSourceFields
   - blizzard/tests/guards/test_operator_docs.py::test_the_scan_covers_the_deployment_pages
+external: github:paul-gross/blizzard#2757
 ---
 
 # Settings reference

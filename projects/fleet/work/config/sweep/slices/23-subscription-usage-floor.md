@@ -6,6 +6,7 @@ code:
   - blizzard/src/blizzard/runner/throttle/floor.py::floor_answer
   - blizzard/src/blizzard/runner/throttle/gate.py::subscription_floor
   - blizzard/src/blizzard/runner/throttle/resample.py::FloorResampleTriggers
+external: github:paul-gross/blizzard#2779
 ---
 
 # Subscription usage-limit grace

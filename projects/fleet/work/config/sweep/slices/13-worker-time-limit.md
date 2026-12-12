@@ -12,6 +12,7 @@ code:
   - blizzard/src/blizzard/hub/domain/graph/model.py::NodeDoc
   - blizzard/src/blizzard/wire/envelope.py::NodeConfig
   - blizzard/src/blizzard/wire/graph.py::GraphNodeView
+external: github:paul-gross/blizzard#2769
 ---
 
 # Worker time limit

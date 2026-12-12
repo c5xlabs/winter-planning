@@ -12,6 +12,7 @@ code:
   - blizzard/src/blizzard/runner/leases/asks.py::AskService.record_ask
   - blizzard/src/blizzard/runner/lifecycle/binding_recovery.py::BindingRecoverySweep
   - blizzard/src/blizzard/runner/store/internal/binding_recovery_store.py::BindingRecoveryStore
+external: github:paul-gross/blizzard#2746
 ---
 
 # Epoch fence

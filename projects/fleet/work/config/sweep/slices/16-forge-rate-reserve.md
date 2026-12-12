@@ -7,6 +7,7 @@ code:
   - blizzard/src/blizzard/hub/forge/budget.py::_admits
   - blizzard/src/blizzard/hub/forge/wiring.py::forge_budgets
   - blizzard/src/blizzard/hub/domain/config/forges.py::ForgeFields
+external: github:paul-gross/blizzard#2772
 ---
 
 # Forge rate reserve

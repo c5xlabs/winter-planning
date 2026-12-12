@@ -4,6 +4,7 @@ depends-on:
   - settings-reference
 code:
   - blizzard/src/blizzard/hub/config_keys.py::HUB_REGISTRY
+external: github:paul-gross/blizzard#2758
 ---
 
 # Hub settings accounts

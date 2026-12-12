@@ -6,6 +6,7 @@ code:
   - blizzard/src/blizzard/hub/app.py::_sweep_interval
   - blizzard/src/blizzard/hub/app.py::Sweep
   - blizzard/src/blizzard/hub/domain/work_items/closure.py::CLOSE_DRAIN_BACKOFF_BASE_SECONDS
+external: github:paul-gross/blizzard#2760
 ---
 
 # Hub sweep intervals

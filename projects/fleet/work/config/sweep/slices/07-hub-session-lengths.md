@@ -6,6 +6,7 @@ code:
   - blizzard/src/blizzard/hub/auth/service.py::AuthService
   - blizzard/src/blizzard/hub/auth/wiring.py::auth_service
   - blizzard/src/blizzard/hub/api/auth_login.py::callback
+external: github:paul-gross/blizzard#2763
 ---
 
 # Hub session lengths

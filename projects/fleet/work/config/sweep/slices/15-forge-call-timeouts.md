@@ -7,6 +7,7 @@ code:
   - blizzard/src/blizzard/hub/forge/registry.py::ForgeBinding
   - blizzard/src/blizzard/hub/forge/registry.py::ForgeRegistry
   - blizzard/src/blizzard/hub/domain/config/forges.py::ForgeFields
+external: github:paul-gross/blizzard#2771
 ---
 
 # Forge call timeouts

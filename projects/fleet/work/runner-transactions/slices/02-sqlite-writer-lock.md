@@ -3,6 +3,7 @@ name: sqlite-writer-lock
 code:
   - blizzard/src/blizzard/runner/store/scoped.py::RunnerStoreConnections.begin
   - blizzard/src/blizzard/foundation/store/read_transaction.py::read_transaction
+external: github:paul-gross/blizzard#2741
 ---
 
 # SQLite writer lock

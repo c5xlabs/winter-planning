@@ -9,6 +9,7 @@ code:
   - blizzard/src/blizzard/runner/lifecycle/shutdown_drain.py::ShutdownDrain
   - blizzard/src/blizzard/runner/lifecycle/model.py::pause_park_drain_expired
   - blizzard/src/blizzard/runner/host_settings_reader.py::HostSettingsReader
+external: github:paul-gross/blizzard#2774
 ---
 
 # Host loop timeouts

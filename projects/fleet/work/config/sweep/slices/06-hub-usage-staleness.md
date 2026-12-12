@@ -4,6 +4,7 @@ depends-on:
   - host-settings-accounts
 code:
   - blizzard/src/blizzard/hub/domain/runners/registration.py::EXTERNAL_USAGE_STALE_AFTER
+external: github:paul-gross/blizzard#2762
 ---
 
 # Hub usage staleness

@@ -9,6 +9,7 @@ code:
   - blizzard/src/blizzard/runner/lifecycle/judgement/judgement.py::Judgement
   - blizzard/src/blizzard/runner/lifecycle/judgement/git_commit_declaration.py::GitCommitDeclarationService
   - blizzard/src/blizzard/runner/operator/attachments.py::AttachmentService
+external: github:paul-gross/blizzard#2745
 ---
 
 # Lease unit

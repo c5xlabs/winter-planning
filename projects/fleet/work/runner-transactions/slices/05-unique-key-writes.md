@@ -6,6 +6,7 @@ code:
   - blizzard/src/blizzard/runner/store/internal/host_graph_artifact_store.py::GraphArtifactStore
   - blizzard/src/blizzard/runner/store/internal/token_store.py::TokenStore.record_lease_token
   - blizzard/src/blizzard/runner/store/internal/host_workspace_prompt_store.py::WorkspacePromptStore
+external: github:paul-gross/blizzard#2744
 ---
 
 # Unique-key writes

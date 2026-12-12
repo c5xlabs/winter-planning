@@ -5,6 +5,7 @@ depends-on:
 code:
   - blizzard/src/blizzard/hub/delivery/flow_driver.py::FlowDriver
   - blizzard/src/blizzard/hub/composition.py::build_flow_driver
+external: github:paul-gross/blizzard#2761
 ---
 
 # Hub delivery tick

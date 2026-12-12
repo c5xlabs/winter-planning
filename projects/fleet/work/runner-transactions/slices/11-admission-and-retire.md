@@ -7,6 +7,7 @@ code:
   - blizzard/src/blizzard/runner/store/internal/admission_handle.py::AdmissionHandle
   - blizzard/src/blizzard/runner/hosting/service.py::HostedRunnerService
   - blizzard/src/blizzard/runner/store/internal/host_hosted_runner_store.py::HostHostedRunnerStore
+external: github:paul-gross/blizzard#2750
 ---
 
 # Admission and retire

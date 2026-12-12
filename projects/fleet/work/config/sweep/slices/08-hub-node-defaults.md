@@ -9,6 +9,7 @@ code:
   - blizzard/src/blizzard/hub/domain/delivery/lines.py::FlowLineFactory
   - blizzard/src/blizzard/hub/api/chunk_detail.py::_pending_view
   - blizzard/src/blizzard/hub/delivery/flow_turn.py::TurnRunner
+external: github:paul-gross/blizzard#2764
 ---
 
 # Hub node defaults

@@ -15,6 +15,7 @@ code:
   - blizzard/src/blizzard/hub/api/node_steps.py::_node_config
   - blizzard/src/blizzard/wire/envelope.py::NodeConfig
   - blizzard/src/blizzard/wire/graph.py::GraphNodeView
+external: github:paul-gross/blizzard#2768
 ---
 
 # Produces nudges
