@@ -13,12 +13,12 @@ without adopting Rust Workspace. Missing components are explained without fallin
 fetching verifies releases without changing version selections or leaving a failed installation usable. Maintainers can
 build, verify, and publish the launcher through a repeatable release process.
 
-| Epic                      | Status      |
-| ------------------------- | ----------- |
-| `epic:cli-foundation`     | delivered   |
-| `epic:launcher-shim`      | delivered   |
-| `epic:release-automation` | in-progress |
-| `epic:component-install`  | ready       |
+| Epic                      | Status    |
+| ------------------------- | --------- |
+| `epic:cli-foundation`     | delivered |
+| `epic:launcher-shim`      | delivered |
+| `epic:release-automation` | delivered |
+| `epic:component-install`  | ready     |
 
 ## Publish live (milestone:publish-live)
 
