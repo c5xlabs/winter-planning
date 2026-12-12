@@ -1,23 +1,43 @@
 ---
 initiative: rust-hub-cli
 refinement: outline
-epics: []
+epics:
+  - access
+  - governance
+  - projects
+  - connections
+  - settings
+  - registry
+  - queue
+  - submit
+  - direct-work
+  - automation
+  - findings
+  - diagnostics
 ---
 
 # Rust Hub CLI
 
-An operator can use `winter hub` to inspect and manage a fleet from their own machine.
+Agents can operate a running Hub from `winter hub` with the same HTTP command surface as Blizzard.
 
 ## The problem
 
-An operator or script that only needs to query the queue or direct work still installs the Python Blizzard package.
-Updating that client carries the packaging and runtime of the services it talks to.
+Agents use the Python CLI to administer the fleet as well as direct work. If the replacement can only read the queue,
+operators still need a second client to change access, repair a binding or answer a worker.
 
 ## The outcome
 
-Operators can install the Hub CLI through Winter independently of the Runner CLI and use it against the existing Python
-hub. They can sign in, select their tenant and project, inspect the queue, and direct work. Scripts have documented
-output and exit codes they can rely on as the hub implementation changes.
+`epic:rust-hub-cli/access` binds the caller to the right hub. Administrators use `epic:rust-hub-cli/governance` for
+membership and `epic:rust-hub-cli/registry` for runner eligibility. `epic:rust-hub-cli/connections` maintains forge
+access, `epic:rust-hub-cli/projects` ties it to project work and `epic:rust-hub-cli/settings` governs configuration and
+priority.
 
-The CLI starts from the spec exported by the Python hub. The same CLI binary is exercised against the Go hub before
-client generation switches to the Go-generated spec, using `epic:monorepo-foundation/openapi-comparison`.
+An agent can inspect work with `epic:rust-hub-cli/queue`, prepare it with `epic:rust-hub-cli/submit` and intervene with
+`epic:rust-hub-cli/direct-work`. `epic:rust-hub-cli/automation` manages scheduled runs. `epic:rust-hub-cli/findings`
+follows up on their results, while `epic:rust-hub-cli/diagnostics` lets operators investigate missing evidence.
+
+## Stance
+
+`epic:fleet-cli-parity` defines the HTTP boundary and the existing agent contract. Hub commands act through the caller’s
+Hub session and never need a Runner installation. The client starts from the Python-generated spec. The same Rust binary
+runs against the Go service before generation switches under `epic:monorepo-foundation/openapi-comparison`.

@@ -1,29 +1,39 @@
 ---
 initiative: rust-runner-cli
 refinement: outline
-epics: []
+epics:
+  - status
+  - pause
+  - membership
+  - settings
+  - recovery
+  - leases
+  - artifacts
+  - worker-evidence
 ---
 
 # Rust Runner CLI
 
-An operator on a runner host can inspect and control the running daemon through `winter runner`.
+Operators and leased agents can use `winter runner` with an existing Runner daemon.
 
 ## The problem
 
-An operator investigating a stalled job needs to see what the runner on that machine is holding, even when the hub is
-unreachable. Those commands currently ship with the Python daemon, so adopting a new client goes hand in hand with
-installing the Python runtime package.
+A machine may serve several runners. The agent operating that machine and the agent working inside a lease reach the
+same daemon with different authority. A client that serves only one of them leaves Python in the other workflow.
 
 ## The outcome
 
-Operators can install the Runner CLI through Winter and use it with a running Python host. They can select a local
-runner, read its status and settings, and send the controls the daemon exposes. Scripts can rely on documented output
-and exit codes as hosts move to the Go daemon.
+`epic:rust-runner-cli/status` identifies a live runner and checks its health. `epic:rust-runner-cli/pause` controls new
+starts, `epic:rust-runner-cli/membership` manages registrations and `epic:rust-runner-cli/settings` maintains workspace
+and subscription records. `epic:rust-runner-cli/recovery` lets an operator take over a held session.
 
-The CLI starts from the spec exported by the Python runner. The same CLI binary is exercised against the Go runner
-before client generation switches to the Go-generated spec, using `epic:monorepo-foundation/openapi-comparison`.
+For an assigned worker, `epic:rust-runner-cli/leases` carries context and questions across sessions.
+`epic:rust-runner-cli/artifacts` handles declared inputs and outputs. `epic:rust-runner-cli/worker-evidence` exposes the
+findings and usage the lease permits.
 
 ## Stance
 
-The CLI talks to the running daemon through its API. Starting the daemon and migrating its local store belong to the
-daemon's tooling.
+`epic:fleet-cli-parity` defines the HTTP boundary and the existing agent contract. Only live HTTP paths are in scope,
+including HTTP over the host socket. `runner start` clears a pause. Neither a tick nor a missing socket starts a daemon.
+The client starts from the Python-generated spec. The same Rust binary runs against the Go service before generation
+switches under `epic:monorepo-foundation/openapi-comparison`.
