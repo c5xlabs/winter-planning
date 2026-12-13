@@ -18,9 +18,10 @@ Delivers part of `product:constants-promoted` and `engineering:record-field-defa
 ## Change
 
 - `no_ci_grace_seconds` on the repository record, nullable, defaulting to `DEFAULT_NO_CI_GRACE_SECONDS` (`600`), carried
-  end to end as `allow_no_ci` was: the record's API and wire models, both config document versions' entries and export
-  paths, its CLI option with a `--clear` form, its setup form, an allowance in `contracts/compat/allowances.toml`, a
-  change note, its account in the record's deployment page, and a row in the knob list.
+  end to end as `allow_no_ci` was: the record's API and wire models, the config document entry that apply and
+  `GET /api/config/export/full` use (the legacy `GET /api/config/export` omits it, so no compat allowance is needed),
+  its CLI option with a `--clear` form, its setup form, a change note, its account in the record's deployment page, and
+  a row in the knob list.
 - `repositories` and `flow_submission_terms` each gain a nullable column in one hub revision.
 - `LandingTerms` captures the field on a visit's first turn, and `eligibility` takes it as `grace` in place of `GRACE`;
   the `missing_checks` text names the value in force.
@@ -38,6 +39,6 @@ Delivers part of `product:constants-promoted` and `engineering:record-field-defa
 - The CLI and client contracts carry the change: `blizzard:cli-contract`, `web:client-drift`.
 - The hub revision walks up and down: `blizzard:unit-test-scoped` on `test_migrations.py`; the store matches its schema:
   `blizzard:store-contract`, `blizzard:contract-drift`.
-- The added fields are additive and the allowance is recorded: `blizzard:openapi-drift`, `blizzard:compat`.
+- The added fields are additive and need no allowance: `blizzard:openapi-drift`, `blizzard:compat`.
 - Each new key has its row and its account, and the knob list guard passes: `blizzard:docs-references`.
 - The change note is present: `blizzard:change-notes`.

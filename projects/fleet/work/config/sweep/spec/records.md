@@ -69,6 +69,10 @@ The entry models forbid unknown fields and are returned by `GET /api/config/expo
 added field. Each slice records the allowance in `contracts/compat/allowances.toml` and a change note, as
 `RepositoryEntry.allow_no_ci` did.
 
+The repository's `no_ci_grace_seconds` is the exception to the export paths and the allowance. It is on the v3 entry
+that apply and `GET /api/config/export/full` use, never on the legacy `GET /api/config/export`, whose released readers
+forbid unknown keys, so it records a change note and no allowance.
+
 ## Data
 
 ```sql
