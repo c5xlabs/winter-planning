@@ -2,35 +2,28 @@
 
 For `epic:rust-adoption/workspace-release`.
 
-## Shared release integration (engineering:release-consumer)
+## Repository-owned release automation (engineering:release-consumer)
 
-Workspace integrates its release unit with `epic:platform/release-automation` and inherits
-`engineering:release-versions`, `decision:shared-release-capability`, and the applicable shared governance. Product
-builds, artifact metadata, and reported versions identify the same independently released Workspace version. Serves
-`product:complete-workspace-install`.
+The Workspace repository runs its own `cargo-dist` GitHub Actions workflow, release checks, and change-note tooling
+under `decision:platform/release-automation/per-repo-release-tooling`. It publishes GitHub Releases under
+`decision:platform/component-install/release-source`, with the tag, package, and binary version consistent under
+`engineering:release-versions`. Serves `product:publish-workspace`.
 
-## Tested artifact completeness (engineering:artifact-completeness)
+## Component packages (engineering:artifact-completeness)
 
-Released artifacts contain everything needed for first-party Workspace behavior except declared operating-system, Git,
-and provider runtime prerequisites; no first-party Python program is required. Installation smoke tests run help,
-version, context navigation, and representative isolated Workspace behavior on every supported target. Serves
-`product:complete-workspace-install`.
+Before publication, the workflow verifies each target's archive and SHA-256 checksum against
+`engineering:platform/release-automation/release-asset-layout`. The archive includes `winter-workspace` and the static
+`component.toml` required by `decision:platform/component-install/component-manifest` so the launcher can install it.
+Serves `product:publish-workspace` and `product:complete-workspace-install`.
 
-## Compatibility evidence (engineering:compatibility-evidence)
+## Clean installation smoke test (engineering:compatibility-evidence)
 
-Release acceptance records the tested platform handoff, accepted configuration versions, and extension protocol range,
-with rejection tests for unsupported versions. Existing workspace files and caches are not modified by artifact
-installation or smoke tests. Serves `product:workspace-upgrade-guidance`.
+On each supported target, one smoke test exercises the published package in a clean environment with only a compatible
+`winter` launcher and the declared runtime prerequisites. Serves `product:complete-workspace-install`.
 
-## Replacement acceptance gate (engineering:replacement-evidence-gate)
+Acceptance:
 
-Release acceptance checks the capability inventory against approved outcomes, provider behavior and runtime results, and
-migration/handoff evidence; unresolved required outcomes fail replacement qualification. Artifact generation can precede
-this gate, but generated artifacts alone cannot qualify a replacement release. Serves
-`product:replacement-release-readiness`.
-
-## Failure and concurrency evidence (engineering:adversarial-scenarios)
-
-The validation suite injects Git failures, missing prerequisites, malformed extension output, occupied resources,
-interruption, and competing operations on the same and different scopes. It verifies authoritative state and filesystem
-effects as well as stdout, stderr, and exit status. Serves `product:isolated-adoption-proof`.
+- Start with an empty, isolated version cache and a disposable workspace selecting the published version.
+- Run `winter install workspace <version>` and verify the selection is unchanged.
+- Run help and version through both entry points, check the reported Workspace version against the release, and open the
+  bundled context through `winter workspace`.

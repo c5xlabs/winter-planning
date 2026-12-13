@@ -78,24 +78,24 @@ apply across the map.
 | `dashboard`, layouts/drilldown/commit graph/model matrix, actions/keybindings, errors and UI contributions         | `initiative:workspace-dashboard`                                                                                                                                                                                       |
 | `space KIND`, pure configured artifact-directory resolution                                                        | `epic:agent-ready-operation/artifact-space`                                                                                                                                                                            |
 | Opt-in tracing, diagnostic privacy, output separation and external-process policy                                  | Project `engineering.md`, with capability-specific bounds in the owning epics                                                                                                                                          |
-| Existing-workspace conversion, PATH conflicts, compatibility notes, rollout proof and artifacts                    | `initiative:rust-adoption`                                                                                                                                                                                             |
+| Compatibility notes, rollout proof and artifacts                                                                   | `initiative:rust-adoption`                                                                                                                                                                                             |
 
 ## Work that can proceed independently
 
 These are capability dependencies, not implementation slices. Epic requirements own the actual prerequisites; this table
 explains why the whole rewrite need not be a single serial port.
 
-| Track                      | Starts from                                                                           | Integration boundary                                                                                                     |
-| -------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| Product foundation         | Platform foundation design and direct local Workspace invocation                      | Installed handoff waits for Platform's production contract; local development does not wait for releases                 |
-| Declaration and read paths | Workspace configuration and repository inventory                                      | Artifact paths, dependency queries, reproducibility and context can be developed without starting services               |
-| Feature and Git safety     | Repository catalog and authoritative environment identity                             | Ordinary Git coordination, destructive-history guards, and stacked-history replay have separate acceptance               |
-| External contributions     | Component process boundary and configuration                                          | Executable contract work can proceed beside Git; activation, models, and projection integrate on that boundary           |
-| Runtime isolation          | Environment identity and variable resolution                                          | Provision stages and service control can be developed separately; required-service and destroy flows join them           |
-| First-party providers      | Shared service semantics and conformance fixtures                                     | tmux, Docker Compose, and process-compose are independently deliverable and testable tracks                              |
-| Operator tools             | Shared local queries and installed-contribution models                                | Diagnostics/lint/graph can grow without the dashboard; dashboard is a consumer, not the only interface                   |
-| Nested composition         | Root verification, environment identity, runtime isolation and teardown results       | Child state must be complete enough for destructive preflight, not merely suitable for a display                         |
-| Adoption and delivery      | Preview planning can start early; acceptance accumulates across all capability tracks | Migration/cutover and full-parity release wait for reviewed differences, provider coverage and shared release enablement |
+| Track                      | Starts from                                                                     | Integration boundary                                                                                                     |
+| -------------------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Product foundation         | Platform foundation design and direct local Workspace invocation                | Installed handoff waits for Platform's production contract; local development does not wait for releases                 |
+| Declaration and read paths | Workspace configuration and repository inventory                                | Artifact paths, dependency queries, reproducibility and context can be developed without starting services               |
+| Feature and Git safety     | Repository catalog and authoritative environment identity                       | Ordinary Git coordination, destructive-history guards, and stacked-history replay have separate acceptance               |
+| External contributions     | Component process boundary and configuration                                    | Executable contract work can proceed beside Git; activation, models, and projection integrate on that boundary           |
+| Runtime isolation          | Environment identity and variable resolution                                    | Provision stages and service control can be developed separately; required-service and destroy flows join them           |
+| First-party providers      | Shared service semantics and conformance fixtures                               | tmux, Docker Compose, and process-compose are independently deliverable and testable tracks                              |
+| Operator tools             | Shared local queries and installed-contribution models                          | Diagnostics/lint/graph can grow without the dashboard; dashboard is a consumer, not the only interface                   |
+| Nested composition         | Root verification, environment identity, runtime isolation and teardown results | Child state must be complete enough for destructive preflight, not merely suitable for a display                         |
+| Adoption and delivery      | Each capability epic supplies its own parity evidence                           | Product reviews coverage once at the replacement milestone; releases verify installation and launch on supported targets |
 
 ## Differences that must not disappear into the port
 

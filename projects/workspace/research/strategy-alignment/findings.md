@@ -60,7 +60,7 @@ Homebrew policy. They are consumed, not redefined at Workspace project scope.
 The [component-runtime engineering requirements](../../delivered/parallel-workspaces/component-runtime/engineering.md)
 already own reproducible builds, local/CI checks, test tiers, isolated executable fixtures, invocation fidelity, output
 discipline, and governed contributor guidance. Project invariants complement these records rather than duplicating their
-checklists. Parity validation, migration, context navigation, and release acceptance retain their own bounds.
+checklists. Parity validation, context navigation, and release acceptance retain their own bounds.
 
 The existing engineering context contributes principles rather than Python tooling:
 

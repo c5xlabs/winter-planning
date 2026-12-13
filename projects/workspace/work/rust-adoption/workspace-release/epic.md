@@ -4,30 +4,28 @@ refinement: outline
 status: planned
 ---
 
-# Install the Workspace replacement
+# Publish and install Workspace releases
 
 Part of `initiative:rust-adoption`; product requirements live in [requirements.md](./requirements.md).
 
 ## The problem
 
-An engineer should not need a Rust compiler, a Python environment, or a Fleet installation to use the replacement.
-Publishing an executable without its documentation, providers, and upgrade guidance would still leave that engineer
-assembling the product by hand.
+An engineer joining a project needs the Workspace version the project selects. Without a published package for their
+machine, they have to build that version and assemble the launcher's cache entry by hand.
 
 ## The outcome
 
-The engineer installs a prebuilt Workspace component through the suite's supported channel, uses it independently of
-Fleet, and upgrades with an explicit account of compatibility. Workspace supplies its artifacts and acceptance evidence
-to the shared release capability rather than building a second suite-wide release system.
+Maintainers publish Workspace from its own repository using the release model established by `winter`. An engineer
+fetches a prebuilt version with `winter install workspace <version>` and runs the selected version through
+`winter workspace` or invokes `winter-workspace` directly.
 
 ## Depends on
 
 - `epic:platform/release-automation`
 - `epic:platform/launcher-shim`
-- `epic:rust-adoption/workspace-migration`
-- `epic:rust-adoption/parity-validation`
+- `epic:platform/component-install` for installation through `winter install`.
 
 ## What this epic is not
 
-- A prerequisite for local Workspace development or isolated adoption testing.
-- Ownership of the platform launcher, its release cache, component downloads, or its source-build selection mechanism.
+- The one-time review of Python feature parity for `milestone:rust-workspace-parity`.
+- Implementing the launcher, version selection, downloads, or cache management. Platform owns those operations.

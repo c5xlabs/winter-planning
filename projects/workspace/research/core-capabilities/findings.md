@@ -133,4 +133,4 @@ making core lifecycle or runtime depend back on nesting.
 This investigation did not choose Rust libraries, storage formats, result schemas, a child protocol, or final command
 names. It did not exercise live environments, run tests, inspect provider implementations exhaustively, or establish
 cross-platform Git behavior. Those limits are not permission to omit the capabilities; unresolved choices live with the
-owning epics, and existing-workspace conversion/parity/release remain in `initiative:rust-adoption`.
+owning epics, and `initiative:rust-adoption` covers parity validation and release.
