@@ -5,7 +5,8 @@ depends-on:
 code:
   - blizzard/src/blizzard/hub/app.py::_sweep_interval
   - blizzard/src/blizzard/hub/app.py::Sweep
-  - blizzard/src/blizzard/hub/domain/work_items/closure.py::CLOSE_DRAIN_BACKOFF_BASE_SECONDS
+  - blizzard/src/blizzard/hub/domain/work_items/closure.py::close_intent_is_due
+  - blizzard/src/blizzard/hub/settings/wiring.py::live_close_drain_interval
 external: github:paul-gross/blizzard#2760
 ---
 
