@@ -103,8 +103,8 @@ Keys in each `[[runner]]` section, held in the runner record.
 
 | Key                                              | Type         | Default | Replaces                                                                          | `lifetime` | Range                                      |
 | ------------------------------------------------ | ------------ | ------- | --------------------------------------------------------------------------------- | ---------- | ------------------------------------------ |
-| `runner[].node_defaults.retries_max`             | `INTEGER`    | `2`     | `runner/loop/context.py::DEFAULT_RETRIES_MAX`                                     | `session`  | >= 0; 0 is no retry                        |
-| `runner[].node_defaults.checks_timeout_seconds`  | `INTEGER`    | `600`   | `runner/lifecycle/judgement/check_runner.py::DEFAULT_CHECK_TIMEOUT`               | `session`  | > 0                                        |
+| `runner[].node_defaults.retries_max`             | `INTEGER`    | `2`     | `runner/loop/context.py::DEFAULT_RETRIES_MAX`                                     | `session`  | 0 to 2147483647 inclusive; 0 is no retry   |
+| `runner[].node_defaults.checks_timeout_seconds`  | `INTEGER`    | `600`   | `runner/lifecycle/judgement/check_runner.py::DEFAULT_CHECK_TIMEOUT`               | `session`  | 1 to 2147483 inclusive                     |
 | `runner[].node_defaults.nudges`                  | `INTEGER`    | `1`     | the single nudge in `runner/lifecycle/judgement/exit_route.py::route_exit`        | `session`  | >= 0; 0 is no nudge                        |
 | `runner[].node_defaults.time_limit_seconds`      | `INTEGER`    | unset   | nothing: unset is no limit                                                        | `session`  | > 0                                        |
 | `runner[].judgement.verdict_stale_after_seconds` | `INTEGER`    | `900`   | `runner/leases/elicitation.py::ELICITATION_STALENESS_THRESHOLD`                   | `pass`     | > 0                                        |
