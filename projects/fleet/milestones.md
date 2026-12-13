@@ -39,11 +39,13 @@ takes work theirs to declare, and every upgrade taken when they choose and told 
 
 ## Winter migration (milestone:winter-migration)
 
-Use and operate the fleet as **Winter**, its official name after the rebrand from **Blizzard**.
+Operate an existing Blizzard installation as **Winter Fleet**. Agents use `winter hub` and `winter runner` before and
+after the services change names, and operators keep their runners and work history.
 
-| Epic               | Status |
-| ------------------ | ------ |
-| `epic:cli-context` | ready  |
+| Epic                  | Status  |
+| --------------------- | ------- |
+| `epic:cli-context`    | ready   |
+| `epic:winter-rebrand` | planned |
 
 ## Autonomy (milestone:autonomy)
 

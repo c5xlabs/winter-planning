@@ -2,15 +2,15 @@
 
 For `epic:cli-context`.
 
-## Learn how to use Blizzard (product:blizzard-usage-context)
+## Learn how to use Winter Fleet (product:blizzard-usage-context)
 
-Context answers "How do I use Blizzard?" for people and agents. It explains the product and its operating commands,
+Context answers "How do I use Winter Fleet?" for people and agents. It explains the product and its operating commands,
 rather than serving factory artifacts, configured prompts, or live work data through another interface.
 
 Acceptance:
 
-- The root presents usage guidance; topics explain when and how to use Blizzard's existing command surfaces, including
-  where to retrieve factory data when a task needs it.
+- The root presents usage guidance; topics explain when and how to use the hub and runner commands, including where to
+  retrieve factory data when a task needs it.
 - Artifact, graph, prompt, and worker-assignment content remains behind its existing interfaces. Context may explain
   those interfaces but does not enumerate or return their live records, resolve their artifact names, or display a
   runtime's effective prompt.
@@ -19,27 +19,28 @@ Acceptance:
 
 ## Find the next useful topic (product:context-navigation)
 
-A person or agent runs `blizzard context` to read the root `index.md`, then follows its topic paths and "when to read"
-cues. Directory addresses open their own `index.md`, following the same progressive-disclosure convention as context
-repositories rather than substituting a generated catalog for an authored page.
+A person or agent runs `winter hub context` or `winter runner context` to read the root `index.md`, then follows its
+topic paths and "when to read" cues under `decision:winter-rebrand/context-entry`. Both commands navigate the same
+guidance through the role the reader invoked.
 
 Acceptance:
 
-- With no arguments, the command serves the authored root `index.md`, identically to `blizzard context index`.
+- Omitting the topic gives the same authored root as passing `index` to that command.
 - A directory address such as `work` serves `work/index.md`, identically to `work/index`; an explicit leaf address such
   as `work/inspect` serves that leaf only.
 - Index pages provide a directory-style map of their branches, pairing runnable topic addresses with task-oriented "when
   to read" cues. They route to further indexes or leaves without loading their bodies or dumping the whole corpus.
 - Topic pages provide runnable next requests and their "when to read" cues where the task needs another topic.
-- `blizzard context <topic>` returns the requested topic, not an aggregate of the whole documentation tree.
+- `winter hub context work/inspect` and `winter runner context work/inspect` each return just the requested topic. Every
+  next-topic command keeps the invoked role. Operational examples name the role that can perform the action.
 - Unknown topics are refused with a way to discover valid ones, without substituting a similarly named topic.
 - Index and leaf text is served as Markdown without a TUI or pager. Directory aliases and explicit index addresses
   identify the same page and preserve its authored body, read-trigger cues, and topic navigation.
 
 ## Choose guidance by task (product:task-taxonomy)
 
-The context is organized around the questions a person or agent brings to Blizzard, rather than mirroring command groups
-or collecting every interactive operation under an "operator" topic. Workspace participation and binding guidance
+The context is organized around the questions a person or agent brings to Winter Fleet, rather than mirroring command
+groups or collecting every interactive operation under an "operator" topic. Workspace participation and binding guidance
 belongs with connection setup, not in a separate workspace topic.
 
 Acceptance:
@@ -63,7 +64,7 @@ of a different version.
 
 Acceptance:
 
-- A clean installation can read the root and every bundled topic offline, with no application source checkout.
+- Either role alone can read the root and every bundled topic offline, without Python, the other role or a checkout.
 - Output identifies the document's source and CLI version; it does not report an unqueried hub's version or
   capabilities.
 - Reading context does not authenticate, select a tenant, contact a service, install a dependency, or modify user or
@@ -84,25 +85,25 @@ Acceptance:
   chunk, node, lease, and granted actions come from its execution context, not inferred workspace membership.
 - Read-only diagnosis, mutating work controls, and host administration are distinguished. Runner-host restarts warn of
   their impact on other running workers; a manual forge merge is distinguished from completing the whole graph.
-- Commands and examples agree with the shipped CLI. Workflow advice separates Blizzard's mechanics from tenant-owned
+- Commands and examples agree with the shipped CLI. Workflow advice separates Fleet's mechanics from tenant-owned
   priority, approval, and delivery policies, and points to the appropriate live status rather than inventing a result.
 
 ## Supply the workspace's own factory facts (product:workspace-participation)
 
-A workspace records where its factory is and how it participates, while Blizzard owns the generic operating guidance. A
-minimal eager instruction leads an unfamiliar agent from those local facts into the CLI's context without searching
-unrelated checkouts.
+A workspace records where its factory is and how it participates, while Winter Fleet owns the generic operating
+guidance. A minimal eager instruction leads an unfamiliar agent from those local facts into the CLI's context without
+searching unrelated checkouts.
 
 Acceptance:
 
 - A documented, non-secret binding example covers the hub URL, tenant and project identity, CLI availability, and this
   machine's responsibilities. It identifies local work-source/repository mappings and policies as workspace-owned.
-- A minimal agent-entry example states factory participation, points to the workspace-owned binding, and requests the
-  CLI context before factory interaction; essential role and production-target cautions are present before that read.
+- A minimal agent-entry example states factory participation, points to the workspace-owned binding, and requests
+  context from the available role before factory interaction. Essential role and target cautions precede that read.
 - Missing binding or CLI availability leads to an actionable request for setup, not a localhost guess, sibling-directory
   search, fabricated credential, or automatic installation. Examples do not require Winter-specific integration.
 - The binding is distinct from runtime worker facts and from credentials. Examples reference secure authentication setup
   rather than placing tokens in committed instructions, and do not claim the CLI consumes a new binding format.
 - Given only the installed CLI, a fixture workspace's binding, and its agent-entry instruction, a reader can follow the
-  documented route to the correct project-scoped inspection commands and delivery troubleshooting without a Blizzard
+  documented route to the correct project-scoped inspection commands and delivery troubleshooting without a Fleet
   development checkout.

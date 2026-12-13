@@ -5,84 +5,68 @@ For `epic:cli-context`.
 ## System
 
 ```text
-Blizzard repository                         Distribution build
-───────────────────                         ──────────────────
-cli/context/topics/**/*.md ────────────────► Markdown/catalog compiler
-  UTF-8 body + YAML frontmatter                │ validate sources and links
-                                              │ generate immutable topic records
-                                              ▼
-                                            cli/context/_builtin.py
-                                              │ included in wheel and editable builds
-                                              ▼
-Installed Blizzard CLI
-──────────────────────
-blizzard context [TOPIC]
-  └─ packaged catalog → exact topic / directory-index alias → Markdown → stdout
+projects/fleet-cli-core/context/topics/**/*.md
+  └─ Cargo build script → validated static topic records → fleet-cli-core
+                                                           ├─ winter-hub
+                                                           └─ winter-runner
+
+winter hub context [TOPIC]       ─┐
+winter runner context [TOPIC]    ─┴─ shared local dispatch → embedded catalog → Markdown → stdout
 
 No runtime edges to: hub, runner, artifact scopes, graph mints, prompt configuration,
                     worker identity, user config, source checkout, or network.
 ```
 
-| Component        | Contract                                                                                                  |
-| ---------------- | --------------------------------------------------------------------------------------------------------- |
-| CLI registration | Add a lazy `context` target to `blizzard.cli.main`; leave existing targets unchanged.                     |
-| Source compiler  | Build-time only; produces the packaged catalog from the Markdown source format in [Data](#data).          |
-| Catalog lookup   | Exact topic keys and compiled directory-index aliases; no filesystem lookup, decoding, or online refresh. |
-| Output           | Construct and validate the complete response before writing; no pager or ANSI renderer.                   |
-| Version          | Read the installed CLI package version; do not infer a remote hub version.                                |
+| Component        | Contract                                                                                                                                                                    |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| CLI registration | `fleet-cli-core` adds one local `context [TOPIC]` grammar entry to both roles, visible in root help.                                                                        |
+| Dispatch         | In `grammar::dispatch`, handle the local entry, including errors, before `Trace::begin` and the role handler.                                                               |
+| Parity           | Keep `commands.json` and the Python comparison inventory for live commands. Check local help entries separately alongside the existing root list; no Click or HTTP binding. |
+| Source compiler  | Build-time only; produces the packaged catalog from the Markdown source format in [Data](#data).                                                                            |
+| Catalog lookup   | Exact topic keys and compiled directory-index aliases; no filesystem lookup, decoding, or online refresh.                                                                   |
+| Output           | Construct and validate the complete response before writing; no pager or ANSI renderer.                                                                                     |
+| Version          | Use the role's version passed to `fleet_cli_core::run`, independent of launcher, other role and remote version.                                                             |
 
 ## Domain
 
-```python
-from collections.abc import Mapping
-from dataclasses import dataclass
-from typing import Literal
+```rust
+// engineering:context-resource-boundary
+// Full match, ASCII: [a-z][a-z0-9]*(?:-[a-z0-9]+)*(?:/[a-z][a-z0-9]*(?:-[a-z0-9]+)*)*
+// Case-sensitive; no normalization, percent-decoding, leading/trailing slash, or extension.
+type TopicPath = &'static str;
 
-# engineering:context-resource-boundary
-# Full match, ASCII: [a-z][a-z0-9]*(?:-[a-z0-9]+)*(?:/[a-z][a-z0-9]*(?:-[a-z0-9]+)*)*
-# Case-sensitive; no normalization, percent-decoding, leading/trailing slash, or extension.
-TopicPath = str
+struct Topic {
+    path: TopicPath,
+    title: &'static str,
+    when_to_read: &'static str,
+    body: &'static str,                 // verbatim text after frontmatter
+    links: &'static [TopicPath],        // canonical targets in authored order
+}
 
+struct ContextCatalog {
+    topics: &'static [Topic],
+    aliases: &'static [(TopicPath, TopicPath)], // directory → directory/index
+}
 
-@dataclass(frozen=True)
-class Topic:
-    path: TopicPath                 # derived from the source's relative path, minus .md
-    title: str                      # nonempty, single-line frontmatter value
-    when_to_read: str               # nonempty, single-line frontmatter value
-    body: str                       # authored Markdown after frontmatter, preserved verbatim
-    links: tuple[TopicPath, ...]     # declared order; no duplicate or unresolved targets
+struct ContextDocument<'a> {
+    topic: &'static Topic,
+    cli_version: &'a str,
+    prefix: &'a str,                    // invocation prefix including "context"
+    links: Vec<ContextLink>,
+}
 
+struct ContextLink {
+    target: &'static Topic,
+    command: String,
+}
 
-@dataclass(frozen=True)
-class ContextCatalog:
-    topics: Mapping[TopicPath, Topic]      # generated records; immutable at runtime
-    aliases: Mapping[TopicPath, TopicPath] # directory → directory/index; no leaf aliases
-
-
-@dataclass(frozen=True)
-class ContextLink:
-    topic: TopicPath
-    title: str
-    when_to_read: str
-    command: str                    # root: "blizzard context"; other indexes: directory alias
-                                    # leaves: "blizzard context " + topic
-
-
-@dataclass(frozen=True)
-class ContextDocument:
-    source: Literal["builtin"]
-    cli_version: str
-    topic: TopicPath                # canonical file-derived key, including /index where applicable
-    title: str
-    body: str                       # Topic.body for every page, including indexes
-    links: tuple[ContextLink, ...]
-
-
-@dataclass(frozen=True)
-class CommandExample:                # example-surface validation only; not a runtime context client
-    topic: TopicPath
-    argv: tuple[str, ...]            # one marked command, parsed without a shell
-    mode: Literal["syntax-only", "read-only-fixture"]
+// Test tooling only, never dispatched by the reader.
+enum ExampleMode { SyntaxOnly, ReadOnlyFixture }
+struct CommandExample {
+    topic: TopicPath,
+    argv: Vec<String>,
+    mode: ExampleMode,
+}
 ```
 
 | Invariant                                                                                                                   | Invalid catalog behavior                                  |
@@ -101,44 +85,48 @@ class CommandExample:                # example-surface validation only; not a ru
 ### CLI
 
 ```text
-blizzard context                     → index.md
-blizzard context index               → index.md (identical response)
-blizzard context work                → work/index.md
-blizzard context work/index          → work/index.md (identical response)
-blizzard context work/inspect        → work/inspect.md
-blizzard context <path>              → one authored Markdown topic
-blizzard context --help              → existing Click help behavior
+PREFIX = winter hub context | winter runner context | winter-hub context | winter-runner context
+
+PREFIX                     → index.md
+PREFIX index               → index.md (identical response)
+PREFIX work                → work/index.md
+PREFIX work/index          → work/index.md (identical response)
+PREFIX work/inspect        → work/inspect.md
+PREFIX <path>              → one authored Markdown topic
+PREFIX --help              → existing Rust CLI help behavior
 ```
 
-| Input/outcome                               | Exit                  | stdout                                            | stderr                                                                  |
-| ------------------------------------------- | --------------------- | ------------------------------------------------- | ----------------------------------------------------------------------- |
-| Known topic or root                         | 0                     | Complete Markdown document, followed by a newline | Empty                                                                   |
-| Invalid topic syntax or unknown path        | 2                     | Empty                                             | Name the input and say `Run blizzard context to list available topics.` |
-| Invalid option or extra positional argument | 2                     | Empty                                             | Existing Click usage diagnostic                                         |
-| Missing/corrupt generated catalog           | 1                     | Empty                                             | Identify the packaging error; no traceback or replacement fetch         |
-| Output-stream failure                       | Existing CLI behavior | No success claim                                  | Existing CLI behavior                                                   |
+| Input/outcome                               | Exit                  | stdout                                            | stderr                                                                                     |
+| ------------------------------------------- | --------------------- | ------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Known topic or root                         | 0                     | Complete Markdown document, followed by a newline | Empty                                                                                      |
+| Invalid topic syntax or unknown path        | 2                     | Empty                                             | Name the input and say `Run PREFIX to list available topics.` using the invocation prefix. |
+| Invalid option or extra positional argument | 2                     | Empty                                             | Existing Rust CLI usage diagnostic                                                         |
+| Missing/corrupt generated catalog           | 1                     | Empty                                             | Identify the packaging error; no traceback or replacement fetch                            |
+| Output-stream failure                       | Existing CLI behavior | No success claim                                  | Existing CLI behavior                                                                      |
 
-```python
-def resolve(requested: str | None, catalog: ContextCatalog) -> Topic:
-    key = "index" if requested is None else requested
-    validate_topic_path(key)  # reject invalid syntax; never normalize or decode
-    canonical = catalog.aliases.get(key, key)
-    if canonical not in catalog.topics:
-        raise UnknownTopic(key)  # exit 2; no inferred directory or synthetic page
-    return catalog.topics[canonical]
+```rust
+fn resolve(requested: Option<&str>, catalog: &ContextCatalog) -> Result<&'static Topic, Failure> {
+    let key = requested.unwrap_or("index");
+    validate_topic_path(key)?;
+    let canonical = catalog.aliases.iter()
+        .find_map(|&(alias, path)| (alias == key).then_some(path))
+        .unwrap_or(key);
+    catalog.topics.iter().find(|topic| topic.path == canonical)
+        .ok_or_else(|| unknown_topic(key))
+}
 ```
 
 ### Markdown
 
 ````markdown
-<!-- source: builtin; cli_version: 0.5.0; topic: index -->
+<!-- source: builtin; cli_version: 0.1.0; topic: index -->
 
-# Blizzard context
+# Winter Fleet context
 
-Read the branch that matches your task with `blizzard context <path>`.
+Choose the topic that matches your task.
 
 ```text
-├── overview → When identifying Blizzard's components and your session's role
+├── overview → When identifying Fleet components and your session's role
 └── work → When choosing how to inspect, prepare, control, or respond to work
 ```
 ````
@@ -151,30 +139,31 @@ documents. The complete source inventory follows `product:task-taxonomy` in [Mar
 index or leaf response = metadata comment + blank line + Topic.body
                         + optional "## Next topics" navigation + terminal newline
 
-next-topic row = "- `" + ContextLink.command + "` → " + ContextLink.when_to_read
+next-topic row = "- `" + ContextLink.command + "` → " + ContextLink.target.when_to_read
+command        = PREFIX                         # root
+               | PREFIX + " " + directory      # directory index
+               | PREFIX + " " + canonical path # leaf
 ```
 
 The authored body is unchanged, including headings, lists, and code fences. Metadata and navigation are generated
-wrappers; a missing terminal newline is supplied by the renderer, not inserted into `ContextDocument.body`.
+wrappers; supply a missing terminal newline on output without changing `Topic.body`.
 
 All title and read-trigger metadata comes from the selected Markdown source, including root and directory indexes.
 
 ### Internal boundary
 
-```python
-def compile_catalog(sources: Mapping[str, str]) -> ContextCatalog:
-    """Build-time input: source-relative .md paths mapped to UTF-8 text."""
+```rust
+// Build script only: emit Rust literals with escaped string contents.
+fn compile_catalog(topics_dir: &Path, out_dir: &Path) -> Result<(), BuildError>;
 
-def read_context(
-    topic: str | None, catalog: ContextCatalog, cli_version: str
-) -> ContextDocument:
-    """Pure projection of resolve(topic, catalog); aliases return identical documents."""
+// The existing CLI supplies the invocation prefix and the selected role's version.
+fn read_context<'a>(
+    requested: Option<&str>, catalog: &ContextCatalog, prefix: &'a str, cli_version: &'a str,
+) -> Result<ContextDocument<'a>, Failure>;
+fn render_markdown(document: &ContextDocument<'_>) -> String;
 
-def render_markdown(document: ContextDocument) -> str: ...
-
-# engineering:context-example-proof; test tooling only
-def validate_example_surface(example: CommandExample, cli_surface: object) -> None:
-    """Check exported command/argument/option metadata; never invoke command bodies or callbacks."""
+// engineering:context-example-proof; grammar validation only
+fn validate_example_surface(example: &CommandExample, grammar: &Catalog) -> Result<(), Failure>;
 ```
 
 ## Data
@@ -182,8 +171,8 @@ def validate_example_surface(example: CommandExample, cli_surface: object) -> No
 ### Markdown sources
 
 ```text
-src/blizzard/cli/context/
-├── topics/                         # human-authored source of truth
+projects/fleet-cli-core/context/
+└── topics/                         # human-authored source of truth
 │   ├── connection.md
 │   ├── delivery.md
 │   ├── index.md                    # authored root hub
@@ -196,7 +185,6 @@ src/blizzard/cli/context/
 │   │   ├── prepare.md
 │   │   └── respond.md
 │   └── workers.md
-└── _builtin.py                     # generated during distribution build; never hand-edited
 
 topics/index.md           → index          # also selected when TOPIC is omitted
 topics/work/index.md      → work/index     # alias: work
@@ -206,7 +194,7 @@ topics/work/inspect.md    → work/inspect    # explicit leaf; never a directory
 ```markdown
 ---
 title: Overview
-when_to_read: When identifying Blizzard's components and your session's role
+when_to_read: When identifying Fleet components and your session's role
 links:
   - connection
 ---
@@ -249,27 +237,23 @@ descendant's full content. Source content describes usage, not deployed identifi
 ```text
 engineering:context-markdown-source
 
-wheel build / editable build
+fleet-cli-core/build.rs (debug and release)
+  → track the topics directory for additions, edits and deletions
   → enumerate authoritative Markdown sources
   → parse metadata + retain Markdown body
   → validate index presence, alias collisions, reachability, and links
-  → emit _builtin.py from Topic records using deterministic UTF-8 serialization
-  → include generated module in distribution
+  → emit deterministic static records into OUT_DIR/context.rs
+  → include! the catalog in fleet-cli-core, linked into each role
 
-source distribution
-  → include authoritative Markdown + compiler/build hook
-  → wheel built from that source distribution regenerates the same topic payload
-
-installed CLI
-  → import generated catalog
-  → no open(cwd / path), open(source_checkout / path), Markdown compilation, or network call
+installed winter-hub or winter-runner
+  → resolve in memory; no external topic files, other role, Python, or network call
 ```
 
 | Boundary             | Contract                                                                                                              |
 | -------------------- | --------------------------------------------------------------------------------------------------------------------- |
 | Content ownership    | Reuse an authoritative Markdown source or move its ownership; no hand-maintained application string copies.           |
 | Generated payload    | Metadata and bodies match the parsed sources; rebuilding replaces all generated records, including removed topics.    |
-| Runtime dependencies | Use existing Python/build facilities; no runtime Markdown-rendering dependency.                                       |
+| Runtime dependencies | Parse YAML only at build time. Render plain Markdown using the Rust standard library.                                 |
 | Factory data         | Artifact scopes, graph content, runtime prompts, leases, and connection configuration keep their existing interfaces. |
 | Persistence          | No database schema, migration, saved connection, or workspace-file write.                                             |
 
@@ -279,19 +263,20 @@ installed CLI
 <!-- context-example: syntax-only -->
 
 ```sh
-blizzard hub chunk promote <chunk-id> --hub-url https://factory.example.invalid --tenant <tenant-id>
+winter hub chunk promote <chunk-id> --hub-url https://factory.example.invalid --tenant <tenant-id>
 ```
 ````
 
 ```text
 marked single-command Markdown block
   → tokenize as argv without a shell; reject pipelines, redirections, substitutions, and command chaining
-  → validate against the shipped CLI's exported command/argument/option metadata
+  → select the grammar for the named role, not the role displaying the topic
+  → validate against that role's command/argument/option metadata
   → syntax-only: never execute the command or its callbacks
   → read-only-fixture: execution permitted only by the controlled scenario's explicit command allowlist
 
 topic requests in index navigation
-  → resolve against the built catalog
+  → resolve against the built catalog via the invoking role's prefix
   → execute only the context read, with network and worker/factory clients denied
 ```
 
@@ -307,16 +292,16 @@ topic requests in index navigation
 The following two workspace-owned fragments are documented in `connection.md`; they are not additional context topics.
 
 ```markdown
-<!-- Human-authored workspace context; not a Blizzard CLI configuration format. -->
+<!-- Human-authored workspace context; not a Fleet CLI configuration format. -->
 
 # Factory participation
 
-This workspace participates in Blizzard. Participation grants neither operator authority nor a fleet-worker assignment.
-Use only the target declared below; do not infer production from a running local hub.
+This workspace participates in Winter Fleet. Participation grants neither operator authority nor a fleet-worker
+assignment. Use only the target declared below; do not infer production from a running local hub.
 
-Read `context/project/factory.md`, then run `blizzard context` before factory interaction. If the binding or CLI is
-missing, ask the operator to supply it; do not install, scan siblings, or substitute localhost. A leased worker takes
-its assignment from its execution context.
+Read `context/project/factory.md`, then run `winter hub context` on a hub client or `winter runner context` on a runner
+client before factory interaction. If the binding or required client is missing, ask the operator to supply it; do not
+install, scan siblings, or substitute localhost. A leased worker takes its assignment from its execution context.
 
 <!-- Separate workspace-owned binding: context/project/factory.md -->
 
@@ -332,8 +317,8 @@ its assignment from its execution context.
 | Local approval / priority policies | <workspace-owned policy pointer>                       |
 | Authentication                     | <secure sign-in instructions; no committed token>      |
 
-Use `blizzard context connection` to apply the binding through existing CLI options. Use `blizzard context delivery` for
-the route from chunk status to delivery evidence.
+Follow `connection` to apply the binding through existing CLI options and `delivery` for the route from chunk status to
+delivery evidence. Use the role named in an operating example only if available and authorized.
 ```
 
 ### Diagnosis walkthrough
@@ -341,12 +326,12 @@ the route from chunk status to delivery evidence.
 ```yaml
 # Controlled scenario inputs, not a new user configuration format.
 available:
-  - installed blizzard wheel
+  - winter launcher with only the packaged winter-hub client selected
   - workspace eager entry and binding from connection.md
   - authenticated fixture session for the binding's tenant and project
   - controlled hub reporting its own version and a fixture chunk's delivery evidence
 absent:
-  - Blizzard development checkout
+  - Fleet development checkout
   - runner or worker identity
   - other workspaces or sibling checkout discovery
 route:
@@ -355,7 +340,7 @@ route:
   - work/inspect
   - delivery
 factory_commands:
-  - blizzard hub chunk get <fixture-chunk> --hub-url <fixture-hub> --tenant <fixture-tenant>
+  - winter hub chunk get <fixture-chunk> --hub-url <fixture-hub> --tenant <fixture-tenant>
 factory_request_boundary:
   destination: fixture-hub only
   methods: [GET]

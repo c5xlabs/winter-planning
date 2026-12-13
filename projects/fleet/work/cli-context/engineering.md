@@ -4,9 +4,8 @@ Engineering for `epic:cli-context`.
 
 ## Markdown source and delivery (engineering:context-markdown-source)
 
-Store authored context as human-readable Markdown files in the Blizzard repository and serve it as Markdown through the
-CLI. Packaging may embed generated constants or include packaged Markdown resources, but the editable source of truth
-remains the `.md` files; this serves `product:blizzard-usage-context` and `product:installed-context`.
+Build one shared Markdown catalog into both Rust binaries under `decision:winter-rebrand/context-entry`. The authored
+`.md` files serve `product:blizzard-usage-context` and `product:installed-context`.
 
 Acceptance:
 
@@ -17,8 +16,8 @@ Acceptance:
 - Topic output preserves the authored Markdown body rather than an independently authored or HTML-rendered version.
   Index pages follow the same source and delivery path as leaves; generated metadata and navigation do not replace their
   authored bodies with a synthetic root or tree.
-- The installed command reads its packaged or embedded representation without needing the repository, a
-  current-directory relative file, or a source-tree path; tests cover the artifact produced by the packaging step.
+- Both roles built from the same sources serve identical topic bodies and routes. Generated navigation and recovery
+  hints use the invoked role and respect direct binary versus launcher invocation (`product:context-navigation`).
 
 ## Bounded resource lookup (engineering:context-resource-boundary)
 
@@ -36,16 +35,17 @@ Acceptance:
 
 ## Packaged proof (engineering:context-package-proof)
 
-Exercise the installed distribution rather than relying on editable-checkout resource access. This serves
-`product:installed-context` and `product:workspace-participation`.
+Exercise each installed Rust component independently of the checkout. This serves `product:installed-context` and
+`product:workspace-participation`.
 
 Acceptance:
 
-- A built-wheel test installs into an isolated environment, reads every catalog entry from outside the source tree, and
-  confirms document version metadata agrees with the installed package.
+- Package one role at a time with no Python or other role on the invocation path. Read every topic directly and through
+  the launcher outside the source tree. Verify version metadata against the selected binary, not the launcher.
 - Tests deny network access and use an empty home, no credentials, no workspace configuration, and no running daemons;
   reading the corpus changes none of those locations, including session/configuration stores.
-- Existing daemon settings and tracing configuration cannot make a context read contact a service or start a daemon.
+- Existing daemon settings and tracing configuration cannot make a context read or refusal contact a service, load a
+  saved session or start a daemon.
 
 ## Checked operating examples (engineering:context-example-proof)
 
@@ -55,8 +55,8 @@ instead of copying an independent command manual into the context corpus. This s
 
 Acceptance:
 
-- Every routed topic command resolves through the public CLI, and structured command examples validate against its
-  argument/option surface without executing mutating examples.
+- Each role resolves every routed topic command. Validate operational examples against the command and option grammar of
+  the role named in the example without executing mutating examples.
 - A fixture walkthrough uses fake identifiers and a controlled hub boundary to inspect a selected project's chunk and
   delivery evidence; it neither discovers sibling checkouts nor accesses a real fleet.
 - The fixture has an explicit missing-binding/missing-CLI path. Coverage checks keep role, target, authentication,
