@@ -8,18 +8,6 @@ The milestones are useful destinations across the five initiatives, reached one 
 under the first milestone that needs it: a milestone is reached when its own epics are delivered, and each later
 milestone builds on everything reached before it.
 
-## Work from a terminal dashboard (milestone:terminal-dashboard)
-
-An engineer keeps a live view of every environment and repository open beside their agents, sees what changed and what
-failed without rerunning commands, and acts from it with the same safety the command line gives. No automation needs the
-dashboard.
-
-| Epic                                  | Status      |
-| ------------------------------------- | ----------- |
-| `epic:workspace-dashboard/overview`   | in-progress |
-| `epic:workspace-dashboard/keymap`     | in-progress |
-| `epic:workspace-dashboard/agent-view` | in-progress |
-
 ## Replace the Python Workspace tool (milestone:rust-workspace-parity)
 
 An existing user can install and adopt the Rust Workspace component with the inventoried capabilities accounted for,

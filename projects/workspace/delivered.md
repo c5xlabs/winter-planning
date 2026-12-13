@@ -3,6 +3,18 @@
 The record of the destinations Winter Workspace has reached, newest first, each with the epics that carried it there. It
 is a record of what people can now do, not a status board.
 
+## Work from a terminal dashboard (milestone:terminal-dashboard)
+
+An engineer keeps a live view of every environment and repository open beside their agents, sees what changed and what
+failed without rerunning commands, and acts from it with the same safety the command line gives. No automation needs the
+dashboard.
+
+| Epic                                  | Notes                                                                                                            |
+| ------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `epic:workspace-dashboard/overview`   | `winter dashboard`: live environments, worktrees, and standalones, per-repo detail, failure history (#756)       |
+| `epic:workspace-dashboard/keymap`     | `[keybindings]`: named actions on your own keys and sequences, a bad binding explained, quit always works (#773) |
+| `epic:workspace-dashboard/agent-view` | Effective agent model and effort with their sources and drift, reconciled by `ws init` in place (#780)           |
+
 ## Understand the workspace before acting (milestone:operate-with-confidence)
 
 Engineers and agents can diagnose their workspace, inspect context dependencies, and find artifacts before acting,

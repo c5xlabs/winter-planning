@@ -1,7 +1,7 @@
 ---
 epic: workspace-dashboard/agent-view
 refinement: final
-status: in-progress
+status: delivered
 external: github:paul-gross/winter#780
 ---
 
