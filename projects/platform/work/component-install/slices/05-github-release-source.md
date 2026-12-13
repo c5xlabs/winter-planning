@@ -18,15 +18,20 @@ inputs table and base rules of [Domain](../spec.md#domain), and the role table o
 ## Change
 
 - Add `GitHubReleases`, re-exported from `lib.rs`, whose facade doc names it among the platform's effects.
-- Derive the bases, `GITHUB_TOKEN`, proxy, and `NO_PROXY` from the snapshot, and the repository and asset names from the
-  role table, with `User-Agent: winter/{version}`; an invalid base or proxy fails every call before connecting as
-  `Network` naming the variable, never its value.
+- Derive the bases, `GITHUB_TOKEN`, proxy, and `NO_PROXY` from the snapshot, and the default repository and asset names
+  from the role table, with `User-Agent: winter/{version}`; an invalid base or proxy fails every call before connecting
+  as `Network` naming the variable, never its value.
+- `from_environment` ignores all `WINTER_<ROLE>_RELEASE_REPO` variables. Only `with_release_fork` binds the validated
+  slug to its role under `engineering:workspace-rehearsal`. Use it for the checksum, archive, tag lookup and diagnostics
+  without changing the executable name, verification or transport rules. Return the requested archive URL from
+  `download`, before any redirects. Never retry against the official repository.
 - Always set the agent's proxy explicitly, from the snapshot or `None`, with trimmed, non-empty `NO_PROXY` entries.
 - Give `ureq` the `ring` provider, the one deprecated call carrying `#[allow(deprecated)]` and a comment naming the
   decision, and the host's roots from `rustls-native-certs`, loaded only when a request first needs TLS.
 - `checksum` fetches and parses the `.sha256`, and `download` streams the archive under `Limits.archive`; follow at most
-  five redirects itself, HTTPS only or loopback HTTP from a loopback base, with no `Authorization` after a redirect;
-  call the tag lookup only after a `404`, sending the token only to the default API base, retrying a `401` once without
+  five redirects itself, allowing HTTP only between loopback HTTP fixtures before any HTTPS hop. Strip `Authorization`
+  on every redirect.
+- Call the tag lookup only after a `404`, sending the token only to the default API base, retrying a `401` once without
   it, and mapping a rate-limited answer to a `Network` naming the limit and `GITHUB_TOKEN`.
 - Apply `Limits.connect` to resolving and connecting and `Limits.stall` to each read, each mapped to its `Bound`.
 - In `context/architecture/structure.md`, add the Release source seam and its host adapter, and record the
@@ -41,12 +46,19 @@ inputs table and base rules of [Domain](../spec.md#domain), and the role table o
   `Bound::Stall` and an oversized archive with `Bound::Size`: `winter:component-test`.
 - An unknown version and a missing target yield `UnknownVersion` and `NotPublishedForTarget`; a present archive makes no
   API request; a rate-limited lookup fails naming the limit and `GITHUB_TOKEN`: `winter:component-test`.
-- Each role's requests use its repository from the role table and the `{executable}-{target}.tar.xz` and `.sha256`
-  names, and carry `User-Agent: winter/{version}`: `winter:component-test`.
+- By default each role's requests use its repository from the role table and the `{executable}-{target}.tar.xz` and
+  `.sha256` names, and carry `User-Agent: winter/{version}`: `winter:component-test`.
+- A bound fork changes only the matching role's paths, even for hub and runner sharing an official repository. The
+  fixture observes the same slug on both downloads and on a `404` lookup; both lookup errors name the fork. Even when
+  the official release exists, there is no fallback. A plain client built from the same snapshot still requests the
+  official repository: `winter:component-test`.
 - With `GITHUB_TOKEN` in the snapshot, no fixture request, lookup, download, or redirect target receives an
   `Authorization` header, and no error text contains the token: `winter:component-test`.
-- Up to five redirects are followed and a sixth fails; a redirect to `http://` fails naming the URL with nothing
-  written: `winter:component-test`.
+- Up to five loopback HTTP redirects are followed and `download` returns the original URL, not a redirect target. A
+  sixth fails. A redirect to non-loopback HTTP fails naming the URL before connecting or writing body bytes:
+  `winter:component-test`.
+- Redirect validation rejects HTTPS to HTTP even when both hosts are loopback and the chain began on loopback HTTP:
+  `winter:unit-test`.
 - With the snapshot's `HTTPS_PROXY` naming the proxy fixture, requests are tunnelled unless a `NO_PROXY` entry matches
   their host: `winter:component-test`.
 - The token-attachment rule for the default base, the single retry without the token after a `401`, the base and proxy

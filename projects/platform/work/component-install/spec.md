@@ -19,8 +19,9 @@ flowchart LR
 | `hub`       | `winter-hub`       | `c5xlabs/winter-fleet`     |
 | `runner`    | `winter-runner`    | `c5xlabs/winter-fleet`     |
 
-The table is compiled into `winter` (`decision:component-install/release-source`). Hub and runner share one `v{version}`
-tag under `decision:release-versioning`. Fleet's services are never installation targets.
+The table is compiled into `winter` (`decision:component-install/release-source`). Only a
+[component rehearsal](#component-rehearsal) can substitute a repository for one request. Hub and runner share one
+`v{version}` tag under `decision:release-versioning`. Fleet's services are never installation targets.
 
 | External dependency       | Use                                                      | Limits the design relies on                                           |
 | ------------------------- | -------------------------------------------------------- | --------------------------------------------------------------------- |
@@ -42,7 +43,7 @@ ports, each with a host adapter beside it and a `Host` field in `main.rs`, as `c
 | `crates/platform/src/capture.rs`                             | `install_capture_failure_reply`, prefix `winter: cannot install:`, exit `126`                                                                                                                                                                                                                                                |
 | `crates/platform/src/dispatch.rs`                            | `validate` and `Fault` become `pub(crate)`; a `pub(crate) entry_dir(cache_home, role, version, target)` that `prepare` and `cache.rs` share; no behaviour change                                                                                                                                                             |
 | `crates/platform/src/lib.rs`                                 | Re-exports the new public items                                                                                                                                                                                                                                                                                              |
-| `crates/cli/src/main.rs`                                     | `Host.releases` (a factory from the snapshot to a `ReleaseSource`) and `Host.cache` (a `VersionCache`); the `install` route function                                                                                                                                                                                         |
+| `crates/cli/src/main.rs`                                     | `Host.releases` (a factory from the snapshot and optional fork to a `ReleaseSource`) and `Host.cache` (a `VersionCache`); the `install` route function; `modern` passes its snapshot to the dispatch failure renderer                                                                                                        |
 | `crates/platform/Cargo.toml`, `about.toml`                   | The crates below; `accepted` gains the license families they bring                                                                                                                                                                                                                                                           |
 | `.cargo/config.toml`                                         | `[env]` `CC_x86_64_unknown_linux_musl = "gcc"` and `CC_aarch64_unknown_linux_musl = "gcc"`, not forced, so `ring` builds for musl in the release jobs and the release-smoke test's production build without a musl cross compiler                                                                                            |
 | `context/tooling/development.md`, `scripts/bootstrap-dev.sh` | `gcc` added to the Linux host prerequisites and to bootstrap's prerequisite check, for `ring`'s musl build; an `install` row in the checkout CLI's route table: reads selections and the XDG directories, writes the caller's version cache, and reaches the release source                                                  |
@@ -85,12 +86,29 @@ pub struct InstallRequest {
     pub release: Option<(Role, Version)>, // from cli.rs; None = the no-argument form
 }
 
+// install.rs; engineering:workspace-rehearsal. Role::name() is the canonical CLI spelling.
+pub(crate) fn repo_variable(role: Role) -> String {
+    format!("WINTER_{}_RELEASE_REPO", role.name().to_ascii_uppercase())
+}
+pub struct ReleaseFork { role: Role, repository: String }
+impl ReleaseFork {
+    pub fn for_request(request: &InstallRequest, inherited: &[(OsString, OsString)])
+        -> Result<Option<Self>, InvalidReleaseRepo>;
+    pub fn role(&self) -> Role;
+    pub fn repository(&self) -> &str;
+    pub fn cache_home(&self, base: &Path) -> PathBuf;
+}
+pub struct InvalidReleaseRepo { role: Role } // never stores the raw value
+
 pub enum InstallScope {
     Release(Role, Version),
     Selected(DispatchEnv), // the no-argument form; the only one main captures a working directory for
 }
 
-pub enum InstallOutcome { Fetched, AlreadyPresent }
+pub enum InstallOutcome {
+    Fetched { sync_warning: Option<std::io::Error> }, // parent sync after the publishing rename
+    AlreadyPresent,
+}
 
 pub struct Limits {
     pub archive: u64,        // engineering:archive-confinement: downloaded bytes
@@ -112,8 +130,8 @@ impl Limits {
 pub trait ReleaseSource {
     /// The published SHA-256 of the release's archive.
     fn checksum(&self, release: &Release) -> Result<[u8; 32], SourceError>;
-    /// Streams the archive into `into`; refuses past `Limits.archive` bytes.
-    fn download(&self, release: &Release, into: &mut dyn std::io::Write) -> Result<(), SourceError>;
+    /// Streams at most `Limits.archive` bytes. Returns the requested archive URL, never a signed redirect URL.
+    fn download(&self, release: &Release, into: &mut dyn std::io::Write) -> Result<String, SourceError>;
 }
 
 pub trait VersionCache {
@@ -125,8 +143,8 @@ pub trait VersionCache {
 pub enum Bound { Connect, Stall, Size } // engineering:download-bounds, engineering:archive-confinement
 
 pub enum SourceError {
-    UnknownVersion { repository: &'static str },        // no release v{version}
-    NotPublishedForTarget { repository: &'static str }, // release exists, no archive for release.target
+    UnknownVersion { repository: String },        // effective repository, including a fork
+    NotPublishedForTarget { repository: String }, // release exists, no archive for release.target
     Network { url: String, detail: String, bound: Option<Bound> }, // refused redirects, TLS, proxy, rate limit;
                                                                    // url is the variable name for a bad base or proxy
     MalformedChecksum { url: String },
@@ -161,12 +179,16 @@ pub struct InstallReport {
 pub fn run_install(scope: InstallScope, target: &'static str, cache_home: &Path,
                    files: &dyn ConfigFiles, cache: &dyn VersionCache, source: &dyn ReleaseSource) -> InstallReport;
 pub fn install_reply(report: InstallReport) -> Reply; // cli.rs renders it; the platform writes no stream
+pub fn rehearsal_reply(fork: &ReleaseFork, home: &Path, report: InstallReport) -> Reply;
+pub fn invalid_release_repo_reply(error: InvalidReleaseRepo, version: &Version) -> Reply;
+pub fn dispatch_failure_reply(error: DispatchError, inherited: &[(OsString, OsString)]) -> Reply;
 
 pub struct HostVersionCache<'a> { files: &'a dyn ConfigFiles, limits: Limits }   // install/cache.rs
 impl<'a> HostVersionCache<'a> { pub fn new(files: &'a dyn ConfigFiles, limits: Limits) -> Self; }
 
 impl GitHubReleases {                                                            // install/github.rs
     pub fn from_environment(inherited: &[(OsString, OsString)], winter_version: &'static str, limits: Limits) -> Self;
+    pub fn with_release_fork(self, fork: &ReleaseFork) -> Self; // stores the role and validated slug together
 }
 ```
 
@@ -180,6 +202,7 @@ no request and cannot fail. `winter_version` is `CliIdentity.version` and fills 
 
 | Input                             | Read from           | Default                  | Use                                                                                                                 |
 | --------------------------------- | ------------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------- |
+| `WINTER_<ROLE>_RELEASE_REPO`      | Snapshot            | unset                    | Only `ReleaseFork::for_request` reads the value; the `NotCached` hint checks key presence                           |
 | `WINTER_RELEASE_DOWNLOAD_URL`     | Snapshot            | `https://github.com`     | Base for archives and checksums; verification fixtures                                                              |
 | `WINTER_RELEASE_API_URL`          | Snapshot            | `https://api.github.com` | Base for the release lookup; verification fixtures                                                                  |
 | `GITHUB_TOKEN`                    | Snapshot            | unset                    | Bearer token on lookups to the default API base only                                                                |
@@ -219,14 +242,15 @@ existing usage error. Root `-v` is accepted and adds nothing: install output is 
 
 | Invocation                                                   | stdout                             | stderr                                                                    | Exit  |
 | ------------------------------------------------------------ | ---------------------------------- | ------------------------------------------------------------------------- | ----- |
-| Named release fetched or already cached                      | One outcome line                   | Empty                                                                     | `0`   |
+| Named release fetched or already cached                      | One outcome line                   | Sync warning if any                                                       | `0`   |
 | Named release fails                                          | One outcome line                   | One diagnostic                                                            | `1`   |
-| No argument, every selection satisfied                       | One outcome line per selected role | Empty                                                                     | `0`   |
-| No argument, any role fails                                  | One outcome line per selected role | One diagnostic per failed role                                            | `1`   |
+| No argument, every selection satisfied                       | One outcome line per selected role | Any sync warnings                                                         | `0`   |
+| No argument, any role fails                                  | One outcome line per selected role | One diagnostic per failed role and any sync warnings                      | `1`   |
 | No argument, no role has a selection                         | Empty                              | `winter: cannot install: no version is selected; searched:` and the files | `1`   |
 | Cache or config directory cannot be derived; cwd unreadable  | Empty                              | `winter: cannot install: <CaptureError>`                                  | `126` |
 | Unknown role, malformed version, role without version, extra | Empty                              | clap usage error                                                          | `2`   |
 
+The named form's stderr above is for official installs; [component rehearsal](#component-rehearsal) adds a source line.
 Both forms derive the XDG directories through `xdg_homes`, as dispatch does, so an underivable config home fails the
 named form too. The no-selection diagnostic lists each searched file once, in the order the roles first searched it.
 
@@ -255,18 +279,82 @@ diagnostics (stderr), one per failed role, "winter: cannot install <role> <versi
   ... : cannot write <path>: <io error>
   winter: cannot install workspace: invalid configuration <file>: <reason>   # InvalidConfig, the dispatch wording
 
+Fetched with sync_warning (stderr; stdout still says fetched):
+  winter: warning: installed <role> <version> but could not sync the cache directory: <io error>
+
 dispatch NotCached, extended (launcher shim; still exit 127):
   winter: cannot run runner: version 1.9.2 (from /srv/.winterrc) is not cached; expected <dir>
   winter: run `winter install runner 1.9.2` to fetch it
+
+replacement second line when WINTER_RUNNER_RELEASE_REPO is set:
+  winter: run `env -u WINTER_RUNNER_RELEASE_REPO winter install runner 1.9.2` to fetch it
 ```
+
+`main.rs::modern` passes `&env.inherited` to `dispatch_failure_reply(error, inherited)` from the existing dispatch
+snapshot. Only for `NotCached`, check for the key `repo_variable(selection.role)` without reading or validating its
+value. Even an empty value requires the `env -u <key>` prefix. This removes only that key for the suggested command,
+preserving the caller's cache home. Other keys do not change the hint.
 
 The numbers in the bound diagnostics are the `Limits` in force. When the `NotCached` directory exists without a
 manifest, the install the hint names reports that entry invalid, naming what to remove.
 
+### Component rehearsal
+
+| Parsed role | `repo_variable(role)`           |
+| ----------- | ------------------------------- |
+| `workspace` | `WINTER_WORKSPACE_RELEASE_REPO` |
+| `hub`       | `WINTER_HUB_RELEASE_REPO`       |
+| `runner`    | `WINTER_RUNNER_RELEASE_REPO`    |
+
+```text
+# product:workspace-rehearsal; decision:component-install/workspace-rehearsal
+ReleaseFork::for_request(request, snapshot)
+  anything except explicit install <role> <exact-version> → None without inspecting overrides
+  key = repo_variable(role)          # derive after CLI parsing; environment keys cannot register roles
+  key absent → None                  # no global or Fleet fallback; ignore all other roles' values
+  present → validate the entire value as ASCII owner/repo, no trimming or URL decoding
+    owner  1..39 bytes, ASCII letters, digits or single interior hyphens
+    repo   1..100 bytes from [A-Za-z0-9._-], excluding "." and ".."
+    exactly one slash; reject empty, non-UTF-8, URLs, credentials, path prefixes, queries and fragments
+    invalid → InvalidReleaseRepo { role } before cache lookup or network, even for an existing release
+    valid   → Some(ReleaseFork { role, repository: lowercase(owner/repo) })  # GitHub names are case-insensitive
+
+base = xdg_homes(snapshot).cache_home
+home = base/winter/rehearsals/<owner>/<repo>              # also when the supplied slug is the official one
+```
+
+Neither selection files nor the archive can supply this input. The value names a public repository; no fork ancestry
+lookup is needed. The exact request must come from the command line, never from resolving a selection or discovering a
+version. Selection, cache lookup, launch and catalog lookup ignore these variables. When hub and runner use the same
+fork they share a cache home, but keep separate role directories and request different assets under the same tag.
+
+```text
+# cli.rs; preserve install_reply's stdout and exit status for a valid override
+rehearsal_reply         prepend to stderr on success or failure:
+  winter: <role> rehearsal from <owner>/<repo>; XDG_CACHE_HOME=<home>
+invalid_release_repo_reply                               # exit 1, do not echo the supplied value
+  stdout: <role> <version> failed
+  stderr: winter: cannot install <role> <version>: <key> must be owner/repo
+```
+
+```sh
+# Disposable directory with .winterrc selecting workspace = "0.1.0-rc.1" in [versions].
+# Set XDG_CACHE_HOME to an absolute temporary directory for the exercise.
+# In winter:manual both release bases point at the loopback fixture, never live GitHub.
+WINTER_WORKSPACE_RELEASE_REPO=example/workspace-fork winter install workspace 0.1.0-rc.1
+XDG_CACHE_HOME="$XDG_CACHE_HOME/winter/rehearsals/example/workspace-fork" winter workspace --version
+
+# Independent overrides, even for two binaries from the same release.
+WINTER_HUB_RELEASE_REPO=example/fleet-fork winter install hub 0.1.0-rc.1
+WINTER_RUNNER_RELEASE_REPO=example/fleet-fork winter install runner 0.1.0-rc.1
+```
+
 ### Release source
 
 ```text
-# {repo}, {executable} from the role table; asset names per engineering:release-automation/release-asset-layout
+# engineering:workspace-rehearsal; choose once for checksum, archive, tag lookup and diagnostics
+repo = fork.repository() if client has a fork and role == fork.role(), else role table repository
+# never retry against a different repository; executable and asset names always come from the role table
 archive  = {executable}-{target}.tar.xz
 checksum: GET {download}/{repo}/releases/download/v{version}/{archive}.sha256
           200 -> first 64 characters must be hex (either case), else MalformedChecksum; a body over 4 KiB -> MalformedChecksum
@@ -285,8 +373,10 @@ on 404 from either:
 other status from either GET -> Network with the status
 
 redirects: ureq follows none (max_redirects 0); the adapter follows up to 5 itself
-  3xx with Location -> resolve against the request URL; scheme must be https, or http to a loopback host
-                       when the base itself is loopback http; else Network "redirect to non-HTTPS ... refused"
+  3xx with Location -> resolve against the current request URL before following
+    https -> allowed
+    http  -> allowed only if base, current request and destination are all loopback http (same hosts as for bases)
+    otherwise -> Network "redirect to non-HTTPS ... refused" before connecting or streaming the body
   the redirected request carries no Authorization header
 a sixth 3xx -> Network "more than 5 redirects"
 resolve and connect timeouts Limits.connect (Bound::Connect); per-read timeout Limits.stall (Bound::Stall); no overall deadline
@@ -319,8 +409,8 @@ HostVersionCache::install(release, cache_home, source)       # engineering:verif
   # a holder that failed published nothing, so this waiter fetches the release itself
   sweep: remove every root/.staging-<target>-*                       # only a lock holder creates one; any found is dead
   staging = root/.staging-<target>-<pid>; mkdir
-  source.download(release, staging/archive.tar.xz), hashing as it writes
-  hash != sum -> ChecksumMismatch
+  url = source.download(release, staging/archive.tar.xz), hashing as it writes
+  hash != sum -> ChecksumMismatch { release, url }  # cache never reconstructs the repository from the role
   SourceError::Network { bound: Some(Size) } from either call -> Unusable   # an oversized archive is not a network fault
   stream staging/archive.tar.xz through XzReader::new_mem_limit(.., false, Limits.decoder_memory / 1024)
     into tar::Archive, counting decoded bytes; > Limits.extracted, or the reader's memory refusal -> Unusable
@@ -336,12 +426,15 @@ HostVersionCache::install(release, cache_home, source)       # engineering:verif
   dispatch::validate(manifest, role, version, target):
     Fault::Handoff(n), n > HANDOFF -> NeedsNewerWinter { entry: None, declared: n, supported: HANDOFF }
     any other Fault                -> Unusable with the fault's reason    # e.g. handoff 0, -1, or a string
-    ok(relative) -> lstat staging/entry/relative must be a regular file, else Unusable
+    ok(relative) -> retain the normalized executable path for the final check
   write staging/entry/component.toml.tmp = manifest, fsync, rename over the declaration
+  lstat staging/entry/relative after manifest replacement:
+    missing, not a regular file, or (mode & 0o100) == 0 -> Unusable; never grant an absent execute bit
   fsync every file and directory in staging/entry
-  rename(staging/entry, entry); fsync root                           # the only publish step
-  remove staging (a failure here does not fail the install; the next sweep clears it); unlock -> Fetched
-  any error after mkdir staging -> remove staging, unlock, no entry; InstallError
+  rename(staging/entry, entry)                                       # success commits the fetch
+  # On any error through this rename, remove own staging if created, unlock and return the InstallError.
+  sync_warning = fsync(root).err()                                   # committed; never roll back or report failure
+  remove staging (best effort; the next sweep clears leftovers); unlock -> Fetched { sync_warning }
 
 sweep_if_free:                         # clears what a fetch killed after its publish rename left
   root/<target>.lock exists (never created here) and flock(LOCK_EX | LOCK_NB) succeeds at once
@@ -349,11 +442,14 @@ sweep_if_free:                         # clears what a fetch killed after its pu
   otherwise nothing; a failure here never fails the install
 ```
 
+Tests inject filesystem errors inside the adapter at the staged sync, publishing rename and parent sync. The first two
+return `InstallError::Cache`; only the last returns a committed `Fetched` with a warning.
+
 A signal ends `winter` by its default action, with no handler: the kernel releases the `flock`, no entry exists unless
-the rename ran, and the next install of that release removes the dead staging directory under the lock, whether it
-fetches or finds the entry present. Dispatch reads only `entry/component.toml`, so it sees either no entry or a complete
-one. Staging never holds the archive once the entry is ready to publish. The lock file is part of the version directory,
-not a temporary file, and stays once a fetch has taken it.
+the publishing rename succeeded, and the next install of that release removes the dead staging directory under the lock,
+whether it fetches or finds the entry present. Dispatch reads only `entry/component.toml`, so it sees either no entry or
+a complete one. Staging never holds the archive once the entry is ready to publish. The lock file is part of the version
+directory, not a temporary file, and stays once a fetch has taken it.
 
 ```text
 run_install(InstallScope::Release(role, version), target, cache_home, files, cache, source)
@@ -369,24 +465,39 @@ run_install(InstallScope::Selected(env), target, cache_home, files, cache, sourc
   -> no result at all -> unselected = Some(searched files of every role, each once, first-seen order)
 ```
 
-`install_reply` writes one outcome line per `RoleResult`, a diagnostic for each failure, and the no-selection diagnostic
-when `unselected` is `Some`; it exits `1` when any result failed or nothing was selected, else `0`.
+`install_reply` writes one outcome line per `RoleResult`, emitting failures and sync warnings on stderr in role order,
+or the no-selection diagnostic when `unselected` is `Some`. It exits `1` when any result failed or nothing was selected,
+else `0`. A sync warning alone never changes the exit status.
 
 ```text
 main.rs: Route::Foundation(Request::Install(request)) -> install(request, host, identity)
   snapshot = (host.environment)()
     homes    = xdg_homes(&snapshot)        # failure -> install_capture_failure_reply(error), 126
-  source   = (host.releases)(&snapshot)  # GitHubReleases::from_environment(&snapshot, identity.version, Limits::DEFAULT)
+  fork     = ReleaseFork::for_request(&request, &snapshot)
+               Err(error) -> return invalid_release_repo_reply(error, explicit version)
+  home     = fork.cache_home(&homes.cache_home) when present, else homes.cache_home
+  source   = (host.releases)(&snapshot, fork.as_ref())
+               # GitHubReleases::from_environment(&snapshot, identity.version, Limits::DEFAULT)
+               # apply with_release_fork only for Some(fork)
   scope    = request.release
                Some((role, version)) -> InstallScope::Release(role, version)
                None -> cwd = (host.cwd)()          # failure -> install_capture_failure_reply, 126
                        InstallScope::Selected(DispatchEnv { cwd, homes cloned, target: TARGET, inherited: snapshot })
 
-  reply    = install_reply(run_install(scope, TARGET, &homes.cache_home, host.files, host.cache, &*source))
+  report   = run_install(scope, TARGET, &home, host.files, host.cache, &*source)
+  reply    = rehearsal_reply(fork, &home, report) when present, else install_reply(report)
   # host.cache = HostVersionCache::new(&HostFiles, Limits::DEFAULT)
 ```
 
 ## Data
+
+`HostVersionCache` uses the same layout under either cache home. A rehearsal changes the root passed to the existing
+adapter, so the entry, staging directory and lock all move together. Dispatch uses the ordinary XDG rules.
+
+```text
+<base>/winter/versions/workspace/0.1.0-rc.1/<target>/                                          # official
+<base>/winter/rehearsals/example/workspace-fork/winter/versions/workspace/0.1.0-rc.1/<target>/   # fork
+```
 
 ```text
 $XDG_CACHE_HOME/winter/versions/                      # decision:version-cache
@@ -400,7 +511,7 @@ $XDG_CACHE_HOME/winter/versions/                      # decision:version-cache
         README.md
         CHANGELOG.md
       x86_64-unknown-linux-musl.lock                  # empty; persists
-      .staging-x86_64-unknown-linux-musl-48213/       # present only while a fetch runs, or after one was killed
+      .staging-x86_64-unknown-linux-musl-48213/       # active fetch, interrupted fetch or failed cleanup
         archive.tar.xz                                # removed once extracted
         entry/
 ```

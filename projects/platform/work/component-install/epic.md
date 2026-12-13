@@ -25,6 +25,9 @@ becomes usable, a failed fetch leaves nothing half-installed, and fetching never
 role selects. Running a command stays offline and predictable: an uncached version is still reported, now with the
 command that would fetch it.
 
+A maintainer can rehearse an exact Workspace, hub or runner release from a public GitHub fork. Each role can use its own
+fork, and the installer keeps fork builds separate from official releases of the same version.
+
 ## What this epic is not
 
 - Setting a workspace pin or a role's default version by command; selections stay hand-edited, and no epic plans that
