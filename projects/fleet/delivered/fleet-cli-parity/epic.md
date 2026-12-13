@@ -1,7 +1,7 @@
 ---
 epic: fleet-cli-parity
 refinement: outline
-status: planned
+status: delivered
 ---
 
 # Run existing Fleet agent workflows through Winter
