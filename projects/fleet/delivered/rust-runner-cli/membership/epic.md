@@ -1,7 +1,7 @@
 ---
 epic: rust-runner-cli/membership
 refinement: outline
-status: planned
+status: delivered
 ---
 
 # Maintain runners on a registered host

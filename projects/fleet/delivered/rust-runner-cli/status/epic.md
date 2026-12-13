@@ -1,7 +1,7 @@
 ---
 epic: rust-runner-cli/status
 refinement: outline
-status: planned
+status: delivered
 ---
 
 # Inspect and exercise a running host

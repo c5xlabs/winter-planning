@@ -1,7 +1,7 @@
 ---
 epic: rust-runner-cli/leases
 refinement: outline
-status: planned
+status: delivered
 ---
 
 # Carry a worker assignment across sessions

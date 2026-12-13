@@ -128,5 +128,4 @@ Ideas for where the fleet goes next, not yet needed by any milestone.
 | `epic:monorepo-foundation/affected-ci`         | planned |
 | `epic:monorepo-foundation/openapi-comparison`  | planned |
 | `epic:fleet-cli-parity`                        | planned |
-| `initiative:rust-runner-cli`                   | planned |
 | `epic:fleet-cli-release`                       | planned |

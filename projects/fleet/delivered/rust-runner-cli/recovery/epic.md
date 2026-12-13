@@ -1,7 +1,7 @@
 ---
 epic: rust-runner-cli/recovery
 refinement: outline
-status: planned
+status: delivered
 ---
 
 # Recover a session held on a runner

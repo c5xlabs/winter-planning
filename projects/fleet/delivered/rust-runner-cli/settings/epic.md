@@ -1,7 +1,7 @@
 ---
 epic: rust-runner-cli/settings
 refinement: outline
-status: planned
+status: delivered
 ---
 
 # Configure a live host and its workspaces

@@ -1,7 +1,7 @@
 ---
 epic: rust-runner-cli/worker-evidence
 refinement: outline
-status: planned
+status: delivered
 ---
 
 # Read evidence within an assigned run

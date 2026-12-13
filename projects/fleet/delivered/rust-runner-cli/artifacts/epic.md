@@ -1,7 +1,7 @@
 ---
 epic: rust-runner-cli/artifacts
 refinement: outline
-status: planned
+status: delivered
 ---
 
 # Publish the outputs of a leased step

@@ -1,7 +1,7 @@
 ---
 epic: rust-runner-cli/pause
 refinement: outline
-status: planned
+status: delivered
 ---
 
 # Control new work on one runner
