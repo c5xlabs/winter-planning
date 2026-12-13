@@ -1,7 +1,7 @@
 ---
 epic: rust-adoption/workspace-release
-refinement: outline
-status: planned
+refinement: final
+status: ready
 ---
 
 # Publish and install Workspace releases

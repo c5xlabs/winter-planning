@@ -15,9 +15,9 @@ which changed. Before declaring the replacement complete, the product owner revi
 epics once against the inventory. Missing capabilities and unapproved differences block this milestone, not publication
 of a Workspace release.
 
-| Epic                                   | Status  |
-| -------------------------------------- | ------- |
-| `epic:rust-adoption/workspace-release` | planned |
+| Epic                                   | Status |
+| -------------------------------------- | ------ |
+| `epic:rust-adoption/workspace-release` | ready  |
 
 ## Future state
 

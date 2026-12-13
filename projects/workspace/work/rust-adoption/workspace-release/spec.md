@@ -18,6 +18,7 @@ flowchart LR
     fork -->|reported rehearsal cache| cache
     cache --> direct["winter-workspace"]
     cache --> routed["winter workspace"]
+    routed --> bundled["Built-in context and provider declarations"]
 ```
 
 | Boundary                                                                                   | Workspace binding                                                                                                                                                                                                                                                                      |
@@ -93,7 +94,13 @@ post-announce-jobs = ["./release-verify", "./release-body"]
 | `release-body`                        | Replace the unpublished tap hint with the exact [install command](#fork-rehearsal) for this repository. Preserve the notes and downloads. Repeating the edit leaves the body unchanged.                                                                                                                                                      |
 | `release-verify`                      | `R`, tag and source SHA → run the [published asset checks](../../../../platform/delivered/release-automation/spec.md#scriptsrelease-verifysh) against `R` and the announcing run under `wctx:release-attestations`, then run the [install job](#clean-install) on the native matrix.                                                         |
 
-`dist generate` owns `.github/workflows/release.yml`. Each custom job is a local reusable workflow.
+`dist generate` owns `.github/workflows/release.yml`. Each custom job is a local reusable workflow. Use the
+[Platform tool bootstrap](../../../../platform/delivered/release-automation/spec.md#system) and
+[job inputs](../../../../platform/delivered/release-automation/spec.md#cargo-dist) with Workspace's driver and native
+build dependencies. Only a tag push enters the generated workflow. Both tag checks reject an incomplete job list. The
+publish check guards announce even when a failed plan skips builds. The generated announce condition permits skipped
+publish jobs. The [pre-tag checks](#candidate-and-promotion) therefore require `publish-prereleases = true` in the
+distribution plan. The full Rust gate alone cannot qualify a revision for tagging.
 
 ```text
 release-check-plan, release-check   contents: read, actions: read   # candidate run lookup
@@ -103,6 +110,23 @@ release-body                        contents: write
 release-verify                      contents: read, attestations: read
 ```
 
+### Verification inputs
+
+The existing `workspace:architecture` method runs all driver tests. Keep its description current with the fixtures it
+runs. Each new manual exercise declares its setup, execution location and success evidence in the matrix and in the
+driver's corresponding assertions.
+
+| Boundary                                                 | Inputs → result                                                                                                                                                                                                                |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `crates/dev` tests under `workspace:architecture`        | Scratch repositories, local archives and stand-ins for GitHub, Homebrew, release tools and the launcher → release check results. No real credentials, network, workstation installs or changes to the checkout.                |
+| Contributor checks                                       | The driver's workflow and documented-command rules cover the release checks and commands. Keep the ordinary Rust gates independent of release tools. Run pinned release checks separately in read-only `check.yml` jobs.       |
+| Notices                                                  | Check the actual pinned offline renderer against a locked graph with a target-specific production dependency, a private member and a test-only dependency. Only the production dependency belongs in the notices.              |
+| Native jobs                                              | Run packaged binaries only in disposable directories outside any real workspace. Only the isolated CI formula job installs into Homebrew. The install job writes only to its temporary homes.                                  |
+| Staged assets → `release-smoke`                          | Take the archive and sidecar from the target build and `sha256.sum` from the global build for the same run. Neither a missing aggregate nor a missing entry for the target can pass.                                           |
+| GitHub Release → `release-verify`                        | Match the complete list of uploaded assets for the repository and tag to [Data](#data). Require the manifest's list to agree, excluding the manifest itself. Download and verify every uploaded asset, including the manifest. |
+| `release-verify` → native install jobs                   | Pass the verified archive digest for each target. Check the local copy against that digest before using it as the reference for installed bytes. A failed verification skips installation.                                     |
+| `README.md`, `context/tooling/`, `context/verification/` | Installation and runtime prerequisites for users; release preparation in a scratch checkout and repeatable fork and official exercises for maintainers. Record live results in the tagged run.                                 |
+
 ## Flows
 
 ### Fork rehearsal
@@ -111,7 +135,8 @@ release-verify                      contents: read, attestations: read
 # product:rehearse-workspace-release — before the transfer of paul-gross/winter
 public fork R with Actions enabled
   prepare a candidate on the fork; set workspace.package.repository to https://github.com/{R} there only
-  regenerate release.yml with the pinned dist generate; commit metadata and generated changes before the full gate
+  regenerate release.yml with the pinned dist generate; commit metadata and generated changes
+  run the full gate and require the pre-tag checks below on that exact commit in R
   maintainer pushes vX.Y.Z-rc.N to R → same candidate workflow and native matrix as production
   check generated formula and asset links point to R at this tag; use only the throwaway tap
   announce a prerelease on R with the fork's own token and attestations
@@ -152,10 +177,20 @@ stable      official only; start from highest official rc.N for X.Y.Z → set st
             allow only workspace.package.version and matching workspace package versions in Cargo.lock
             reject changed notes, dependencies, files, modes or any other source change
 
+before tagging (fork candidate, official candidate or stable)
+  push the prepared commit to a branch in R
+  require successful check.yml results in R for this exact commit:
+    pinned dist generate --check → release.yml matches its inputs
+    pinned distribution plan for v{V} → publish_prereleases == true and expected asset set
+  missing, skipped, failed or mismatched results → stop before tagging
+  any change to the prepared commit → repeat the checks; tag only the checked commit
+
 maintainer tag push                             # wctx:release-tag-approval
   plan → build → stage assets → all publish jobs pass
   announce → GitHub Release {tag_name: "v{V}", draft: false, prerelease: V has an rc suffix}
   release-body + release-verify → both succeed → run complete
+  candidate and stable pages → release notes from the same CHANGELOG.md section for X.Y.Z,
+                               including breaking changes and required upgrade steps
 
 failure before announce   stop; publish nothing
 failure during/after it   report R, tag, source, job, target and failing asset or command
@@ -204,6 +239,10 @@ scripts/release-install.sh <absolute-winter-path> <version> <target> <verified-a
       command --help                                  → exit 0, nonempty help listing context
       command --version                               → exit 0, stdout "winter-workspace <version>\n"
   routed context --json                                → exit 0, object with id "root", nonempty title and text
+  in the disposable project, write an empty .winter/config.toml and one distinct workspace service
+    in each built-in provider's configuration under decision:builtin-service-providers
+  routed service catalog                               → exit 0, exactly the three fixture names, no warnings
+                                                         read declarations only; no backend programs or services
   assert .winterrc unchanged and no user default written
   rehearsal only: assert base/winter/versions remains absent or empty
   record R, tag, commit, target, verified archive SHA-256, launcher version and direct/routed results
@@ -227,10 +266,12 @@ winter-workspace-{T}.tar.xz
     ├── README.md
     └── CHANGELOG.md
 
-# once per tag
+# once per tag, listed alongside the target pairs in the distribution plan
 sha256.sum
-dist-manifest.json
 winter-workspace.rb
+
+# uploaded separately; the manifest does not list itself as an artifact
+dist-manifest.json
 ```
 
 Reject extra, duplicate, linked or non-regular files and paths outside the single archive root. Check the sidecar and
