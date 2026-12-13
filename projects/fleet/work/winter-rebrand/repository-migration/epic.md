@@ -1,0 +1,29 @@
+---
+epic: winter-rebrand/repository-migration
+refinement: outline
+status: planned
+---
+
+# Move the repository and distribution to Winter Fleet
+
+Part of `initiative:winter-rebrand`. Product requirements live in [requirements.md](./requirements.md).
+
+## The problem
+
+The Winter installer looks for Fleet releases in a repository that does not yet publish them. The fleet also builds
+itself. Moving the repository without updating its work sources could make an old issue look new or send a delivery to
+the wrong place.
+
+## The outcome
+
+Contributors find the existing project, issues and history at `c5xlabs/winter-fleet`. Operators can obtain the
+corresponding services and clients there. Existing project links still identify the same work.
+
+## Depends on
+
+- `epic:winter-rebrand/product-identity` for the release's user-facing name and guidance.
+- `epic:winter-rebrand/service-runtime` for installable services and their upgrade instructions.
+- `epic:fleet-cli-release` for a verified public Blizzard release with both clients installed through Winter. Before
+  transfer, confirm every outstanding candidate has been promoted or explicitly set aside.
+- `epic:platform/component-install` for independent installs without overrides from the first release at the
+  destination.

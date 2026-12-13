@@ -56,8 +56,8 @@ only that role selected at the tagged version. Serves `product:install-either-cl
 Acceptance:
 
 - Before the move, use `WINTER_HUB_RELEASE_REPO` or `WINTER_RUNNER_RELEASE_REPO` on the exact install only and launch
-  from the reported rehearsal cache. Prove the official path against local fixtures; `epic:winter-rebrand` owns the
-  first live run from the new repository.
+  from the reported rehearsal cache. Prove the official path against local fixtures;
+  `epic:winter-rebrand/repository-migration` owns the first live run from the new repository.
 - The installed executable matches the verified archive. Help and version work directly and through `winter <role>`,
   with the other role absent and the selection unchanged.
 

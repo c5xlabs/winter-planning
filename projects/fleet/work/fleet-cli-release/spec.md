@@ -258,11 +258,11 @@ scripts/verify-release.sh <tag>  # standalone; keep image, wheel, SBOM, compatib
   any missing evidence, lookup or verification error → fail, never infer a legacy tag from missing assets
 ```
 
-| Identity    | Source                                                                                                                                                                                                                                                                                 |
-| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `lookup`    | Current repository for tag resolution and release downloads. Changes at transfer, including for historical tags.                                                                                                                                                                       |
-| `publisher` | Original repository for signing identity, embedded wheel URLs and image naming. Absent pins or schema 1 mean `paul-gross/blizzard`, with Blizzard's existing wheel, image and requirements conventions. Never substitute the current owner into original signed bytes.                 |
-| Transfer    | `epic:winter-rebrand` introduces a distinct tagged schema for renamed assets and publisher, preserves lookup of original attestations and images, and exercises both historical shapes and the new shape from the moved repository. No transfer between a candidate and its promotion. |
+| Identity    | Source                                                                                                                                                                                                                                                                                       |
+| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `lookup`    | Current repository for tag resolution and release downloads. Changes at transfer, including for historical tags.                                                                                                                                                                             |
+| `publisher` | Original repository for signing identity, embedded wheel URLs and image naming. Absent pins or schema 1 mean `paul-gross/blizzard`, with Blizzard's existing wheel, image and requirements conventions. Never substitute the current owner into original signed bytes.                       |
+| Transfer    | `initiative:winter-rebrand` introduces a distinct tagged schema for renamed assets and publisher, preserves lookup of original attestations and images, and exercises both historical shapes and the new shape from the moved repository. No transfer between a candidate and its promotion. |
 
 ### Clean install
 
@@ -290,8 +290,8 @@ for each role separately:
   remove temporary homes on success or failure
 ```
 
-`R` switches with `epic:winter-rebrand`, including the existing wheel, GHCR and provenance identities. Before transfer,
-the published rehearsal is the install proof.
+`R` switches with `epic:winter-rebrand/repository-migration`, including the existing wheel, GHCR and provenance
+identities. Before transfer, the published rehearsal is the install proof.
 
 | Mode        | Source for the same clean install routine                                                                                                                                                                                                                                                                                                                                  |
 | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -323,7 +323,7 @@ evidence(PR, tag run or recorded fixture history):
     for each outstanding candidate record its successful same-commit promotion or the maintainer's decision
     to set it aside permanently; a green candidate awaiting promotion still blocks transfer
     retain tag, run URL, commit, verified assets, published records and disposition with the delivery evidence
-    repeat installation from the first official cut without overrides under epic:winter-rebrand
+    repeat installation from the first official cut without overrides under epic:winter-rebrand/repository-migration
 ```
 
 | Owner                                                                                                                  | Operator contract                                                                                                     |

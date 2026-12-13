@@ -17,7 +17,7 @@ At a maintainer-approved cut, collect the [operator handoff](../spec.md#operator
 - Confirm no promotion is pending. Record a successful promotion or the maintainer's decision to set aside each
   outstanding candidate before declaring the repository ready to move.
 - On failure apply [recovery](../spec.md#failure-and-recovery) and withhold transfer until a superseding cut passes.
-  Leave the first live official-source run to `epic:winter-rebrand`.
+  Leave the first live official-source run to `epic:winter-rebrand/repository-migration`.
 
 ## Acceptance
 

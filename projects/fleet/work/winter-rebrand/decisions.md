@@ -4,9 +4,34 @@
 
 **Decider:** product owner and engineering
 
-**Open.** Should `winter-hubd` and `winter-runnerd` replace the Python `blizzard-hub` and `blizzard-runner` entry
-points, including their local maintenance commands, or should those commands have a separate home? This blocks the
-installation and upgrade instructions for `product:service-commands`.
+**Open.** Should `winter-hubd` and `winter-runnerd` replace `blizzard-hub` and `blizzard-runner` for both hosting and
+local maintenance, or should maintenance have its own executable? This blocks final command spellings for
+`product:winter-rebrand/service-runtime/service-commands` and the corresponding
+`product:winter-rebrand/fleet-cutover/in-place-cutover` instructions.
+
+## Runtime names (decision:winter-rebrand/runtime-names)
+
+**Decider:** product owner and engineering
+
+**Open.** Settle the public configuration names, including whether to use `winter-hub.toml`, `winter-host.toml` and
+`WINTER_FLEET_*` for operator settings. This blocks the exact mapping for
+`product:winter-rebrand/service-runtime/runtime-settings` and `product:winter-rebrand/fleet-cutover/upgrade-plan`.
+
+## Python names (decision:winter-rebrand/python-names)
+
+**Decider:** product owner and engineering
+
+**Open.** Confirm `winter-fleet` for the Python distribution and `winter_fleet` for imports, or choose another pair that
+does not claim the platform's `winter` name. This blocks the published names for
+`product:winter-rebrand/python-package/build-identity` and `product:winter-rebrand/repository-migration/release-origin`.
+
+## Companion repositories (decision:winter-rebrand/companion-names)
+
+**Decider:** repository owners
+
+**Open.** Choose which companion repositories move or consolidate and which retain their names, including the proposed
+`winter-fleet-mock`, `winter-fleet-infra` and `winter-fleet-workspace`. This blocks the final address list for
+`product:winter-rebrand/repository-migration/companion-references`, not the main Fleet destination.
 
 ## Installed guidance (decision:winter-rebrand/context-entry)
 

@@ -23,8 +23,9 @@ requires neither a Python environment nor a checkout, and the operator can switc
 
 ## Left for later
 
-- `epic:winter-rebrand` owns moving the repository and its releases to `c5xlabs/winter-fleet` and retiring the Python
-  commands. It takes over after a verified public Blizzard cut and proves the first live installs without overrides.
+- `epic:winter-rebrand/repository-migration` moves the repository and its releases to `c5xlabs/winter-fleet` after a
+  verified public Blizzard cut and proves the first live installs without overrides.
+  `epic:winter-rebrand/service-runtime` owns the Python command transition.
 - `initiative:go-hub-daemon` and `initiative:go-runner-daemon` own replacing the services the clients talk to.
 
 ## Depends on

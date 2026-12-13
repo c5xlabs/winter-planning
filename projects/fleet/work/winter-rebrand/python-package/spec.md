@@ -1,0 +1,92 @@
+# Python package specification
+
+For `epic:winter-rebrand/python-package`.
+
+## System
+
+```text
+P = active Python project root (pyproject.toml), independent of repository layout
+D = distribution name; M = import package
+provisional D = winter-fleet, M = winter_fleet (decision:winter-rebrand/python-names)
+
+P/pyproject.toml + uv.lock → Hatchling → one wheel with D metadata and M code
+                                      ├─ clean service environment
+                                      └─ packaging/docker/Dockerfile → hub image
+```
+
+`product:build-identity`, `engineering:namespace-integrity`: resolve paths from the owning project or manifest under
+either layout of `epic:monorepo-foundation/flat-project-layout`. Keep repository and runtime names separate.
+
+| Consumer        | Binding                                                                                                                                                                                      |
+| --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| uv and Hatch    | `project.name = D`, root lock record for D, wheel package `src/M`, artifacts under `src/M/static` and `src/M/hub/graphs`. Exclude migration tests, include revisions.                        |
+| `M/__init__.py` | `distribution(D)` reads installed metadata. Preserve `direct_url.json` editable-train detection. An unknown version fails the build.                                                         |
+| Python          | Move `src/blizzard` to `src/M` once. Resolve imports, lazy module strings, entry targets, package resources, Alembic environments and test patch targets through M. No forwarding namespace. |
+| Tooling         | Point pytest roots, Pyright, architecture and import-boundary guards, coverage, mise tasks, CI path filters and generators at the active tree. Keep the same enforcement scope.              |
+| Siblings        | Update `blizzard-mock` store imports, module fixtures and wire-parity source reads, plus the `runner-cli/src/settings.rs` compile-time include of `workspace-prompt.md`.                     |
+
+Historical readers use the inspected revision's project root and package metadata to locate the flag registry and
+compatibility window, including pre-move paths. Only revisions predating a resource may use its absent-resource rule.
+Reject ambiguous layouts and missing expected inputs; never silently skip a release. Rehearsal helpers executed by a
+prior wheel's interpreter import that wheel's namespace, selected from the installed distribution, without importing the
+candidate checkout.
+
+Land the mock consumer first. Resolve the sibling layout from its project metadata and select exactly one source and
+import root. Run the separate parity job (`mise run test -- -m needs_blizzard -n auto` in the mock checkout) against the
+synced application default branch and the renamed candidate in turn before merging the mock change. Verify its
+default-branch job against the original layout, then check the application change against that merged sibling and repeat
+parity after the move. No import fallback or duplicate package is needed.
+
+## Interfaces
+
+`product:package-continuity`: keep the console-script keys in `[project.scripts]`. Only their import targets move.
+
+```text
+blizzard                         → M.cli.entry:blizzard → M.cli.main:blizzard
+blizzard-hub / blizzard-runner   → M.cli.entry:hub / runner → M.hub.cli:hub / M.runner.cli:runner
+blizzard-export-openapi          → M.tools.openapi:main
+blizzard-export-contracts        → M.tools.contracts:main
+blizzard-compat                  → M.tools.compat.cli:main
+change-note and flag tools       → corresponding M.tools modules
+```
+
+Each install uses a fresh environment. Reject a second distribution owning any of these scripts. The wheel owns none of
+`winter`, `winter-hub`, `winter-runner`. The [service entry points](../service-runtime/spec.md#system) extend this
+mapping separately.
+
+## Flows
+
+```text
+scripts/build-wheel.sh
+  Angular build → P/src/M/static/{hub,runner}/index.html + referenced bundles
+  stamped project version → uv build --wheel → single wheel (normalized D and Python version)
+  scripts/export-requirements.sh → hashed dependencies from lock, with and without postgres
+  clean venv → hashed dependencies → that wheel without re-resolution
+  Dockerfile → postgres dependencies without project line → identical wheel → installed hub
+```
+
+Resolve the wheel from build output and metadata, not a `blizzard-*.whl` glob. Reject missing or multiple matches. Run
+installed entry points from outside the checkout with no source path injection or Node dependency. The image and wheel
+report the same Python version, including the candidate number.
+
+At the existing repository address, update `.github/workflows/release.yml`, `scripts/release-inventory.sh`,
+`scripts/export-requirements.sh` and `scripts/verify-release.sh` together. Derive filenames from the single built wheel
+and verify its normalized name and version against the tagged project's metadata. Both hashed requirement sets must name
+that distribution and point to those bytes at the current release origin. Stage a candidate and run the verifier against
+local release metadata, without publishing. Preserve the [tagged inventory](../../fleet-cli-release/spec.md#data) and
+both client archives for each target. When the distribution changes, advance the root `fleet-cli-release.toml` to schema
+2 with the explicit publisher `paul-gross/blizzard` and retain the launcher pins. Keep older tags verifiable. The
+[transfer rehearsal](../repository-migration/spec.md#flows) switches the publisher later.
+
+## Data
+
+`engineering:package-equivalence`: compare isolated before/after builds at the same version and inputs.
+
+| Baseline                                         | Allowed difference                                                                                                                                                                                                         |
+| ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Wheel inventory, metadata, script map            | D and M at declared package, import and build-path positions; regenerated packaging hashes for changed files only.                                                                                                         |
+| Static assets, graphs, prompts, migration trees  | Strip the package prefix for comparison. Match resource bytes, referenced bundles, revision ids, parents, heads and upgrade/downgrade behavior. Only module references in migration code move.                             |
+| OpenAPI, generated clients, `contracts/` exports | Match structured output, including extensions and trace names. Allow only individually identified build paths. Any other delta fails.                                                                                      |
+| Existing installation copy                       | Same settings, stores, key material and graph pins. Both roles serve their original work and embedded pages; the [client flow](../client-adoption/spec.md#flows) yields the same effects with the wheel and container hub. |
+
+No schema revision, config rewrite or graph sync belongs to the move. Keep immutable release baselines intact.

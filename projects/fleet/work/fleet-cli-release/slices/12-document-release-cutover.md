@@ -21,7 +21,7 @@ Apply [operator handoff](../spec.md#operator-handoff) and [failure and recovery]
 - Align Blizzard's `docs/deployment/recovery.md` and the `blizzard-context` crash-sweep instructions: only unmarked
   patches can substitute a full sweep for a candidate.
 - Include recovery for image-only publication, failed installs and superseded candidates. Require complete native
-  results before transfer and name the first official proof owned by `epic:winter-rebrand`.
+  results before transfer and name the first official proof owned by `epic:winter-rebrand/repository-migration`.
 
 ## Acceptance
 

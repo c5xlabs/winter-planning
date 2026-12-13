@@ -18,7 +18,7 @@ Extend [published verification](../spec.md#published-verification) for `engineer
 - Teach the standalone verifier to resolve the immutable source and require the appropriate exact inventory. Keep
   compatibility-report ancestry and the wheel, image and installation checks independent.
 - Separate repository lookup from the tagged publisher identity, including the original image names, signed identities
-  and requirements URLs. `epic:winter-rebrand` owns the new schema and live migration.
+  and requirements URLs. `initiative:winter-rebrand` owns the new schema and live migration.
 - Validate checksum coverage, individual sidecars and client provenance against the exact tag and commit. Keep the
   script runnable alone; extend the existing offline GitHub and signing fixtures.
 
