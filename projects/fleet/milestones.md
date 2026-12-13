@@ -29,7 +29,7 @@ takes work theirs to declare, and every upgrade taken when they choose and told 
 | `epic:strict-types`                      | delivered   |
 | `epic:strict-mock`                       | delivered   |
 | `epic:test-suite/controlled-clock`       | delivered   |
-| `epic:config/sweep`                      | ready       |
+| `epic:config/sweep`                      | in-progress |
 | `epic:config/runtime`                    | delivered   |
 | `epic:ui-toolkit`                        | delivered   |
 | `epic:adopt-di`                          | delivered   |
