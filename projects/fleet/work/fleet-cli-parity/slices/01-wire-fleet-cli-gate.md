@@ -102,4 +102,4 @@ Require [Hub status](../../rust-hub-cli/queue/spec.md#winter-hub-status) and
 
 Remaining commands and the four [agent flow](../spec/commands.md#flows) pairings belong to later work under
 `engineering:command-evidence`. Host acceptance leaves execution on both architectures of static musl Linux and minimum
-macOS to release engineering before release (`engineering:cli-runtime-baseline`).
+macOS to `epic:fleet-cli-release` (`engineering:cli-runtime-baseline`).

@@ -42,8 +42,8 @@ Acceptance:
   `WINTER_INVOKED_AS=team tools`, expect `team tools` directly and `winter <role>` through the launcher. With it unset
   or empty, expect `winter-<role>` directly. In every case verify identical role `--version` output and use a child
   probe to confirm the variable is absent while an unrelated environment entry survives.
-- Final CLI acceptance proves packaging on the host only. Before release, release engineering runs each packaged role on
-  all four shared baselines: static musl Linux and minimum supported macOS, each on x86_64 and aarch64.
+- Final CLI acceptance proves packaging on the host only. Running each packaged role on all four shared baselines,
+  static musl Linux and minimum supported macOS on x86_64 and aarch64, belongs to `epic:fleet-cli-release`.
 
 ## Differential coverage (engineering:command-evidence)
 
