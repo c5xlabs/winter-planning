@@ -39,6 +39,10 @@ Acceptance:
 
 - The repository, release assets, Python distribution and hub image identify Winter Fleet. Installation instructions and
   deployment pins point to the matching artifacts.
+- On the first release from `c5xlabs/winter-fleet`, operators install each client with `winter install <role> <version>`
+  without an override. Both clients report that release's version.
+- Operators can still check previously verifiable Blizzard releases against the publisher that signed them, including
+  releases from before the Rust clients shipped. Tags before `v0.2.0-rc.2` remain outside the verification window.
 - After the repository moves, the fleet can pick up a new issue from the renamed repository without importing previously
   ingested issues a second time.
 - The hub and runner web interfaces, help, diagnostics and worker instructions use the same product and role names.

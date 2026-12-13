@@ -42,4 +42,6 @@ Workspace. Its code and releases move together from `paul-gross/blizzard` to `c5
 ## Depends on
 
 - `epic:fleet-cli-parity` for the live operations that agents can move to Winter before the rename.
+- `epic:fleet-cli-release` for a verified public Blizzard release with both clients installed through Winter. Before
+  moving the repository, confirm every outstanding candidate has been promoted or explicitly set aside.
 - `epic:cli-context` for the guidance agents use from either Rust client before and after cutover.
