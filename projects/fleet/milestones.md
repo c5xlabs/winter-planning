@@ -29,16 +29,21 @@ takes work theirs to declare, and every upgrade taken when they choose and told 
 | `epic:strict-types`                      | delivered   |
 | `epic:strict-mock`                       | delivered   |
 | `epic:test-suite/controlled-clock`       | delivered   |
-| `epic:config/model-resolution`           | planned     |
 | `epic:config/sweep`                      | ready       |
-| `epic:config/shared-settings`            | planned     |
 | `epic:config/runtime`                    | delivered   |
 | `epic:ui-toolkit`                        | delivered   |
-| `epic:cli-context`                       | ready       |
 | `epic:adopt-di`                          | delivered   |
 | `epic:transactions`                      | delivered   |
 | `epic:runner-transactions`               | in-progress |
 | `epic:advanced-forge-auth`               | delivered   |
+
+## Winter migration (milestone:winter-migration)
+
+Use and operate the fleet as **Winter**, its official name after the rebrand from **Blizzard**.
+
+| Epic               | Status |
+| ------------------ | ------ |
+| `epic:cli-context` | ready  |
 
 ## Autonomy (milestone:autonomy)
 
@@ -98,6 +103,8 @@ Ideas for where the fleet goes next, not yet needed by any milestone.
 
 | Epic                                           | Status  |
 | ---------------------------------------------- | ------- |
+| `epic:config/model-resolution`                 | planned |
+| `epic:config/shared-settings`                  | planned |
 | `epic:preview`                                 | planned |
 | `epic:provider-kit`                            | planned |
 | `epic:terraform-provider`                      | planned |
