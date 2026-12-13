@@ -1,7 +1,7 @@
 ---
 epic: rust-hub-cli/automation
 refinement: outline
-status: planned
+status: delivered
 ---
 
 # Maintain graphs and scheduled work

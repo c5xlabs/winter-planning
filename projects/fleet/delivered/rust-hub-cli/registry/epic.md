@@ -1,7 +1,7 @@
 ---
 epic: rust-hub-cli/registry
 refinement: outline
-status: planned
+status: delivered
 ---
 
 # Manage the Hub registry of hosts and runners

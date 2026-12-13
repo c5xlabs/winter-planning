@@ -1,7 +1,7 @@
 ---
 epic: rust-hub-cli/connections
 refinement: outline
-status: planned
+status: delivered
 ---
 
 # Maintain forge access without exposing secrets

@@ -1,7 +1,7 @@
 ---
 epic: rust-hub-cli/settings
 refinement: outline
-status: planned
+status: delivered
 ---
 
 # Apply configuration and priority policy

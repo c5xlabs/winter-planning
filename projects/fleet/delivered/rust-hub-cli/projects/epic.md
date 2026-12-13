@@ -1,7 +1,7 @@
 ---
 epic: rust-hub-cli/projects
 refinement: outline
-status: planned
+status: delivered
 ---
 
 # Connect work sources and landing repositories

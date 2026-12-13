@@ -1,7 +1,7 @@
 ---
 epic: rust-hub-cli/access
 refinement: outline
-status: planned
+status: delivered
 ---
 
 # Use an existing Hub identity

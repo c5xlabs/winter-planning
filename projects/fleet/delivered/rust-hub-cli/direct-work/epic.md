@@ -1,7 +1,7 @@
 ---
 epic: rust-hub-cli/direct-work
 refinement: outline
-status: planned
+status: delivered
 ---
 
 # Steer a live chunk and answer waiting agents

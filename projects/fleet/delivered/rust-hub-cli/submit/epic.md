@@ -1,7 +1,7 @@
 ---
 epic: rust-hub-cli/submit
 refinement: outline
-status: planned
+status: delivered
 ---
 
 # Prepare and admit work

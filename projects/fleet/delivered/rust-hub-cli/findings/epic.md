@@ -1,7 +1,7 @@
 ---
 epic: rust-hub-cli/findings
 refinement: outline
-status: planned
+status: delivered
 ---
 
 # Reconcile findings and proposals after a run

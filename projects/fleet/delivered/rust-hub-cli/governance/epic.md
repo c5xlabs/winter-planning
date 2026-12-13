@@ -1,7 +1,7 @@
 ---
 epic: rust-hub-cli/governance
 refinement: outline
-status: planned
+status: delivered
 ---
 
 # Administer tenants and membership

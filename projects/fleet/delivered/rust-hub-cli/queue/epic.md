@@ -1,7 +1,7 @@
 ---
 epic: rust-hub-cli/queue
 refinement: outline
-status: planned
+status: delivered
 ---
 
 # Inspect work and order both queues

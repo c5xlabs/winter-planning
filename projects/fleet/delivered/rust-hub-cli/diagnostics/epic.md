@@ -1,7 +1,7 @@
 ---
 epic: rust-hub-cli/diagnostics
 refinement: outline
-status: planned
+status: delivered
 ---
 
 # Diagnose activity and recover exports
