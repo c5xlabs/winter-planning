@@ -6,19 +6,20 @@ a status board. Once a milestone is reached, it moves to the [delivered ledger](
 
 ## Winter shim (milestone:winter-shim)
 
-A person can install the published `winter` executable from its release archive, fetch any Workspace, hub, or runner
-release published for their machine as those products ship, and run it through that one entry point without building it
-or arranging files by hand. Existing Python workspaces can keep using their implementation through explicit opt-in,
-without adopting Rust Workspace. Missing components are explained without falling back to another implementation;
-fetching verifies releases without changing version selections or leaving a failed installation usable. Maintainers can
-build, verify, and publish the launcher through a repeatable release process.
+A person can install `winter` from its release archive and run Workspace, hub, or runner as each ships for their
+machine, without looking up a version or building anything. Winter fetches and verifies a missing release on first use,
+honours exact selections, and explains failures without running a partial installation or substituting another version.
+People can choose defaults, manage installed versions, and work offline. Existing Python workspaces can keep their
+implementation through explicit opt-in. Maintainers can build, verify, and publish the launcher through a repeatable
+release process.
 
-| Epic                      | Status      |
-| ------------------------- | ----------- |
-| `epic:cli-foundation`     | delivered   |
-| `epic:launcher-shim`      | delivered   |
-| `epic:release-automation` | delivered   |
-| `epic:component-install`  | in-progress |
+| Epic                                | Status      |
+| ----------------------------------- | ----------- |
+| `epic:cli-foundation`               | delivered   |
+| `epic:launcher-shim`                | delivered   |
+| `epic:release-automation`           | delivered   |
+| `epic:component-install`            | in-progress |
+| `epic:component-version-management` | ready       |
 
 ## Publish live (milestone:publish-live)
 
