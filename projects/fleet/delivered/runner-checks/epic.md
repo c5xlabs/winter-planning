@@ -1,7 +1,7 @@
 ---
 epic: runner-checks
 refinement: outline
-status: ready
+status: delivered
 ---
 
 # Run named checks as graph nodes
