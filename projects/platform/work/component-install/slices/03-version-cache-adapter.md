@@ -5,6 +5,7 @@ depends-on:
   - release-fixtures
 code:
   - winter/crates/platform/src/dispatch.rs::validate
+external: github:c5xlabs/winter#66
 ---
 
 # Build the version cache adapter

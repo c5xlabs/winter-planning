@@ -1,5 +1,6 @@
 ---
 name: tls-build-prerequisites
+external: github:c5xlabs/winter#67
 ---
 
 # Add the TLS crates and their build prerequisites

@@ -2,6 +2,7 @@
 name: document-install
 depends-on:
   - install-command
+external: github:c5xlabs/winter#72
 ---
 
 # Document how installation changes

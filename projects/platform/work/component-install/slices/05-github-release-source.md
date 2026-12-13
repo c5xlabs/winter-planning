@@ -4,6 +4,7 @@ depends-on:
   - install-contract
   - release-fixtures
   - tls-build-prerequisites
+external: github:c5xlabs/winter#68
 ---
 
 # Build the GitHub release source

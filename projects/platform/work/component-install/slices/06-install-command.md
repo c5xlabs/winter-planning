@@ -13,6 +13,7 @@ code:
   - winter/crates/cli/src/main.rs::Host
   - winter/crates/cli/src/main.rs::main
   - winter/crates/cli/src/main.rs::run
+external: github:c5xlabs/winter#69
 ---
 
 # Wire the install command

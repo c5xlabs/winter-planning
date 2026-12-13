@@ -2,6 +2,7 @@
 name: prove-install-boundaries
 depends-on:
   - install-command
+external: github:c5xlabs/winter#71
 ---
 
 # Prove installation across processes

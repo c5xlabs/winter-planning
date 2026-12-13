@@ -1,5 +1,6 @@
 ---
 name: release-fixtures
+external: github:c5xlabs/winter#64
 ---
 
 # Serve fixture releases over loopback

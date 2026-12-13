@@ -4,6 +4,7 @@ depends-on:
   - install-command
 code:
   - winter/crates/platform/src/cli.rs::dispatch_failure_reply
+external: github:c5xlabs/winter#70
 ---
 
 # Name the install command when a release is not cached

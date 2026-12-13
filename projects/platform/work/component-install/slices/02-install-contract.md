@@ -2,6 +2,7 @@
 name: install-contract
 code:
   - winter/crates/platform/src/dispatch.rs::prepare
+external: github:c5xlabs/winter#65
 ---
 
 # Add the install contract and the selection walk
