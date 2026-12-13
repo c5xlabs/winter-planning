@@ -12,34 +12,48 @@ flowchart LR
     check --> announce["Attest and publish GitHub Release"]
     announce --> verify["Verify published assets"]
     verify --> smoke["Clean install on each target"]
-    smoke -->|winter install workspace VERSION| github["c5xlabs/winter-workspace"]
-    github -->|archive + checksum| cache["Isolated launcher cache"]
+    smoke -->|official candidate or stable| official["c5xlabs/winter-workspace"]
+    smoke -->|exact candidate with repository override| fork["Public rehearsal fork"]
+    official -->|default cache| cache["Check installed entry against verified archive"]
+    fork -->|reported rehearsal cache| cache
     cache --> direct["winter-workspace"]
     cache --> routed["winter workspace"]
 ```
 
-| Boundary                                                                                   | Workspace binding                                                                                                                                                                                                     |
-| ------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Installer role table](../../../../platform/work/component-install/spec.md#system)         | The `workspace` role points to `c5xlabs/winter-workspace`, the destination of the planned transfer and rename of `paul-gross/winter`.                                                                                 |
-| [Platform release model](../../../../platform/delivered/release-automation/spec.md#system) | Workspace owns the workflows, scripts, tests and tool pins in its repository. Use the native runner matrix and build settings there. No checkout or workflow call into Platform.                                      |
-| [Release downloads](../../../../platform/work/component-install/spec.md#release-source)    | Use the launcher's default public endpoints, [download limits](../../../../platform/work/component-install/spec.md#domain) and extraction rules. Neither the package nor the project selects a repository.            |
-| Launcher for the install job                                                               | Pin an already released `winter` that supports `install` and handoff 1. Record its version and archive SHA-256 per target in the Workspace repository. Verify the native archive against the pin before executing it. |
+| Boundary                                                                                   | Workspace binding                                                                                                                                                                                                                                                                      |
+| ------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Installer role table](../../../../platform/work/component-install/spec.md#system)         | The `workspace` role points to `c5xlabs/winter-workspace`, the destination of the planned transfer and rename of `paul-gross/winter`.                                                                                                                                                  |
+| [Platform release model](../../../../platform/delivered/release-automation/spec.md#system) | Workspace owns the workflows, scripts, tests and tool pins in its repository. Use the native runner matrix and build settings there. No checkout or workflow call into Platform.                                                                                                       |
+| [Release downloads](../../../../platform/work/component-install/spec.md#release-source)    | Use the launcher's default public endpoints, [download limits](../../../../platform/work/component-install/spec.md#domain) and extraction rules. Neither the package nor the project selects a repository.                                                                             |
+| Launcher for the install job                                                               | Pin a released `winter` supporting handoff 1 and [exact installs from a fork](../../../../platform/work/component-install/spec.md#component-rehearsal). Record its version and archive SHA-256 per target in Workspace. Verify the native archive against the pin before executing it. |
+
+## Domain
+
+### Release repository
 
 ```text
-before transfer    paul-gross/winter
-                   build and check staged packages; exercise release scripts against fixtures
-                   no live publication or public install check
-after transfer     c5xlabs/winter-workspace
-                   production plan requires GITHUB_REPOSITORY and Cargo repository metadata to match this identity
-                   publish there and run the public install check against the same assets
+# engineering:fork-publication — release-check-plan and release-check both enforce this before announce
+R = lowercase(github.repository)                         # repository receiving the tag push
+require push of a release tag and package repository URL equal to https://github.com/{R} (case-insensitive)
+require event.repository.fork and event.repository.private to be present JSON booleans
+R == paul-gross/winter                                  → reject publication; staged checks and fixtures only
+R == c5xlabs/winter-workspace:
+  event.repository.fork == false                        → official; candidate or stable
+  otherwise                                             → reject publication; never fall through to rehearsal
+event.repository.fork == true && event.repository.private == false
+  && tag is vX.Y.Z-rc.N                                 → rehearsal(R)
+otherwise                                               → reject publication
 ```
+
+Every job uses the same tag event. Scope Workspace release reads, writes and provenance checks to `R`. Only the clean
+install step passes a repository override to the launcher.
 
 ## Interfaces
 
 ### Workspace build
 
 ```toml
-# Cargo.toml — additions to the existing workspace
+# Cargo.toml — official metadata; see Fork rehearsal for the fork-only change
 [workspace.package]
 repository = "https://github.com/c5xlabs/winter-workspace"
 publish = false
@@ -76,8 +90,8 @@ post-announce-jobs = ["./release-verify", "./release-body"]
 | `release-check-plan`, `release-check` | `github.ref_name`, tagged commit, Cargo metadata, notes, GitHub release and run history → [tag checks](../../../../platform/delivered/release-automation/spec.md#scriptsrelease-checksh) for package `winter-workspace`. Require a successful verification run for the promoted candidate's tag **and** commit. Missing results fail closed. |
 | `release-smoke`                       | Staged assets, target, tag → compare the archive against the [package](#data) before extraction. Apply [native binary checks](../../../../platform/delivered/release-automation/spec.md#scriptsrelease-smokesh) to the extracted `winter-workspace`, including `--help` and `--version`. Workspace has no launcher sample.                   |
 | `release-formula`                     | Generated `winter-workspace.rb`, staged assets → exercise the standalone binary in a throwaway tap under `wctx:release-required-checks`. No tap write or cache integration while `decision:platform/homebrew-components` is open.                                                                                                            |
-| `release-body`                        | Replace the unpublished tap hint with `winter install workspace <version>` using the exact tag version. Preserve the notes and downloads. Repeating the edit leaves the body unchanged.                                                                                                                                                      |
-| `release-verify`                      | Public tag and source SHA → verify downloaded checksums and provenance against the announcing run under `wctx:release-attestations`, then run the [install job](#clean-install) on the native matrix.                                                                                                                                        |
+| `release-body`                        | Replace the unpublished tap hint with the exact [install command](#fork-rehearsal) for this repository. Preserve the notes and downloads. Repeating the edit leaves the body unchanged.                                                                                                                                                      |
+| `release-verify`                      | `R`, tag and source SHA → run the [published asset checks](../../../../platform/delivered/release-automation/spec.md#scriptsrelease-verifysh) against `R` and the announcing run under `wctx:release-attestations`, then run the [install job](#clean-install) on the native matrix.                                                         |
 
 `dist generate` owns `.github/workflows/release.yml`. Each custom job is a local reusable workflow.
 
@@ -91,6 +105,41 @@ release-verify                      contents: read, attestations: read
 
 ## Flows
 
+### Fork rehearsal
+
+```text
+# product:rehearse-workspace-release — before the transfer of paul-gross/winter
+public fork R with Actions enabled
+  prepare a candidate on the fork; set workspace.package.repository to https://github.com/{R} there only
+  regenerate release.yml with the pinned dist generate; commit metadata and generated changes before the full gate
+  maintainer pushes vX.Y.Z-rc.N to R → same candidate workflow and native matrix as production
+  check generated formula and asset links point to R at this tag; use only the throwaway tap
+  announce a prerelease on R with the fork's own token and attestations
+  verify public assets on R → clean install on every target → record results in the workflow summary
+
+release-body, substituting R and V:
+  rehearsal  "Rehearsal from {R}" + `WINTER_WORKSPACE_RELEASE_REPO={R} winter install workspace {V}`
+             stop if installation fails; confirm the reported fork is {R} and use its reported cache home
+             with version management: `XDG_CACHE_HOME="<reported-home>" winter --offline run workspace {V} -- --version`
+             earlier launchers: select {V} in a disposable project, then run
+               `XDG_CACHE_HOME="<reported-home>" winter workspace --version` (dispatch is already offline)
+             require `winter-workspace {V}`; a cache miss fails the rehearsal
+  official   `winter install workspace {V}`
+
+after transfer
+  use the official metadata and generated workflow; cut a candidate in c5xlabs/winter-workspace
+  never copy a fork release, tag or successful run as evidence for promotion
+```
+
+`check.yml` exercises both routes with fixture events and local assets. At the official name, reject both candidate and
+stable tags when the repository is a fork or its fork flag is missing. Reject an upstream tag before transfer, a private
+fork, a stable fork tag, a mismatched Cargo URL, a formula pointing upstream and an official promotion with only a fork
+run for the same tag and commit.
+
+Check the rendered rehearsal instructions with a stand-in launcher: a failed install stops before launch; a missing
+entry in the reported home fails without a download. The clean install job must reject a wrong home or different
+installed bytes before dispatch. Only a maintainer's tag push performs a live rehearsal.
+
 ### Candidate and promotion
 
 ```text
@@ -98,8 +147,8 @@ release-verify                      contents: read, attestations: read
 V = X.Y.Z-rc.N | X.Y.Z          tag = v{V}         source = peeled tag commit
 
 candidate   cargo dev notes cut X.Y.Z → set workspace version V → refresh Cargo.lock → full gate
-stable      start from highest rc.N for X.Y.Z → set stable version → refresh Cargo.lock → full gate
-            require successful candidate run → compare source trees
+stable      official only; start from highest official rc.N for X.Y.Z → set stable version → refresh Cargo.lock → full gate
+            require official prerelease and successful release.yml run in R for its tag and commit → compare source trees
             allow only workspace.package.version and matching workspace package versions in Cargo.lock
             reject changed notes, dependencies, files, modes or any other source change
 
@@ -109,7 +158,7 @@ maintainer tag push                             # wctx:release-tag-approval
   release-body + release-verify → both succeed → run complete
 
 failure before announce   stop; publish nothing
-failure during/after it   report tag, source, job, target and failing asset or command
+failure during/after it   report R, tag, source, job, target and failing asset or command
                           retain published assets; never overwrite or move the tag
 failed candidate          ineligible for promotion; cut a new rc.N
 failed stable             supersede with a new version starting at candidate
@@ -120,30 +169,44 @@ failed stable             supersede with a new version starting at candidate
 | [`winter install workspace V`](../../../../platform/work/component-install/spec.md#interfaces) | Exact `V` without the `v` prefix, including a candidate suffix when present.                                                                                |
 | `winter install workspace` on a launcher with version management                               | The selected version, otherwise the highest stable version with an uploaded archive for the target. A candidate alone cannot satisfy an unselected install. |
 
-Both requests use the same assets. No separate catalog is published.
+Both requests default to official assets. Only an explicit exact version can select a fork under the launcher's
+[repository and cache binding](../../../../platform/work/component-version-management/spec.md#repository-and-cache-binding).
+No separate catalog is published.
 
 ### Clean install
 
 ```text
 # engineering:compatibility-evidence — one invocation per (tag, target) after publication
-scripts/release-install.sh <absolute-winter-path> <version> <target> <verified-archive>
+scripts/release-install.sh <absolute-winter-path> <version> <target> <verified-archive> [--rehearsal-repo <R>]
+  release-verify supplies --rehearsal-repo R only for rehearsal(R)
   allocate a new temporary root outside the checkout; remove on exit
   cwd = root/project; HOME, XDG_CONFIG_HOME and XDG_CACHE_HOME = distinct empty directories under root
   run children with only these paths, system PATH, locale and required OS settings
-  no inherited credentials, release URL overrides, toolchain paths or launcher configuration
+  no inherited credentials, release URL or repository overrides, toolchain paths or launcher configuration
   write project/.winterrc as below; capture its bytes
 
-  <winter> install workspace <version>                 → exit 0
-  entry = $XDG_CACHE_HOME/winter/versions/workspace/<version>/<target>
+  base = XDG_CACHE_HOME
+  official:
+    <winter> install workspace <version>
+    home = base
+  rehearsal(R):
+    WINTER_WORKSPACE_RELEASE_REPO={R} <winter> install workspace <version>
+    require the launcher's rehearsal line naming R and the expected isolated home under base
+    home = verified reported home                       # do not evaluate stderr as shell input
+  both: require exit 0 and stdout "workspace <version> fetched\n"; no retry against another repository
+  entry = home/winter/versions/workspace/<version>/<target>
   exe = entry/winter-workspace
   assert exe is an executable regular file matching the binary in <verified-archive>
   assert installed manifest identifies workspace, <version>, <target>, handoff 1 and winter-workspace
-  assert .winterrc unchanged and no user default written
-
-  for command in ([exe], [<winter>, workspace]):
+  set XDG_CACHE_HOME = home for all launches; leave WINTER_WORKSPACE_RELEASE_REPO unset
+  routed = [<winter>, --offline, workspace] for a version-management launcher, else [<winter>, workspace]
+  for command in ([exe], routed):
       command --help                                  → exit 0, nonempty help listing context
       command --version                               → exit 0, stdout "winter-workspace <version>\n"
-  <winter> workspace context --json                    → exit 0, object with id "root", nonempty title and text
+  routed context --json                                → exit 0, object with id "root", nonempty title and text
+  assert .winterrc unchanged and no user default written
+  rehearsal only: assert base/winter/versions remains absent or empty
+  record R, tag, commit, target, verified archive SHA-256, launcher version and direct/routed results
   exit 0 on success; first failure → exit 1 naming target, version, failed step and observed result
 ```
 
