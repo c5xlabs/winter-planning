@@ -7,6 +7,7 @@ code:
   - blizzard/src/blizzard/runner/store/internal/base.py::LeaseUnit
   - blizzard/src/blizzard/runner/store/internal/base.py::recovery_unit_conn
   - blizzard/src/blizzard/runner/lifecycle/judgement/judgement.py::Judgement
+  - blizzard/src/blizzard/runner/lifecycle/shell_run.py::_submit
   - blizzard/src/blizzard/runner/lifecycle/judgement/git_commit_declaration.py::GitCommitDeclarationService
   - blizzard/src/blizzard/runner/operator/attachments.py::AttachmentService
 external: github:paul-gross/blizzard#2745
@@ -21,8 +22,8 @@ Delivers `engineering:one-write-entry` and `engineering:declared-locks` for the 
 
 ## Change
 
-- The capture, the git commit declaration, and the attachment open the runner opener's `begin()` and declare
-  `lock_set(leases=[lease_id])`.
+- The capture, the shell run's capture, the git commit declaration, and the attachment open the runner opener's
+  `begin()` and declare `lock_set(leases=[lease_id])`.
 - Every `unit: ILeaseUnit` keyword becomes `transaction`: a required `LockedRunnerTransaction` where the write needs the
   lease, resolved with `connection_for(…, lease=)`, and an optional read or write token elsewhere.
 - `ILeaseUnit`, `LeaseUnit`, `unit_conn`, `LeaseUnitMisuse`, `IWriteLeaseLock`, and `LeaseLockStore` are removed.
