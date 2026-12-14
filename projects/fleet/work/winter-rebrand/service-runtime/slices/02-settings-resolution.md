@@ -16,7 +16,9 @@ and `engineering:runtime-contracts` under `decision:winter-rebrand/runtime-names
 ## Change
 
 - Implement paired readers and writers for approved file and environment names. Keep established precedence, bootstrap
-  rules, credential sources, session keys, worker identity and wire names.
+  rules, credential sources and session keys.
+- Inject both spellings of the worker identity and have both Rust clients read both. Send `X-Winter-*` headers and have
+  the hub and runner accept both header spellings.
 - Refuse conflicts before side effects. Preserve permissions and one writable configuration per root.
 - Update host harness and mock fixture readers alongside fresh writers so neither misses the configured database.
 - Update container filename detection, image defaults and health port resolution before enabling new writers.

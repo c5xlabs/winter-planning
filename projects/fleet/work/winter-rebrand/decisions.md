@@ -1,5 +1,14 @@
 # Winter Fleet rebrand decisions
 
+## Rename traces in one break (decision:winter-rebrand/trace-break)
+
+**Decider:** product owner
+
+Trace names change outright in one breaking trace-schema raise, in the release that ships `winter-hubd` and
+`winter-runnerd`: service names and `winter.fleet.*` attributes replace the Blizzard ones with no release recording
+both. A span carries one service name, so the break is unavoidable, and doubling every attribute or span to soften it
+would cost every trace for a transition the upgrade note already covers.
+
 ## Blizzard as an instance name (decision:winter-rebrand/instance-name)
 
 **Decider:** product owner
@@ -62,6 +71,7 @@ session location usable across that boundary: the Rust clients themselves read `
 
 Use one documented upgrade and restore procedure because the operator can coordinate the hub and all runner hosts.
 Deprecate released names under the existing release policy and leave breaking removals to a separately authorized
-release rather than maintaining parallel interfaces indefinitely; the one removal inside the migration is the Python
-`blizzard hub` and `blizzard runner` clients, removed in the minor after their deprecation and before the package moves,
-so no one maintains or renames a client the Rust ones replace.
+release rather than maintaining parallel interfaces indefinitely. Two breaks happen inside the migration: the Python
+`blizzard hub` and `blizzard runner` clients are removed in the minor after their deprecation and before the package
+moves, so no one maintains or renames a client the Rust ones replace, and trace names change under
+`decision:winter-rebrand/trace-break`.

@@ -27,8 +27,8 @@ Acceptance:
 - Check each setting in isolation and in old/new combinations under `decision:winter-rebrand/runtime-names`. Conflicts
   fail before persistent writes or outbound requests. Permissions on migrated credentials never broaden.
 - The same saved session, host registration and scoped worker call work across the transition. A rejected lease cannot
-  fall back to operator credentials. Renamed wire headers and trace keys keep their meanings, and Fleet's readers accept
-  both spellings until retirement.
+  fall back to operator credentials. Renamed wire headers keep their meanings, and servers accept both spellings until
+  retirement. Renamed trace keys keep their meanings under one new name each.
 
 ## Bound transitional support (engineering:retirement-evidence)
 

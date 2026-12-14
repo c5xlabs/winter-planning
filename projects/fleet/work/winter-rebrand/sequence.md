@@ -2,7 +2,7 @@
 
 A queued assignment can outlive the command it tells a worker to run. Switch callers while the old services are
 available, then change what people see and what maintainers build. Move the release source before relying on it for the
-upgrade. Finish by showing that the same fleet can do new work. The six epics total **61 relative points** on a 1, 2, 3,
+upgrade. Finish by showing that the same fleet can do new work. The six epics total **64 relative points** on a 1, 2, 3,
 5, 8, 13, 20 scale.
 
 ## Epics
@@ -36,7 +36,7 @@ packaging mistakes from the operational changes that follow.
 - Depends on: client-adoption, so moving the Python package does not change how agents call live services; the release
   removing the deprecated Python clients, so the move never carries them.
 
-**4. service-runtime** (13)
+**4. service-runtime** (16)
 
 Give the operator a way to [start a stopped service and repair its store](./service-runtime/sequence.md) without
 confusing those actions with commands sent to a running daemon. Carry the settings and credentials through both ends of
@@ -72,7 +72,7 @@ flowchart TD
   E1["1. Client adoption (14)"]
   E2["2. Product identity (5)"]
   E3["3. Python package (8)"]
-  E4["4. Service runtime (13)"]
+  E4["4. Service runtime (16)"]
   E5["5. Repository migration (13)"]
   E6["6. Fleet cutover (8)"]
   E1 --> E2

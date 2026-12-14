@@ -1,8 +1,8 @@
 # Name and operate the Winter services: sequence
 
 An operator needs to recover a stopped service while agents keep using the Rust clients. Establish the local commands
-and settings, put them into service together and prove the upgrade works with each supported spelling. The four slices
-total **13 relative points** on a 1, 2, 3, 5, 8, 13, 20 scale.
+and settings, put them into service together and prove the upgrade works with each supported spelling. The five slices
+total **16 relative points** on a 1, 2, 3, 5, 8, 13, 20 scale.
 
 ## Slices
 
@@ -33,6 +33,13 @@ Check both supported paths and publish the mapping. Leave withdrawal of old name
 
 - Depends on: supervised-startup for the effective commands and settings after a restart.
 
+**5. trace-names** (3)
+
+Rename every trace name in one schema raise, in the release that ships the Winter services, and teach Fleet's own trace
+readers to take a previous client's spans. The upgrade note carries the mapping for saved queries.
+
+- Depends on: local-commands, so the renamed services ship with the new names.
+
 ## Story map
 
 ```mermaid
@@ -41,11 +48,13 @@ flowchart TD
   S2["2. Settings resolution (3)"]
   S3["3. Supervised startup (3)"]
   S4["4. Upgrade evidence (2)"]
+  S5["5. Trace names (3)"]
   %% Stack independent preparations in reading order.
   S1 ~~~ S2
   S1 --> S3
   S2 --> S3
   S3 --> S4
+  S1 --> S5
 ```
 
 The command and settings changes can proceed in parallel once their names are settled.

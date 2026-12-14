@@ -47,15 +47,16 @@ own role's name.
 | Either role → its own diagnostics               | `BZ_LOG_FORMAT` → `WH_LOG_FORMAT` and `WR_LOG_FORMAT`; `BLIZZARD_STRICT_CONFIG` → `WH_STRICT_CONFIG` and `WR_STRICT_CONFIG`; `BLIZZARD_TRACE_DEBUG` and `BLIZZARD_TRACE_SEND_CAP_MS` → `WH_TRACE_*` for the hub client and `WR_TRACE_*` for the runner client.                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | `harness_shared.py` → worker, hooks and tracing | Map `BLIZZARD_RUNNER_URL` → `WR_WORKER_URL`, kept distinct from the operator's `WR_URL` because its presence marks a leased worker. Map `BLIZZARD_LEASE_ID`, `_LEASE_TOKEN`, `_SESSION_ID`, `_CHUNK_ID`, `_ENV_IDS`, `_TMPDIR`, `_ELICITATION`, `_RUNNER_ASK_CMD`, `_TRACEPARENT` → `WR_LEASE_ID`, `WR_LEASE_TOKEN`, `WR_SESSION_ID`, `WR_CHUNK_ID`, `WR_ENV_IDS`, `WR_TMPDIR`, `WR_ELICITATION`, `WR_ASK_CMD`, `WR_TRACEPARENT`. The runner injects both spellings and the clients read both until retirement. Map `X-Blizzard-Lease-Token` → `X-Winter-Lease-Token` and `X-Blizzard-Tenant` → `X-Winter-Tenant`; servers accept both until retirement. A lease refusal ends the call. |
 
-Trace names follow the same decision. Every `blizzard.*` span and resource attribute becomes `winter.fleet.*` with its
-path unchanged, for example `blizzard.chunk.id` → `winter.fleet.chunk.id`, beside Workspace's existing `winter.command`,
-`winter.env`, `winter.repo` and `winter.scope` in the same backend; emitters record both spellings until retirement so
-saved queries, boards and triggers keep matching while they move. Service names `blizzard-hub`, `blizzard-runner` and
-`blizzard-chunk` become `winter-hub`, `winter-runner` and `winter-chunk`, and the clients' `blizzard-cli` becomes
-`winter-fleet-cli`, leaving the bare `winter` names to the launcher. A span carries one service name, so these change
-outright in the release that ships `winter-hubd` and `winter-runnerd`, with upgrade notes naming each queryable change.
-Fleet's own trace readers, including the runner's span receiver and its reserved service names, the hub's egress and the
-trace contract, accept both spellings until retirement.
+Trace names change under `decision:winter-rebrand/trace-break`. Every `blizzard.*` span and resource attribute becomes
+`winter.fleet.*` with its path unchanged, for example `blizzard.chunk.id` → `winter.fleet.chunk.id`, beside Workspace's
+`winter.*` names in the same backend. Service names `blizzard-hub`, `blizzard-runner` and `blizzard-chunk` become
+`winter-hub`, `winter-runner` and `winter-chunk`, and the clients' `blizzard-cli` becomes `winter-fleet-cli`, leaving
+the bare `winter` names to the launcher. Every emitter switches in the release that ships `winter-hubd` and
+`winter-runnerd`, and no span records both spellings. That release raises the trace schema version, now
+`winter.fleet.trace.schema_version`, and the instrumentation scope version together, and its upgrade note maps each old
+name for saved queries, boards and triggers. Fleet's own readers, the runner's span receiver with its reserved service
+names, the hub's egress and the trace contract, accept spans from a client of the previous release within the skew
+window; they never re-emit them under both names.
 
 Variables read only by development, test and CI tooling take the prefix of the role they configure with no alias, since
 no release supports them.
