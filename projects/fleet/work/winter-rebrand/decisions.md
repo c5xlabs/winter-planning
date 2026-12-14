@@ -1,5 +1,14 @@
 # Winter Fleet rebrand decisions
 
+## Blizzard as an instance name (decision:winter-rebrand/instance-name)
+
+**Decider:** product owner
+
+After the rebrand, Blizzard stops naming the product and names our own Winter Fleet installation, the one that develops
+the Winter products; its hub stays at `https://blizzard.grosscode.net`. Keeping the address leaves every operator
+session, runner registration, sign-in callback and saved link pointing at the same hub, and "Blizzard" from then on
+means that deployed hub, not the software it runs.
+
 ## Service entry points (decision:winter-rebrand/service-names)
 
 **Decider:** product owner and engineering

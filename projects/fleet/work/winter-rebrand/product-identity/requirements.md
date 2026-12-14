@@ -11,7 +11,8 @@ Acceptance:
 - Browser titles, accessible names, loading screens, sign-in, error states and the running hub and runner panels
   identify Winter Fleet and the relevant role. Product marks and text agree.
 - A saved deep link reaches the same work. A project deliberately named Blizzard, an old transcript and a user's
-  artifact keep their original names and contents.
+  artifact keep their original names and contents, and an installation named Blizzard keeps its name and address under
+  `decision:winter-rebrand/instance-name`.
 
 ## Follow a usable command (product:actionable-guidance)
 
