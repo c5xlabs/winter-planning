@@ -32,10 +32,14 @@ into `main.rs` by the `main.rs` flow of [Flows](../spec.md#flows). It delivers `
   with the outcome lines, diagnostics, and exit codes the Interfaces tables give.
 - Add `Host.releases` and `Host.cache` and the install route function in `main.rs`, which captures the working directory
   only for the no-argument form and passes `Limits::DEFAULT` and `CliIdentity.version`.
+- Resolve `ReleaseFork::for_request` before constructing the source or consulting the cache. Pass the validated fork to
+  `Host.releases` and the matching cache home to `run_install` together. Export the two `cli.rs` replies in
+  [Component rehearsal](../spec.md#component-rehearsal) for `product:workspace-rehearsal`. Keep dispatch unchanged.
 - In `context/architecture/structure.md`, record `install` as a registered subcommand, install deriving XDG directories,
   and the `InstallError` and install `CaptureError` rows of Errors and replies. Add the test subjects to
   `context/standards/testing.md`.
-- Add an `added` change note for `winter install` under `changes/unreleased/`.
+- Add an `added` change note for `winter install` under `changes/unreleased/`, including the exact-version fork
+  override.
 
 ## Acceptance
 
@@ -44,8 +48,16 @@ into `main.rs` by the `main.rs` flow of [Flows](../spec.md#flows). It delivers `
   usage errors: `winter:unit-test`.
 - `install_reply` renders each outcome, each failure cause's diagnostic, and the no-selection diagnostic, exiting `0` or
   `1` as tabled; a capture failure renders `winter: cannot install:` with exit `126`: `winter:unit-test`.
+- A parent sync warning leaves `fetched` on stdout and exits `0` with the role, version and error on stderr. A rehearsal
+  retains the warning after its source line. In a mixed report another role's failure still exits `1` and both messages
+  appear in role order: `winter:unit-test`.
 - The root help lists `install`, and `winter install --help` prints the subcommand's own help: `winter:unit-test`.
 - The named form captures no working directory and the no-argument form captures it once: `winter:unit-test`.
+- A valid override reports the fork and isolated home on stderr without changing the outcome line or exit code. Invalid
+  input exits `1`, names only the variable and reaches neither source nor cache: `winter:unit-test`.
+- With all three variables set, each explicit version passes only its role's fork and matching cache home to the
+  adapters. A missing matching key or a bare `install` uses the ordinary source and cache. An unknown role remains a
+  usage error even if a matching environment key exists: `winter:unit-test`.
 - In a new `tests/service/install.rs`, the built `winter`, pointed at the fixture source in an isolated tree, sends
   `User-Agent: winter/<its version>`, fetches a named release that `winter <role>` then runs, reports it
   `already-present` on a second run with no request made, and fails an unknown version with exit `1`:

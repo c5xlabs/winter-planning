@@ -10,19 +10,20 @@ milestone builds on everything reached before it.
 
 ## Replace the Python Workspace tool (milestone:rust-workspace-parity)
 
-An existing user can install and adopt the Rust Workspace component with the inventoried capabilities accounted for,
-deliberate differences documented, and no supported first-party Python runtime path. Unresolved redesigns remain
-blockers rather than being treated as implicit permission to drop functionality.
+An engineer can install Rust Workspace and switch from the Python tool knowing which capabilities work as before and
+which changed. Before declaring the replacement complete, the product owner reviews the evidence from the capability
+epics once against the inventory. Missing capabilities and unapproved differences block this milestone, not publication
+of a Workspace release.
 
-| Epic                                     | Status  |
-| ---------------------------------------- | ------- |
-| `epic:rust-adoption/workspace-migration` | planned |
-| `epic:rust-adoption/workspace-release`   | planned |
+| Epic                                   | Status |
+| -------------------------------------- | ------ |
+| `epic:rust-adoption/workspace-release` | ready  |
 
 ## Future state
 
 Ideas for where Workspace goes next, not yet needed by any milestone.
 
-| Epic                                     | Status  |
-| ---------------------------------------- | ------- |
-| `epic:workspace-dashboard/contributions` | planned |
+| Epic                                      | Status  |
+| ----------------------------------------- | ------- |
+| `epic:workspace-dashboard/contributions`  | planned |
+| `epic:workspace-dashboard/extension-tabs` | planned |

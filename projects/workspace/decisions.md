@@ -6,8 +6,17 @@
 
 **Open.** Choose supported service-provider combinations and external runtime prerequisites within the shared CLI
 baseline governed by `engineering:cli-runtime-baseline`; this blocks provider coverage acceptance for
-`epic:rust-adoption/workspace-release`, not portable local development. Minimum OS/libc versions are settled once by
+`milestone:rust-workspace-parity`. Minimum OS/libc versions are settled once by
 `decision:platform/release-automation/release-build-baseline`, not separately for Workspace.
+
+## Parity review at the replacement milestone (decision:parity-review)
+
+**Decider:** product owner
+
+The product owner reviews parity once at `milestone:rust-workspace-parity` because the capability epics already test
+their own behavior. This supersedes the release responsibility in
+`decision:rust-adoption/parity-validation/evidence-ownership`: publishing a package establishes that it installs and
+runs, not that it replaces every Python capability.
 
 ## Provisioning from workspace configuration only (decision:workspace-provision-handlers)
 

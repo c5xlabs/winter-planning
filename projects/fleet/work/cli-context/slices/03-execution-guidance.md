@@ -15,7 +15,7 @@ data.
 
 - Add `delivery.md`, `workers.md`, and `runner-hosts.md`; route them from the root and from other included topics where
   their reader's task needs them.
-- Explain delivery evidence and landing outcomes, leased-step usage of Blizzard's worker commands, and the distinction
+- Explain delivery evidence and landing outcomes, leased-step usage of `winter runner` commands, and the distinction
   between inspecting runner availability and administering the host responsible for execution.
 - Teach artifact and prompt interfaces without importing their data into context. Keep restart impact, role authority,
   local/remote targeting, and the CLI-versus-hub version boundary explicit.
@@ -24,11 +24,12 @@ data.
 
 ## Acceptance
 
-- The installed CLI reads all three topics offline and follows each advertised route. A build with this guidance but
-  without the work branch still has a complete, valid catalog with no dangling work-topic links.
-- Coverage fixtures pin policy/check/mergeability diagnosis, external merge versus graph completion, worker assignment
-  versus interactive participation, remote availability versus host-local control, and fleet-wide restart impact.
-- Example-surface validation accepts the shipped delivery, worker, and host command forms without running mutations or
+- `fleet-cli:full` reads all three topics offline through each packaged role and follows each advertised route. A build
+  with this guidance but without the work branch still has a complete, valid catalog with no dangling work-topic links.
+- `fleet-cli:bootstrap` pins policy/check/mergeability diagnosis, external merge versus graph completion, worker
+  assignment versus interactive participation, remote availability versus host-local control, and fleet-wide restart
+  impact.
+- `fleet-cli:bootstrap` validates delivery, worker and host examples against the named role without running mutations or
   calling a real fleet; concrete deployment identifiers, credentials, and runtime record payloads are absent.
-- Artifact and prompt commands retain their existing contracts; context topics explain their use but do not resolve
+- `fleet-cli:slice` checks existing artifact and prompt contracts; context topics explain their use but do not resolve
   their names or require worker identity.

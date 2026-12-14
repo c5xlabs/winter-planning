@@ -25,14 +25,18 @@ becomes usable, a failed fetch leaves nothing half-installed, and fetching never
 role selects. Running a command stays offline and predictable: an uncached version is still reported, now with the
 command that would fetch it.
 
+A maintainer can rehearse an exact Workspace, hub or runner release from a public GitHub fork. Each role can use its own
+fork, and the installer keeps fork builds separate from official releases of the same version.
+
+## Left for later
+
+- `epic:component-version-management` adds installation without naming a version, automatic fetching on first use,
+  commands to choose a role's default and inspect or remove cached releases, and an explicit offline mode.
+
 ## What this epic is not
 
-- Setting a workspace pin or a role's default version by command; selections stay hand-edited, and no epic plans that
-  command yet.
-- Removing cached releases that no selection uses; a person deletes an entry by hand, and no epic plans a cleanup
-  command yet.
+- Setting a workspace pin by command; workspace pins stay hand-edited.
 - Publishing releases or defining their packaging; `epic:release-automation` and each product's release work own that.
-- Fetching a missing version automatically when a command runs.
 - Updating the `winter` executable itself, which Homebrew installs.
 - Making a component installed by a Homebrew formula reachable through `winter <role>`; how product formulas relate to
   the version cache is `decision:homebrew-components`.

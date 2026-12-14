@@ -52,7 +52,7 @@ Evidence:
 | Compose files/projects, container health, published ports, volumes, backend logs              | `epic:running-environments/provider-docker`                                                                                                                       |
 | Headless supervisor instances, update/restart, sockets, process state, orphan recovery        | `epic:running-environments/provider-process-compose`                                                                                                              |
 | Provider prerequisite/health diagnostics                                                      | Each provider supplies truthful checks; `epic:agent-ready-operation/workspace-diagnostics` integrates operator reporting                                          |
-| Legacy declaration conversion and release parity                                              | `epic:rust-adoption/workspace-migration` and `epic:rust-adoption/parity-validation`; not hidden compatibility fallbacks                                           |
+| Existing declarations and runtime parity                                                      | `decision:configuration-transition` keeps the existing formats; `epic:rust-adoption/parity-validation` supplies the comparison method                             |
 
 ## Provisioning and cleanup inventory
 

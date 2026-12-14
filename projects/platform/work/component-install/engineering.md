@@ -31,19 +31,38 @@ For `epic:component-install`.
   from the archive, as `decision:release-automation/macos-release-signing` relies on. Serves
   `product:install-component-version`.
 
+## Rehearsal source and cache (engineering:workspace-rehearsal)
+
+Resolve the repository and cache home together from the parsed request and environment snapshot before checking the
+cache. Both the asset requests and the diagnostic tag lookup use that repository, with the same verification, transport
+and failure rules as official installs. Serves `product:workspace-rehearsal`.
+
+Acceptance:
+
+- Derive `WINTER_<ROLE>_RELEASE_REPO` from the parsed role's uppercase command name only for an explicit version. Never
+  discover roles by scanning the environment. Reject a malformed matching value before cache lookup, naming the variable
+  without printing its value.
+- Use the same normalized GitHub name for URLs and cache isolation. A rehearsal cannot satisfy an official install or a
+  different fork's install, or share their locks or staging. Repeating it uses its own valid entry offline.
+- Reuse `engineering:verified-install` and `engineering:installed-manifest` unchanged. Never read a repository from
+  project files, write a selection, or save a repository as a default.
+
 ## Verified installation (engineering:verified-install)
 
 A release becomes a cache entry only after its archive's SHA-256 matches the published checksum, under
 `decision:component-install/release-source`, and the entry appears by one atomic rename of a fully extracted directory
 holding its written manifest. A release is present when its entry directory exists and its manifest passes the
 launcher's validation; an entry that exists and fails it is reported, never replaced or removed. Concurrent fetches of
-the same missing release download it at most once while it succeeds, and a fetch that finds the work of an interrupted
-one removes it before starting. Serves `product:verified-install` and `product:install-component-version`.
+the same missing release download it at most once while it succeeds. A later fetch clears abandoned staging without
+removing a published entry. Serves `product:verified-install` and `product:install-component-version`.
 
 Acceptance:
 
 - A checksum mismatch, truncated download, or failed extraction exits `1` and leaves no entry and no temporary files in
   the cache.
+- The publishing rename commits the fetch. A failed staging sync or rename publishes nothing. A failed parent directory
+  sync after the rename leaves the entry in place and reports `fetched` with a durability warning, not a failed role. A
+  retry finds the entry offline.
 - Interrupting a fetch with `SIGINT`, `SIGTERM`, or `SIGKILL` mid-download leaves no entry; the next fetch of that
   release removes what it left and downloads again.
 - Eight concurrent fetches of a missing release against a counting fixture release source produce one archive download
@@ -59,15 +78,17 @@ Acceptance:
 The installer writes the entry's `component.toml` before the publishing rename, under
 `decision:component-install/component-manifest`: `role`, `version`, and `target` of the release it fetched, and
 `handoff` and `executable` from the archive's own `component.toml`. A handoff newer than this `winter` supports rejects
-the release as one that needs a newer `winter`, naming both handoff versions. A missing or malformed declaration, any
-other unsupported handoff, or an executable that is not a regular file inside the entry, rejects it as not a usable
-component. Either leaves no entry. Serves `product:install-component-version` and `product:explain-install-failure`.
+the release as one that needs a newer `winter`, naming both handoff versions. The executable must be a regular file
+inside the entry with owner execute permission. A failed executable check, missing or malformed declaration, or any
+other unsupported handoff rejects the release as unusable. Rejections leave no entry. Serves
+`product:install-component-version` and `product:explain-install-failure`.
 
 Acceptance:
 
 - Every entry an install publishes passes the launcher's manifest validation, and `winter <role>` runs it when selected.
 - A declaration of handoff `2` against a launcher supporting only `1` is refused at install with both numbers named.
-- An archive whose declaration names an executable outside the entry, or a missing one, publishes nothing.
+- A missing executable, one outside the entry, or a file without owner execute permission after extraction publishes
+  nothing. Installation never adds execute permission to make a release pass.
 
 ## Archive confinement (engineering:archive-confinement)
 
@@ -81,21 +102,22 @@ Acceptance:
 
 - A fixture archive holding each refused entry kind, or exceeding any of those bounds, fails extraction and leaves no
   file outside staging and no entry.
-- An extracted executable is mode `0755` or narrower and runs from the entry.
+- The installed executable has owner execute permission, no bits outside `0755`, and runs from the entry.
 
 ## HTTPS transport (engineering:https-transport)
 
-Every request uses HTTPS and follows at most five redirects, each to HTTPS. The release and API base URLs can be
-replaced through the environment for verification fixtures, and a plain `http://` base is accepted only for a loopback
-host; the product promises no mirror support. The GitHub API is called only after an asset answers `404`, to tell an
-unknown version from a missing target; a rate-limited answer fails as a network failure naming the limit and
-`GITHUB_TOKEN`. `GITHUB_TOKEN` is sent only to the default API host, never on a download or after a redirect, and never
-appears in output. A proxy named by `HTTPS_PROXY` is used for every host that `NO_PROXY` does not exclude. Serves
-`product:install-component-version` and `product:explain-install-failure`.
+Requests use HTTPS and follow at most five redirects. The release and API bases can be replaced through the environment
+for verification fixtures. Only a loopback HTTP base permits HTTP, and only between loopback hosts until the first HTTPS
+hop. HTTPS never redirects back to HTTP. The product promises no mirror support. The GitHub API is called only after an
+asset answers `404`, to tell an unknown version from a missing target; a rate-limited answer fails as a network failure
+naming the limit and `GITHUB_TOKEN`. `GITHUB_TOKEN` is sent only to the default API host, never on a download or after a
+redirect, and never appears in output. A proxy named by `HTTPS_PROXY` is used for every host that `NO_PROXY` does not
+exclude. Serves `product:install-component-version` and `product:explain-install-failure`.
 
 Acceptance:
 
-- A redirect to `http://` fails as a network failure naming the URL, and no byte is written to staging.
+- A loopback HTTP fixture may redirect to loopback HTTP. A redirect to non-loopback HTTP or any HTTPS downgrade fails as
+  a network failure naming the URL, without contacting the target or writing body bytes to staging.
 - A fixture API host other than the default never receives an `Authorization` header, with `GITHUB_TOKEN` set.
 - A fetch of a present archive makes no API request.
 - A fixture API answering `403` with `x-ratelimit-remaining: 0` fails as a network failure naming the rate limit.
@@ -109,15 +131,18 @@ Serves `product:explain-install-failure`.
 
 ## Controlled install verification (engineering:fixture-release-source)
 
-Install verification uses a fixture release source and fixture cache, configuration, and workspace directories; it never
-contacts GitHub, and never reads or modifies the user's real version cache, `.winterrc`, or user `config.toml`. Serves
-`product:install-component-version`, `product:install-selected-versions`, and `product:verified-install`.
+Platform's install tests use a fixture release source and fixture cache, configuration, and workspace directories. They
+never contact GitHub or touch the user's real version cache, `.winterrc`, or user `config.toml`. Serves
+`product:install-component-version`, `product:install-selected-versions`, `product:workspace-rehearsal`, and
+`product:verified-install`.
 
 Acceptance:
 
 - The fixture release source serves archives and checksums for several components, versions, and targets over loopback
   HTTP and, with a fixture certificate authority the fetch trusts through `SSL_CERT_FILE`, over loopback HTTPS, can
   serve a corrupted or truncated archive, can stall, and counts requests.
+- The fixture can serve different archives for the same role, version and target at different repository paths, and
+  separate hub and runner archives under a shared tag.
 - The fixture release source can answer an unknown version and a version with no archive for the host target, and the
   two produce different errors.
 - Fixture archives cover the refused entry kinds of `engineering:archive-confinement` and a missing, malformed, or

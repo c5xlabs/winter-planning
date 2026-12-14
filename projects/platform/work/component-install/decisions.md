@@ -1,5 +1,14 @@
 # Winter component install decisions
 
+## Release rehearsals by role (decision:component-install/workspace-rehearsal)
+
+**Decider:** product owner and engineering
+
+Only `winter install <role> <version>` can take a public GitHub `owner/repo` from `WINTER_<ROLE>_RELEASE_REPO`, deriving
+the key from the registered role so hub and runner can be rehearsed independently even though both ship from Fleet. Give
+each repository its own rehearsal cache home because the ordinary cache key cannot distinguish two builds of the same
+role, version and target.
+
 ## HTTPS client (decision:component-install/https-client)
 
 **Decider:** engineering and repository owner
@@ -30,10 +39,10 @@ version still comes from the component's own release rather than an installer's 
 
 `winter install` fetches each component from its product repository's public GitHub Releases, using the archive and
 `.sha256` asset laid out under `engineering:release-automation/release-asset-layout`, and accepts a download on its
-SHA-256 checksum alone. Workspace releases come from `c5xlabs/winter-workspace`, and hub and runner releases from
-`c5xlabs/winter-fleet` as one Fleet release unit under one `v{version}` tag, compiled into `winter`. These are the
-`winter-<product>` repositories the suite's naming reserves for the Rust products; neither exists yet, and a fetch from
-one reports an unknown version until it publishes. The Blizzard monorepo, where `initiative:fleet/rust-hub-cli` and
+SHA-256 checksum alone. Official Workspace releases come from `c5xlabs/winter-workspace`, and hub and runner releases
+from `c5xlabs/winter-fleet` as one Fleet release unit under one `v{version}` tag, compiled into `winter`. These are the
+`winter-<product>` repositories the suite's naming reserves for the Rust products. The only repository override is
+`decision:component-install/workspace-rehearsal`. The Blizzard monorepo, where `initiative:fleet/rust-hub-cli` and
 `initiative:fleet/rust-runner-cli` build the two CLIs, moves to `c5xlabs/winter-fleet` as Winter Fleet. Each executable
 has its own archive under the shared tag, so a person fetches the hub without the runner, or the runner without the hub.
 Reading each product's own releases avoids a suite-wide index that would be a second record to publish and keep in step,
@@ -44,9 +53,10 @@ epic.
 
 **Decider:** engineering and repository owner
 
-`winter install` is the launcher's first write outside its legacy adapters, and it writes only inside the version cache:
-a release's entry, its staging directory, and its lock file under `<role>/<version>/` of `decision:version-cache`. The
-write goes through a `VersionCache` port whose host adapter owns every cache effect, beside a `ReleaseSource` port whose
-host adapter owns every network request, each injected from `Host` as the launcher's other effects are. Dispatch keeps
+`winter install` is the launcher's first write outside its legacy adapters, and it writes only inside the version cache
+of the chosen home, including the isolated home under `decision:component-install/workspace-rehearsal`: a release's
+entry, its staging directory, and its lock file under `<role>/<version>/` of `decision:version-cache`. The write goes
+through a `VersionCache` port whose host adapter owns every cache effect, beside a `ReleaseSource` port whose host
+adapter owns every network request, each injected from `Host` as the launcher's other effects are. Dispatch keeps
 writing nothing, and no route writes a selection file. A port keeps the cache protocol in one adapter that tests can
 replace, rather than a second portless exception beside legacy setup.

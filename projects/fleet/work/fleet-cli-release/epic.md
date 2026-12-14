@@ -1,30 +1,36 @@
 ---
 epic: fleet-cli-release
-refinement: outline
-status: planned
+refinement: final
+status: ready
 ---
 
-# Release the Rust Hub and Runner clients
+# Publish the Rust Hub and Runner clients with every Fleet release
 
-Supports `initiative:rust-hub-cli` and `initiative:rust-runner-cli`, whose clients `epic:fleet-cli-parity` proved
-against the running daemons. `epic:platform/component-install` fetches these releases once they are published.
+Supports `initiative:rust-hub-cli` and `initiative:rust-runner-cli` for `milestone:winter-migration`. Product
+requirements live in [requirements.md](./requirements.md).
 
 ## The problem
 
-`winter hub` and `winter runner` are proven only on the machine that built them. An operator or a runner host that wants
-the native clients has to build them from a Blizzard checkout, and nothing shows that the same binary runs on the Linux
-and macOS machines the fleet actually uses. Until a release exists, `winter install hub` and `winter install runner`
-have nothing to fetch, and switching a role from the Python client stays a by-hand build.
+An operator can deploy a published Blizzard release but has to build the Rust clients from a checkout.
+`epic:fleet-cli-parity` proved the clients against the running services, but an operator still has to choose a source
+revision and find out whether the resulting binary runs on each machine.
 
 ## The outcome
 
-Every Blizzard release publishes the Hub and Runner clients as separate components for static musl Linux and the minimum
-supported macOS, each on x86_64 and aarch64, under the shared CLI runtime baseline. Each packaged role has been run on
-all four baselines before the release goes out. An operator fetches the role they want with `winter install` and uses it
-through the normal `winter <role>` entry point, with no Python and no checkout.
+An operator uses the Fleet release version to install just the Hub client on a laptop or just the Runner client on a
+worker host. Both ship alongside the services under `decision:fleet-cli-release/release-unit`. Installing a client
+requires neither a Python environment nor a checkout, and the operator can switch clients without redeploying the fleet.
 
-## What this epic is not
+## Left for later
 
-- Rewriting either daemon; the clients keep talking to the existing Hub and Runner over HTTP.
-- Changing which client a launcher selects by default, or retiring the Python commands.
-- Fetching and caching releases on the client, which `epic:platform/component-install` owns.
+- `epic:winter-rebrand/repository-migration` moves the repository and its releases to `c5xlabs/winter-fleet` after a
+  verified public Blizzard cut and proves the first live installs without overrides.
+  `epic:winter-rebrand/service-runtime` owns the Python command transition.
+- `initiative:go-hub-daemon` and `initiative:go-runner-daemon` own replacing the services the clients talk to.
+
+## Depends on
+
+- `epic:fleet-cli-parity` supplies the two clients and their checks against the running services.
+- `epic:platform/release-automation` establishes the package layout and supported systems.
+- `epic:platform/component-install` supplies exact installs and rehearsals. Before the native install proof, Platform
+  maintainers must also publish a compatible `winter` release for all four targets.
