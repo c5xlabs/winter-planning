@@ -6,6 +6,7 @@ epics:
   - keymap
   - agent-view
   - contributions
+  - extension-tabs
 ---
 
 # Work from a terminal dashboard
@@ -33,6 +34,9 @@ view, with the same safety the command line gives.
 `epic:workspace-dashboard/contributions` lets extension authors add observations, detail panels, and actions as data
 from programs written in any language, so the dashboard stays useful for their extensions without Workspace importing
 their UI code.
+
+`epic:workspace-dashboard/extension-tabs` lets authors ship an interactive tab alongside Winter's own tabs so engineers
+can work in the extension without leaving the dashboard.
 
 ## Left for later
 
