@@ -126,6 +126,9 @@ branches and before `stale`, so a lease that is both over its limit and stale is
 taken-over or parked lease is skipped, as `reap_move` skips one today. `Attempt.fail` (`runner/lifecycle/attempt.py`)
 gains an optional `detail`, recorded on the closure.
 
+A `mode: shell` node refuses the key as well as a hub node does: a shell lease is judged by its shell phase before any
+limit could apply, so the key would mint and do nothing. It joins the shell node's forbidden fields.
+
 ## Interfaces
 
 ```python
