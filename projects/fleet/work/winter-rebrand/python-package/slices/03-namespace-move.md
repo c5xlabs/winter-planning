@@ -15,7 +15,8 @@ code:
 
 Apply the [build bindings](../spec.md#system), [entry point map](../spec.md#interfaces) and
 [release checks](../spec.md#flows) after `decision:winter-rebrand/python-names`. Deliver `product:build-identity`,
-`product:package-continuity`, `engineering:namespace-integrity` and `engineering:package-equivalence`.
+`product:package-continuity`, `engineering:namespace-integrity` and `engineering:package-equivalence`. It starts from
+the post-removal revision the baseline builds from, so it carries no Python live-client command.
 
 ## Change
 
@@ -33,6 +34,9 @@ Apply the [build bindings](../spec.md#system), [entry point map](../spec.md#inte
 
 - `blizzard:gate` and `fleet-cli:full` resolve one namespace and the same commands without the previous package,
   including lazy targets and the embedded workspace prompt.
+- `blizzard:cli-contract` passes before and after the move with the same `contracts/cli/` commands, none of them a
+  Python live-client command. `blizzard:package-comparison` accepts the baseline revision only with no `implemented`
+  ledger row.
 - `blizzard-mock:ci` passes its `needs_blizzard` parity job against the merged application.
 - `blizzard:unit-test` stages a renamed candidate and verifies it under the original release origin. A missing or second
   wheel, or an incorrect wheel name, project line, URL or hash in either dependency set, fails before upload; an older
@@ -42,6 +46,7 @@ Apply the [build bindings](../spec.md#system), [entry point map](../spec.md#inte
   serve the bundled apps from the renamed wheel and image, which report the same release and serve the original workflow
   and data.
 - `blizzard:package-comparison` upgrades the baseline environment in place by each documented path. Each console script
-  belongs to the renamed distribution alone, `import blizzard` fails, and both services start on the installation copy.
+  belongs to the renamed distribution alone, `import blizzard` fails, and both services start on the installation copy
+  and pass the writer-hold probe.
 - `blizzard:flag-lifecycle`, `blizzard:compat` and `blizzard:rehearsal` cover a pre-move tag against the candidate.
   Check the expected release set, window and prior-wheel helper results; a missing expected registry fails the check.

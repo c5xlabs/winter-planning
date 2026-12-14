@@ -15,7 +15,8 @@ Acceptance:
 - The worker's injected credentials and trace parent survive the switch. Ordinary calls cannot disclose tokens. A
   missing role or refused mutation never causes a retry through another client.
 - Verify fresh, resumed and non-interactive invocations. Preserve hook failure semantics under
-  `product:fleet-cli-parity/agent-results`; a best-effort notification must not turn into a failed step.
+  `product:fleet-cli-parity/agent-results`, and fail the adoption check on a missing hook receipt even when the step
+  succeeds.
 - Compare the launcher and component target before selection. A matching version with the wrong target fails. On an
   already initialized host, verify receipt from the effective hook files, including unbundled settings.
 
@@ -40,8 +41,9 @@ boundary before boot recovery in both the prior and replacement hub.
 Acceptance:
 
 - A due cadence, a manual sweep request and pending delivery remain idle under the hold across restart. No background
-  writes occur between acknowledgement and explicit release. The operator can still read and edit bindings.
-- An active turn delays acknowledgement. A lost reply, ambiguous turn or unreadable hold never counts as clearance.
+  writes occur between acknowledgement and explicit release.
+- An active turn delays acknowledgement. A lost reply, ambiguous turn, unreadable hold or restart that leaves no running
+  task never counts as clearance.
 
 ## Freeze the Python clients (engineering:python-client-freeze)
 
@@ -52,6 +54,7 @@ Acceptance:
 
 - Classify each Python command as live client or local maintenance against `tests/fleet-cli/inventory.py`. Only live
   client commands are deprecated.
-- After the deprecation lands, a change to a live client command in `contracts/cli/` only adds its deprecation mark. New
-  commands, options and behavior land in the Rust clients alone.
-- The parity checks against the Python clients keep running until the removal.
+- The deprecating change is the last to touch a live client command in `contracts/cli/`. New commands, options and
+  behavior land in the Rust clients alone.
+- The parity checks against the Python clients keep running until the removal for every command whose Rust behavior has
+  not since changed.

@@ -34,9 +34,9 @@ name.
 image with the previous build while the service entry points and configuration still behave the same way. That isolates
 packaging mistakes from the operational changes that follow.
 
-- Depends on: client-adoption, so moving the Python package does not change how agents call live services; the
-  separately authorized release removing the deprecated Python clients, which no epic owns, so the move never carries
-  them.
+- Depends on: client-adoption, so moving the Python package does not change how agents call live services.
+- Check first: the separately authorized release removing the deprecated Python clients, which no epic owns, has
+  shipped, so the move never carries them.
 
 **4. service-runtime** (20)
 
@@ -54,7 +54,8 @@ Rehearse the release from staged artifacts. [Transfer the existing repository](.
 client installs and verify the prior build is still available before changing the deployment.
 
 - Depends on: client-adoption, for the writer hold during transfer; product-identity, for current release guidance;
-  service-runtime, for the installable services.
+  python-package, for the renamed distribution the release inventory and verifier check; service-runtime, for the
+  installable services.
 - Check first: `epic:fleet-cli-release` proves both clients on a public Blizzard release through
   `epic:platform/component-install`. Resolve all pending promotions before transfer. The first official install without
   overrides follows publication at the new address.
@@ -84,7 +85,9 @@ flowchart TD
   %% Keep independent entries in reading order without adding a prerequisite.
   E2 ~~~ E3
   E3 --> E4
+  E1 --> E5
   E2 --> E5
+  E3 --> E5
   E4 --> E5
   E1 --> E6
   E4 --> E6

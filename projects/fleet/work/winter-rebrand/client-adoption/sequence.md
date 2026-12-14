@@ -2,9 +2,13 @@
 
 An interactive shell can find a client that a worker cannot. Check the installed roles and find old instructions before
 switching the people and programs that issue them. Hold automated writers during the change and follow an assignment
-through it. The seven slices total **23 relative points** on a 1, 2, 3, 5, 8, 13, 20 scale.
+through it. The eight slices total **25 relative points** on a 1, 2, 3, 5, 8, 13, 20 scale.
 
 ## Slices
+
+### A. Prepare the switch
+
+Each of these stands alone, so they can be built side by side before any command changes.
 
 **1. stage-roles** (2)
 
@@ -25,13 +29,20 @@ a paused assignment that still uses an older version.
 Give the original hub a way to stop automatic work and confirm that outstanding writes finished. A runner pause alone
 would leave scheduled work and delivery running.
 
-**4. switch-producers** (5)
+---
 
-Switch the hooks, prompts, graphs and scripts that issue commands to new workers. Check automatic workflow changes
+### B. Switch and prove
+
+These change what the Blizzard build issues to workers and prove it in isolation. Nothing reaches a live caller until a
+host runs the new build.
+
+**4. switch-producers** (3)
+
+Switch the hooks, prompts and packaged graphs that issue commands to new workers. Check automatic workflow changes
 before publication. Even if the operator reverses the switch, keep both clients available to outstanding work.
 
-- Depends on: stage-roles for verified clients, instruction-inventory for the list of callers and writer-hold for a
-  stable publication window.
+- Depends on: stage-roles for verified clients, instruction-inventory for the list of callers and writer-hold so the
+  build that ships the new producers also carries the hold.
 
 **5. refresh-hooks** (3)
 
@@ -40,44 +51,64 @@ without reinitializing it, and restore the saved set if anything has drifted.
 
 - Depends on: switch-producers for the hooks the new wheel renders.
 
-**6. mixed-role-proof** (3)
+**6. mixed-role-proof** (2)
 
 Follow a question and its answer across a resumed session. Check the result against the original workflow with each role
-switched separately, then with both switched. Only after that proof can the operator drain hosts, deploy under the hold,
-refresh installed hooks and activate the producers.
+switched separately, then with both switched.
 
-- Depends on: writer-hold for deploying under the hold, switch-producers for the commands each worker actually receives
-  and refresh-hooks for the hooks on existing hosts.
+- Depends on: switch-producers for the commands each worker actually receives.
 
-**7. deprecate-python-clients** (3)
+---
+
+### C. Activate and retire
+
+Once the proof passes, the fleet moves under the hold and the old client commands announce their replacement.
+
+**7. activate-producers** (5)
+
+Operational graphs, workspace instructions and usage guidance reach callers as soon as they merge, so they change only
+here. Drain hosts, deploy the new build under the hold, refresh installed hooks, then publish and release the hold.
+
+- Depends on: writer-hold for the hold, refresh-hooks for existing hosts and mixed-role-proof for the isolated proof.
+- Check first: a Blizzard build carrying the hold and the new producers is released and can be pinned.
+
+**8. deprecate-python-clients** (3)
 
 Once the fleet runs on the Rust clients, mark the Python client commands deprecated and freeze them so new commands land
 only in Rust. The next minor can then remove them before the Python package moves.
 
-- Depends on: mixed-role-proof, so nothing the fleet issues still needs a Python client.
+- Depends on: activate-producers, so nothing the fleet issues still needs a Python client.
 
 ## Story map
 
 ```mermaid
 flowchart TD
-  S1["1. Stage roles (2)"]
-  S2["2. Inventory instructions (2)"]
-  S3["3. Writer hold (5)"]
-  S4["4. Switch producers (5)"]
-  S5["5. Refresh hooks (3)"]
-  S6["6. Mixed roles (3)"]
-  S7["7. Deprecate Python clients (3)"]
-  %% Keep independent preparations in reading order.
-  S1 ~~~ S2
-  S2 ~~~ S3
-  S1 --> S4
-  S2 --> S4
-  S3 --> S4
-  S4 --> S5
-  S3 --> S6
-  S4 --> S6
-  S5 --> S6
-  S6 --> S7
+  %% Hidden links keep independent entries in reading order.
+  subgraph A["A. Prepare the switch"]
+    direction TB
+    S1["1. Stage roles (2)"]
+    S2["2. Inventory instructions (2)"]
+    S3["3. Writer hold (5)"]
+    S1 ~~~ S2
+    S2 ~~~ S3
+  end
+  subgraph B["B. Switch and prove"]
+    direction TB
+    S4["4. Switch producers (3)"]
+    S5["5. Refresh hooks (3)"]
+    S6["6. Mixed roles (2)"]
+    S4 --> S5
+    S4 --> S6
+    S5 ~~~ S6
+  end
+  subgraph C["C. Activate and retire"]
+    direction TB
+    S7["7. Activate producers (5)"]
+    S8["8. Deprecate Python clients (3)"]
+    S7 --> S8
+  end
+  A --> B
+  B --> C
 ```
 
-Staging clients, checking issued instructions and preparing the writer hold can proceed in parallel.
+The three slices in block A can run at the same time; refresh-hooks and mixed-role-proof can too.

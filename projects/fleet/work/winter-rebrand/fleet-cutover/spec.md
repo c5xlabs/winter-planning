@@ -15,11 +15,11 @@ prior availability and observed effects. Record paths and key ids, never values 
 | Each host owner  | Host id, root, unit and drop-ins, installed wheel and dependency hashes, worker files, workspaces, environment bindings, runner ids, hub and local pause facts and reasons. Names repeat across hosts.                                                                                                                                                                                 |
 | Repository owner | Direct destination, [binding revisions and access](../repository-migration/spec.md#interfaces), pending deliveries and outstanding owner actions.                                                                                                                                                                                                                                      |
 
-Apply the [settings map](../service-runtime/spec.md#interfaces) under `decision:winter-rebrand/runtime-names`. Rehearse
-both directions on isolated copies with disposable credentials, isolated workspaces and no production egress. Include
-one eligible queued job, a paused runner, an interrupted restore and a failure after the first claim. Missing access,
-backup, rollback artifact, unreachable host or [unresolved assignment](../client-adoption/spec.md#data) blocks the
-window.
+Apply the [settings map](../service-runtime/spec.md#interfaces) under `decision:winter-rebrand/runtime-names` and
+`decision:winter-rebrand/infra-names`. Rehearse both directions on isolated copies with disposable credentials, isolated
+workspaces and no production egress. Include one eligible queued job, a paused runner, an interrupted restore and a
+failure after the first claim. Missing access, backup, rollback artifact, unreachable host or
+[unresolved assignment](../client-adoption/spec.md#data) blocks the window.
 
 For each operator, automation account and worker environment, journal the
 [effective client](../client-adoption/spec.md#system): role, target, version, binary digest, cache location and winning
@@ -38,7 +38,10 @@ pause record = host id, runner id, previous hub and local states, reasons, chang
 
 `engineering:admission-gate`: use the two existing per-runner pauses. The hub blocks new claims. The host blocks new
 processes, including resumes and judges. Neither stops an executing worker. Record both states before changing either.
-Restrict administration and new registrations to the window operator until verification finishes.
+From fencing until the comparison passes, reload Caddy with a window site that proxies only requests from the window
+operator's and the inventoried hosts' addresses (`remote_ip`) and refuses the rest, leaving the hub container alone; no
+hub role excludes another administrator. Host tokens can add runners under their own host, so only the window operator
+runs host commands for the window. Reopening restores the journalled site.
 
 | State     | Operator check                                                                                                                                               |
 | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -83,13 +86,14 @@ On postponement before stopping, keep the original processes and reconcile pendi
 release only a window-owned hold, then remove only temporary pauses and restore previously active timers and jobs. A
 lost acknowledgement or unknown owner keeps the affected control closed pending reconciliation.
 
-For a stopped hosted hub, use a dedicated Compose override, not the normal installer or first-bring-up path. Resolve
-`release.env` then `.env`, refuse an unresolved image hold, verify the pinned digest and signature and retain the
-original project and explicitly named external data volume. Render and compare mounts and the control directory against
-the [upgrade inventory](../service-runtime/spec.md#flows). Override the hosted `mkdir` entrypoint itself: run a one-off
-migration with the pinned executable and no dependencies, then recreate only the hub with explicit `host`, the same
-mounts and hold. Never start the prior image with new settings. On restore use the prior digest, settings and command
-map together.
+For a stopped hosted hub, use a dedicated Compose override, not the normal installer or first-bring-up path. Merge the
+target pin from the unmerged `deploy/release.env` change [repository migration](../repository-migration/spec.md#flows)
+prepared, then resolve `release.env` then `.env`, refuse an unresolved image hold, verify the pinned digest and
+signature and retain the original project and explicitly named external data volume. Render and compare mounts and the
+control directory against the [upgrade inventory](../service-runtime/spec.md#flows). Override the hosted `mkdir`
+entrypoint itself: run a one-off migration with the pinned executable and no dependencies, then recreate only the hub
+with explicit `host`, the same mounts and hold. Never start the prior image with new settings. On restore use the prior
+digest, settings and command map together.
 
 Persist the override in the managed updater service environment (`BLIZZARD_UPDATE_COMPOSE_OVERRIDE_FILE`) and use the
 same configuration for manual recreations. Require it on every managed run. Before restoring the timer, render Compose
@@ -113,11 +117,11 @@ eligibility through fixture data; a live runner may claim more than one job. Nev
 If the live queue is empty, check the first subsequent job. Restore the remaining runners after identity checks and
 external writers after access checks.
 
-On any failure during or after reopening, suspend upstream jobs and timers, restrict ingress, reapply both runner pauses
-and request a fresh writer hold immediately. Restrict forge egress and account for every effect since release, including
-interrupted turns, scheduled work and racing claims. Treat these as uncertain until reconciled. Require both pause
-acknowledgements and confirmation of the new hold generation from the current process before continuing. An unreachable
-writer or lost reply keeps access closed and rules out automatic restoration.
+On any failure during or after reopening, suspend upstream jobs and timers, reload the window site, reapply both runner
+pauses and request a fresh writer hold immediately. Restrict forge egress and account for every effect since release,
+including interrupted turns, scheduled work and racing claims. Treat these as uncertain until reconciled. Require both
+pause acknowledgements and confirmation of the new hold generation from the current process before continuing. An
+unreachable writer or lost reply keeps access closed and rules out automatic restoration.
 
 ## Data
 

@@ -27,6 +27,8 @@ Acceptance:
 
 - A fresh empty volume, changed host identity, stale build or duplicate supervisor fails the comparison even when health
   checks pass. A disconnected host cannot take an unverified lease.
+- From fencing until the comparison passes, only the window operator can register a runner or host or change hub
+  administration; an attempt by anyone else is refused.
 - In isolation, queue one eligible job and leave another runner intentionally paused. Verify no starts before the
   operator reopens admission, one execution afterwards and preservation of the original pause.
 

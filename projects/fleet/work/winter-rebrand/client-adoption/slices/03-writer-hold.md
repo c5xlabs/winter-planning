@@ -33,5 +33,5 @@ existing Blizzard line under `engineering:additive-transition`.
 
 ## Out of scope
 
-- Configuring the directory in managed deployment definitions: `mixed-role-proof`, once a hub build carrying the hold
-  can be pinned.
+- Configuring the directory in managed deployment definitions: `activate-producers`, once a hub build carrying the hold
+  is pinned.

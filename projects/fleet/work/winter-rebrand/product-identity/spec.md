@@ -39,16 +39,24 @@ installation. The renderer quotes each argument for the shown shell and excludes
 
 | Source                  | Rendering rule                                                                                                                                                                       |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Hub board error or help | `winter hub chunk get <chunk-id> --tenant <tenant-id> --hub-url <hub>` using the hub's configured `public_url`, served to the board, and the selected tenant's id.                   |
+| Hub board error or help | `winter hub chunk get <chunk-id> --tenant <tenant-id> --hub-url <hub>` with `<hub>` from `GET /api/me`'s `public_url` and the selected tenant's id.                                  |
 | Setup                   | `setup/config-cli.model.ts` and urgency hints use the registered hub command with the original record slug. Preserve required operands and scope.                                    |
 | Runner recovery         | Compose new takeover hints at `runner/lifecycle/takeover.py` with the host, directory and runner selection intact. Display peer-supplied commands verbatim with their origin.        |
 | Missing daemon          | `projects/runner-cli/src/operator.rs` points to the owning host's [service operation](../service-runtime/spec.md#system). `winter runner start` clears a pause only.                 |
 | Help and guides         | Link the installed role's `context [TOPIC]`. The migration index maps Blizzard → Winter Fleet, `blizzard hub` and `blizzard runner` → their live roles or versioned host operations. |
 
+```python
+# src/blizzard/wire/me.py, served by GET /api/me (src/blizzard/hub/api/me.py)
+class MeResponse(WireModel):
+    ...
+    public_url: str | None = None  # additive; HubConfig.public_url, null when unset
+```
+
 Every hub command the board renders, Setup included, carries `--tenant` and `--hub-url`; runner-host commands carry
-their host selection instead. If `public_url` or the tenant is unknown, request confirmation of the missing target
-instead of offering a runnable command. Show only the service spellings the named release ships, so `winter-hubd` and
-`winter-runnerd` under `decision:winter-rebrand/service-names` appear only from the release that adds them.
+their host selection instead. If `public_url` or the tenant is unknown, show the command as non-copyable text with a
+`<hub>` or `<tenant-id>` placeholder and name the `public_url` setting or the tenant selection that fills it. Show only
+the service spellings the named release ships, so `winter-hubd` and `winter-runnerd` under
+`decision:winter-rebrand/service-names` appear only from the release that adds them.
 
 ## Flows
 

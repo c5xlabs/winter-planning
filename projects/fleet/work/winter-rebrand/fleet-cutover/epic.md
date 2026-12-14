@@ -17,7 +17,8 @@ whether the original work and credentials are present or whether a second host i
 
 The operator rehearses the upgrade and recovery, drains the fleet, moves the existing installation and verifies its
 identity before admitting work. The operator restores each runner's previous availability and follows the first queued
-job through to its evidence.
+job through to its evidence. If a check fails, the operator can tell whether restoring the previous snapshot is still
+safe or whether new work must be reconciled first.
 
 ## Depends on
 

@@ -48,4 +48,5 @@ operate Winter Fleet.
 - Switch live callers first under `decision:winter-rebrand/client-first`. The installed guidance belongs to
   `epic:cli-context`. `epic:fleet-cli-release` proves both Rust clients in a public Blizzard release before transfer.
 - Preserve existing work and authority. Use `decision:winter-rebrand/compatibility` for released names. A historical
-  record, customer identifier or working protocol need not change spelling to count as migrated.
+  record, customer identifier or working protocol need not change spelling to count as migrated, and our own
+  installation keeps the name Blizzard and its address under `decision:winter-rebrand/instance-name`.

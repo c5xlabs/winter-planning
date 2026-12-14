@@ -5,12 +5,13 @@ For `epic:winter-rebrand/fleet-cutover`.
 ## Prepare an upgrade that can be reversed (product:upgrade-plan)
 
 An operator can decide whether to start the maintenance window using a rehearsal and an inventory of the hub and every
-host. `decision:winter-rebrand/runtime-names` governs the configuration map.
+host. `decision:winter-rebrand/runtime-names` and `decision:winter-rebrand/infra-names` govern the configuration map.
 
 Acceptance:
 
 - Before downtime the operator knows which builds to keep, which files, keys and stores to back up, which settings and
-  paths change and which remain in place. The plan identifies any action requiring a repository or host owner.
+  paths change and which remain in place. The plan identifies any action requiring a repository or host owner, and the
+  saved trace queries, boards and alerts that `decision:winter-rebrand/trace-break` leaves without data.
 - On an isolated copy the operator can complete an upgrade and restore the previous build and data. A missing backup,
   unresolved old assignment or unreachable host is a reason to postpone.
 
@@ -24,8 +25,8 @@ Acceptance:
 - No new work starts during the drain. The operator sees remaining active work and can postpone without silently
   terminating or duplicating a session.
 - Before reopening, the operator sees the expected projects, runner registrations, queue, paused work, history and
-  artifacts. Operator sessions and each host reach the same hub address under their existing identities without
-  re-enrolment, under `decision:winter-rebrand/instance-name`.
+  artifacts. Existing operator sessions, a fresh sign-in and each host reach the same hub address under their existing
+  identities without re-enrolment, under `decision:winter-rebrand/instance-name`.
 - Operators, automation and worker hooks actually use the verified published clients before relying on renamed settings.
   Recovery restores their earlier selections alongside the corresponding services.
 - The operator can restore service one runner at a time and follow the first queued job through the same Winter commands

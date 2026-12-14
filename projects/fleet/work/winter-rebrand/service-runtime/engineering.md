@@ -29,6 +29,8 @@ Acceptance:
 - The same saved session, host registration and scoped worker call work across the transition. A rejected lease cannot
   fall back to operator credentials. Renamed wire headers keep their meanings, and servers accept both spellings until
   retirement.
+- Worker identity names keep their own boundary under the `WR_` prefix the runner's settings share. No runner setting or
+  credential reaches a worker, a check or a takeover, and a worker still cannot set an identity name.
 
 ## Break trace names once (engineering:trace-schema)
 
@@ -38,9 +40,9 @@ backend can tell the two shapes apart.
 Acceptance:
 
 - That release raises the trace schema version and the instrumentation scope version together. Each renamed attribute
-  keeps its type and meaning, and no assembled span carries a Blizzard service or attribute name.
-- Fleet's span receiver accepts a previous-release client's spans within the supported skew window and forward them as
-  received.
+  keeps its type and meaning, and no assembled span carries a Blizzard service or attribute name. Trace and span ids
+  derive as before, so work open across the upgrade keeps one trace.
+- Fleet's span receiver accepts spans from a client of the previous release and forwards them under Winter names only.
 
 ## Bound transitional support (engineering:retirement-evidence)
 

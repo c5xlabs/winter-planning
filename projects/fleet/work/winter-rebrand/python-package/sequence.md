@@ -11,7 +11,10 @@ scale.
 Build the current wheel and image in isolation. A comparison that already catches missing resources can explain what
 changed when thousands of paths move.
 
-- Depends on: `epic:winter-rebrand/client-adoption` for the workflow to compare across builds.
+- Depends on: `epic:winter-rebrand/client-adoption` for the workflow to compare across builds and the writer hold it
+  probes.
+- Check first: the separately authorized release removing the Python `blizzard hub` and `blizzard runner` clients, which
+  no epic owns, has shipped, so the baseline and the move start without them.
 
 **2. mock-layout** (2)
 

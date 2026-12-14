@@ -27,6 +27,9 @@ Prepare the [release flow](../spec.md#flows) for `product:release-origin` and `e
 - `blizzard:release-set` accepts prior and combined candidate inventories and rejects missing, duplicate, unexpected or
   mixed-version assets. Verify the prior digest against the original signer without stubs or redirect assistance.
 - `blizzard:release-set` rejects pre-floor tags before lookup, unknown schemas and missing public install evidence.
+- `blizzard:release-set` checks each tag's image under its recorded publisher, `ghcr.io/paul-gross/blizzard-hub` for
+  Blizzard tags, and fails a tag whose image names another publisher; `scripts/verify-release.sh` holds no fixed image
+  repository.
 
 ## Out of scope
 

@@ -17,7 +17,7 @@ Implement the [owner procedure](../spec.md#system), [conditional edits](../spec.
 
 - Prepare direct references and the owner-run transfer procedure. Drain affected deliveries, verify the writer hold,
   refresh the baseline and postpone on unresolved old coordinates or pending promotions. Verify the transferred project
-  at the new address before applying conditional edits and switching the publisher for future tags.
+  at the new address before applying conditional edits.
 - Rebind existing source and repository ids, credentials and links. Reconcile extensions, workflows, permissions,
   remotes and worktrees. Stop on partial or conflicting edits and re-read before continuing. Keep the hold through
   binding and access verification; release it only after reconciling all writes.

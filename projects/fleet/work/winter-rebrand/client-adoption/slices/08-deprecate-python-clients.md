@@ -1,9 +1,10 @@
 ---
 name: deprecate-python-clients
 depends-on:
-  - mixed-role-proof
+  - activate-producers
 code:
   - blizzard/src/blizzard/hub/cli/command.py::FleetCommand
+  - blizzard/src/blizzard/runner/cli/command_base.py::SelectedCommand
   - blizzard/contracts/cli/hub.json
   - blizzard/contracts/cli/runner.json
   - blizzard/tests/fleet-cli/hub.json

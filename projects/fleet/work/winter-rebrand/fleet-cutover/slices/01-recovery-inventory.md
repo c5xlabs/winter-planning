@@ -27,5 +27,7 @@ Build the [operator journal](../spec.md#system) and [recovery set](../spec.md#da
 
 - `blizzard-infra:fleet-recovery` detects an omitted host, wrong volume, missing key, active writer, unavailable
   rollback build, missing owner access or unresolved assignment. No secret appears in the report.
-- `blizzard-infra:snapshot-ship` verifies the hosted database copy. `blizzard-infra:fleet-recovery` separately checks
-  the companion files, host stores, credentials and ownership required to restore it.
+- `blizzard-infra:fleet-recovery` checks the stopped hub store together with the companion files, host stores,
+  credentials and ownership required to restore it.
+- `blizzard-infra:fleet-recovery` reports each setting's classification and the inventoried trace collectors and saved
+  trace consumers, and flags an unclassified setting.

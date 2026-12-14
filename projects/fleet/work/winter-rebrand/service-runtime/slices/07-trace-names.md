@@ -9,6 +9,8 @@ code:
   - blizzard/src/blizzard/runner/tracing/config.py::RESERVED_SERVICE_NAMES
   - blizzard/src/blizzard/runner/tracing/receiver.py::CLI_SERVICE_NAME
   - blizzard/src/blizzard/runner/tracing/receiver.py::PROGRAM_SERVICE_NAME
+  - blizzard/src/blizzard/runner/tracing/receiver.py::_rebuilt
+  - blizzard/src/blizzard/runner/tracing/receiver.py::_stamped_attributes
   - blizzard/src/blizzard/runner/harness/claude_code/telemetry_plan.py::CLAUDE_CODE_SERVICE_NAME
   - blizzard/src/blizzard/foundation/cli_spans.py::SCOPE_NAME
   - blizzard/projects/fleet-cli-core/src/trace.rs::Trace::finish
@@ -18,7 +20,8 @@ code:
 
 Apply the trace names of the [interfaces](../spec.md#interfaces) for `product:trace-names` and
 `engineering:trace-schema` under `decision:winter-rebrand/trace-break`. This is the epic's one breaking change: it
-breaks saved trace queries, boards and triggers, and lands under the change policy in `docs/versioning.md`.
+breaks saved trace queries, boards and triggers, and lands under the change policy in `docs/versioning.md`, in the
+release that first ships `winter-hubd` and `winter-runnerd`.
 
 ## Change
 
@@ -29,8 +32,10 @@ breaks saved trace queries, boards and triggers, and lands under the change poli
 - Raise the trace schema version, now `winter.fleet.trace.schema_version`, and the instrumentation scope version
   together. Regenerate `contracts/traces/dictionary.json` and the golden spans, and add one `trace` allowance per
   supported line to `contracts/compat/allowances.toml`.
-- Let the runner's span receiver and its reserved service names accept spans from a client of the previous release
-  within the skew window, forwarding them as received.
+- From a client of the previous release, have the runner's span receiver admit the `blizzard.cli` scope and
+  `blizzard.cli.command`, rewrite both to their `winter.fleet.*` names before stamping, and drop every other sender-set
+  `blizzard.*` attribute from the spans, data points and log records it forwards. `RESERVED_SERVICE_NAMES` reserves both
+  spellings.
 - Add the upgrade note to `docs/deployment/tracing.md` and the breaking change note, mapping each old name to its
   replacement and stating that services `winter-hub` and `winter-runner` are the daemons, while client spans carry
   `winter-fleet-cli`.
@@ -40,8 +45,9 @@ breaks saved trace queries, boards and triggers, and lands under the change poli
 - `blizzard:trace-contract` matches the regenerated dictionary and golden spans, reproduces the unchanged id vectors,
   and no assembled span carries a `blizzard.` attribute or a `blizzard-` service name.
 - `fleet-cli:full` shows each Rust client exporting `winter-fleet-cli` spans with `winter.fleet.*` attributes.
-- `blizzard:service-test-scoped` shows the runner receiver accepting a previous-release client span and forwarding it
-  unchanged.
+- `blizzard:unit-test-scoped` shows the runner receiver forwarding a previous-release client span with no `blizzard.`
+  name, dropping a sender-set `blizzard.chunk.id` from a worker program's span, and `worker_program_services` refusing
+  both spellings of each reserved service name and of the CLI scope.
 - `blizzard:compat` passes with no allowance outside the `trace` surface, and `blizzard:change-notes` finds the breaking
   note with its upgrade section.
 - `blizzard:egress-contract` passes unchanged, since no egress column carries a trace name, and

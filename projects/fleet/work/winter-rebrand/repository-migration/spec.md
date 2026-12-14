@@ -80,6 +80,11 @@ before transfer.
 
 ```text
 local rehearsal → staged role packages, wheel and image from one revision; no destination upload
+publisher switch, before the first new tag → image ghcr.io/c5xlabs/winter-fleet-hub in .github/workflows/release.yml
+  and push.yml, scripts/release-inventory.sh, the Compose image default in packaging/docker/compose.yaml and
+  .env.example, and docs/install.md, upgrade.md, verifying.md and ci.md
+  # examples naming a release before transfer (docs/rollback.md, upgrade.md, versioning.md) keep its original image
+  # the :latest default resolves once the first stable release at the new origin publishes
 first release after transfer → c5xlabs/winter-fleet, new v{version} tag → exact commit
   role archives → separate winter-hub and winter-runner archives + .sha256 per target
   scripts/release-inventory.sh → wheel, hashed requirements, image digest reference, SHA256SUMS
@@ -103,6 +108,8 @@ schema 1 → Blizzard, original inventory plus both clients
 schema 2 → renamed distribution plus both clients; require the recorded publisher for that cut
            paul-gross/blizzard before transfer, c5xlabs/winter-fleet on new cuts after transfer
 unknown schema, missing evidence or incomplete tree → fail
+# image = ghcr.io/{publisher}-hub: paul-gross/blizzard-hub for Blizzard tags; scripts/verify-release.sh drops its
+# fixed IMAGE_REPO
 ```
 
 Keep both roles' archives and sidecars for all four targets in the exact set, alongside the renamed wheel, requirement
@@ -112,19 +119,21 @@ staged files and fixture metadata; only published verification establishes prove
 
 Use the [package identity](../python-package/spec.md#system) under `decision:winter-rebrand/python-names`. Compare
 archive checksums, role, target, handoff, executable version, wheel metadata, image revision and multi-arch index digest
-to the tag's build record. Preserve the candidate number through Python version normalization. Resolve any deployment
-repository's `BLIZZARD_HUB_IMAGE` hold, kept under `decision:winter-rebrand/infra-names`, before accepting the effective
-pin. Missing artifacts, failed installs or mixed revisions leave the prior pin in force. Never substitute latest, retag,
-rebuild or append to old releases. Retain verified prior bytes and digest-addressed image access independent of
-redirects and old-owner grants.
+to the tag's build record. A `v{X.Y.Z}-rc.{N}` tag's wheel and image report `{X.Y.Z}rc{N}`, keeping `N`. Resolve any
+deployment repository's `BLIZZARD_HUB_IMAGE` hold, kept under `decision:winter-rebrand/infra-names`, before accepting
+the effective pin. Missing artifacts, failed installs or mixed revisions leave the prior pin in force. Never substitute
+latest, retag, rebuild or append to old releases. Retain verified prior bytes and digest-addressed image access
+independent of redirects and old-owner grants.
 
 The infrastructure updater checks the signing workflow as well as the digest. Bind each new image,
 `ghcr.io/c5xlabs/winter-fleet-hub` under `decision:winter-rebrand/hub-image`, to the `c5xlabs/winter-fleet` release
 workflow and tag, or the corresponding commit for a development build. Keep the prior digest paired with its original
 verified signer for recovery. A redirect, a matching tag on another owner or a failed signature check never authorizes
-deployment. Prepare pins here; apply them only at cutover. Before transfer, pull the recorded prior digest through the
-recovery access path and verify its real cosign signature against the original workflow and issuer. Retain the digest,
-verification result and recovery inputs; an unavailable registry or verifier postpones transfer.
+deployment. Prepare each pin as a reviewed, unmerged change to the deployment repository's `deploy/release.env`; a
+merged pin ships with any later `scripts/deploy.sh`, so only the cutover window merges and deploys it. Before transfer,
+pull the recorded prior digest through the recovery access path and verify its real cosign signature against the
+original workflow and issuer. Retain the digest, verification result and recovery inputs; an unavailable registry or
+verifier postpones transfer.
 
 ## Data
 

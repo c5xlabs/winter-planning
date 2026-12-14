@@ -28,4 +28,5 @@ Use the remaining [rendering rules](../spec.md#interfaces) and the [syntax check
 - `fleet-cli:full` exercises the read-only board example against a controlled hub with conflicting CLI defaults and
   confirms only the intended tenant is queried.
 - `blizzard:docs-references` checks service examples against the named release's command tree, rejecting a service
-  spelling that release does not ship, and links to current and versioned maintenance guidance.
+  spelling that release does not ship, links to current and versioned maintenance guidance, and the migration index's
+  mapping of Blizzard, `blizzard hub` and `blizzard runner` to their replacements.

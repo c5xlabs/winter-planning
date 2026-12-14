@@ -7,7 +7,9 @@ For `epic:winter-rebrand/python-package`.
 For `product:build-identity`, move the active Python source tree and its in-repository consumers to
 `decision:winter-rebrand/python-names` in one mechanical change. Sibling repositories that import the package move to
 the same namespace without an import fallback. The move applies to the repository layout current when it lands; it
-neither waits for nor adds support for `epic:monorepo-foundation/flat-project-layout`.
+neither waits for nor adds support for `epic:monorepo-foundation/flat-project-layout`. It starts from a tree the Python
+`blizzard hub` and `blizzard runner` clients have already left under `decision:winter-rebrand/compatibility`, so it
+neither renames nor removes a client command.
 
 Acceptance:
 
@@ -15,6 +17,7 @@ Acceptance:
   mock consumers and Rust compile-time includes all resolve without a second import namespace.
 - Isolated builds exclude the previous distribution and checkout from the runtime import path. Installed metadata,
   lockfiles and resource inventories agree; no second package owns the same executable.
+- The command contracts before and after the move list the same commands, none of them a Python live-client command.
 
 ## Compare behavior across the move (engineering:package-equivalence)
 

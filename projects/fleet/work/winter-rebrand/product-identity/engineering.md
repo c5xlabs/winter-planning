@@ -15,7 +15,8 @@ Acceptance:
 
 ## Validate suggested actions (engineering:example-accuracy)
 
-Check actionable examples against the version and role they claim to address for `product:actionable-guidance`.
+Check actionable examples against the version and role they claim to address, and render each board example with an
+explicit target, for `product:actionable-guidance`.
 
 Acceptance:
 
@@ -24,4 +25,4 @@ Acceptance:
 - A broken context route or a suggested live operation absent from the named role fails validation. Locally executed
   maintenance examples are checked against their service tooling, not the Rust HTTP clients.
 - A board example names its hub and tenant explicitly, so a client with conflicting defaults queries only the shown
-  work. No rendered example contains a credential.
+  work. With either unknown, the board offers no runnable command. No rendered example contains a credential.

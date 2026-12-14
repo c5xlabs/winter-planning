@@ -15,7 +15,8 @@ Identify the hub and runner before and after the page loads. Keep a user's own p
 **2. board-action-targets** (3)
 
 The board does not know its own public address today, so it cannot name the hub in a command. Serve it, and render every
-hub command on the board with its hub and tenant, asking for whichever is missing.
+hub command on the board with its hub and tenant. When either is unknown, the board shows a placeholder and names the
+setting or selection that supplies it.
 
 - Depends on: `epic:winter-rebrand/client-adoption` for the available commands.
 

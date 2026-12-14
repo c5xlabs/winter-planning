@@ -29,11 +29,12 @@ unavailable, postpone that host without changing its selection.
 ## Domain
 
 `product:automation-hold`, `engineering:writer-hold`: add a local writer hold to the Blizzard hub build that ships the
-new producers, before changing package names. Both that build and its successor must pass the same hold probe.
+new producers, before changing package names. That build and every later hub build, including `winter-hubd`, must pass
+the same hold probe.
 
 ```text
 hub config  hold.directory   string, boot-time; declared in hub/config_keys.py; absent = unconfigured installation
-<hold.directory>/request.json  {"generation": int, "mode": "hold" | "run"}       deployment owner, atomic rename, 0600
+<hold.directory>/request.json  {"generation": int, "mode": "hold" | "run"}  deployment owner as hub user, atomic rename, 0600
 <hold.directory>/status.json   {"generation", "mode", "process", "state", "outstanding": {passes, turns, operations}}
                                 hub-written; outstanding.operations = [{"id", "target"}], the writer journal below
 running → hold requested → draining → held → run requested → recovering → running

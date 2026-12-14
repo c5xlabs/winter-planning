@@ -22,6 +22,8 @@ Acceptance:
 
 - From a board error, client help or current operator guide, a reader can follow an example to inspect the same work or
   reach the relevant installed topic. No example invents a `winter fleet` command.
+- When the board does not know its hub address or tenant, it shows the command with a placeholder for the missing
+  target, offers nothing to copy, and names the setting or selection that supplies it.
 - Current instructions distinguish live client actions from service maintenance. Where an old spelling is still needed,
   the reader can tell which installation or release it applies to.
 - Searching the migration guidance for Blizzard leads to Winter Fleet and the role-specific replacements.

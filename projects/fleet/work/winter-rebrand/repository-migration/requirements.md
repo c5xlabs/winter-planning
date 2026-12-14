@@ -19,15 +19,15 @@ Acceptance:
 ## Obtain a matched release (product:release-origin)
 
 Operators can select a Winter Fleet release and obtain the right client, Python wheel and hub image for that build.
-`decision:winter-rebrand/python-names` governs the Python artifact.
+`decision:winter-rebrand/python-names` governs the Python artifact and `decision:winter-rebrand/hub-image` the image.
 
 Acceptance:
 
 - The official release has separate hub and runner client downloads under one version. Each can be installed through
   `winter install <role> <version>` without the other role, Workspace or a source checkout. On the first release from
   `c5xlabs/winter-fleet` both installs work without overrides and report that release's version.
-- Operators can still verify releases published before the transfer against their original publisher, including releases
-  before the Rust clients shipped. Tags before `v0.2.0-rc.2` remain outside the verification window.
+- Operators can still retrieve releases published before the transfer and verify them against their original publisher,
+  including releases before the Rust clients shipped. Tags before `v0.2.0-rc.2` remain outside the verification window.
 - Installation guidance, image references and deployment pins resolve to the declared build. Operators can verify what
   they obtained and retrieve the prior pinned build for recovery.
 - A missing, incomplete or mismatched release cannot silently select a newer version or replace a working pin.

@@ -84,8 +84,8 @@ session location usable across that boundary: the Rust clients themselves read `
 
 ## One coordinated upgrade (decision:winter-rebrand/compatibility)
 
-Use one documented upgrade and restore procedure because the operator can coordinate the hub and all runner hosts.
-Deprecate released names under the existing release policy and leave breaking removals to a separately authorized
+Use one documented upgrade and restore procedure because the operator can coordinate the hub and all runner hosts, and
+deprecate released names under the existing release policy and leave breaking removals to a separately authorized
 release rather than maintaining parallel interfaces indefinitely. Two breaks happen inside the migration: the Python
 `blizzard hub` and `blizzard runner` clients are removed in the minor after their deprecation and before the package
 moves, so no one maintains or renames a client the Rust ones replace, and trace names change under

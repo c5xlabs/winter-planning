@@ -23,7 +23,7 @@ repository and runtime names separate.
 | `M/__init__.py` | `distribution(D)` reads installed metadata. Preserve `direct_url.json` editable-train detection. An unknown version fails the build.                                                                                                                                                                                          |
 | Python          | Move `src/blizzard` to `src/M` once. Resolve imports, lazy module strings, entry targets, package resources, Alembic environments and test patch targets through M. No forwarding namespace. Span names, trace attributes and instrumentation scope strings such as `blizzard.hub.fleet_spans` are not module paths and stay. |
 | Tooling         | Point pytest roots, Pyright, architecture and import-boundary guards, coverage, mise tasks, CI path filters and generators at the active tree. Keep the same enforcement scope.                                                                                                                                               |
-| Mock and Rust   | Update `blizzard-mock` store imports, module fixtures and wire-parity source reads, plus the `runner-cli/src/settings.rs` compile-time include of `workspace-prompt.md`.                                                                                                                                                      |
+| Mock and Rust   | Update `blizzard-mock` store imports, module fixtures and wire-parity source reads, plus the `projects/runner-cli/src/settings.rs` compile-time include of `workspace-prompt.md`.                                                                                                                                             |
 
 Historical readers use the inspected revision's project root and package metadata to locate the flag registry and
 compatibility window, including pre-move paths. Only revisions predating a resource may use its absent-resource rule.
@@ -51,6 +51,12 @@ change-note and flag tools       → corresponding M.tools modules
 Reject a second distribution owning any of these scripts, in a fresh environment or after an in-place upgrade. The wheel
 owns none of `winter`, `winter-hub`, `winter-runner`. The [service entry points](../service-runtime/spec.md#system)
 extend this mapping separately.
+
+`engineering:namespace-integrity`: start from a revision after the Python live-client removal under
+`decision:winter-rebrand/compatibility`, where no [ledger](../client-adoption/spec.md#domain) row in
+`tests/fleet-cli/<role>.json` is `implemented`. Refuse the move from any other revision. `M.hub.cli:hub` and
+`M.runner.cli:runner` then register only `excluded` local maintenance commands and the bare daemon start, and
+`contracts/cli/` lists the same commands before and after the move.
 
 ## Flows
 
@@ -85,14 +91,15 @@ both client archives for each target. When the distribution changes, advance the
 
 ## Data
 
-`engineering:package-equivalence`: compare isolated before/after builds at the same version and inputs.
+`engineering:package-equivalence`: compare isolated before/after builds at the same version and inputs. The baseline
+builds from the post-removal revision the move starts from.
 
-| Baseline                                                                                    | Allowed difference                                                                                                                                                                                                         |
-| ------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Wheel inventory, metadata, script map                                                       | D and M at declared package, import and build-path positions; regenerated packaging hashes for changed files only.                                                                                                         |
-| Static assets, graphs, prompts, migration trees                                             | Strip the package prefix for comparison. Match resource bytes, referenced bundles, revision ids, parents, heads and upgrade/downgrade behavior. Only module references in migration code move.                             |
-| OpenAPI, generated clients, `contracts/` exports                                            | Match structured output, including extensions and trace names. Allow only individually identified build paths. Any other delta fails.                                                                                      |
-| Span names, trace attributes, instrumentation scope names emitted by the installed workflow | None.                                                                                                                                                                                                                      |
-| Existing installation copy                                                                  | Same settings, stores, key material and graph pins. Both roles serve their original work and embedded pages; the [client flow](../client-adoption/spec.md#flows) yields the same effects with the wheel and container hub. |
+| Baseline                                                                                    | Allowed difference                                                                                                                                                                                                                                                                                                        |
+| ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Wheel inventory, metadata, script map                                                       | D and M at declared package, import and build-path positions; regenerated packaging hashes for changed files only.                                                                                                                                                                                                        |
+| Static assets, graphs, prompts, migration trees                                             | Strip the package prefix for comparison. Match resource bytes, referenced bundles, revision ids, parents, heads and upgrade/downgrade behavior. Only module references in migration code move.                                                                                                                            |
+| OpenAPI, generated clients, `contracts/` exports                                            | Match structured output, including extensions and trace names. Allow only individually identified build paths. Any other delta fails.                                                                                                                                                                                     |
+| Span names, trace attributes, instrumentation scope names emitted by the installed workflow | None.                                                                                                                                                                                                                                                                                                                     |
+| Existing installation copy                                                                  | Same settings, including `hold.directory`, stores, key material and graph pins; the [writer hold](../client-adoption/spec.md#domain) probe passes. Both roles serve their original work and embedded pages; the [client flow](../client-adoption/spec.md#flows) yields the same effects with the wheel and container hub. |
 
 No schema revision, config rewrite or graph sync belongs to the move. Keep immutable release baselines intact.

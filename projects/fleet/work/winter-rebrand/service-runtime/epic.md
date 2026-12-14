@@ -17,8 +17,8 @@ moved.
 ## The outcome
 
 An operator knows which executable owns each local task and can recover a stopped service. A host can run the renamed
-service alongside its Rust client and still give workers the credentials and settings they expect. Settings and traces
-take Winter names, and the operator can map each old setting to its new one.
+service alongside its Rust client and still give workers the credentials and settings they expect. The services'
+settings and traces take Winter names, and the operator can map each old setting and trace name to its new one.
 
 ## Depends on
 

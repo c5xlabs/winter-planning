@@ -27,7 +27,9 @@ Use the worker row of the [settings map](../spec.md#interfaces) for `product:run
 ## Acceptance
 
 - `blizzard:component-test-scoped` shows both spellings injected with one trace parent, each filter refusing both
-  spellings of an identity name, and none matching a runner setting by its `WR_` prefix alone.
+  spellings of an identity name, and none matching a runner setting by its `WR_` prefix alone. With `WR_HOST_TOKEN`,
+  `WR_HUB_TOKEN_<NAME>` and `WR_SESSION_SECRET` in the runner's environment, no worker, check or takeover environment
+  carries them.
 - `fleet-cli:full` verifies the same host and worker scope under either spelling and no fallback to operator credentials
   on a denied lease.
 - `blizzard:service-test-scoped` shows the hub and runner accepting each header spelling.
