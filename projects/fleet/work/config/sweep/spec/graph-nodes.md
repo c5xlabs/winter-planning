@@ -124,7 +124,8 @@ Measured on the wall clock from the attempt's lease mint; heartbeats do not rese
 (`decision:config/sweep/time-limit-spends-retry`). `reap_move` judges `over_limit` after its unspawned and exited
 branches and before `stale`, so a lease that is both over its limit and stale is reaped once, for its limit. A
 taken-over or parked lease is skipped, as `reap_move` skips one today. `Attempt.fail` (`runner/lifecycle/attempt.py`)
-gains an optional `detail`, recorded on the closure.
+gains an optional `detail`. The closure itself carries no detail: the limit rides the `attempt-failed` or `worker-lost`
+event's message and detail payload, and the `retries-exhausted` escalation's detail string.
 
 A `mode: shell` node refuses the key as well as a hub node does: a shell lease is judged by its shell phase before any
 limit could apply, so the key would mint and do nothing. It joins the shell node's forbidden fields.

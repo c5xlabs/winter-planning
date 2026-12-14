@@ -35,7 +35,8 @@ limit). Delivers `engineering:worker-time-limit` and part of `product:constants-
   revision.
 - `reap_move` returns a reap for a lease past its limit, judged after its unspawned and exited branches and before
   staleness, deferred under the reap brake as a stale reap is, and skipped for a taken-over or parked lease;
-  `Attempt.fail` gains an optional `detail` and closes the lease `reaped` with one naming the limit.
+  `Attempt.fail` gains an optional `detail` and closes the lease `reaped`; the detail naming the limit rides the failure
+  event and the `retries-exhausted` escalation's detail, not the closure.
 - With no limit anywhere, reap is unchanged.
 - blizzard-mock's envelope parity carries the field (`bzh:wire-change-extends-mock`).
 - The key's account goes in `docs/deployment/graph-node-keys.md` with a row in the knob list, and
