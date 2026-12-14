@@ -23,6 +23,7 @@ of a Workspace release.
 
 Ideas for where Workspace goes next, not yet needed by any milestone.
 
-| Epic                                     | Status  |
-| ---------------------------------------- | ------- |
-| `epic:workspace-dashboard/contributions` | planned |
+| Epic                                      | Status  |
+| ----------------------------------------- | ------- |
+| `epic:workspace-dashboard/contributions`  | planned |
+| `epic:workspace-dashboard/extension-tabs` | planned |
