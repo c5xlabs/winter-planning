@@ -32,8 +32,10 @@ unavailable, postpone that host without changing its selection.
 new producers, before changing package names. Both that build and its successor must pass the same hold probe.
 
 ```text
-deployment owner → atomically replace a protected request file in a persistent control directory outside the store
-request = generation + hold | run; hub reports generation, process instance, state and outstanding writer counts
+hub config  hold.directory   string, boot-time; declared in hub/config_keys.py; absent = unconfigured installation
+<hold.directory>/request.json  {"generation": int, "mode": "hold" | "run"}       deployment owner, atomic rename, 0600
+<hold.directory>/status.json   {"generation", "mode", "process", "state", "outstanding": {passes, turns, operations}}
+                                hub-written; outstanding.operations = [{"id", "target"}], the writer journal below
 running → hold requested → draining → held → run requested → recovering → running
 ```
 
@@ -84,6 +86,41 @@ point at the installed plugin after staging is removed. OpenCode 2 has no genera
 verified generated files. Recompose bundled settings through the existing host startup path. Never run whole-host
 `init`, edit immutable snapshots or overwrite custom settings. Stop on drift or collision; restore saved files and prior
 selections as a set. Inspect actual `--settings` paths and plugin loads for both bundled and unbundled invocations.
+
+`product:python-client-deprecation`, `engineering:python-client-freeze`: the `tests/fleet-cli/<role>.json` ledger state
+classifies each key; the Winter replacement is the same key under `winter <role>`.
+
+| Ledger state  | Python registration   | Rust `commands.json` | Deprecation mark | Freeze                         | Parity                          |
+| ------------- | --------------------- | -------------------- | ---------------- | ------------------------------ | ------------------------------- |
+| `implemented` | required, live client | required             | required         | `frozen` digest                | `check_leaf` and compare cases  |
+| `excluded`    | local maintenance     | absent               | refused          | none, moves in service-runtime | refusal probe                   |
+| `rust-only`   | absent                | required             | n/a              | n/a                            | Rust tests; no Python reference |
+
+```python
+# Mark source: click's own flag on every implemented leaf; alias spellings share its command object.
+@chunk_group.command("get", cls=FleetCommand, deprecated="Use `winter hub chunk get`.")
+# Before the callback, one stderr line; stdout and exit status unchanged. An existing hand-written warning follows it.
+#   DeprecationWarning: The command 'get' is deprecated. Use `winter hub chunk get`.
+# contracts/cli/<role>.json records "deprecated": true and click's "(DEPRECATED: ...)" help label.
+
+# tests/fleet-cli/inventory.py reconcile(), from the deprecating change on
+assert set(registrations) == {k for k, v in saved.items() if v["state"] != "rust-only"}
+assert {k for k, v in saved.items() if v["state"] in ("implemented", "rust-only")} == set(catalog)
+assert bool(cmd.deprecated) == (row["state"] == "implemented")
+assert row["frozen"] == digest(contract_node(role, key))  # implemented only; written once by the deprecating change
+# The 205 / 60 implemented counts stay fixed. check_leaf drops row.get("rust_options", []) from the Rust side before
+# comparing; group listings add non-hidden rust-only keys. A new Rust command is a rust-only row, never a Python one.
+# A Rust behaviour change on an implemented command moves its compare case into the Rust tests.
+
+# compare.py and refusals.py, Python reference only: strip exactly that notice line before any stderr check.
+```
+
+```text
+changes/unreleased/deprecate-python-<role>-client.md, one per role
+  kind: deprecated   surfaces: [cli]   removes-in: the minor after the release that carries it
+  body: a | Deprecated | Replacement | table, one row per implemented key and alias spelling,
+        `blizzard <role> <key>` → `winter <role> <key>`
+```
 
 ## Flows
 

@@ -23,3 +23,5 @@ Acceptance:
   commands and options without executing mutations.
 - A broken context route or a suggested live operation absent from the named role fails validation. Locally executed
   maintenance examples are checked against their service tooling, not the Rust HTTP clients.
+- A board example names its hub and tenant explicitly, so a client with conflicting defaults queries only the shown
+  work. No rendered example contains a credential.

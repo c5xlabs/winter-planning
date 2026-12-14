@@ -75,10 +75,8 @@ prove write authority. Exercise writes on controlled records before releasing au
 `product:release-origin`, `engineering:artifact-provenance`: use `epic:fleet-cli-release` outputs under
 `engineering:platform/release-automation/release-asset-layout` and `decision:platform/component-install/release-source`.
 
-Require the [public Blizzard handoff](../../fleet-cli-release/spec.md#operator-handoff): a verified cut with both
-clients installed on all four targets through the isolated rehearsal caches. Recheck immediately before transfer that
-each outstanding candidate on every line has either reached same-commit promotion or been permanently set aside by the
-maintainer. A pending promotion blocks transfer even if the candidate passed.
+Recheck the transfer gate of the [public Blizzard handoff](../../fleet-cli-release/spec.md#operator-handoff) immediately
+before transfer.
 
 ```text
 local rehearsal → staged role packages, wheel and image from one revision; no destination upload
@@ -114,24 +112,25 @@ staged files and fixture metadata; only published verification establishes prove
 
 Use the [package identity](../python-package/spec.md#system) under `decision:winter-rebrand/python-names`. Compare
 archive checksums, role, target, handoff, executable version, wheel metadata, image revision and multi-arch index digest
-to the tag's build record. Preserve the candidate number through Python version normalization. Resolve any
-`BLIZZARD_HUB_IMAGE` hold before accepting the effective pin. Missing artifacts, failed installs or mixed revisions
-leave the prior pin in force. Never substitute latest, retag, rebuild or append to old releases. Retain verified prior
-bytes and digest-addressed image access independent of redirects and old-owner grants.
+to the tag's build record. Preserve the candidate number through Python version normalization. Resolve any deployment
+repository's `BLIZZARD_HUB_IMAGE` hold, kept under `decision:winter-rebrand/infra-names`, before accepting the effective
+pin. Missing artifacts, failed installs or mixed revisions leave the prior pin in force. Never substitute latest, retag,
+rebuild or append to old releases. Retain verified prior bytes and digest-addressed image access independent of
+redirects and old-owner grants.
 
-The infrastructure updater checks the signing workflow as well as the digest. Bind each new image to the
-`c5xlabs/winter-fleet` release workflow and tag, or the corresponding commit for a development build. Keep the prior
-digest paired with its original verified signer for recovery. A redirect, a matching tag on another owner or a failed
-signature check never authorizes deployment. Prepare pins here; apply them only at cutover. Before transfer, pull the
-recorded prior digest through the recovery access path and verify its real cosign signature against the original
-workflow and issuer. Retain the digest, verification result and recovery inputs; an unavailable registry or verifier
-postpones transfer.
+The infrastructure updater checks the signing workflow as well as the digest. Bind each new image,
+`ghcr.io/c5xlabs/winter-fleet-hub` under `decision:winter-rebrand/hub-image`, to the `c5xlabs/winter-fleet` release
+workflow and tag, or the corresponding commit for a development build. Keep the prior digest paired with its original
+verified signer for recovery. A redirect, a matching tag on another owner or a failed signature check never authorizes
+deployment. Prepare pins here; apply them only at cutover. Before transfer, pull the recorded prior digest through the
+recovery access path and verify its real cosign signature against the original workflow and issuer. Retain the digest,
+verification result and recovery inputs; an unavailable registry or verifier postpones transfer.
 
 ## Data
 
-`product:companion-references`, `engineering:reference-inventory`: each row records current URL, destination,
-move/retain/consolidate, owner, versioned references, operator actions and remaining redirect or access dependency.
-Every companion moves under `decision:winter-rebrand/companion-names`.
+`product:companion-references`, `engineering:reference-inventory`: each row records current URL, destination, move or
+retain, owner, versioned references, operator actions and remaining redirect or access dependency. Every companion moves
+under `decision:winter-rebrand/companion-names`.
 
 | Current repository   | Destination              | References to reconcile                                                                               |
 | -------------------- | ------------------------ | ----------------------------------------------------------------------------------------------------- |

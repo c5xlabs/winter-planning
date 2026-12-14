@@ -18,9 +18,10 @@ alone can leave a worker able to publish an artifact but unable to signal that i
 An operator switches one role at a time on existing hosts. A worker can ask a question, resume and finish through the
 installed Winter tools while the original Python services run. The operator can account for older assignments before
 retiring their commands. The operator can also hold automated work while changing which instructions and repository
-addresses the fleet uses, then resume it deliberately.
+addresses the fleet uses, then resume it deliberately. Once the fleet's own callers have switched, the Python client
+commands announce their deprecation and name the Winter command replacing each.
 
-## What this epic is not
+## Left for later
 
 Starting daemons, migrating stores or replacing host-local drivers. Those calls belong to
 `epic:winter-rebrand/service-runtime`.

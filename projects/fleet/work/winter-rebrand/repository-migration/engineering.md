@@ -11,8 +11,8 @@ Acceptance:
 
 - A rehearsal covers the old and new slugs, an existing issue and pull request, a new issue and a second reconciliation.
   The same logical records and links survive both runs.
-- Missing, conflicting or unauthorized mappings stop the affected operation. No unauthenticated redirect carries a
-  credential or substitutes for a verified destination.
+- Missing, conflicting or unauthorized mappings stop the affected operation. No redirect carries a credential or
+  substitutes for a verified destination.
 - Require a confirmed `engineering:winter-rebrand/client-adoption/writer-hold` and no unfinished work tied to old
   delivery coordinates before transfer. Preserve historical origin and merge evidence unchanged.
 
@@ -23,8 +23,9 @@ immutable build under `decision:platform/component-install/release-source`.
 
 Acceptance:
 
-- Require the [public Blizzard handoff](../../fleet-cli-release/spec.md#operator-handoff) before transfer. Verify
-  historical assets against the publisher identified by the tagged tree, independently of the download address.
+- Before transfer, require a public `epic:fleet-cli-release` cut that passed
+  `engineering:fleet-cli-release/client-installation`, and no candidate awaiting promotion. Verify historical assets
+  against the publisher identified by the tagged tree, independently of the download address.
 - Rehearse with staged artifacts before transfer. At publication verify every asset's provenance under
   `decision:release-policy-baseline`, both official role installs, wheel version, image digest, signing workflow and
   source revision. Reject incomplete or mixed sets before pinning.

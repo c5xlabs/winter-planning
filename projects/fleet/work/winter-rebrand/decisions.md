@@ -1,5 +1,20 @@
 # Winter Fleet rebrand decisions
 
+## Hub image name (decision:winter-rebrand/hub-image)
+
+**Decider:** product owner
+
+Releases from `c5xlabs/winter-fleet` publish the hub image as `ghcr.io/c5xlabs/winter-fleet-hub`. It keeps the
+`{owner}/{repo}-hub` pattern, so a verifier derives the image from the recorded publisher for old and new tags alike.
+
+## Deployment repository names (decision:winter-rebrand/infra-names)
+
+**Decider:** product owner
+
+`winter-fleet-infra` keeps its own `BLIZZARD_` installer and updater settings, because they configure the Blizzard
+installation under `decision:winter-rebrand/instance-name`; only the values it passes to the released product use that
+product's `WH_` and `WR_` names.
+
 ## Rename traces in one break (decision:winter-rebrand/trace-break)
 
 **Decider:** product owner

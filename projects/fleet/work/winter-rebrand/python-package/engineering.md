@@ -4,9 +4,10 @@ For `epic:winter-rebrand/python-package`.
 
 ## One import identity (engineering:namespace-integrity)
 
-For `product:build-identity`, migrate the active Python source tree and every consumer as one mechanical change under
-`decision:winter-rebrand/python-names`. Keep the build independent of whether
-`epic:monorepo-foundation/flat-project-layout` has moved the project.
+For `product:build-identity`, move the active Python source tree and its in-repository consumers to
+`decision:winter-rebrand/python-names` in one mechanical change. Sibling repositories that import the package move to
+the same namespace without an import fallback. The move applies to the repository layout current when it lands; it
+neither waits for nor adds support for `epic:monorepo-foundation/flat-project-layout`.
 
 Acceptance:
 
@@ -24,6 +25,10 @@ Acceptance:
 
 - Compare contracts, OpenAPI exports, embedded files and migration revision chains against a baseline from before the
   move. Any difference outside the declared rename set fails comparison.
+- Span names, trace attributes and instrumentation scopes are unchanged by the move; they change only under
+  `decision:winter-rebrand/trace-break`.
+- Each documented upgrade into an existing service environment leaves the renamed distribution as the only owner of
+  every entry point and no previous import package installed.
 - Historical readers still examine every applicable prior release. Old-wheel probes run against their installed code,
   even when the current checkout has moved.
 - Sibling parity passes on both sides of the move. The release workflow can still assemble and verify the renamed

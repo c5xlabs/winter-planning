@@ -1,6 +1,7 @@
 ---
 name: upgrade-evidence
 depends-on:
+  - worker-identity
   - supervised-startup
 ---
 

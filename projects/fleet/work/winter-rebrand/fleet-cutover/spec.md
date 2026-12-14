@@ -8,12 +8,12 @@ For `epic:winter-rebrand/fleet-cutover`.
 window, prior and target [builds](../repository-migration/spec.md#flows), owners, protected backup locations, checksums,
 prior availability and observed effects. Record paths and key ids, never values or credential-bearing URLs.
 
-| Owner            | Required inventory                                                                                                                                                                                                                                 |
-| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Deployment owner | Effective Compose project and mounts, `deploy/release.env`, image digest, `.env` hold, bind files, `hub.env`, updater and shipping timers. Hosted `blizzard_hub-data` uses SQLite; reference Compose can use Postgres. Inspect actual connections. |
-| Hub operator     | Tenant and project ids, sources, repositories, graph pins, ordered queues, held routes, pauses, history and artifact digests. Include every registered host and runner, across projects.                                                           |
-| Each host owner  | Host id, root, unit and drop-ins, installed wheel and dependency hashes, worker files, workspaces, environment bindings, runner ids, hub and local pause facts and reasons. Names repeat across hosts.                                             |
-| Repository owner | Direct destination, [binding revisions and access](../repository-migration/spec.md#interfaces), pending deliveries and outstanding owner actions.                                                                                                  |
+| Owner            | Required inventory                                                                                                                                                                                                                                                                                                                                                                     |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Deployment owner | Effective Compose project and mounts, `deploy/release.env`, image digest, `.env` hold, bind files, `hub.env`, updater and shipping timers, trace collectors and the saved trace queries, boards and triggers the [trace rename](../service-runtime/spec.md#interfaces) breaks. Hosted `blizzard_hub-data` uses SQLite; reference Compose can use Postgres. Inspect actual connections. |
+| Hub operator     | Tenant and project ids, sources, repositories, graph pins, ordered queues, held routes, pauses, history and artifact digests. Include every registered host and runner, across projects.                                                                                                                                                                                               |
+| Each host owner  | Host id, root, unit and drop-ins, installed wheel and dependency hashes, worker files, workspaces, environment bindings, runner ids, hub and local pause facts and reasons. Names repeat across hosts.                                                                                                                                                                                 |
+| Repository owner | Direct destination, [binding revisions and access](../repository-migration/spec.md#interfaces), pending deliveries and outstanding owner actions.                                                                                                                                                                                                                                      |
 
 Apply the [settings map](../service-runtime/spec.md#interfaces) under `decision:winter-rebrand/runtime-names`. Rehearse
 both directions on isolated copies with disposable credentials, isolated workspaces and no production egress. Include
@@ -98,9 +98,11 @@ command. A missing override or drift stops recreation before replacing the runni
 take a fresh stopped-store fingerprint. Recheck the hold and inventory on every new boot.
 
 Compare `/api/health` and `/api/ready` with the pin and store revisions. Match `GET /api/host/runners` to fresh
-`winter hub runner-host get` reports and `runner list` standing, including identities, bindings and both brakes. Compare
-the hub inventory to the drained snapshot. A missing report, empty volume, stale binary, second owner or unexplained
-change keeps admission closed.
+`winter hub runner-host get` reports and `runner list` standing, including identities, bindings and both brakes. Under
+`decision:winter-rebrand/instance-name`, check the rendered `public_url` and Caddy site address, then from each operator
+environment read through its existing saved session without a new login and complete one fresh `winter hub login`
+through the same callback. Compare the hub inventory to the drained snapshot. A missing report, empty volume, stale
+binary, second owner, rejected session, failed sign-in or unexplained change keeps admission closed.
 
 On deliberate reopen, record the recovery boundary, restore controlled network access, verify forge access and release
 the window-owned writer hold. Account for deferred passes and turns. Clear only window-owned pauses with

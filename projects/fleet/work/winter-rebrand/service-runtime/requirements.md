@@ -4,8 +4,8 @@ For `epic:winter-rebrand/service-runtime`.
 
 ## Keep local maintenance available (product:service-commands)
 
-An operator can manage either daemon under Winter names distinct from the `winter-hub` and `winter-runner` clients.
-`decision:winter-rebrand/service-names` governs the local commands.
+An operator manages each daemon as `winter-hubd` or `winter-runnerd`, distinct from the `winter hub` and `winter runner`
+clients. `decision:winter-rebrand/service-names` governs the local commands.
 
 Acceptance:
 
@@ -30,6 +30,17 @@ Acceptance:
   appears in that diagnostic.
 - Existing operator sessions can still reach the same hub. A registered host retains its runners, and workers can
   authenticate and report evidence with their existing role and scope.
+
+## Follow traces across the rename (product:trace-names)
+
+An operator reading Fleet's traces finds the same spans under Winter names after the upgrade, which renames them in one
+break under `decision:winter-rebrand/trace-break`.
+
+Acceptance:
+
+- The upgrade note maps each previous trace service and attribute name to its replacement, so the operator can update
+  saved queries, boards and triggers.
+- After the upgrade, a span carries Winter names only, never both spellings.
 
 ## Know when an old name can go (product:retirement-guidance)
 

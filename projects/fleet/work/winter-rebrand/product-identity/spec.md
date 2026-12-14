@@ -19,10 +19,11 @@ render the product and role separately from the current tenant, project, runner 
 
 ```text
 owned copy    = product, role, state, action label, authored explanation
-bound value   = tenant, project, runner, chunk id, user text, stored command, artifact, transcript
+bound value   = hub address, tenant, project, runner, chunk id, user text, stored command, artifact, transcript
 machine key   = route, query, fragment, test id, storage key, wire field, problem type, model alias
 
-fixture       = project "Blizzard", transcript "blizzard runner", old artifact name and bytes
+fixture       = hub "https://blizzard.example.invalid", project "Blizzard", transcript "blizzard runner",
+                old artifact name and bytes
 before boot   → document title and accessible loading name contain Winter Fleet + role
 after boot    → shell name contains Winter Fleet + role; project still reads "Blizzard"
 deep link     → same route parameters, selected scope, work id, transcript and artifact bytes
@@ -38,15 +39,16 @@ installation. The renderer quotes each argument for the shown shell and excludes
 
 | Source                  | Rendering rule                                                                                                                                                                       |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Hub board error or help | `winter hub chunk get <chunk-id> --tenant <tenant> --hub-url <hub>` using the board's trusted public hub base and selected tenant.                                                   |
+| Hub board error or help | `winter hub chunk get <chunk-id> --tenant <tenant-id> --hub-url <hub>` using the hub's configured `public_url`, served to the board, and the selected tenant's id.                   |
 | Setup                   | `setup/config-cli.model.ts` and urgency hints use the registered hub command with the original record slug. Preserve required operands and scope.                                    |
 | Runner recovery         | Compose new takeover hints at `runner/lifecycle/takeover.py` with the host, directory and runner selection intact. Display peer-supplied commands verbatim with their origin.        |
 | Missing daemon          | `projects/runner-cli/src/operator.rs` points to the owning host's [service operation](../service-runtime/spec.md#system). `winter runner start` clears a pause only.                 |
 | Help and guides         | Link the installed role's `context [TOPIC]`. The migration index maps Blizzard → Winter Fleet, `blizzard hub` and `blizzard runner` → their live roles or versioned host operations. |
 
-Board actions never infer terminal defaults. If the hub base or tenant is unknown, request confirmation of the missing
-target instead of offering a runnable command. Show only the service spellings the named release ships, so `winter-hubd`
-and `winter-runnerd` under `decision:winter-rebrand/service-names` appear only from the release that adds them.
+Every hub command the board renders, Setup included, carries `--tenant` and `--hub-url`; runner-host commands carry
+their host selection instead. If `public_url` or the tenant is unknown, request confirmation of the missing target
+instead of offering a runnable command. Show only the service spellings the named release ships, so `winter-hubd` and
+`winter-runnerd` under `decision:winter-rebrand/service-names` appear only from the release that adds them.
 
 ## Flows
 

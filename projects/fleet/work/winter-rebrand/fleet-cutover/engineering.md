@@ -4,8 +4,9 @@ For `epic:winter-rebrand/fleet-cutover`.
 
 ## Capture a consistent recovery point (engineering:recovery-set)
 
-For `product:upgrade-plan`, bind the drained fleet's stores, keys, settings, deployment references and prior
-availability to the same recovery point. Rehearse with isolated fixtures and disposable credentials.
+For `product:upgrade-plan` and `product:in-place-cutover`, bind the drained fleet's stores, keys, settings, deployment
+references and prior availability to the same recovery point. Rehearse with isolated fixtures and disposable
+credentials.
 
 Acceptance:
 
@@ -39,6 +40,6 @@ Acceptance:
 - Exercise failure before reopen, interrupted restoration and failure after the controlled job starts. Resuming the
   procedure first checks actual state and never repeats an irreversible action by default.
 - A failure after automation resumes requires fresh confirmation of the writer hold, external write restrictions and
-  both runner pauses. Account for intervening effects before any further release.
+  each runner's hub and host pauses. Account for intervening effects before any further release.
 - Restoring the old build does not assume the forge transfer was reversed. Verify work-source mappings and access before
   resuming or keep delivery disabled.

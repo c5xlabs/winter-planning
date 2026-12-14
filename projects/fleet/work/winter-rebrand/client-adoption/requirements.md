@@ -64,9 +64,8 @@ client commands are going away and what replaces each, under `decision:winter-re
 
 Acceptance:
 
-- The release that activates the switched producers marks every Python live-client command deprecated and names its
-  `winter hub` or `winter runner` replacement. A script still calling one keeps working and gets the notice off its data
-  stream.
+- Every Python live-client command is marked deprecated and names its `winter hub` or `winter runner` replacement. A
+  script still calling one keeps working and gets the notice off its data stream.
 - Release notes pair each deprecated command with its replacement and the release that removes it.
 - Local maintenance commands are not deprecated here; they move under
   `product:winter-rebrand/service-runtime/service-commands`.

@@ -28,7 +28,19 @@ Acceptance:
   fail before persistent writes or outbound requests. Permissions on migrated credentials never broaden.
 - The same saved session, host registration and scoped worker call work across the transition. A rejected lease cannot
   fall back to operator credentials. Renamed wire headers keep their meanings, and servers accept both spellings until
-  retirement. Renamed trace keys keep their meanings under one new name each.
+  retirement.
+
+## Break trace names once (engineering:trace-schema)
+
+For `product:trace-names`, rename the trace contract in the release that ships `winter-hubd` and `winter-runnerd`, so a
+backend can tell the two shapes apart.
+
+Acceptance:
+
+- That release raises the trace schema version and the instrumentation scope version together. Each renamed attribute
+  keeps its type and meaning, and no assembled span carries a Blizzard service or attribute name.
+- Fleet's span receiver accepts a previous-release client's spans within the supported skew window and forward them as
+  received.
 
 ## Bound transitional support (engineering:retirement-evidence)
 
@@ -39,5 +51,5 @@ Acceptance:
 
 - Every affected released spelling has a documented replacement and a compatibility check. Exercise the new path with
   old spellings absent and the supported old path separately.
-- The additive release passes the existing compatibility gate without blanket exceptions. No removal is bundled into the
-  rename.
+- The release passes the existing compatibility gate with no exception beyond the trace names of
+  `decision:winter-rebrand/trace-break`. No other removal is bundled into the rename.

@@ -51,7 +51,7 @@ removal carries nothing added after the switch.
 Acceptance:
 
 - Classify each Python command as live client or local maintenance against `tests/fleet-cli/inventory.py`. Only live
-  client commands are deprecated, and that classification is the removal's scope.
-- After the deprecation lands, a change to the Python client groups in `contracts/cli/` only adds deprecation marks. New
+  client commands are deprecated.
+- After the deprecation lands, a change to a live client command in `contracts/cli/` only adds its deprecation mark. New
   commands, options and behavior land in the Rust clients alone.
 - The parity checks against the Python clients keep running until the removal.

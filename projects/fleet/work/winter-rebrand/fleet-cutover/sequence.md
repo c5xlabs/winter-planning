@@ -8,7 +8,8 @@ points** on a 1, 2, 3, 5, 8, 13, 20 scale.
 
 **1. recovery-inventory** (2)
 
-Record the actual mounts, keys, builds and runner pauses. Check that every owner can recover what they manage.
+Record the actual mounts, keys, builds, runner pauses and trace consumers, and which settings change. Check that every
+owner can recover what they manage.
 
 - Depends on: `epic:winter-rebrand/client-adoption` for outstanding assignments, `epic:winter-rebrand/service-runtime`
   for the settings map and `epic:winter-rebrand/repository-migration` for the release and prior artifacts.
@@ -23,8 +24,8 @@ when restoring a snapshot would lose work.
 **3. operator-window** (3)
 
 Restore the final backup in isolation before migrating. Select the published clients before changing settings. Move the
-hub and all hosts together. Compare the fleet while it is paused, then restore availability one runner at a time and
-check the first job.
+hub and all hosts together. Compare the fleet and operator sign-in at the same hub address while it is paused, then
+restore availability one runner at a time and check the first job.
 
 - Depends on: recovery-drill for evidence that the upgrade and recovery procedures work.
 - Check first: every host is reachable and the saved build and data still match the rehearsed installation.

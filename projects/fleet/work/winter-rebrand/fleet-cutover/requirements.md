@@ -24,7 +24,8 @@ Acceptance:
 - No new work starts during the drain. The operator sees remaining active work and can postpone without silently
   terminating or duplicating a session.
 - Before reopening, the operator sees the expected projects, runner registrations, queue, paused work, history and
-  artifacts. Each host reaches the intended hub under its existing identity without re-enrolment.
+  artifacts. Operator sessions and each host reach the same hub address under their existing identities without
+  re-enrolment, under `decision:winter-rebrand/instance-name`.
 - Operators, automation and worker hooks actually use the verified published clients before relying on renamed settings.
   Recovery restores their earlier selections alongside the corresponding services.
 - The operator can restore service one runner at a time and follow the first queued job through the same Winter commands

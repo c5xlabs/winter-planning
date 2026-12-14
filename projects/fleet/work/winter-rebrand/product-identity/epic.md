@@ -19,7 +19,7 @@ instructions apply to the fleet in front of them.
 The operator recognizes Winter Fleet on either web surface and can follow the suggested action with the right role. The
 product keeps the names people gave their own projects and the words recorded in past work.
 
-## What this epic is not
+## Left for later
 
 A new visual language or navigation redesign. Those belong to `epic:ui-design-language` and `epic:ui-redesign`.
 

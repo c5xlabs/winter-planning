@@ -24,6 +24,7 @@ migration maps both ends of the change.
 
 Acceptance:
 
-- Existing API clients, event readers and trace consumers can read the same logical output. No bulk substitution in
-  stored work, signed data, released artifacts, migration revisions or customer-authored content.
+- Existing API clients and event readers can read the same logical output; trace consumers get the same spans under the
+  names of `decision:winter-rebrand/trace-break`. No bulk substitution in stored work, signed data, released artifacts,
+  migration revisions or customer-authored content.
 - Upgrade diagnostics and inventories contain identifiers and paths, never credential values or secret material.
