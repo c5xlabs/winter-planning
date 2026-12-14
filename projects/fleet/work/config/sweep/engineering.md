@@ -89,9 +89,9 @@ other) states the rule and names the other side's key in its account. Neither da
 ## Worker time limit (engineering:worker-time-limit)
 
 A runner node's time limit bounds one attempt on the wall clock from its lease's mint; heartbeats do not reset it. The
-reap step fails a lease past its limit with closure reason `reaped` and a detail naming the limit, which spends a retry
-(`decision:config/sweep/time-limit-spends-retry`). A taken-over or parked lease is not reaped for its limit. Unset is no
-limit. Serves `product:constants-promoted`.
+reap step fails a lease past its limit with closure reason `reaped`, which spends a retry; the failure event and the
+escalation detail name the limit (`decision:config/sweep/time-limit-spends-retry`). A taken-over or parked lease is not
+reaped for its limit. Unset is no limit. Serves `product:constants-promoted`.
 
 Acceptance:
 
