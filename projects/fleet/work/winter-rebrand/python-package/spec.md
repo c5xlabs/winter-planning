@@ -7,7 +7,7 @@ For `epic:winter-rebrand/python-package`.
 ```text
 P = active Python project root (pyproject.toml), independent of repository layout
 D = distribution name; M = import package
-provisional D = winter-fleet, M = winter_fleet (decision:winter-rebrand/python-names)
+D = winter-fleet, M = winter_fleet (decision:winter-rebrand/python-names)
 
 P/pyproject.toml + uv.lock → Hatchling → one wheel with D metadata and M code
                                       ├─ clean service environment

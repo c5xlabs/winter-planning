@@ -12,7 +12,6 @@ Build the current wheel and image in isolation. A comparison that already catche
 changed when thousands of paths move.
 
 - Depends on: `epic:winter-rebrand/client-adoption` for the workflow to compare across builds.
-- Check first: the location of the active Python project.
 
 **2. namespace-move** (5)
 
@@ -20,7 +19,6 @@ Land the mock reader after testing both layouts. Then move the distribution and 
 through the current release workflow before changing service commands or the repository address.
 
 - Depends on: package-baseline for the comparison and installed workflow.
-- Decide first: the name pair in `decision:winter-rebrand/python-names`.
 
 ## Story map
 

@@ -42,3 +42,16 @@ Acceptance:
 - A due cadence, a manual sweep request and pending delivery remain idle under the hold across restart. No background
   writes occur between acknowledgement and explicit release. The operator can still read and edit bindings.
 - An active turn delays acknowledgement. A lost reply, ambiguous turn or unreadable hold never counts as clearance.
+
+## Freeze the Python clients (engineering:python-client-freeze)
+
+For `product:python-client-deprecation`, stop extending the Python live clients once they are deprecated, so their
+removal carries nothing added after the switch.
+
+Acceptance:
+
+- Classify each Python command as live client or local maintenance against `tests/fleet-cli/inventory.py`. Only live
+  client commands are deprecated, and that classification is the removal's scope.
+- After the deprecation lands, a change to the Python client groups in `contracts/cli/` only adds deprecation marks. New
+  commands, options and behavior land in the Rust clients alone.
+- The parity checks against the Python clients keep running until the removal.

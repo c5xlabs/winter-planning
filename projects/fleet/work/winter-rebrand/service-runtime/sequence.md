@@ -12,7 +12,6 @@ Give each maintenance operation a home, including local harness drivers and a wa
 starting the server. Preserve the clients' existing meanings.
 
 - Depends on: `epic:winter-rebrand/python-package` for the distribution that owns the scripts.
-- Decide first: `decision:winter-rebrand/service-names`.
 
 **2. settings-resolution** (3)
 
@@ -20,7 +19,6 @@ Teach both sides of each call, including container startup and health checks, to
 writing them. Detect conflicts before a process contacts the wrong hub or opens a different store.
 
 - Depends on: `epic:winter-rebrand/python-package` for the renamed service code.
-- Decide first: `decision:winter-rebrand/runtime-names`.
 
 **3. supervised-startup** (3)
 

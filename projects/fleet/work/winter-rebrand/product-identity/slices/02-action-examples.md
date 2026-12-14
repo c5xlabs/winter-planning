@@ -9,8 +9,8 @@ code:
 # Check command hints against the installed roles
 
 Use the [rendering rules](../spec.md#interfaces) and [syntax checks](../spec.md#flows) for `product:actionable-guidance`
-and `engineering:example-accuracy`. Cite shipped maintenance names by release while
-`decision:winter-rebrand/service-names` is open.
+and `engineering:example-accuracy`. Cite each release's shipped maintenance names, `winter-hubd` and `winter-runnerd`
+only from the release that ships them under `decision:winter-rebrand/service-names`.
 
 ## Change
 

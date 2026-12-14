@@ -45,8 +45,8 @@ installation. The renderer quotes each argument for the shown shell and excludes
 | Help and guides         | Link the installed role's `context [TOPIC]`. The migration index maps Blizzard → Winter Fleet, `blizzard hub` and `blizzard runner` → their live roles or versioned host operations. |
 
 Board actions never infer terminal defaults. If the hub base or tenant is unknown, request confirmation of the missing
-target instead of offering a runnable command. Until `decision:winter-rebrand/service-names` settles, show only shipped
-service spellings for the named release.
+target instead of offering a runnable command. Show only the service spellings the named release ships, so `winter-hubd`
+and `winter-runnerd` under `decision:winter-rebrand/service-names` appear only from the release that adds them.
 
 ## Flows
 

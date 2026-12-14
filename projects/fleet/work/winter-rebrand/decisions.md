@@ -4,34 +4,36 @@
 
 **Decider:** product owner and engineering
 
-**Open.** Should `winter-hubd` and `winter-runnerd` replace `blizzard-hub` and `blizzard-runner` for both hosting and
-local maintenance, or should maintenance have its own executable? This blocks final command spellings for
-`product:winter-rebrand/service-runtime/service-commands` and the corresponding
-`product:winter-rebrand/fleet-cutover/in-place-cutover` instructions.
+`winter-hubd` and `winter-runnerd` replace `blizzard-hub` and `blizzard-runner`, one executable per role that both hosts
+the daemon and carries its local maintenance. Nearly every local operation sets up, repairs or inspects that daemon's
+own store and configuration, so a second executable per role would split one job across two names.
 
 ## Runtime names (decision:winter-rebrand/runtime-names)
 
 **Decider:** product owner and engineering
 
-**Open.** Settle the public configuration names, including whether to use `winter-hub.toml`, `winter-host.toml` and
-`WINTER_FLEET_*` for operator settings. This blocks the exact mapping for
-`product:winter-rebrand/service-runtime/runtime-settings` and `product:winter-rebrand/fleet-cutover/upgrade-plan`.
+Each role takes one environment prefix, `WH_` for the hub and `WR_` for the runner, replacing both `BZ_` and
+`BLIZZARD_`; a setting both roles read gets a variant under each prefix, `X-Blizzard-*` headers become `X-Winter-*`,
+`blizzard.*` trace attributes become `winter.fleet.*`, and Blizzard filenames become Winter ones, `winter-hub.toml`,
+`winter-host.toml` and `winter/fleet/sessions.json`. `WINTER_` stays with the `winter` launcher and `WW_` with
+Workspace, so a prefix always names the component that reads it; the deployment's Compose project name stays, because it
+selects the existing volumes.
 
 ## Python names (decision:winter-rebrand/python-names)
 
 **Decider:** product owner and engineering
 
-**Open.** Confirm `winter-fleet` for the Python distribution and `winter_fleet` for imports, or choose another pair that
-does not claim the platform's `winter` name. This blocks the published names for
-`product:winter-rebrand/python-package/build-identity` and `product:winter-rebrand/repository-migration/release-origin`.
+The Python distribution is `winter-fleet` and its import package `winter_fleet`. The pair matches the
+`c5xlabs/winter-fleet` repository and the suite's `winter-<product>` naming without claiming the platform's `winter`.
 
 ## Companion repositories (decision:winter-rebrand/companion-names)
 
 **Decider:** repository owners
 
-**Open.** Choose which companion repositories move or consolidate and which retain their names, including the proposed
-`winter-fleet-mock`, `winter-fleet-infra` and `winter-fleet-workspace`. This blocks the final address list for
-`product:winter-rebrand/repository-migration/companion-references`, not the main Fleet destination.
+Every companion moves under the product's name and none consolidates: `blizzard-infra` → `winter-fleet-infra`,
+`blizzard-mock` → `winter-fleet-mock`, `blizzard-context` → `winter-fleet-context`, `blizzard-usage` →
+`winter-fleet-usage` and `blizzard-workspace` → `winter-fleet-workspace`. One `winter-fleet-` prefix keeps the
+companions beside the repository they serve.
 
 ## Installed guidance (decision:winter-rebrand/context-entry)
 
@@ -51,4 +53,6 @@ session location usable across that boundary: the Rust clients themselves read `
 
 Use one documented upgrade and restore procedure because the operator can coordinate the hub and all runner hosts.
 Deprecate released names under the existing release policy and leave breaking removals to a separately authorized
-release rather than maintaining parallel interfaces indefinitely.
+release rather than maintaining parallel interfaces indefinitely; the one removal inside the migration is the Python
+`blizzard hub` and `blizzard runner` clients, removed in the minor after their deprecation and before the package moves,
+so no one maintains or renames a client the Rust ones replace.

@@ -11,7 +11,7 @@ code:
 
 # Bind service and maintenance commands
 
-After `decision:winter-rebrand/service-names`, implement the [operation inventory](../spec.md#system) for
+Under `decision:winter-rebrand/service-names`, implement the [operation inventory](../spec.md#system) for
 `product:service-commands` and `engineering:local-ownership`.
 
 ## Change

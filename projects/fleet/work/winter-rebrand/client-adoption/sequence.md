@@ -2,7 +2,7 @@
 
 An interactive shell can find a client that a worker cannot. Check the installed roles and find old instructions before
 switching the people and programs that issue them. Hold automated writers during the change and follow an assignment
-through it. The five slices total **13 relative points** on a 1, 2, 3, 5, 8, 13, 20 scale.
+through it. The six slices total **14 relative points** on a 1, 2, 3, 5, 8, 13, 20 scale.
 
 ## Slices
 
@@ -41,6 +41,13 @@ hooks and activate the producers.
 
 - Depends on: switch-producers for the commands each worker actually receives.
 
+**6. deprecate-python-clients** (1)
+
+Once the fleet runs on the Rust clients, mark the Python client commands deprecated and stop extending them. The next
+minor can then remove them before the Python package moves.
+
+- Depends on: mixed-role-proof, so nothing the fleet issues still needs a Python client.
+
 ## Story map
 
 ```mermaid
@@ -50,6 +57,7 @@ flowchart TD
   S3["3. Writer hold (5)"]
   S4["4. Switch producers (3)"]
   S5["5. Mixed roles (1)"]
+  S6["6. Deprecate Python clients (1)"]
   %% Keep independent preparations in reading order.
   S1 ~~~ S2
   S2 ~~~ S3
@@ -57,6 +65,7 @@ flowchart TD
   S2 --> S4
   S3 --> S4
   S4 --> S5
+  S5 --> S6
 ```
 
 Staging clients, checking issued instructions and preparing the writer hold can proceed in parallel.

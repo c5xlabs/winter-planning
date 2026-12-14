@@ -6,7 +6,8 @@ For `initiative:winter-rebrand`.
 
 Keep supported surfaces through their deprecation window under `decision:winter-rebrand/compatibility` and
 `engineering:release-versions`. The migration can finish with no active dependence on an old name while its removal
-awaits a separately authorized breaking release.
+awaits a separately authorized breaking release; only the Python clients are removed inside the migration, under
+`decision:winter-rebrand/compatibility`.
 
 Acceptance:
 

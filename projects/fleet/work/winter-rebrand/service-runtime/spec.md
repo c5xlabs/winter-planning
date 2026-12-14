@@ -5,8 +5,8 @@ For `epic:winter-rebrand/service-runtime`.
 ## System
 
 `product:service-commands`, `engineering:local-ownership`: bind the existing role groups in `cli/entry.py` to service
-entry points. `winter-hubd` and `winter-runnerd` are provisional under `decision:winter-rebrand/service-names`. The
-table names operations, independent of whether maintenance gets a separate executable.
+entry points. `winter-hubd` and `winter-runnerd` each host their daemon and carry every hub or runner host operation
+below under `decision:winter-rebrand/service-names`.
 
 | Owner                   | Operations                                                                                                                                                                                                                                                          |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -32,17 +32,33 @@ migration; never try a second command after a failed write.
 
 ## Interfaces
 
-`product:runtime-settings`, `engineering:runtime-contracts`: the settings map pairs each producer with its readers.
-`winter-hub.toml`, `winter-host.toml` and `WINTER_FLEET_*` are candidates under `decision:winter-rebrand/runtime-names`,
-not a prefix substitution rule.
+`product:runtime-settings`, `engineering:runtime-contracts`: the settings map pairs each producer with its readers under
+`decision:winter-rebrand/runtime-names`. A hub setting takes `WH_` and a runner setting `WR_`, dropping the role word
+the prefix already carries; a setting both roles read gets one name under each prefix, and each process reads only its
+own role's name.
 
-| Producer → readers                              | Mapping constraint                                                                                                                                                                                                                                  |
-| ----------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Compose, units, CLI → bootstrap and loaders     | Map `BZ_HUB_DIR`, `BZ_RUNNER_DIR`, `blizzard-hub.toml` and `blizzard-host.toml` together with init, bind mounts and file writers. Retain runtime roots, ownership, DB paths and `host.sock`.                                                        |
-| Deployment → hub                                | Map `BZ_HUB_HOST`, `BZ_HUB_PORT`, `BZ_HUB_DB_URL` with health probes and migrations. Distinguish image selection from daemon settings. Preserve external database consent.                                                                          |
-| Operator → both client implementations          | Map `BZ_HUB_URL`, `BZ_RUNNER_URL` with explicit URL and directory selectors. Preserve `blizzard/sessions.json` in the platform config home and the configured hub key minus trailing slashes.                                                       |
-| Service environment → credentials               | Keep host token precedence: `BZ_HOST_TOKEN`, file `host_token`, directory `.env`. Retain hub and host sealing key sources, previous generations, signing keys, sealed runner tokens and registration ids.                                           |
-| `harness_shared.py` → worker, hooks and tracing | Keep `BLIZZARD_RUNNER_URL`, `BLIZZARD_LEASE_ID`, `BLIZZARD_LEASE_TOKEN`, session, chunk, elicitation and `BLIZZARD_TRACEPARENT` inputs. Preserve `X-Blizzard-Lease-Token`, `X-Blizzard-Tenant` and trace attributes. A lease refusal ends the call. |
+| Producer → readers                              | Mapping constraint                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| ----------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Compose, units, CLI → bootstrap and loaders     | Map `BZ_HUB_DIR` → `WH_DIR`, `BZ_RUNNER_DIR` → `WR_DIR`, `blizzard-hub.toml` → `winter-hub.toml` and `blizzard-host.toml` → `winter-host.toml` together with init, bind mounts and file writers. Retain runtime roots, ownership, DB paths, `host.sock` and the Compose project name that derives volume names.                                                                                                                                                                                                                                                                                                                                                                         |
+| Deployment → hub                                | Map `BZ_HUB_HOST`, `BZ_HUB_PORT`, `BZ_HUB_DB_URL` → `WH_HOST`, `WH_PORT`, `WH_DB_URL` with health probes and migrations; `BZ_HUB_SECRET_KEY` and its `_PREVIOUS` → `WH_SECRET_KEY` and `WH_SECRET_KEY_PREVIOUS`; `BZ_FORGE_*` → `WH_FORGE_*`; default secret variables `BZ_EGRESS_PATH_KEY` → `WH_EGRESS_PATH_KEY`, `BZ_OAUTH_GITHUB_SECRET` → `WH_OAUTH_GITHUB_SECRET`. Distinguish image selection from daemon settings. Preserve external database consent.                                                                                                                                                                                                                          |
+| Deployment → runner host                        | Map `BZ_RUNNER_HOST`, `BZ_RUNNER_PORT`, `BZ_RUNNER_PUBLIC_URL`, `BZ_RUNNER_GATES`, `BZ_RUNNER_PROMPT`, `BZ_RUNNER_ENV_PASSTHROUGH`, `BZ_RUNNER_SESSION_SECRET` → `WR_HOST`, `WR_PORT`, `WR_PUBLIC_URL`, `WR_GATES`, `WR_PROMPT`, `WR_ENV_PASSTHROUGH`, `WR_SESSION_SECRET`; `BZ_TRANSCRIPTS_ROOT` → `WR_TRANSCRIPTS_ROOT`; `BZ_HARNESS_BINARY` → `WR_HARNESS_BINARY`.                                                                                                                                                                                                                                                                                                                   |
+| Operator → both client implementations          | Map `BZ_HUB_URL` → `WH_URL`, `BZ_HUB_TENANT` → `WH_TENANT` and `BZ_RUNNER_URL` → `WR_URL` with explicit URL and directory selectors. Move `blizzard/sessions.json` to `winter/fleet/sessions.json` in the platform config home: read the old file only while the new one is absent and never write it. Preserve the configured hub key minus trailing slashes.                                                                                                                                                                                                                                                                                                                          |
+| Service environment → credentials               | Keep host token precedence: `WR_HOST_TOKEN` (was `BZ_HOST_TOKEN`), file `host_token`, directory `.env`. Map `BZ_HOST_SECRET_KEY` and its `_PREVIOUS` → `WR_HOST_SECRET_KEY` and `WR_HOST_SECRET_KEY_PREVIOUS`, and `BZ_HUB_TOKEN_<NAME>` → `WR_HUB_TOKEN_<NAME>`. Retain hub and host sealing key sources, previous generations, signing keys, sealed runner tokens and registration ids.                                                                                                                                                                                                                                                                                               |
+| Either role → its own diagnostics               | `BZ_LOG_FORMAT` → `WH_LOG_FORMAT` and `WR_LOG_FORMAT`; `BLIZZARD_STRICT_CONFIG` → `WH_STRICT_CONFIG` and `WR_STRICT_CONFIG`; `BLIZZARD_TRACE_DEBUG` and `BLIZZARD_TRACE_SEND_CAP_MS` → `WH_TRACE_*` for the hub client and `WR_TRACE_*` for the runner client.                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `harness_shared.py` → worker, hooks and tracing | Map `BLIZZARD_RUNNER_URL` → `WR_WORKER_URL`, kept distinct from the operator's `WR_URL` because its presence marks a leased worker. Map `BLIZZARD_LEASE_ID`, `_LEASE_TOKEN`, `_SESSION_ID`, `_CHUNK_ID`, `_ENV_IDS`, `_TMPDIR`, `_ELICITATION`, `_RUNNER_ASK_CMD`, `_TRACEPARENT` → `WR_LEASE_ID`, `WR_LEASE_TOKEN`, `WR_SESSION_ID`, `WR_CHUNK_ID`, `WR_ENV_IDS`, `WR_TMPDIR`, `WR_ELICITATION`, `WR_ASK_CMD`, `WR_TRACEPARENT`. The runner injects both spellings and the clients read both until retirement. Map `X-Blizzard-Lease-Token` → `X-Winter-Lease-Token` and `X-Blizzard-Tenant` → `X-Winter-Tenant`; servers accept both until retirement. A lease refusal ends the call. |
+
+Trace names follow the same decision. Every `blizzard.*` span and resource attribute becomes `winter.fleet.*` with its
+path unchanged, for example `blizzard.chunk.id` → `winter.fleet.chunk.id`, beside Workspace's existing `winter.command`,
+`winter.env`, `winter.repo` and `winter.scope` in the same backend; emitters record both spellings until retirement so
+saved queries, boards and triggers keep matching while they move. Service names `blizzard-hub`, `blizzard-runner` and
+`blizzard-chunk` become `winter-hub`, `winter-runner` and `winter-chunk`, and the clients' `blizzard-cli` becomes
+`winter-fleet-cli`, leaving the bare `winter` names to the launcher. A span carries one service name, so these change
+outright in the release that ships `winter-hubd` and `winter-runnerd`, with upgrade notes naming each queryable change.
+Fleet's own trace readers, including the runner's span receiver and its reserved service names, the hub's egress and the
+trace contract, accept both spellings until retirement.
+
+Variables read only by development, test and CI tooling take the prefix of the role they configure with no alias, since
+no release supports them.
 
 ## Flows
 
@@ -102,5 +118,5 @@ authorized breaking release after the published window may remove a spelling (`e
 Run the prior installation with its own commands. From separate copies, run the candidate once with supported old inputs
 and once with replacement-only inputs. In the second leg exclude deprecated binaries from the installation and remove
 deprecated file and environment aliases, including inherited settings. Check executable paths and resolved setting
-**sources**, including aliases outside the static compatibility export. Preserve deliberately unchanged worker and
-session contracts in both legs.
+**sources**, including aliases outside the static compatibility export. In both legs the same lease, worker call and
+saved session must keep working.

@@ -2,17 +2,18 @@
 
 A queued assignment can outlive the command it tells a worker to run. Switch callers while the old services are
 available, then change what people see and what maintainers build. Move the release source before relying on it for the
-upgrade. Finish by showing that the same fleet can do new work. The six epics total **60 relative points** on a 1, 2, 3,
+upgrade. Finish by showing that the same fleet can do new work. The six epics total **61 relative points** on a 1, 2, 3,
 5, 8, 13, 20 scale.
 
 ## Epics
 
-**1. client-adoption** (13)
+**1. client-adoption** (14)
 
 [Stage the Rust clients locally](./client-adoption/sequence.md). An operator can submit work with `winter hub`, and a
 worker can finish it with `winter runner`, including the hooks the harness runs for it. Record which older assignments
 still need the Blizzard commands. Prove the switch in isolation, then drain hosts and activate the updated hooks and
-writer hold on the original Blizzard line before renaming Python.
+writer hold on the original Blizzard line before renaming Python. Then deprecate the Python clients; the breaking
+release that removes them follows one minor later.
 
 - Check first: `epic:fleet-cli-parity` covers the live calls and `epic:cli-context` supplies the guidance for each
   installed role. Where the native target differs, obtain staged builds from `epic:fleet-cli-release` before the
@@ -32,9 +33,8 @@ name.
 image with the previous build while the service entry points and configuration still behave the same way. That isolates
 packaging mistakes from the operational changes that follow.
 
-- Depends on: client-adoption, so moving the Python package does not change how agents call live services.
-- Check first: where `epic:monorepo-foundation/flat-project-layout` leaves the active Python tree.
-- Decide first: the distribution and import pair in `decision:winter-rebrand/python-names`.
+- Depends on: client-adoption, so moving the Python package does not change how agents call live services; the release
+  removing the deprecated Python clients, so the move never carries them.
 
 **4. service-runtime** (13)
 
@@ -43,8 +43,6 @@ confusing those actions with commands sent to a running daemon. Carry the settin
 each call. The operator can now rehearse the upgrade without waiting for a breaking release to remove old spellings.
 
 - Depends on: python-package, for the distribution that owns the local executables.
-- Decide first: the local commands and public settings in `decision:winter-rebrand/service-names` and
-  `decision:winter-rebrand/runtime-names`.
 
 **5. repository-migration** (13)
 
@@ -56,7 +54,6 @@ client installs and verify the prior build is still available before changing th
 - Check first: `epic:fleet-cli-release` proves both clients on a public Blizzard release through
   `epic:platform/component-install`. Resolve all pending promotions before transfer. The first official install without
   overrides follows publication at the new address.
-- Decide first: which companion addresses change under `decision:winter-rebrand/companion-names`.
 
 **6. fleet-cutover** (8)
 
@@ -72,7 +69,7 @@ evidence. Once new work can start, account for its effects before restoring an e
 
 ```mermaid
 flowchart TD
-  E1["1. Client adoption (13)"]
+  E1["1. Client adoption (14)"]
   E2["2. Product identity (5)"]
   E3["3. Python package (8)"]
   E4["4. Service runtime (13)"]

@@ -11,8 +11,6 @@ any deployment. The four slices total **13 relative points** on a 1, 2, 3, 5, 8,
 Record which repository, issues, releases and checkouts must survive. Assign each change to the person or automation
 that can make it.
 
-- Decide first: which companion addresses change under `decision:winter-rebrand/companion-names`.
-
 **2. release-rehearsal** (3)
 
 Build all artifacts from one revision without publishing. Check the signing identity the updater will expect and retain

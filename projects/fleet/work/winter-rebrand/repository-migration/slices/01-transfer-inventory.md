@@ -5,8 +5,8 @@ name: transfer-inventory
 # Capture project identities and dependent addresses
 
 Use the [transfer records](../spec.md#domain) and [companion map](../spec.md#data) for `product:repository-continuity`,
-`product:companion-references`, `engineering:forge-continuity` and `engineering:reference-inventory`. Confirm
-`decision:winter-rebrand/companion-names` before fixing destinations.
+`product:companion-references`, `engineering:forge-continuity` and `engineering:reference-inventory`. Destinations
+follow `decision:winter-rebrand/companion-names`.
 
 ## Change
 

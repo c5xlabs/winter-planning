@@ -56,3 +56,17 @@ Acceptance:
   outcomes require reconciliation. Operator inspection and deliberate binding changes remain available.
 - Once confirmed, a restart cannot start a scheduled job or repeat a pending delivery. Releasing the hold restores the
   previous automation settings and resumes outstanding work once.
+
+## Point everyone at one client (product:python-client-deprecation)
+
+Once the fleet's own callers have switched, an operator can see that the Python `blizzard hub` and `blizzard runner`
+client commands are going away and what replaces each, under `decision:winter-rebrand/compatibility`.
+
+Acceptance:
+
+- The release that activates the switched producers marks every Python live-client command deprecated and names its
+  `winter hub` or `winter runner` replacement. A script still calling one keeps working and gets the notice off its data
+  stream.
+- Release notes pair each deprecated command with its replacement and the release that removes it.
+- Local maintenance commands are not deprecated here; they move under
+  `product:winter-rebrand/service-runtime/service-commands`.

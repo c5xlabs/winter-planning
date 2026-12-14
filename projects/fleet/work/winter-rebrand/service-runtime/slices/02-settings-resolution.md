@@ -11,7 +11,7 @@ code:
 # Resolve public settings across producers and readers
 
 Use the [settings map](../spec.md#interfaces) and [resolution rules](../spec.md#flows) for `product:runtime-settings`
-and `engineering:runtime-contracts` after `decision:winter-rebrand/runtime-names`.
+and `engineering:runtime-contracts` under `decision:winter-rebrand/runtime-names`.
 
 ## Change
 
