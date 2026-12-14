@@ -1,6 +1,6 @@
 ---
 initiative: winter-rebrand
-refinement: outline
+refinement: final
 epics:
   - client-adoption
   - product-identity

@@ -1,7 +1,7 @@
 ---
 epic: winter-rebrand/service-runtime
-refinement: outline
-status: planned
+refinement: final
+status: ready
 ---
 
 # Name and operate the Winter services

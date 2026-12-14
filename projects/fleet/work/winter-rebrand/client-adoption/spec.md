@@ -144,6 +144,9 @@ elicitation. If the launcher, selection or component is missing, the generated h
 on stderr and returns success without retrying. Record missing receipt as a failed adoption check even when the worker
 succeeds. An ordinary `ask` still fails. A refused lease never selects an operator route.
 
+The fleet operator performs the live activation by hand under `decision:winter-rebrand/manual-activation`, writing
+`request.json` directly; the outline below is the intended order, not a scripted procedure.
+
 ```text
 live activation, only after the isolated four-pairing proof
   record prior pauses and producer versions; stop external issuance and pause all runners at hub and host

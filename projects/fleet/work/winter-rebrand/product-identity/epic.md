@@ -1,6 +1,6 @@
 ---
 epic: winter-rebrand/product-identity
-refinement: outline
+refinement: final
 status: ready
 ---
 

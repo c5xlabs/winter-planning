@@ -1,5 +1,13 @@
 # Winter Fleet rebrand decisions
 
+## Manual live activation (decision:winter-rebrand/manual-activation)
+
+**Decider:** product owner
+
+The fleet operator carries out the live switch to the Rust clients by hand, deciding each step at the time rather than
+following a scripted or tested procedure. It runs once on one installation, so codifying it would cost more than the
+judgment it replaces.
+
 ## Hub image name (decision:winter-rebrand/hub-image)
 
 **Decider:** product owner

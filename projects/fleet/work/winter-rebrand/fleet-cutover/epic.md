@@ -1,7 +1,7 @@
 ---
 epic: winter-rebrand/fleet-cutover
-refinement: outline
-status: planned
+refinement: final
+status: ready
 ---
 
 # Move the existing fleet in one maintenance window

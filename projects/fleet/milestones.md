@@ -42,11 +42,11 @@ takes work theirs to declare, and every upgrade taken when they choose and told 
 Operate an existing Blizzard installation as **Winter Fleet**. Agents use `winter hub` and `winter runner` before and
 after the services change names, and operators keep their runners and work history.
 
-| Epic                        | Status  |
-| --------------------------- | ------- |
-| `epic:cli-context`          | ready   |
-| `epic:fleet-cli-release`    | ready   |
-| `initiative:winter-rebrand` | planned |
+| Epic                        | Status |
+| --------------------------- | ------ |
+| `epic:cli-context`          | ready  |
+| `epic:fleet-cli-release`    | ready  |
+| `initiative:winter-rebrand` | ready  |
 
 ## Autonomy (milestone:autonomy)
 

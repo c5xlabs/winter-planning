@@ -1,6 +1,6 @@
 ---
 epic: winter-rebrand/client-adoption
-refinement: outline
+refinement: final
 status: ready
 ---
 

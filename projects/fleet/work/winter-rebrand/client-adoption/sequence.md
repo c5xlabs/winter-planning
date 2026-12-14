@@ -67,7 +67,8 @@ Once the proof passes, the fleet moves under the hold and the old client command
 **7. activate-producers** (5)
 
 Operational graphs, workspace instructions and usage guidance reach callers as soon as they merge, so they change only
-here. Drain hosts, deploy the new build under the hold, refresh installed hooks, then publish and release the hold.
+here. The fleet operator then drains hosts, deploys the new build under the hold, refreshes installed hooks, publishes
+and releases the hold by hand.
 
 - Depends on: writer-hold for the hold, refresh-hooks for existing hosts and mixed-role-proof for the isolated proof.
 - Check first: a Blizzard build carrying the hold and the new producers is released and can be pinned.
