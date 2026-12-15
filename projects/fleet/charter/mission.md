@@ -76,7 +76,9 @@ Blizzard deliberately is **not**:
 - **A coding harness.** Harnesses do the work; blizzard spawns, watches, and harvests them through dumb adapters. It
   never reimplements an agent loop.
 - **An isolation layer.** The workspace provider (winter in the reference stack) owns worktrees, ports, and services.
-  Blizzard consumes that guarantee; it never manages an environment's internals itself.
+  Blizzard consumes that guarantee; it never manages an environment's internals itself. Nor is it a sandbox: an operator
+  who wants workers contained sandboxes the whole runner host (a container, a VM), and the runner never sandboxes the
+  workers it launches.
 - **A CI system.** CI runs where it already runs; blizzard only routes CI *results* back to the owning session.
 - **A task-layer workflow engine.** Blizzard's workflow graph governs a *chunk's lifecycle* — which station the work is
   at, who judges it, when it lands. Decomposing one feature into implementation phases *inside* a node is the territory
