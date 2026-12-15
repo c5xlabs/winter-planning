@@ -6,11 +6,6 @@ Past 1.0, two majors a year ship on dates published in `docs/versioning.md` §Sc
 later than the day the major before it ships, so every date is known a full cycle ahead, and it falls on that week's
 train day ([train.md](./train.md) §The day). A date moves only by being republished, with the reason, and never earlier.
 
-1.0 is not on the six-month cadence; the cadence counts from it. It is cut when `milestone:hardening` is reached,
-through the same procedure with no open window (§Opening `master`): before 1.0 a breaking change already waits for the
-minor after one that deprecated it (`epic:release-engineering/first-release` owns that policy), so there are no gathered
-removals for a window to hold.
-
 ## Opening `master`
 
 Four trains before a major's date, `master` opens for it. That week's train runs as usual first, cutting the outgoing

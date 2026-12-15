@@ -73,9 +73,7 @@ Between majors, `master` only adds. In the weeks before a major, `master` opens 
 the next major's number, while the outgoing major's final line continues from its release branch, so an operator never
 loses a fix for choosing to wait.
 
-Blizzard stays on `0.x` until `milestone:hardening` is reached, and the release that reaches it is 1.0; the six-month
-major cadence counts from there. Until then, a breaking change waits for a minor after one that marked it deprecated, so
-the stricter discipline is already the habit by the time 1.0 makes it a promise.
+While blizzard is on `0.x`, a breaking change waits for a minor after one that marked it deprecated.
 
 ## Compatibility measured against releases
 
