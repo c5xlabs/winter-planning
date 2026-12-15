@@ -3,6 +3,40 @@
 The record of the destinations the fleet has reached, newest first, each with the epics that carried it there. It is a
 record of what people can now do, not a status board.
 
+## Hardening (milestone:hardening)
+
+The operator decides for themselves how the fleet behaves: every operational constant is theirs to set, when and at what
+rate each runner takes work is theirs to declare, and every upgrade is taken when they choose, told beforehand what it
+asks of them.
+
+| Epic                                     | Notes                                                                                                                                                                        |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `epic:runner-host`                       | One runner host per machine serving several runners, each pausable on its own, so one machine spends more than one subscription without running the daemon twice.            |
+| `epic:release-engineering/first-release` | The release machinery: tagged candidates promoted to a stable tag, publishing a wheel and an image; the instance itself stays on hand-moved pins to `master` builds (#1155). |
+| `epic:release-engineering/compat-floor`  | Compatibility held against the oldest release still supported rather than the commit before, so a change is judged by what operators actually run.                           |
+| `epic:release-engineering/notes`         | Release notes written for the operator deciding whether to take a release, in place of the fleet's commit log.                                                               |
+| `epic:release-engineering/release-lines` | A predictable release train, and patch releases that carry a fix to a line already shipped without taking everything else from `master`.                                     |
+| `epic:release-engineering/dark-launch`   | Feature flags and their procedures, so unfinished work can ride a weekly release switched off; the first real flag's lifecycle proof waits for a flag (#1183).               |
+| `epic:release-engineering/supply-chain`  | Releases an adopter can verify came from this project's build, rather than taking it on trust.                                                                               |
+| `epic:storybook`                         | The board's kit parts and their variants visible together in Storybook, judged on their own rather than through a page.                                                      |
+| `epic:throttling`                        | An operator's say over when and at what cost a runner takes work, instead of any work at any hour at any price.                                                              |
+| `epic:test-suite/foundation`             | The Playwright package service tests land in, with shared hubs and their mock fleet, and the rule for where a service test lives.                                            |
+| `epic:test-suite/hub-tier`               | The hub's service tests moved to Playwright under `tests/service/hub/`, on shared hubs wherever they can share.                                                              |
+| `epic:test-suite/runner-tier`            | The runner's service tests moved off its Python internals, proving the runner from the outside.                                                                              |
+| `epic:test-suite/fleet-tier`             | The old e2e tier renamed for what it is, fleet service and UI tests, and run without a forge and a hub per scenario.                                                         |
+| `epic:test-suite/journey`                | The overnight journey rehearsal, from ingestion through crash and restart to a verified merge, carried onto the new tiers.                                                   |
+| `epic:architectural-sweep`               | A layout an agent can navigate by a behavior's name, with each concept's code where an architect expects to find it.                                                         |
+| `epic:strict-types`                      | Blizzard held to strict pyright, so a signature is a promise its reader can lean on.                                                                                         |
+| `epic:strict-mock`                       | blizzard-mock held to the same strict pyright as blizzard.                                                                                                                   |
+| `epic:test-suite/controlled-clock`       | A clock tests control, so promises about time are proven without waiting for real time to pass.                                                                              |
+| `epic:config/sweep`                      | Every tuning knob in the hub, the runner, and graph execution listed and settable at the level it belongs to, each keeping today's value when unset (#2756).                 |
+| `epic:config/runtime`                    | Both daemons' operational settings changed while they run, with a predictable moment each change takes hold (#2124).                                                         |
+| `epic:ui-toolkit`                        | The board translating the wire at one boundary and assembling every form one way, from a domain model to a kit field part (#2254).                                           |
+| `epic:adopt-di`                          | A dependency-injection container in place of the hand-built graphs of the hub, the runner host, and the CLI (#2352).                                                         |
+| `epic:transactions`                      | The hub's final form for changing its data: one unit of work, locks in one declared order, and events announced only after their write (#2147).                              |
+| `epic:runner-transactions`               | The runner brought to the hub's final form for changing its data, with lock coverage proven on PostgreSQL (#2739).                                                           |
+| `epic:advanced-forge-auth`               | A tenant's explicit choice of forge authentication, GitHub PATs or operator-owned GitHub Apps, checked before work starts (#2173).                                           |
+
 ## Polyglot (milestone:polyglot)
 
 No single coding agent is load-bearing for the fleet. The operator runs Claude Code or OpenCode, chosen for the whole

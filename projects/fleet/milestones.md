@@ -4,39 +4,6 @@ Where the fleet is headed, as destinations in the operator's work, in the order 
 milestone names the epics needed to reach it; each epic's own status is the truth, so this is a plan, not a status
 board. Once a milestone is reached, it moves to the [delivered ledger](./delivered.md).
 
-## Hardening (milestone:hardening)
-
-Decide for themselves how the fleet behaves: every operational constant theirs to set, when and at what rate each runner
-takes work theirs to declare, and every upgrade taken when they choose and told beforehand what it asks of them.
-
-| Epic                                     | Status      |
-| ---------------------------------------- | ----------- |
-| `epic:runner-host`                       | delivered   |
-| `epic:release-engineering/first-release` | delivered   |
-| `epic:release-engineering/compat-floor`  | delivered   |
-| `epic:release-engineering/notes`         | delivered   |
-| `epic:release-engineering/release-lines` | delivered   |
-| `epic:release-engineering/dark-launch`   | delivered   |
-| `epic:release-engineering/supply-chain`  | delivered   |
-| `epic:storybook`                         | delivered   |
-| `epic:throttling`                        | delivered   |
-| `epic:test-suite/foundation`             | delivered   |
-| `epic:test-suite/hub-tier`               | delivered   |
-| `epic:test-suite/runner-tier`            | delivered   |
-| `epic:test-suite/fleet-tier`             | delivered   |
-| `epic:test-suite/journey`                | delivered   |
-| `epic:architectural-sweep`               | delivered   |
-| `epic:strict-types`                      | delivered   |
-| `epic:strict-mock`                       | delivered   |
-| `epic:test-suite/controlled-clock`       | delivered   |
-| `epic:config/sweep`                      | in-progress |
-| `epic:config/runtime`                    | delivered   |
-| `epic:ui-toolkit`                        | delivered   |
-| `epic:adopt-di`                          | delivered   |
-| `epic:transactions`                      | delivered   |
-| `epic:runner-transactions`               | in-progress |
-| `epic:advanced-forge-auth`               | delivered   |
-
 ## Winter migration (milestone:winter-migration)
 
 Operate an existing Blizzard installation as **Winter Fleet**. Agents use `winter hub` and `winter runner` before and
