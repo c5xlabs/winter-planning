@@ -1,30 +1,26 @@
 ---
 epic: workspace-dashboard/contributions
-refinement: outline
-status: planned
+refinement: final
+status: ready
 ---
 
-# Let extensions add to the dashboard
+# Enrich worktree cells and environment headers
 
 Part of `initiative:workspace-dashboard`; product requirements live in [requirements.md](./requirements.md).
 
 ## The problem
 
-An extension author whose extension adds services, checks, or workflows wants engineers to see its state and act on it
-from the dashboard, the way the Python tool's plugins once did. Those plugins ran as imported Python inside the tool, so
-one broken plugin could take the dashboard down or pass off its badge as Workspace's own status. Workspace no longer
-imports extension code, and until it offers another way in, every extension is invisible in the view.
+An engineer comparing branches can see which worktrees are dirty, but a clean worktree can still have a failed pipeline.
+Looking up each branch in GitLab breaks the comparison and makes it easy to open the wrong merge request.
 
 ## The outcome
 
-An extension author contributes environment and worktree badges, named detail panels, and keybound actions from a
-program in whatever language they choose. The dashboard shows each contribution as the extension's own, keeps it apart
-from native observations, and carries on when a contribution fails. A legacy contribution the dashboard does not support
-is named, with guidance on what replaces it.
+An engineer sees a merge request number, approval and pipeline result together in the worktree cell. They can open the
+displayed request with a plugin action. Information about a whole environment appears once in its header. The dashboard
+identifies the source and keeps Git and service status readable even when a plugin fails.
 
 ## Depends on
 
 - `epic:workspace-dashboard/overview`
-- `epic:workspace-dashboard/keymap`
-- `epic:workspace-dashboard/agent-view`
+- `epic:workspace-dashboard/actions`
 - `epic:agent-ready-operation/executable-extensions`

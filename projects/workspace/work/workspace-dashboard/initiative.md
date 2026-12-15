@@ -5,8 +5,8 @@ epics:
   - overview
   - keymap
   - agent-view
+  - actions
   - contributions
-  - extension-tabs
 ---
 
 # Work from a terminal dashboard
@@ -31,12 +31,11 @@ keys and sequences without a broken binding locking them out.
 generated copies still match their declarations. When they don't, the engineer reconciles the workspace from the same
 view, with the same safety the command line gives.
 
-`epic:workspace-dashboard/contributions` lets extension authors add observations, detail panels, and actions as data
-from programs written in any language, so the dashboard stays useful for their extensions without Workspace importing
-their UI code.
-
-`epic:workspace-dashboard/extension-tabs` lets authors ship an interactive tab alongside Winter's own tabs so engineers
-can work in the extension without leaving the dashboard.
+`epic:workspace-dashboard/actions` lets an engineer use their own shortcuts on the current selection, from opening one
+worktree in an editor to comparing every repository in its environment. `epic:workspace-dashboard/contributions` lets a
+plugin add information to worktree cells and environment headers. An engineer can see a failed pipeline beside the merge
+request number and open that very request with a key. See [a review from the dashboard](./presentations/review.md) and
+[the plugin author's side](./presentations/author.md).
 
 ## Left for later
 
@@ -49,7 +48,9 @@ contributed programs run through.
 ## Stance
 
 The dashboard is a view over the observations and operations the command line already offers. It is never a second
-source of truth or a second set of safety rules, and no automation requires it. Opening or refreshing a view never
-changes the workspace. A missing or failed observation is shown as missing or failed, never as clean or stopped, and one
-failing panel, contribution, or refresh never blanks the rest of the view. Under
-`decision:workspace-dashboard/contribution-scope`, the parity build loads no extension code.
+source of truth or a second set of safety rules, and no automation requires it. On open or refresh, Winter reads
+workspace state and invokes only observers, whose authors must keep them read-only. A missing or failed observation is
+shown as missing or failed, never as clean or stopped, and one failing contribution or refresh never blanks the rest of
+the view. Under `decision:workspace-dashboard/contribution-scope`, the parity build loads no extension code. The plugin
+epics use external programs under `decision:workspace-dashboard/contributions/contribution-replacement`. Winter
+identifies the owner of each contribution and keeps it distinct from its own observations and actions.

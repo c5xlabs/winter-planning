@@ -2,6 +2,24 @@
 
 For `initiative:workspace-dashboard`.
 
+## Plugin examples and verification (engineering:plugin-verification)
+
+Each supported kind has a matching example in `context dashboard` and a scratch exercise in
+`workspace:manual-dashboard`. Use local stand-ins under a temporary home, including for personal plugin discovery,
+terminal handoff and plugin failures. Never launch the operator's actual plugins, editor, browser or clipboard.
+
+Acceptance:
+
+- The exercise records the selected identity, visible result, failure recovery and terminal restoration without copying
+  private targets into diagnostics. `workspace:architecture` checks the contributor context.
+- The background stand-in writes its session id and whether it can open `/dev/tty` to a scratch evidence file. Verify
+  that its session differs from the dashboard's and the open fails. For terminal handoff, verify that the stand-in owns
+  the foreground at entry and the dashboard regains it on return.
+- Scripted dashboard tests control domain time. Component checks of real child ownership use only the isolated
+  program-port fixtures permitted by the target's testing policy. If a fixture needs a new permission, keep the
+  real-process check in the scratch exercise. Each change passes `workspace:slice-gate` before handoff and
+  `workspace:full-gate` before merge.
+
 ## Coherent observation generations (engineering:dashboard-observation-consistency)
 
 Each accepted refresh, detail load, and agent view load is read from one loaded configuration, and the dashboard and the
@@ -30,7 +48,7 @@ Acceptance:
 
 With tracing on, the `winter dashboard` command span is the session span: parented on the caller's `TRACEPARENT`, ended
 when the app returns, and exported at exit. Each refresh, detail load, agent view load, and reconciliation run is a root
-span, in a new trace with no parent, carrying a span link to the session span and `winter.command` equal to
+span, in a new trace with no parent, carrying a span link to the session span and `winter.workspace.command` equal to
 `winter dashboard`; the git, service, and child-process spans the work starts nest under it. The roots are named as the
 reference names them: `dashboard refresh workspace`, `dashboard refresh worktree`, `dashboard refresh standalone`,
 `dashboard load repo detail`, `dashboard load agent matrix`, and `dashboard ws init`. An unsampled session records no
