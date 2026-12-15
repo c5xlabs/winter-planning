@@ -1,5 +1,6 @@
 ---
 name: program-exchange
+external: github:paul-gross/winter#820
 depends-on:
   - plugin-declarations
 code:

@@ -1,5 +1,6 @@
 ---
 name: plugin-declarations
+external: github:paul-gross/winter#817
 depends-on:
   - epic:agent-ready-operation/executable-extensions
 ---

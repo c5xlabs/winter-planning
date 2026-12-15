@@ -2,6 +2,7 @@
 epic: workspace-dashboard/contributions
 refinement: final
 status: ready
+external: github:paul-gross/winter#825
 ---
 
 # Enrich worktree cells and environment headers

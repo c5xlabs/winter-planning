@@ -1,5 +1,6 @@
 ---
 name: action-guide
+external: github:paul-gross/winter#824
 depends-on:
   - terminal-handoff
 ---

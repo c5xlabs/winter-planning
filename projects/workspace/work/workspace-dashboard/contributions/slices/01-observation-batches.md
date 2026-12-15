@@ -1,5 +1,6 @@
 ---
 name: observation-batches
+external: github:paul-gross/winter#826
 depends-on:
   - epic:workspace-dashboard/actions
 ---

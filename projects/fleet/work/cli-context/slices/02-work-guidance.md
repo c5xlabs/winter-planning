@@ -1,5 +1,6 @@
 ---
 name: work-guidance
+external: github:paul-gross/blizzard#2855
 depends-on:
   - context-command
 ---

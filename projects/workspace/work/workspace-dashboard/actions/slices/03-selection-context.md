@@ -1,5 +1,6 @@
 ---
 name: selection-context
+external: github:paul-gross/winter#819
 depends-on:
   - source-registry
 code:

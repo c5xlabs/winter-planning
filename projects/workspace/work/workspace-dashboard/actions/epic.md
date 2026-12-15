@@ -2,6 +2,7 @@
 epic: workspace-dashboard/actions
 refinement: final
 status: ready
+external: github:paul-gross/winter#816
 ---
 
 # Run a plugin action on the current selection

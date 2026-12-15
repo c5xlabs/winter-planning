@@ -1,5 +1,6 @@
 ---
 name: source-registry
+external: github:paul-gross/winter#818
 depends-on:
   - plugin-declarations
   - epic:workspace-dashboard/overview

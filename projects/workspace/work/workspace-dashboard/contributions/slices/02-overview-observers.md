@@ -1,5 +1,6 @@
 ---
 name: overview-observers
+external: github:paul-gross/winter#827
 depends-on:
   - observation-batches
   - epic:workspace-dashboard/overview

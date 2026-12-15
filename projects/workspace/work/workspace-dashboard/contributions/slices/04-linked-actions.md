@@ -1,5 +1,6 @@
 ---
 name: linked-actions
+external: github:paul-gross/winter#829
 depends-on:
   - detail-observers
 code:

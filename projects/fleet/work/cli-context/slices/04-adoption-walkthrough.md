@@ -1,5 +1,6 @@
 ---
 name: adoption-walkthrough
+external: github:paul-gross/blizzard#2857
 depends-on:
   - work-guidance
   - execution-guidance

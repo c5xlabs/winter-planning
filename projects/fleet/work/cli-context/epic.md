@@ -2,6 +2,7 @@
 epic: cli-context
 refinement: final
 status: ready
+external: github:paul-gross/blizzard#2853
 ---
 
 # Operating guidance in the Winter Fleet clients

@@ -1,5 +1,6 @@
 ---
 name: focus-bindings
+external: github:paul-gross/winter#821
 depends-on:
   - selection-context
   - epic:workspace-dashboard/keymap

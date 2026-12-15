@@ -1,5 +1,6 @@
 ---
 name: detail-observers
+external: github:paul-gross/winter#828
 depends-on:
   - overview-observers
 code:

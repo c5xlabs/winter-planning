@@ -1,5 +1,6 @@
 ---
 name: context-command
+external: github:paul-gross/blizzard#2854
 code:
   - blizzard/projects/fleet-cli-core/src/grammar.rs::run
   - blizzard/projects/fleet-cli-core/src/grammar.rs::dispatch

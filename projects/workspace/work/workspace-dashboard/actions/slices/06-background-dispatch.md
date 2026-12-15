@@ -1,5 +1,6 @@
 ---
 name: background-dispatch
+external: github:paul-gross/winter#822
 depends-on:
   - focus-bindings
   - program-exchange

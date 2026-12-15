@@ -1,5 +1,6 @@
 ---
 name: observation-guide
+external: github:paul-gross/winter#830
 depends-on:
   - linked-actions
 ---

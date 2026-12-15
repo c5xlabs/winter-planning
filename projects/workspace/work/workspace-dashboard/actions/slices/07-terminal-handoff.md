@@ -1,5 +1,6 @@
 ---
 name: terminal-handoff
+external: github:paul-gross/winter#823
 depends-on:
   - background-dispatch
 code:

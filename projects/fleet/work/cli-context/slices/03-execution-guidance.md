@@ -1,5 +1,6 @@
 ---
 name: execution-guidance
+external: github:paul-gross/blizzard#2856
 depends-on:
   - context-command
 ---
