@@ -1,7 +1,7 @@
 ---
 epic: rust-adoption/workspace-release
 refinement: final
-status: ready
+status: in-progress
 external: github:paul-gross/winter#841
 ---
 

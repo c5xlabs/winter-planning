@@ -1,7 +1,7 @@
 ---
 epic: component-version-management
 refinement: final
-status: ready
+status: in-progress
 external: github:c5xlabs/winter#81
 ---
 
