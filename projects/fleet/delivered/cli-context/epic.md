@@ -1,7 +1,7 @@
 ---
 epic: cli-context
 refinement: final
-status: ready
+status: delivered
 external: github:paul-gross/blizzard#2853
 ---
 
