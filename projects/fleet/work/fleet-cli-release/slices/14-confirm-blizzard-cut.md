@@ -1,5 +1,6 @@
 ---
 name: confirm-blizzard-cut
+external: github:paul-gross/blizzard#2886
 depends-on:
   - publish-with-fleet
 ---

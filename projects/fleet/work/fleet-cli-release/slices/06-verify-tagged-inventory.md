@@ -1,5 +1,6 @@
 ---
 name: verify-tagged-inventory
+external: github:paul-gross/blizzard#2878
 depends-on:
   - package-role-archives
 code:

@@ -1,5 +1,6 @@
 ---
 name: publish-with-fleet
+external: github:paul-gross/blizzard#2885
 depends-on:
   - verify-tagged-inventory
   - rehearse-native-matrix

@@ -1,5 +1,6 @@
 ---
 name: package-role-archives
+external: github:paul-gross/blizzard#2874
 depends-on:
   - build-tagged-clients
 ---

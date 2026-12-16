@@ -1,5 +1,6 @@
 ---
 name: collect-client-inventory
+external: github:paul-gross/blizzard#2877
 depends-on:
   - package-role-archives
 code:

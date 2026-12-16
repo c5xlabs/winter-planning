@@ -1,5 +1,6 @@
 ---
 name: prove-clean-install
+external: github:paul-gross/blizzard#2879
 depends-on:
   - package-role-archives
   - epic:platform/component-install

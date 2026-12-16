@@ -1,7 +1,8 @@
 ---
 epic: fleet-cli-release
 refinement: final
-status: ready
+status: in-progress
+external: github:paul-gross/blizzard#2872
 ---
 
 # Publish the Rust Hub and Runner clients with every Fleet release

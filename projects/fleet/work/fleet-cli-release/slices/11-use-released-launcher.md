@@ -1,5 +1,6 @@
 ---
 name: use-released-launcher
+external: github:paul-gross/blizzard#2883
 depends-on:
   - prove-clean-install
 code:

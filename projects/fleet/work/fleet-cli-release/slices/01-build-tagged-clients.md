@@ -1,5 +1,6 @@
 ---
 name: build-tagged-clients
+external: github:paul-gross/blizzard#2873
 depends-on:
   - epic:fleet-cli-parity
   - epic:platform/release-automation

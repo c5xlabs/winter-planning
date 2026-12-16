@@ -1,5 +1,6 @@
 ---
 name: document-release-cutover
+external: github:paul-gross/blizzard#2884
 depends-on:
   - rehearse-native-matrix
   - enforce-candidate-proof

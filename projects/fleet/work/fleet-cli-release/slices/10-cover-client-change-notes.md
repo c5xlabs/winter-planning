@@ -1,5 +1,6 @@
 ---
 name: cover-client-change-notes
+external: github:paul-gross/blizzard#2882
 code:
   - blizzard/src/blizzard/tools/change_notes/owed.py::is_watched
   - blizzard/src/blizzard/tools/change_notes/owed.py::_surface_trigger

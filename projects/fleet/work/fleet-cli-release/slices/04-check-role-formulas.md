@@ -1,5 +1,6 @@
 ---
 name: check-role-formulas
+external: github:paul-gross/blizzard#2876
 depends-on:
   - package-role-archives
 ---

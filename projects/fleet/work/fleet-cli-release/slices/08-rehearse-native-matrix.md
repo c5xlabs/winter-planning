@@ -1,5 +1,6 @@
 ---
 name: rehearse-native-matrix
+external: github:paul-gross/blizzard#2880
 depends-on:
   - smoke-native-packages
   - check-role-formulas

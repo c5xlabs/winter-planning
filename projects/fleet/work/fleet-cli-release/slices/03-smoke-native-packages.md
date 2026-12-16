@@ -1,5 +1,6 @@
 ---
 name: smoke-native-packages
+external: github:paul-gross/blizzard#2875
 depends-on:
   - package-role-archives
 ---

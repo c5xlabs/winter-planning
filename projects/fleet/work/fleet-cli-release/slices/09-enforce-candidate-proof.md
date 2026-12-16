@@ -1,5 +1,6 @@
 ---
 name: enforce-candidate-proof
+external: github:paul-gross/blizzard#2881
 code:
   - blizzard/tests/guards/test_borrowed_proof.py::test_a_promotion_without_a_candidate_run_is_refused
   - blizzard/tests/guards/test_release_workflow.py::test_proof_runs_first_and_alone_holds_the_actions_scope
