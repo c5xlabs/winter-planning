@@ -13,13 +13,13 @@ People can choose defaults, manage installed versions, and work offline. Existin
 implementation through explicit opt-in. Maintainers can build, verify, and publish the launcher through a repeatable
 release process.
 
-| Epic                                | Status      |
-| ----------------------------------- | ----------- |
-| `epic:cli-foundation`               | delivered   |
-| `epic:launcher-shim`                | delivered   |
-| `epic:release-automation`           | delivered   |
-| `epic:component-install`            | in-progress |
-| `epic:component-version-management` | ready       |
+| Epic                                | Status    |
+| ----------------------------------- | --------- |
+| `epic:cli-foundation`               | delivered |
+| `epic:launcher-shim`                | delivered |
+| `epic:release-automation`           | delivered |
+| `epic:component-install`            | delivered |
+| `epic:component-version-management` | ready     |
 
 ## Publish live (milestone:publish-live)
 

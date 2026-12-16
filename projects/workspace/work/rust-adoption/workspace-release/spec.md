@@ -21,12 +21,12 @@ flowchart LR
     routed --> bundled["Built-in context and provider declarations"]
 ```
 
-| Boundary                                                                                   | Workspace binding                                                                                                                                                                                                                                                                      |
-| ------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Installer role table](../../../../platform/work/component-install/spec.md#system)         | The `workspace` role points to `c5xlabs/winter-workspace`, the destination of the planned transfer and rename of `paul-gross/winter`.                                                                                                                                                  |
-| [Platform release model](../../../../platform/delivered/release-automation/spec.md#system) | Workspace owns the workflows, scripts, tests and tool pins in its repository. Use the native runner matrix and build settings there. No checkout or workflow call into Platform.                                                                                                       |
-| [Release downloads](../../../../platform/work/component-install/spec.md#release-source)    | Use the launcher's default public endpoints, [download limits](../../../../platform/work/component-install/spec.md#domain) and extraction rules. Neither the package nor the project selects a repository.                                                                             |
-| Launcher for the install job                                                               | Pin a released `winter` supporting handoff 1 and [exact installs from a fork](../../../../platform/work/component-install/spec.md#component-rehearsal). Record its version and archive SHA-256 per target in Workspace. Verify the native archive against the pin before executing it. |
+| Boundary                                                                                     | Workspace binding                                                                                                                                                                                                                                                                           |
+| -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Installer role table](../../../../platform/delivered/component-install/spec.md#system)      | The `workspace` role points to `c5xlabs/winter-workspace`, the destination of the planned transfer and rename of `paul-gross/winter`.                                                                                                                                                       |
+| [Platform release model](../../../../platform/delivered/release-automation/spec.md#system)   | Workspace owns the workflows, scripts, tests and tool pins in its repository. Use the native runner matrix and build settings there. No checkout or workflow call into Platform.                                                                                                            |
+| [Release downloads](../../../../platform/delivered/component-install/spec.md#release-source) | Use the launcher's default public endpoints, [download limits](../../../../platform/delivered/component-install/spec.md#domain) and extraction rules. Neither the package nor the project selects a repository.                                                                             |
+| Launcher for the install job                                                                 | Pin a released `winter` supporting handoff 1 and [exact installs from a fork](../../../../platform/delivered/component-install/spec.md#component-rehearsal). Record its version and archive SHA-256 per target in Workspace. Verify the native archive against the pin before executing it. |
 
 ## Domain
 
@@ -199,10 +199,10 @@ failed candidate          ineligible for promotion; cut a new rc.N
 failed stable             supersede with a new version starting at candidate
 ```
 
-| Launcher request                                                                               | Release used                                                                                                                                                |
-| ---------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`winter install workspace V`](../../../../platform/work/component-install/spec.md#interfaces) | Exact `V` without the `v` prefix, including a candidate suffix when present.                                                                                |
-| `winter install workspace` on a launcher with version management                               | The selected version, otherwise the highest stable version with an uploaded archive for the target. A candidate alone cannot satisfy an unselected install. |
+| Launcher request                                                                                    | Release used                                                                                                                                                |
+| --------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`winter install workspace V`](../../../../platform/delivered/component-install/spec.md#interfaces) | Exact `V` without the `v` prefix, including a candidate suffix when present.                                                                                |
+| `winter install workspace` on a launcher with version management                                    | The selected version, otherwise the highest stable version with an uploaded archive for the target. A candidate alone cannot satisfy an unselected install. |
 
 Both requests default to official assets. Only an explicit exact version can select a fork under the launcher's
 [repository and cache binding](../../../../platform/work/component-version-management/spec.md#repository-and-cache-binding).
@@ -276,7 +276,7 @@ dist-manifest.json
 
 Reject extra, duplicate, linked or non-regular files and paths outside the single archive root. Check the sidecar and
 `sha256.sum` against the same bytes. Validate the archive against the
-[installer's extraction contract](../../../../platform/work/component-install/spec.md#flows) before publication.
+[installer's extraction contract](../../../../platform/delivered/component-install/spec.md#flows) before publication.
 
 ```toml
 # component.toml — repository root, included verbatim in every archive
@@ -284,8 +284,8 @@ handoff = 1
 executable = "winter-workspace"
 ```
 
-Only the [installer](../../../../platform/work/component-install/spec.md#data) adds the role, version and target to the
-cached manifest. The Workspace binary does not read it.
+Only the [installer](../../../../platform/delivered/component-install/spec.md#data) adds the role, version and target to
+the cached manifest. The Workspace binary does not read it.
 
 ```toml
 # project/.winterrc — smoke fixture, substituting the exact version without the tag prefix

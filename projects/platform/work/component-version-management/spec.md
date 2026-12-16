@@ -21,13 +21,13 @@ flowchart TD
     source --> assets["GitHub release assets and tag lookup"]
 ```
 
-| Binding                                    | Contract                                                                                                         | Limits                                                                                                      |
-| ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| Role, executable, repository, build target | [Installer system](../component-install/spec.md#system)                                                          | One compile-time target per invocation                                                                      |
-| Exact acquisition                          | [Installer domain](../component-install/spec.md#domain) and [cache protocol](../component-install/spec.md#flows) | `Limits::DEFAULT`, including 300 s lock wait                                                                |
-| Catalog                                    | [Release source](../component-install/spec.md#release-source) plus the collection below                          | 10 s resolution/connect, 30 s read stall, five redirects; 100 pages of 100 releases, 8 MiB decoded per page |
-| Local coordination                         | Linux and macOS advisory `flock`, close-on-exec descriptors and same-directory rename                            | 300 s per lock with 100 ms polls, monotonic clock; injectable as installer `Limits`                         |
-| Replacement                                | [Shim handoff](../../delivered/launcher-shim/spec.md#interfaces)                                                 | Handoff `1`; no child supervisor                                                                            |
+| Binding                                    | Contract                                                                                                                                   | Limits                                                                                                      |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| Role, executable, repository, build target | [Installer system](../../delivered/component-install/spec.md#system)                                                                       | One compile-time target per invocation                                                                      |
+| Exact acquisition                          | [Installer domain](../../delivered/component-install/spec.md#domain) and [cache protocol](../../delivered/component-install/spec.md#flows) | `Limits::DEFAULT`, including 300 s lock wait                                                                |
+| Catalog                                    | [Release source](../../delivered/component-install/spec.md#release-source) plus the collection below                                       | 10 s resolution/connect, 30 s read stall, five redirects; 100 pages of 100 releases, 8 MiB decoded per page |
+| Local coordination                         | Linux and macOS advisory `flock`, close-on-exec descriptors and same-directory rename                                                      | 300 s per lock with 100 ms polls, monotonic clock; injectable as installer `Limits`                         |
+| Replacement                                | [Shim handoff](../../delivered/launcher-shim/spec.md#interfaces)                                                                           | Handoff `1`; no child supervisor                                                                            |
 
 ### Ownership
 
@@ -247,9 +247,9 @@ capture (engineering:release-access, product:offline-components)
 
 ### Repository and cache binding
 
-Use the [installer's rehearsal interface](../component-install/spec.md#interfaces) and
-[cache layout](../component-install/spec.md#data). The parsed request determines eligibility, never `InstallScope` or a
-version produced by resolution.
+Use the [installer's rehearsal interface](../../delivered/component-install/spec.md#interfaces) and
+[cache layout](../../delivered/component-install/spec.md#data). The parsed request determines eligibility, never
+`InstallScope` or a version produced by resolution.
 
 ```text
 after access validation and xdg_homes, before source construction, selection or cache lookup:
@@ -294,21 +294,22 @@ User-Agent: winter/{CliIdentity.version}
 ]
 ```
 
-| Response or input           | `GitHubReleases::releases` under `decision:component-version-management/release-catalog`                                                                                                                                                                              |
-| --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| API base and authentication | Use the [installer's captured inputs](../component-install/spec.md#domain) and [API request rules](../component-install/spec.md#release-source), including one unauthenticated retry on token rejection. Never forward credentials to a redirect or fixture.          |
-| `200`                       | Decode a bounded JSON array of at most 100 items. Require the fields shown, ignore unknown keys. Process one page at a time. Keep only version and prerelease status per matching archive.                                                                            |
-| Pagination                  | Start at 1. On `Link` with `rel="next"` increment the page on the original fixed collection URL. Never request a URL supplied in the response body or `Link`. Without next, finish. Reject malformed pagination, empty nonterminal pages and a next link on page 100. |
-| Eligibility                 | Skip drafts, tags other than `v` plus a valid exact version, and rows without the role's exact `{executable}-{target}.tar.xz` in `uploaded` state. The checksum is checked by exact acquisition, not by ranking.                                                      |
-| Prereleases                 | `prerelease` true **or** version has a suffix excludes a row from stable candidates. Retain it for available listings.                                                                                                                                                |
-| Duplicates                  | Deduplicate matching versions with identical classification. Conflicting classifications fail the traversal. A traversal is one observation, not a snapshot across concurrent GitHub edits.                                                                           |
-| Failures                    | `404` → repository unavailable; rate limit, non-`200`, timeout, TLS and redirect errors → source failure; invalid JSON, missing fields or a bound exceeded → catalog error naming the repository and page. Discard all partial results.                               |
+| Response or input           | `GitHubReleases::releases` under `decision:component-version-management/release-catalog`                                                                                                                                                                                               |
+| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| API base and authentication | Use the [installer's captured inputs](../../delivered/component-install/spec.md#domain) and [API request rules](../../delivered/component-install/spec.md#release-source), including one unauthenticated retry on token rejection. Never forward credentials to a redirect or fixture. |
+| `200`                       | Decode a bounded JSON array of at most 100 items. Require the fields shown, ignore unknown keys. Process one page at a time. Keep only version and prerelease status per matching archive.                                                                                             |
+| Pagination                  | Start at 1. On `Link` with `rel="next"` increment the page on the original fixed collection URL. Never request a URL supplied in the response body or `Link`. Without next, finish. Reject malformed pagination, empty nonterminal pages and a next link on page 100.                  |
+| Eligibility                 | Skip drafts, tags other than `v` plus a valid exact version, and rows without the role's exact `{executable}-{target}.tar.xz` in `uploaded` state. The checksum is checked by exact acquisition, not by ranking.                                                                       |
+| Prereleases                 | `prerelease` true **or** version has a suffix excludes a row from stable candidates. Retain it for available listings.                                                                                                                                                                 |
+| Duplicates                  | Deduplicate matching versions with identical classification. Conflicting classifications fail the traversal. A traversal is one observation, not a snapshot across concurrent GitHub edits.                                                                                            |
+| Failures                    | `404` → repository unavailable; rate limit, non-`200`, timeout, TLS and redirect errors → source failure; invalid JSON, missing fields or a bound exceeded → catalog error naming the repository and page. Discard all partial results.                                                |
 
-Use the [official role table](../component-install/spec.md#system) for the collection and catalog diagnostics on every
-page. Fetch assets only through the [exact source](../component-install/spec.md#release-source). Never retry discovery
-with a lower candidate after an install failure. Catalog results live for one invocation only. Count bytes before JSON
-parsing; read at most the decoded page limit plus one byte. Reject a next link whose `page` is not the next integer or
-that disagrees with another next link. Only the original request builder constructs subsequent URLs.
+Use the [official role table](../../delivered/component-install/spec.md#system) for the collection and catalog
+diagnostics on every page. Fetch assets only through the
+[exact source](../../delivered/component-install/spec.md#release-source). Never retry discovery with a lower candidate
+after an install failure. Catalog results live for one invocation only. Count bytes before JSON parsing; read at most
+the decoded page limit plus one byte. Reject a next link whose `page` is not the next integer or that disagrees with
+another next link. Only the original request builder constructs subsequent URLs.
 
 ### Replies and exits
 
@@ -335,19 +336,19 @@ uninstall workspace 1.8.0   workspace 1.8.0 removed
 uninstall workspace 1.7.0   workspace 1.7.0 already-absent
 ```
 
-| Case                                                                                                  | stdout                                                                                               | stderr                                                                        | Exit                    |
-| ----------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ----------------------- |
-| Completed management command                                                                          | Outcome lines above, LF terminated                                                                   | Local override or committed-write warning as below, otherwise empty           | `0`                     |
-| `which`                                                                                               | Native absolute path bytes and LF, no lossy conversion or decoration                                 | Empty                                                                         | `0`                     |
-| Selected but missing or unselected in `current` or local `list`                                       | State row, including source for a missing selection                                                  | Empty                                                                         | `0`                     |
-| `install`                                                                                             | [Installer outcome lines](../component-install/spec.md#interfaces); version `-` if resolution failed | Existing diagnostics plus discovery, offline and selection notices below      | Installer exits         |
-| Failed management operation, including `which`                                                        | No path or success for a failed role; retain other roles' rows                                       | `winter: cannot <action> <role> [<version>]: <cause>` per failure             | `1`                     |
-| Invalid offline setting                                                                               | Empty                                                                                                | `winter: invalid WINTER_OFFLINE; use 0 or 1`                                  | `2`                     |
-| Input capture failure                                                                                 | Empty                                                                                                | Existing capture renderer with command or group                               | `126`                   |
-| Dispatch or `run`: absent selection or uncached release offline                                       | Empty                                                                                                | `winter: cannot run <role>: ...` with recovery below                          | `127`                   |
-| Dispatch or `run`: bad configuration, unusable entry, discovery, install, save or replacement failure | Empty                                                                                                | `winter: cannot run <role>: ...` with source when known and underlying reason | `126`                   |
-| First default saved, before exec                                                                      | Empty                                                                                                | `winter: saved <role> <version> as your default`                              | Replacement owns status |
-| Diagnostic or reply write fails                                                                       | Existing `unwritten` / `write_reply` handling                                                        | No replacement after a failed notice                                          | `1`                     |
+| Case                                                                                                  | stdout                                                                                                            | stderr                                                                        | Exit                    |
+| ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ----------------------- |
+| Completed management command                                                                          | Outcome lines above, LF terminated                                                                                | Local override or committed-write warning as below, otherwise empty           | `0`                     |
+| `which`                                                                                               | Native absolute path bytes and LF, no lossy conversion or decoration                                              | Empty                                                                         | `0`                     |
+| Selected but missing or unselected in `current` or local `list`                                       | State row, including source for a missing selection                                                               | Empty                                                                         | `0`                     |
+| `install`                                                                                             | [Installer outcome lines](../../delivered/component-install/spec.md#interfaces); version `-` if resolution failed | Existing diagnostics plus discovery, offline and selection notices below      | Installer exits         |
+| Failed management operation, including `which`                                                        | No path or success for a failed role; retain other roles' rows                                                    | `winter: cannot <action> <role> [<version>]: <cause>` per failure             | `1`                     |
+| Invalid offline setting                                                                               | Empty                                                                                                             | `winter: invalid WINTER_OFFLINE; use 0 or 1`                                  | `2`                     |
+| Input capture failure                                                                                 | Empty                                                                                                             | Existing capture renderer with command or group                               | `126`                   |
+| Dispatch or `run`: absent selection or uncached release offline                                       | Empty                                                                                                             | `winter: cannot run <role>: ...` with recovery below                          | `127`                   |
+| Dispatch or `run`: bad configuration, unusable entry, discovery, install, save or replacement failure | Empty                                                                                                             | `winter: cannot run <role>: ...` with source when known and underlying reason | `126`                   |
+| First default saved, before exec                                                                      | Empty                                                                                                             | `winter: saved <role> <version> as your default`                              | Replacement owns status |
+| Diagnostic or reply write fails                                                                       | Existing `unwritten` / `write_reply` handling                                                                     | No replacement after a failed notice                                          | `1`                     |
 
 ```text
 notices on stderr, separate from outcome rows
