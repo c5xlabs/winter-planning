@@ -84,7 +84,8 @@ elif request["id"] == "diff-env":
 ```
 
 The personal binding `plugin.nvim.open` is one action even though its label comes from two kinds of selection. `D` uses
-the supplied worktrees instead of guessing from directory names. See the [action protocol](../actions/spec.md).
+the supplied worktrees instead of guessing from directory names. See the
+[action protocol](../../../delivered/workspace-dashboard/actions/spec.md).
 
 ## Pair the GitLab cell with a shortcut
 

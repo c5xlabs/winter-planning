@@ -1,7 +1,7 @@
 ---
 epic: workspace-dashboard/actions
 refinement: final
-status: ready
+status: delivered
 external: github:paul-gross/winter#816
 ---
 

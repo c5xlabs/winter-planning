@@ -25,7 +25,7 @@ An engineer can open the selected worktree in their editor, compare a whole envi
 needs attention beside the Git changes. They can open that request directly from its worktree. Plugin authors can supply
 those tools without rebuilding Winter.
 
-| Epic                                     | Status |
-| ---------------------------------------- | ------ |
-| `epic:workspace-dashboard/actions`       | ready  |
-| `epic:workspace-dashboard/contributions` | ready  |
+| Epic                                     | Status    |
+| ---------------------------------------- | --------- |
+| `epic:workspace-dashboard/actions`       | delivered |
+| `epic:workspace-dashboard/contributions` | ready     |

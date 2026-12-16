@@ -13,7 +13,8 @@ Complete `product:plugin-shortcuts`, `product:selection-actions` and `product:pl
 ## Change
 
 - Expand the dashboard topic and contributor guidance with grant records, activation timing, source diagnostics, named
-  overrides, scoped payloads, both modes and the [author examples](../../presentations/author.md).
+  overrides, scoped payloads, both modes and the
+  [author examples](../../../../work/workspace-dashboard/presentations/author.md).
 - Extend the scratch exercise with stand-ins for editor, terminal and clipboard actions and a mixed legacy directory.
 
 ## Acceptance
