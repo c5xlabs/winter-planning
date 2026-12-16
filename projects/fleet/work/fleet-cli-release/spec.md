@@ -341,7 +341,7 @@ evidence(PR, tag run or recorded fixture history):
 # Register `fleet-cli:launcher-pins` in the blizzard-context verification matrix and Fleet CLI command detail.
 launcher-pins <pins> → verify new or changed pins before merge, independently of Fleet's native jobs
   resolve c5xlabs/winter tag v{launcher} to source_sha and require its published release
-  resolve run to a successful release.yml tag run in that repository at that exact tag and commit
+  resolve run to a successful first-attempt release.yml tag run in that repository at that exact tag and commit
   for every Q download winter-Q.tar.xz, its .sha256 and the release's sha256.sum
     require identical archive hashes in both checksum sources, computed bytes and the proposed pin
     verify provenance of the archive and checksum sources against that repository, tag, commit and workflow run
