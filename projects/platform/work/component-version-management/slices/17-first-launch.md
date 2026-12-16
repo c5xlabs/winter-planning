@@ -1,5 +1,6 @@
 ---
 name: first-launch
+external: github:c5xlabs/winter#98
 depends-on:
   - use-command
 code:

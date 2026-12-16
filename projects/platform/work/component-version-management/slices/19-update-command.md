@@ -1,5 +1,6 @@
 ---
 name: update-command
+external: github:c5xlabs/winter#100
 depends-on:
   - use-command
 code:

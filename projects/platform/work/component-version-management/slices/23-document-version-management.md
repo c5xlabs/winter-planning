@@ -1,5 +1,6 @@
 ---
 name: document-version-management
+external: github:c5xlabs/winter#104
 depends-on:
   - current-command
   - prove-version-races

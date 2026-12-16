@@ -1,5 +1,6 @@
 ---
 name: tag-checks
+external: github:paul-gross/winter#847
 depends-on:
   - component-metadata
   - note-validation

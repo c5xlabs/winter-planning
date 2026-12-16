@@ -1,5 +1,6 @@
 ---
 name: prove-version-races
+external: github:c5xlabs/winter#103
 depends-on:
   - versionless-install
   - run-command

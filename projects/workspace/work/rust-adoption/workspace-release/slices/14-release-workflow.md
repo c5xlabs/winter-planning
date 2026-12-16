@@ -1,5 +1,6 @@
 ---
 name: release-workflow
+external: github:paul-gross/winter#855
 depends-on:
   - promotion-check
   - package-smoke

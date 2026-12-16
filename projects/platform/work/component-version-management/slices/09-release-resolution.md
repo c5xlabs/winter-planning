@@ -1,5 +1,6 @@
 ---
 name: release-resolution
+external: github:c5xlabs/winter#90
 depends-on:
   - version-ports
 ---

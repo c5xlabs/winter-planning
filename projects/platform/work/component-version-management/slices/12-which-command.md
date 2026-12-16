@@ -1,5 +1,6 @@
 ---
 name: which-command
+external: github:c5xlabs/winter#93
 depends-on:
   - selection-view
   - offline-controls

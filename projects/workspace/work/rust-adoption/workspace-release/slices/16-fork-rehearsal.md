@@ -1,5 +1,6 @@
 ---
 name: fork-rehearsal
+external: github:paul-gross/winter#857
 depends-on:
   - release-guidance
 code:

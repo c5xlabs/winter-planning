@@ -1,5 +1,6 @@
 ---
 name: component-metadata
+external: github:paul-gross/winter#842
 depends-on:
   - epic:platform/release-automation
 code:

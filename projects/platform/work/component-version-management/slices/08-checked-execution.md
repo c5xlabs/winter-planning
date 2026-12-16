@@ -1,5 +1,6 @@
 ---
 name: checked-execution
+external: github:c5xlabs/winter#89
 depends-on:
   - deprecate-linked-entries
   - version-fixtures

@@ -1,5 +1,6 @@
 ---
 name: note-validation
+external: github:paul-gross/winter#844
 depends-on:
   - epic:platform/release-automation
 code:

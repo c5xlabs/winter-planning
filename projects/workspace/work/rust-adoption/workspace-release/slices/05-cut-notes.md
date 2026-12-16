@@ -1,5 +1,6 @@
 ---
 name: cut-notes
+external: github:paul-gross/winter#846
 depends-on:
   - note-validation
 code:

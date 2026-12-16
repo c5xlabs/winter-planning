@@ -1,5 +1,6 @@
 ---
 name: release-guidance
+external: github:paul-gross/winter#856
 depends-on:
   - notes-owed
   - cut-notes

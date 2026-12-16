@@ -1,5 +1,6 @@
 ---
 name: native-packages
+external: github:paul-gross/winter#849
 depends-on:
   - dependency-notices
   - note-validation

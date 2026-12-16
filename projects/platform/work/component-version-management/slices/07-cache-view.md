@@ -1,5 +1,6 @@
 ---
 name: cache-view
+external: github:c5xlabs/winter#88
 depends-on:
   - version-ports
 ---

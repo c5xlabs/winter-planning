@@ -1,5 +1,6 @@
 ---
 name: deprecate-linked-entries
+external: github:c5xlabs/winter#82
 depends-on:
   - epic:launcher-shim
 ---

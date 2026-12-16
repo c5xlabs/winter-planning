@@ -1,5 +1,6 @@
 ---
 name: notes-owed
+external: github:paul-gross/winter#845
 depends-on:
   - note-validation
 code:

@@ -1,5 +1,6 @@
 ---
 name: package-smoke
+external: github:paul-gross/winter#850
 depends-on:
   - native-packages
 ---

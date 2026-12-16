@@ -1,5 +1,6 @@
 ---
 name: official-promotion
+external: github:paul-gross/winter#858
 depends-on:
   - fork-rehearsal
 code:

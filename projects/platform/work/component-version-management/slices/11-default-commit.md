@@ -1,5 +1,6 @@
 ---
 name: default-commit
+external: github:c5xlabs/winter#92
 depends-on:
   - selection-view
   - release-resolution

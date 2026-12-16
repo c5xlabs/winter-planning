@@ -1,5 +1,6 @@
 ---
 name: list-command
+external: github:c5xlabs/winter#94
 depends-on:
   - which-command
   - release-catalog

@@ -1,5 +1,6 @@
 ---
 name: formula-check
+external: github:paul-gross/winter#851
 depends-on:
   - native-packages
 ---

@@ -1,5 +1,6 @@
 ---
 name: use-command
+external: github:c5xlabs/winter#97
 depends-on:
   - default-store
   - default-commit

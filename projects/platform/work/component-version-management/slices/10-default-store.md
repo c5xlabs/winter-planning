@@ -1,5 +1,6 @@
 ---
 name: default-store
+external: github:c5xlabs/winter#91
 depends-on:
   - version-ports
 ---

@@ -1,5 +1,6 @@
 ---
 name: install-probe
+external: github:paul-gross/winter#854
 depends-on:
   - epic:platform/launcher-shim
 ---

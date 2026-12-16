@@ -1,5 +1,6 @@
 ---
 name: uninstall-command
+external: github:c5xlabs/winter#102
 depends-on:
   - retire-entry
   - use-command

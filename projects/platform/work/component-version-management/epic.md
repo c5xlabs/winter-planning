@@ -2,6 +2,7 @@
 epic: component-version-management
 refinement: final
 status: ready
+external: github:c5xlabs/winter#81
 ---
 
 # Manage Winter component versions

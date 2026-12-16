@@ -1,5 +1,6 @@
 ---
 name: run-command
+external: github:c5xlabs/winter#96
 depends-on:
   - release-resolution
   - which-command

@@ -2,6 +2,7 @@
 epic: rust-adoption/workspace-release
 refinement: final
 status: ready
+external: github:paul-gross/winter#841
 ---
 
 # Publish and install Workspace releases

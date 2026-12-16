@@ -1,5 +1,6 @@
 ---
 name: offline-controls
+external: github:c5xlabs/winter#86
 depends-on:
   - version-fixtures
 code:

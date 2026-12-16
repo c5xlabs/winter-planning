@@ -1,5 +1,6 @@
 ---
 name: selection-view
+external: github:c5xlabs/winter#84
 depends-on:
   - epic:launcher-shim
 ---

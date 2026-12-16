@@ -1,5 +1,6 @@
 ---
 name: promotion-check
+external: github:paul-gross/winter#848
 depends-on:
   - tag-checks
 ---

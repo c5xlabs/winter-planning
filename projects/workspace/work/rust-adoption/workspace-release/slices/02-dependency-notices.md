@@ -1,5 +1,6 @@
 ---
 name: dependency-notices
+external: github:paul-gross/winter#843
 depends-on:
   - component-metadata
 code:

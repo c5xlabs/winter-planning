@@ -1,5 +1,6 @@
 ---
 name: current-command
+external: github:c5xlabs/winter#99
 depends-on:
   - first-launch
 code:

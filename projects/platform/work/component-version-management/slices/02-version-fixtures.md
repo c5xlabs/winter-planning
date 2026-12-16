@@ -1,5 +1,6 @@
 ---
 name: version-fixtures
+external: github:c5xlabs/winter#83
 depends-on:
   - epic:component-install
 code:

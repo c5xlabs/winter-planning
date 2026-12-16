@@ -1,5 +1,6 @@
 ---
 name: verify-downloads
+external: github:paul-gross/winter#853
 depends-on:
   - tag-checks
 ---

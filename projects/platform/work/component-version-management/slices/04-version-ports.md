@@ -1,5 +1,6 @@
 ---
 name: version-ports
+external: github:c5xlabs/winter#85
 depends-on:
   - epic:component-install
 ---

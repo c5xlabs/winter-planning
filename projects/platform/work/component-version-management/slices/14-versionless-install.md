@@ -1,5 +1,6 @@
 ---
 name: versionless-install
+external: github:c5xlabs/winter#95
 depends-on:
   - release-resolution
   - list-command

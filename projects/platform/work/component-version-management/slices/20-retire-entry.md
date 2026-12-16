@@ -1,5 +1,6 @@
 ---
 name: retire-entry
+external: github:c5xlabs/winter#101
 depends-on:
   - cache-view
 ---

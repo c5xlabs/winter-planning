@@ -1,5 +1,6 @@
 ---
 name: release-body
+external: github:paul-gross/winter#852
 depends-on:
   - tag-checks
 ---

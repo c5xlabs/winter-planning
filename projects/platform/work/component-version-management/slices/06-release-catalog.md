@@ -1,5 +1,6 @@
 ---
 name: release-catalog
+external: github:c5xlabs/winter#87
 depends-on:
   - version-fixtures
   - version-ports
