@@ -18,14 +18,3 @@ of a Workspace release.
 | Epic                                   | Status      |
 | -------------------------------------- | ----------- |
 | `epic:rust-adoption/workspace-release` | in-progress |
-
-## Use my tools from the dashboard (milestone:dashboard-plugins)
-
-An engineer can open the selected worktree in their editor, compare a whole environment, and see which merge request
-needs attention beside the Git changes. They can open that request directly from its worktree. Plugin authors can supply
-those tools without rebuilding Winter.
-
-| Epic                                     | Status      |
-| ---------------------------------------- | ----------- |
-| `epic:workspace-dashboard/actions`       | delivered   |
-| `epic:workspace-dashboard/contributions` | in-progress |

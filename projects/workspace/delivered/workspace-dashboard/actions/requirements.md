@@ -4,9 +4,8 @@ For `epic:workspace-dashboard/actions`.
 
 ## Use personal and shared shortcuts (product:plugin-shortcuts)
 
-An engineer can carry [personal shortcuts](../../../work/workspace-dashboard/presentations/author.md) between workspaces
-in their dotfiles and use them alongside workspace and extension shortcuts under
-`decision:workspace-dashboard/plugin-sources`.
+An engineer can carry [personal shortcuts](../presentations/author.md) between workspaces in their dotfiles and use them
+alongside workspace and extension shortcuts under `decision:workspace-dashboard/plugin-sources`.
 
 Acceptance:
 
@@ -19,8 +18,7 @@ Acceptance:
 ## Run the intended action (product:selection-actions)
 
 An engineer can bind a plugin action by name and invoke it on the current selection. The
-[Neovim example](../../../work/workspace-dashboard/presentations/review.md) shows one shortcut that follows focus and
-another that spans repositories.
+[Neovim example](../presentations/review.md) shows one shortcut that follows focus and another that spans repositories.
 
 Acceptance:
 

@@ -32,8 +32,7 @@ Diagnostics → p toggles a separate, scrollable plugin inventory, Esc returns t
 ```
 
 For `product:plugin-migration`, `context dashboard` documents the declarations, trust scope, bindings and failures,
-including these [migration cases](../../../work/workspace-dashboard/presentations/author.md). Diagnostics point there by
-topic name.
+including these [migration cases](../presentations/author.md). Diagnostics point there by topic name.
 
 ## Domain
 

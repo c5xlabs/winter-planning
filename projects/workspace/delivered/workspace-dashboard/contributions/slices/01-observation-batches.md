@@ -9,7 +9,7 @@ depends-on:
 
 Build [Interfaces](../spec.md#interfaces) for `product:dashboard-contribution-outcomes` and
 `engineering:dashboard-data-authority` under `decision:workspace-dashboard/plugin-protocol` using the
-[shared envelope](../../../../delivered/workspace-dashboard/actions/spec.md#domain).
+[shared envelope](../../actions/spec.md#domain).
 
 ## Change
 

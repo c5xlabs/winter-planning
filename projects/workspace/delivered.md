@@ -3,6 +3,17 @@
 The record of the destinations Winter Workspace has reached, newest first, each with the epics that carried it there. It
 is a record of what people can now do, not a status board.
 
+## Use my tools from the dashboard (milestone:dashboard-plugins)
+
+An engineer can open the selected worktree in their editor, compare a whole environment, and see which merge request
+needs attention beside the Git changes. They can open that request directly from its worktree. Plugin authors can supply
+those tools without rebuilding Winter.
+
+| Epic                                     | Notes                                                                                                        |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `epic:workspace-dashboard/actions`       | Personal, workspace, and extension shortcuts run on the focused worktree or whole environment (#816)         |
+| `epic:workspace-dashboard/contributions` | Plugin observations in worktree cells and environment headers, with an action bound to the shown item (#825) |
+
 ## Work from a terminal dashboard (milestone:terminal-dashboard)
 
 An engineer keeps a live view of every environment and repository open beside their agents, sees what changed and what

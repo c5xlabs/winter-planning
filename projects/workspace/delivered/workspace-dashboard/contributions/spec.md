@@ -2,7 +2,7 @@
 
 ## Interfaces
 
-Observation messages extend the [plugin protocol](../../../delivered/workspace-dashboard/actions/spec.md) under
+Observation messages extend the [plugin protocol](../actions/spec.md) under
 `decision:workspace-dashboard/plugin-protocol`.
 
 Under `engineering:read-only-observers`, Winter invokes enabled observers on open and refresh to collect data, without
