@@ -2,12 +2,12 @@
 
 ## System
 
-| Layer                                            | Owns                                                                            | May name                                                                                                                                                                         |
-| ------------------------------------------------ | ------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `fleet/src/lib/core/design/`                     | Palette, role tokens, data-visualisation hues, measures, scrollbars, brand mark | Anything                                                                                                                                                                         |
-| `fleet/src/lib/kit/`                             | Every repeated shape: inset, separators, dot join, refs, links                  | Palette and role tokens                                                                                                                                                          |
-| Every other `*.css` under `web/projects/`        | Its own screen's arrangement                                                    | Role tokens, surface and edge tokens, `--overlay-*`, `--tint-*`, `--surface-*`, `--hatch-paused`, `--project-*`, `--viz-*`, `--black`, measures; no hue token, no colour literal |
-| `web/scripts/structural-gate.js` (palette sweep) | Refusing a hue token or colour literal in the third row                         | n/a                                                                                                                                                                              |
+| Layer                                     | Owns                                                                            | May name                                                                                                                                                                         |
+| ----------------------------------------- | ------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `fleet/src/lib/core/design/`              | Palette, role tokens, data-visualisation hues, measures, scrollbars, brand mark | Anything                                                                                                                                                                         |
+| `fleet/src/lib/kit/`                      | Every repeated shape: inset, separators, dot join, refs, links                  | Palette and role tokens                                                                                                                                                          |
+| Every other `*.css` under `web/projects/` | Its own screen's arrangement                                                    | Role tokens, surface and edge tokens, `--overlay-*`, `--tint-*`, `--surface-*`, `--hatch-paused`, `--project-*`, `--viz-*`, `--black`, measures; no hue token, no colour literal |
+| `web/scripts/palette-sweep.js`            | Refusing a hue token or colour literal in the third row                         | n/a                                                                                                                                                                              |
 
 The third row covers the hub app, the runner app, and the fleet library outside `core/design/` and `kit/`.
 
@@ -222,7 +222,7 @@ export class KitRecordHead {
 ### Palette sweep
 
 ```js
-// engineering:palette-check — web/scripts/structural-gate.js
+// engineering:palette-check — web/scripts/palette-sweep.js, run by structural-gate.js
 // Hue tokens are read from tokens.css, not listed here: every custom property whose value is a colour literal and
 // whose name is in a hue family, so a new shade of a family is refused without editing the sweep.
 const HUE_FAMILIES = ['snow', 'text', 'label', 'amber', 'orange', 'cyan', 'red', 'green', 'grey'];
