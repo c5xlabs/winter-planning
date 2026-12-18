@@ -13,6 +13,11 @@ code:
   - blizzard/tests/guards/test_release_workflow.py::test_the_release_is_published_once_and_never_edited
   - blizzard/tests/guards/test_release_workflow.py::test_verify_runs_last_and_proves_the_tag_it_just_published
   - blizzard/tests/guards/test_release_workflow.py::test_release_notes_are_generated_not_auto_generated
+  - blizzard/tests/guards/test_release_client_publication.py::test_a_client_leg_that_did_not_succeed_stops_the_push_and_the_publication
+  - blizzard/tests/guards/test_release_client_publication.py::test_every_protected_boundary_refuses_a_rerun
+  - blizzard/tests/guards/test_release_publication.py::test_a_draft_or_published_release_for_the_tag_is_refused
+  - blizzard/tests/guards/test_verify_release.py::test_changed_or_missing_public_notes_fail_the_notes_check
+  - blizzard/tests/unit/tools/change_notes/test_client_availability_note.py
 ---
 
 # Publish and verify the clients in the existing Fleet release

@@ -123,7 +123,7 @@ Both exit zero, help identifies the role and version stdout is exactly `E V\n`. 
 ```text
 # engineering:parity-launcher
 gate.yml, upper-tiers.yml, isolation-cross-check.yml (both placements):
-  tag event with root pins, or explicit PR parity exercise with staged pins:
+  tag event with root pins, or explicit PR parity exercise with the same root pins:
     scripts/fleet-cli-setup under existing setup.lock:
       resolve the pinned launcher for the native runner (Linux x86_64 → x86_64-unknown-linux-musl)
       verify archive before use; atomically install at target/fleet/launcher/debug/winter
@@ -136,9 +136,10 @@ gate.yml, upper-tiers.yml, isolation-cross-check.yml (both placements):
   reject stale or missing triple after setup; keep fixture cache separate from native packaging
 ```
 
-Use a job-local opt-in for the staged PR parity exercise in `gate.yml`'s `repo-checks`. Resolve marked tag mode from the
-tag event in all setup calls, including lazy workers. Set `WINTER_OFFLINE=1` on parity launches with a
-version-management launcher so a deliberate miss in `tests/fleet-cli/handoff.py` cannot start an acquisition.
+Use a job-local opt-in for the root-pinned PR parity exercise in `gate.yml`'s `repo-checks`; with no root pins it
+refuses, never falling back to another pin file. Resolve marked tag mode from the tag event in all setup calls,
+including lazy workers. Set `WINTER_OFFLINE=1` on parity launches with a version-management launcher so a deliberate
+miss in `tests/fleet-cli/handoff.py` cannot start an acquisition.
 
 ### Archive and formula
 
@@ -351,9 +352,8 @@ launcher-pins <pins> → verify new or changed pins before merge, independently 
 
 Platform maintainers publish a launcher with exact role overrides after `epic:platform/component-install`. Fleet
 maintainers check pins against
-[Platform release verification](../../../platform/delivered/release-automation/spec.md#scriptsrelease-verifysh). Before
-activation the file lives at `packaging/fleet-cli/launcher.toml` for PRs only. Move it to the root atomically with
-publication; tag jobs never fall back to the staged path.
+[Platform release verification](../../../platform/delivered/release-automation/spec.md#scriptsrelease-verifysh). The
+pins moved from their PR-only staged path to the root atomically with publication; no job reads any other pin file.
 
 ```text
 # decision:fleet-cli-release/inventory-cutover
