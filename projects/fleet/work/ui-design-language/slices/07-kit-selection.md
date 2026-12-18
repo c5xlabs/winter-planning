@@ -1,5 +1,6 @@
 ---
 name: kit-selection
+external: github:paul-gross/blizzard#2918
 depends-on:
   - colour-fleet-library
   - colour-hub-board

@@ -1,5 +1,6 @@
 ---
 name: colour-fleet-library
+external: github:paul-gross/blizzard#2914
 depends-on:
   - role-tokens
   - palette-check

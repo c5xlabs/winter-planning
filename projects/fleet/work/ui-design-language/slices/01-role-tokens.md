@@ -1,5 +1,6 @@
 ---
 name: role-tokens
+external: github:paul-gross/blizzard#2912
 ---
 
 # Role, data-visualisation, and black tokens

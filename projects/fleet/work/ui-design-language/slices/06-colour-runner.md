@@ -1,5 +1,6 @@
 ---
 name: colour-runner
+external: github:paul-gross/blizzard#2917
 depends-on:
   - role-tokens
   - palette-check

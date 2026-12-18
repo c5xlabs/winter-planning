@@ -1,5 +1,6 @@
 ---
 name: panel-inset
+external: github:paul-gross/blizzard#2920
 code:
   - blizzard/web/projects/fleet/src/lib/kit/kit-panel.ts::KitPanel
   - blizzard/web/projects/hub/src/app/garden/routines/routine-panel.ts::FleetRoutinePanel

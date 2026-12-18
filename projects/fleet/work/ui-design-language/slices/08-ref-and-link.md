@@ -1,5 +1,6 @@
 ---
 name: ref-and-link
+external: github:paul-gross/blizzard#2919
 depends-on:
   - role-tokens
 code:
