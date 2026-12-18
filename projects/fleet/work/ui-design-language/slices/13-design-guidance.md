@@ -1,5 +1,6 @@
 ---
 name: design-guidance
+external: github:paul-gross/blizzard#2924
 depends-on:
   - kit-selection
   - ref-and-link

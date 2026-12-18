@@ -1,5 +1,6 @@
 ---
 name: colour-hub-panes
+external: github:paul-gross/blizzard#2916
 depends-on:
   - role-tokens
   - palette-check

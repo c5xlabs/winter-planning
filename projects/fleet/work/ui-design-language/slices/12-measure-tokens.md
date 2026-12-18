@@ -1,5 +1,6 @@
 ---
 name: measure-tokens
+external: github:paul-gross/blizzard#2923
 code:
   - blizzard/web/projects/fleet/src/lib/kit/kit-dialog.ts::KitDialog
   - blizzard/web/projects/fleet/src/lib/kit/kit-prose-block.ts::KitProseBlock

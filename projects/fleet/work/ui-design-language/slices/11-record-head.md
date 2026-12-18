@@ -1,5 +1,6 @@
 ---
 name: record-head
+external: github:paul-gross/blizzard#2922
 depends-on:
   - layout-primitives
   - ref-and-link

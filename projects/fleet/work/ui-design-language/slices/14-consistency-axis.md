@@ -1,5 +1,6 @@
 ---
 name: consistency-axis
+external: github:paul-gross/blizzard#2925
 depends-on:
   - design-guidance
 ---

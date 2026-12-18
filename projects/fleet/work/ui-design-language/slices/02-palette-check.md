@@ -1,5 +1,6 @@
 ---
 name: palette-check
+external: github:paul-gross/blizzard#2913
 code:
   - blizzard/web/scripts/structural-gate.js::main
   - blizzard/web/scripts/structural-gate.js::assertKitFloorDetectorWorks
