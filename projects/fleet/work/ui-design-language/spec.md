@@ -87,8 +87,9 @@ that category wherever it is drawn and moves with no role.
   /* Categories drawn in palette hues today, from graph-diagram-node-shape.css, graph-diagram.css,
      transcript-viewer.css, graph-diagram-migration.css, and board-column.css. */
   --viz-graph-exec-hub: var(--amber);
-  --viz-graph-exec-runner: var(--cyan);
-  --viz-graph-incident: var(--cyan);
+  --viz-graph-exec-runner: var(--violet);
+  --viz-graph-exec-shell: var(--magenta);
+  --viz-graph-incident: var(--cyan-dim);
   --viz-graph-retry: var(--amber);
   --viz-transcript-env: var(--cyan);
     --viz-lane-ready: var(--cyan);
