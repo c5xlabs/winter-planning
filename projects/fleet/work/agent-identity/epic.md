@@ -33,6 +33,8 @@ again. With that, the factory can set up a new project on its own, and begin to 
 - A way across the tenant wall. No agent acts in a tenant other than the one its work was queued in.
 - A second permission model. What an agent may do is stated in the verbs, roles, and areas `epic:access-model` defines
   for people.
+- A credential for an agent outside the fleet. A machine's key is `epic:access-keys`, and a connected assistant is
+  `epic:mcp-server`; both outlive any one piece of work, which an agent-operator's credential never does.
 
 ## Depends on
 

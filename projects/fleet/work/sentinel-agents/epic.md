@@ -11,22 +11,25 @@ A standalone epic; its requirements are inline below.
 ## The problem
 
 Every agent the fleet runs today is a worker: one of many, scaled out across runners, each working its own chunk. That
-is right for building, and wrong for the work that has to see the factory whole. When a chunk escalates and a human is
-needed, nobody looks into why until the operator does; when the fleet stalls, nothing notices until morning. Hand that
-oversight to workers and several of them react to the same event at once, each with a partial view, racing one another
-over the same chunks. The work wants one agent, holding the role alone, the way a lock is held.
+is right for building, and wrong for the upkeep a factory needs around it. Gardening routines raise proposals, and each
+one waits for the operator to approve it, even the kind they approve every time. Small maintenance waits the same way,
+and when a chunk escalates, nobody looks into why until the operator does. Hand those standing jobs to workers and
+several of them react to the same event at once, each with a partial view, racing one another over the same proposals
+and chunks. The work wants one agent, holding the role alone, the way a lock is held.
 
 ## The outcome
 
 A tenant defines agents that each hold a single identity within a declared scope, and the factory guarantees that no two
 sessions ever act in that role at the same time. Something happens, the one agent is woken, reacts, and stops. The first
-of them oversees escalations: it looks into why a chunk escalated or is waiting on a human, settles what it can, and
-leaves the operator a clear account of what it could not. A sentinel is not one per factory but one per scope, and
-within its scope it is alone: a single activation, never two.
+of them tends the garden: it answers the proposals the routines raise, approving what the operator has said it may and
+leaving the rest with a clear account of why. Others keep up maintenance, or look into why a chunk escalated. A sentinel
+is not one per factory but one per scope, and within its scope it is alone: a single activation, never two.
 
 ## What this epic is not
 
 - A worker by another name. A sentinel agent works no chunk's graph and is never scaled out.
+- An outside overseer. An assistant such as Grok Bot that watches the whole factory connects through `epic:mcp-server`;
+  a sentinel is the fleet's own, and holds one role.
 - A hub with a model. The hub never holds model access; the agent runs on a runner like every other session.
 
 ## Depends on
@@ -96,14 +99,15 @@ Acceptance:
 
 ### Woken, then at rest (product:wake-react-stop)
 
-An agent is not left running. An event it is declared for wakes it, such as a chunk escalating or a standing
-`needs-human`, or so does a regular interval, such as checking that the factory is not stalled. It works through what is
+An agent is not left running. An event it is declared for wakes it, such as a gardening proposal being raised or a chunk
+escalating, or so does a regular interval, such as checking that the factory is not stalled. It works through what is
 queued for it, then stops. Events arriving while it sleeps or works are queued for it, not lost and not run in parallel.
 
 Acceptance:
 
-- A chunk escalating wakes the escalation agent, which reacts and then stops.
-- Two escalations arriving together are handled one after the other by the same agent.
+- A gardening routine raising a proposal wakes the gardening agent, which answers it or leaves it for the operator, and
+  then stops.
+- Two proposals arriving together are handled one after the other by the same agent.
 - An agent declared on an interval wakes on that interval with nothing else prompting it.
 
 ### One continuing conversation (product:resumable-conversation)
@@ -136,9 +140,9 @@ Acceptance:
 
 ## Open questions
 
-- **Product owner:** What an agent may do on its own authority versus propose for a human, starting with the escalation
-  agent: whether it may requeue, stop, or re-route a chunk, or only diagnose. `epic:agent-identity` would answer it with
-  an automation identity per agent, a role in the tenant or in the agent's project, and its wakes answer to the person
-  who defined it (`epic:access-model`).
-- **Product owner:** Whether blizzard ships the escalation agent and the stall check as built-in roles or as examples a
-  tenant copies.
+- **Product owner:** What an agent may do on its own authority versus propose for a human, starting with the gardening
+  agent: which proposals it may approve, and how the operator tells it. `epic:agent-identity` would answer it with an
+  automation identity per agent, a role in the tenant or in the agent's project, and its wakes answer to the person who
+  defined it (`epic:access-model`).
+- **Product owner:** Whether blizzard ships the gardening agent and the escalation agent as built-in roles or as
+  examples a tenant copies.

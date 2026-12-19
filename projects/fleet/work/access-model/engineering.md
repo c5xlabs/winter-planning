@@ -5,8 +5,8 @@ Engineering for `epic:access-model`.
 ## Brief requirements
 
 - engineering:one-check — Every act is authorized by one hub check of verb against area, whether it arrives from a
-  person's session or an agent's credential; no route, CLI command, or board view carries its own role logic. Serves
-  `product:verbs` and `product:one-grant-shape`.
+  person's session, an access key, or an agent's credential; no route, CLI command, or board view carries its own role
+  logic. Serves `product:verbs` and `product:one-grant-shape`.
 - engineering:area-in-the-store — A project's area narrows reads in the hub's store, as the tenant wall does, so no
   query, live stream, or export can return a project its caller holds no grant in. Serves `product:project-areas`.
 - engineering:start-time-grant — A session's credential carries the grant settled when it started and keeps it until the

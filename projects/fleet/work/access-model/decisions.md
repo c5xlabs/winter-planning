@@ -53,7 +53,8 @@ added verb is one more thing an operator must understand to read a grant. It blo
 **Decider:** product owner
 
 **Open.** Whether a tenant may define roles of its own from the verbs, or holds only the roles blizzard ships, with
-built-in roles added where a common need shows up. It blocks `product:roles`.
+built-in roles added where a common need shows up. An outside agent that should put work forward and do nothing else
+fits none of the three roles. It blocks `product:roles`.
 
 ## What a project-only member sees of the tenant's records (decision:access-model/shared-record-visibility)
 
@@ -69,4 +70,6 @@ one the tenant holds, or none; and whether they see the tenant's graphs, which e
 
 **Open.** Whether promoting a chunk becomes its own verb, held by admins, so a contributor can put work forward and only
 an admin can release it. Contributors promote today, as part of controlling a chunk, so splitting it out takes something
-from them, the one exception to `product:carry-over`. It blocks `product:verbs` and `product:roles`.
+from them, the one exception to `product:carry-over`. The split also lets an outside agent such as Grok Bot suggest work
+without being able to release it, which no role it could hold today allows. It blocks `product:verbs` and
+`product:roles`.

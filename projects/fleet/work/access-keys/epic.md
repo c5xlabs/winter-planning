@@ -1,0 +1,125 @@
+---
+epic: access-keys
+refinement: outline
+status: planned
+---
+
+# Access keys
+
+A standalone epic; its requirements are inline below.
+
+## The problem
+
+`persona:harness-engineer` has a script on a build machine that should read the fleet's queue, and an assistant in a
+hosted workspace that should keep an eye on it. The only way either can reach the hub is through a person's browser
+sign-in. The session it leaves behind lapses when nobody uses it, so the script stops working over a quiet weekend. It
+also carries everything that person may do, in every tenant they belong to, and the hub records whatever is done with it
+as though the person had done it by hand.
+
+So the choice today is between an automation that keeps breaking and a machine that holds its owner's whole authority.
+Neither is a fair price for reading a queue.
+
+## The outcome
+
+A person creates a named key for one machine, script, or agent, and decides what it may do before it leaves their hands.
+The key acts as that person within a role they choose, or as an automation identity such as `grok-bot`, reaching only
+what the identity's grant allows (`decision:access-keys/acts-as`). It works without a browser and goes on working until
+it expires or someone revokes it.
+
+When something looks wrong, the operator sees which key did it and ends that one key, and every other machine carries
+on. A person still stands behind each key: it reaches no further than they do, and it stops working when they leave the
+tenant.
+
+## What this epic is not
+
+- A credential for the fleet's own work. An agent the fleet runs gets one that ends with its work
+  (`product:agent-identity/scoped-credential`).
+- A replacement for signing in. A person at their own machine still signs in through the browser.
+
+## Left for later
+
+- Connecting an outside agent by approving it in the browser, with no key to copy, is `epic:mcp-server`.
+
+## Depends on
+
+- `epic:access-model`, for the roles, areas, and automation identities a key is limited by.
+
+## Requirements
+
+### A named key for each use (product:named-keys)
+
+A person creates a key under a name that says where it is used, such as `build-box`, and the CLI works with it where no
+browser is available.
+
+Acceptance:
+
+- A person installs a key on a machine with no browser, and the CLI there reads the queue without a sign-in.
+- The key's value is shown once, when it is created, and never again.
+
+### A key acts as its person or as an identity (product:key-acts-as)
+
+Whoever creates a key chooses whether it acts as them, within a role and area they pick, or as an automation identity
+(`product:access-model/automation-identities`). The choice is shown with the key and does not change afterwards.
+
+Acceptance:
+
+- A tenant admin creates a key that acts as them, limited to `guest` in `winter`. It reads `winter`, is refused any
+  change there, and does not see `blizzard`.
+- A key for `grok-bot`, an identity holding `guest` in `winter`, reaches exactly what that identity reaches.
+- Narrowing `grok-bot`'s grant narrows what its keys may do from their next call.
+
+### Never above the person who made it (product:key-bounded-by-person)
+
+A key answers to the person who created it and never does more than they could. This is judged on every call, not only
+when the key is created, so a key loses what its person loses. A key for an automation identity stops working while its
+person does not hold that identity's grant.
+
+Acceptance:
+
+- A contributor's attempt to create a key for an identity holding `admin` is refused.
+- When a member is removed from the tenant, the next call made with any of their keys there is refused.
+
+### Keys cannot widen access (product:keys-cannot-grant)
+
+A key cannot create keys, change an automation identity, or grant anyone a role, whatever role it holds, so a leaked key
+cannot be turned into a longer-lived or wider one.
+
+Acceptance:
+
+- A key holding `admin` is refused when it tries to create another key or to change a member's role.
+
+### Every key expires (product:key-expiry)
+
+A key carries an expiry date from the day it is created, at most a year away (`decision:access-keys/longest-lifetime`),
+and its person can replace it without a gap in the work that uses it.
+
+Acceptance:
+
+- A person asking for a key that lasts longer than a year, or than their tenant allows, is told the longest they may
+  have.
+- A key is refused after its expiry date, and the CLI says that it expired.
+- A person creates a replacement and moves a machine to it while the old key still works.
+
+### Keys can be seen and ended (product:key-oversight)
+
+A person sees their own keys, and a tenant's admins see every key that reaches their tenant: its name, what it acts as,
+who made it, when it expires, and when it was last used. Either can revoke one.
+
+Acceptance:
+
+- An admin finds a key nobody has used for a month and revokes it, and its next call is refused.
+- Revoking one key leaves every other key and session working.
+
+### Acts name the key (product:acts-name-the-key)
+
+What is done with a key is recorded under the key's name, the identity it acted as if any, and the person it answers to,
+so the operator can tell an assistant's act from the person's own.
+
+Acceptance:
+
+- A chunk requeued through `grok-bot`'s key shows the identity, the key, and the person behind it.
+- A chunk the same person requeues from the board shows only the person.
+
+## Open questions
+
+- **Product owner:** Whether a key belongs to one tenant, or a person in several may make one that reaches them all.

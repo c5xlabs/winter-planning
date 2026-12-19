@@ -44,7 +44,8 @@ starts again, and if something of theirs ever causes harm, someone was accountab
 
 An automation that should not reach everything its person can runs as a named **automation identity** instead, such as
 `blizzard-gardener`, holding a role in an area of its own. The identity narrows what the work may do; it never takes the
-person's place as the one accountable for it.
+person's place as the one accountable for it. An agent outside the fleet is held the same way: a machine's key, or an
+assistant such as Grok Bot, can act as an identity of its own instead of as the person who set it up.
 
 ## What this epic is not
 
@@ -141,8 +142,9 @@ Acceptance:
 
 ### Automation identities (product:automation-identities)
 
-An automation identity is a named holder of one role in one area, which work can be declared to run as. Only someone who
-holds that role in that area may create the identity, change its grant, or set work to run as it.
+An automation identity is a named holder of one role in one area. Work can be declared to run as it, and an access key
+(`epic:access-keys`) or a connected assistant (`epic:mcp-server`) can act as it. Only someone who holds that role in
+that area may create the identity, change its grant, or set anything to act as it.
 
 Acceptance:
 

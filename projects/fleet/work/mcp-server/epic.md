@@ -1,0 +1,122 @@
+---
+epic: mcp-server
+refinement: outline
+status: planned
+---
+
+# Outside agents through MCP
+
+A standalone epic; its requirements are inline below.
+
+## The problem
+
+`persona:application-architect` already talks to an assistant that lives outside the fleet, such as Grok Bot, Claude, or
+ChatGPT. They would like to ask it what the fleet did overnight, or have it watch for a chunk that has stalled. These
+assistants reach other products through MCP, the common protocol for giving an agent tools, and blizzard does not speak
+it. Connecting one today means installing the CLI wherever the assistant runs and leaving a credential there, on a
+computer another company hosts.
+
+The assistant also reads mail, web pages, and messages written by strangers, any of which may try to steer it. Connected
+as its owner, it could be talked into anything its owner may do.
+
+## The outcome
+
+The operator adds blizzard to the assistant the way they add any other product, by giving it the hub's address and
+approving the connection in their browser. On the approval page they choose who the assistant will be in blizzard. The
+page offers an automation identity such as `grok-bot` ahead of the operator's own access
+(`decision:mcp-server/connection-identity`), and the operator gives it any role they hold themselves: `guest` in one
+project to keep an eye on it, or `admin` across the tenant to oversee the whole factory. From then on the assistant sees
+and does what that identity may, and nothing else.
+
+Any assistant that speaks MCP can ask, and nothing is connected until a person approves it
+(`decision:mcp-server/admitted-apps`). The connection then lasts until the operator ends it. What the assistant does is
+on the record as `grok-bot`, answering to the operator who connected it.
+
+## What this epic is not
+
+- The fleet's own standing agents. Those run on the fleet's runners and hold a role alone (`epic:sentinel-agents`); a
+  connected assistant runs elsewhere and works beside them.
+- A way to run fleet work. Workers and agent-operators keep the credentials the fleet gives them
+  (`epic:agent-identity`).
+- A second permission model. A connection is limited by the verbs, roles, and areas of `epic:access-model`.
+- A guard on the assistant's judgment. Blizzard limits what a misled assistant can do, and does not detect that it was
+  misled.
+
+## Depends on
+
+- `epic:access-model`, for the automation identities, roles, and areas a connection is limited by.
+- `epic:access-keys`, for standing credentials that act as an identity, and the record and oversight of what they do.
+
+## Requirements
+
+### Connected from the assistant (product:connect-by-approval)
+
+A person connects an assistant that supports MCP by giving it the hub's address and approving it in the browser, where
+they sign in as they always do. They never copy a credential.
+
+Acceptance:
+
+- A person connects Grok Bot to their hub and asks it what is in the `winter` queue, and it answers from the hub.
+- An assistant the hub has never seen connects the same way, with nothing set up for it beforehand.
+- A person who declines on the approval page leaves the assistant with no access.
+
+### The person chooses who it is (product:choose-identity)
+
+The approval page names the app that is asking and lets the person choose what it acts as: an automation identity they
+may use, a new identity they create there, or themselves. The assistant cannot make or change that choice.
+
+Acceptance:
+
+- A person creates `grok-bot` with `guest` in `winter` on the approval page and connects the assistant as it.
+- The page shows, before approval, the role and area the assistant will hold, and the site its access will be sent to.
+- A contributor is not offered an identity that holds `admin`.
+- Acting as the person is never selected in advance.
+
+### The connection's reach is the identity's (product:connection-reach)
+
+A connected assistant reads and does only what its identity's grant allows, and the grant is judged on every call. It is
+offered only the tools it could use, and from the first version those cover changing work as well as reading it
+(`decision:mcp-server/first-tools`).
+
+Acceptance:
+
+- An assistant connected as an `admin` across the tenant requeues a stalled chunk, answers a question, and changes a
+  cadence, in any of the tenant's projects.
+- An assistant connected as a `guest` in `winter` reads `winter`'s chunks, is offered no tool that changes one, and does
+  not see `blizzard`.
+- Narrowing the identity's grant narrows the assistant from its next call, without reconnecting it.
+
+### Connections cannot widen access (product:connections-cannot-grant)
+
+**Proposed.** A connected assistant cannot create keys, approve connections, change an automation identity, or grant
+anyone a role, whatever role it holds, as with a key (`product:access-keys/keys-cannot-grant`).
+
+Acceptance:
+
+- An assistant connected as an `admin` is refused when it tries to change a member's role.
+
+### Connected until someone ends it (product:standing-connection)
+
+A connection carries on without asking the person again, for as long as the person still holds the access behind it,
+however long it goes unused (`decision:mcp-server/idle-connections`). The person who made it, or an admin of its tenant,
+can end it.
+
+Acceptance:
+
+- An assistant nobody has used for six months still answers, with no new approval.
+- The person sees each of their connections and when it was last used.
+- Ending a connection refuses the assistant's next call and leaves the identity's other connections and keys working.
+- When the person who connected it leaves the tenant, the assistant's next call is refused.
+
+### Its acts are its own on the record (product:connection-acts)
+
+What an assistant does is recorded under its identity, the connection it came through, and the person who approved it.
+
+Acceptance:
+
+- A chunk an assistant ingests shows `grok-bot`, the connected app, and the person it answers to.
+
+## Open questions
+
+- **Product owner:** Whether an assistant may be told when something happens, such as a chunk escalating, or only finds
+  out when it asks.
