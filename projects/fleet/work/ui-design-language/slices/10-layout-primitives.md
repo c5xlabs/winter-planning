@@ -3,6 +3,7 @@ name: layout-primitives
 external: github:paul-gross/blizzard#2921
 depends-on:
   - role-tokens
+  - panel-inset
 code:
   - blizzard/web/projects/hub/src/app/garden/routines/routine-panel.ts::FleetRoutinePanel
   - blizzard/web/projects/hub/src/app/garden/cadences/cadence-panel.ts::FleetCadencePanel
