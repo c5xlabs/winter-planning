@@ -1,12 +1,13 @@
 # Agents that act on the hub decisions
 
-## Agents may do anything a person may (decision:agent-access/no-reserved-acts)
+## No verb is closed to agents (decision:agent-access/no-reserved-acts)
 
 **Decider:** product owner
 
 No verb is closed to agents, and an agent may act as a hub administrator when its person is one. The aim is a factory
 that manages itself, and every act kept for people is a place where it stops and waits for one. The operator still
-decides how far each agent reaches through the role it is given.
+decides how far each agent reaches through the role it is given. Creating access keys and approving connections are the
+exception (`decision:access-keys/people-create-keys`).
 
 ## When the queuer's authority changes (decision:agent-access/queuer-leaves)
 

@@ -87,14 +87,18 @@ Acceptance:
   verb.
 - When a member is removed from the tenant, the next call made with any of their keys there is refused.
 
-### Keys cannot widen access (product:keys-cannot-grant)
+### Only a signed-in person creates a key (product:people-create-keys)
 
-A key cannot create keys, change an automation identity, or grant anyone a role, whatever role it holds, so a leaked key
-cannot be turned into a longer-lived or wider one.
+A key does whatever its role allows, managing members, roles, and automation identities included when it holds
+`user:manage`, and never changes its own grant. The one thing closed to it, whatever its role, is creating another key
+or approving a connection (`product:mcp-server/people-approve-connections`): those take a person signed in as
+themselves, so ending a leaked key ends it, and its expiry date means something
+(`decision:access-keys/people-create-keys`).
 
 Acceptance:
 
-- A key holding `admin` is refused when it tries to create another key or to change a member's role.
+- A key holding `admin` makes a member a contributor, and is refused when it tries to create another key.
+- A key holding `contributor` is refused when it tries to change a member's role.
 
 ### Every key expires (product:key-expiry)
 

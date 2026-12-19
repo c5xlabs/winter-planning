@@ -95,14 +95,17 @@ Acceptance:
   verb.
 - When the person who approved it is removed from the tenant, the assistant's next call there is refused.
 
-### Connections cannot widen access (product:connections-cannot-grant)
+### Only a signed-in person approves a connection (product:people-approve-connections)
 
-A connected assistant cannot create keys, approve connections, change an automation identity, or grant anyone a role,
-whatever role it holds, as with a key (`product:access-keys/keys-cannot-grant`).
+A connected assistant does whatever its role allows, managing members, roles, and automation identities included when it
+holds `user:manage`, and never changes its own grant. Like a key (`product:access-keys/people-create-keys`), it cannot
+approve a connection or create a key, whatever its role, so ending a connection leaves nothing of it behind
+(`decision:access-keys/people-create-keys`).
 
 Acceptance:
 
-- An assistant connected as an `admin` is refused when it tries to change a member's role.
+- An assistant connected as an `admin` changes a member's role, and is refused when it tries to create a key.
+- An assistant connected as a `contributor` is refused when it tries to change a member's role.
 
 ### Connected until someone ends it (product:standing-connection)
 

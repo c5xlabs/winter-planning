@@ -82,19 +82,20 @@ Acceptance:
   that verb.
 - Work an agent-operator queues shows the same person as the agent's own work, and is refused any grant the agent lacks.
 
-### Nothing is kept for people alone (product:no-reserved-acts)
+### An agent may hold any verb (product:no-reserved-acts)
 
 An agent may hold any verb a person may, managing members and their roles included, and may act as a hub administrator,
 creating tenants among the rest, when it works on behalf of a person who is one
-(`decision:agent-access/no-reserved-acts`). The limits it works under are the ones people work under: it never does more
-than the person it answers to, and never changes its own grant.
+(`decision:agent-access/no-reserved-acts`). It never does more than the person it answers to, and never changes its own
+grant. Only creating access keys and approving connections wait for a signed-in person, as they do for everything that
+is not one (`decision:access-keys/people-create-keys`).
 
 Acceptance:
 
 - Work running as an identity that holds `user:manage` makes a member a contributor, and the record shows the agent and
   the person it answers to.
 - Work on behalf of a hub administrator creates a tenant. The same work on behalf of anyone else is refused.
-- An agent's attempt to widen its own identity's grant is refused.
+- An agent's attempt to widen its own identity's grant, or to create an access key, is refused.
 
 ### Only someone who holds its reach changes it (product:edits-held-to-reach)
 
