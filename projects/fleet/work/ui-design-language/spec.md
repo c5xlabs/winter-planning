@@ -171,14 +171,17 @@ Today's 560px dialogs take `narrow`, the 640px and 700px ones `form`, and the 11
 readonly inset = input(true);
 
 // engineering:panel-stack — children are fleet-kit-panel or any block; :host is
-// `display: grid; align-content: start; gap: var(--stack-gap)`, so each child sits at natural height with no
-// per-child rule.
+// `display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--stack-gap)`, so each child
+// sits at natural height with no per-child rule. The track is minmax(0, 1fr), not the bare grid's auto track, which
+// grows to its widest content and would widen a phone page.
 @Component({ selector: 'fleet-kit-panel-stack', template: '<ng-content />' })
 export class KitPanelStack {}
 
 // engineering:divided-list — renders <ul> with no explicit role; each [fleetKitDividedItem] becomes an <li> it owns,
-// separated by a --line hairline and inset by --panel-inset-*, as KitFactList owns its <dt>/<dd>. An empty list renders
-// nothing.
+// separated by a --line hairline, as KitFactList owns its <dt>/<dd>. An empty list renders nothing. Its inline inset is
+// --kit-divided-list-inset-inline, defaulting to --panel-inset-inline: KitPanel sets it to 0 on an inset body, so a
+// list inside it is not inset twice, and a list whose rows carry their own full-width background and padding sets it
+// to 0 itself.
 @Component({ selector: 'fleet-kit-divided-list' })
 export class KitDividedList {
   readonly label = input<string | null>(null); // the list's aria-label
