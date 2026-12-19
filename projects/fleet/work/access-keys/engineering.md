@@ -10,9 +10,8 @@ Engineering for `epic:access-keys`.
   leaked one.
 - engineering:key-checked-every-call — The hub resolves a key's expiry, revocation, grant, and person on every request,
   through `engineering:access-model/one-check`. Serves `product:key-bounded-by-person` and `product:key-oversight`.
+- engineering:session-before-key — When a machine holds both a live signed-in session and a key, the CLI uses the
+  session; signing out, or the session lapsing, leaves the key in use. A person can always sign out to reach the key,
+  where nothing comparable would set a key aside. Serves `product:key-acts-as`.
 - engineering:key-ends-streams — Revoking a key or its expiry closes every event stream opened with it. Serves
   `product:key-oversight`.
-
-## Open questions
-
-- **Engineering:** How the CLI chooses between a key and a stored session when a machine holds both.

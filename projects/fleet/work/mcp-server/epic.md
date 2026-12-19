@@ -78,8 +78,9 @@ Acceptance:
 ### The connection stays within its identity and its person (product:connection-reach)
 
 A connected assistant reads and does only what both its identity and the person who approved it may do
-(`decision:access-model/both-allow`), judged on every call. It is offered only the tools it could use, and from the
-first version those cover changing work as well as reading it (`decision:mcp-server/first-tools`).
+(`decision:access-model/both-allow`), judged on every call. A connection belongs to one tenant and reaches nothing in
+another, so overseeing two tenants takes two connections. It is offered only the tools it could use, and from the first
+version those cover changing work as well as reading it (`decision:mcp-server/first-tools`).
 
 Acceptance:
 
@@ -87,6 +88,8 @@ Acceptance:
   cadence, in any of the tenant's projects.
 - An assistant connected as a `guest` in `winter` reads `winter`'s chunks, is offered no tool that changes one, and does
   not see `blizzard`.
+- An assistant connected in one tenant is refused a call to another, even when the person who approved it belongs to
+  both.
 - Narrowing the identity's grant narrows the assistant from its next call, without reconnecting it.
 - After a verb the approving person lacks is added to the identity, the assistant stays connected, and is refused that
   verb.

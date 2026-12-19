@@ -82,6 +82,20 @@ Acceptance:
   that verb.
 - Work an agent-operator queues shows the same person as the agent's own work, and is refused any grant the agent lacks.
 
+### Nothing is kept for people alone (product:no-reserved-acts)
+
+An agent may hold any verb a person may, managing members and their roles included, and may act as a hub administrator,
+creating tenants among the rest, when it works on behalf of a person who is one
+(`decision:agent-access/no-reserved-acts`). The limits it works under are the ones people work under: it never does more
+than the person it answers to, and never changes its own grant.
+
+Acceptance:
+
+- Work running as an identity that holds `user:manage` makes a member a contributor, and the record shows the agent and
+  the person it answers to.
+- Work on behalf of a hub administrator creates a tenant. The same work on behalf of anyone else is refused.
+- An agent's attempt to widen its own identity's grant is refused.
+
 ### Only someone who holds its reach changes it (product:edits-held-to-reach)
 
 Changing what a standing automation does, its instructions, its graph, its schedule, or the identity it runs as, takes
@@ -114,10 +128,3 @@ Acceptance:
 
 - Ending work already running when its person is removed or loses a verb; for now that work finishes its step.
 - Handing a departed person's automations to someone else, who would then answer for them.
-
-## Open questions
-
-- **Product owner:** Whether an agent may ever hold hub administrator, creating tenants as a person in that role can, or
-  whether that stays reserved to people.
-- **Product owner:** Which verbs an agent may never be granted, whatever its person holds: whether managing the tenant's
-  members and their roles stays with people alone.
