@@ -26,6 +26,9 @@ The key acts as that person within a role they choose, or as an automation ident
 what the identity's grant allows (`decision:access-keys/acts-as`). It works without a browser and goes on working until
 it expires or someone revokes it.
 
+Nobody has to copy the key across. A new machine can show a short code, and the person types it into the hub from their
+laptop or phone, says what the machine may have, and approves; the machine does the rest.
+
 When something looks wrong, the operator sees which key did it and ends that one key, and every other machine carries
 on. A person still stands behind each key: it reaches no further than they do, and it stops working when they leave the
 tenant.
@@ -34,7 +37,8 @@ tenant.
 
 - A credential for the fleet's own work. An agent the fleet runs gets one that ends with its work
   (`product:agent-access/scoped-credential`).
-- A replacement for signing in. A person at their own machine still signs in through the browser.
+- A replacement for signing in. A person at their own machine still signs in through the browser, and pasting a code
+  back into the terminal still works.
 
 ## Left for later
 
@@ -139,6 +143,23 @@ Acceptance:
 - A person creates, lists, and revokes their keys from the CLI.
 - A person installs a key on a machine, and the next command there works without a sign-in.
 - An admin sees and revokes another member's key from the tenant's settings, and a contributor cannot see it.
+
+### A machine is approved with a code (product:approve-by-code)
+
+A machine with no browser can ask for access by showing a short code, such as `MFHE-349A`, and the address to enter it
+at. A person signed in to the hub on any other device, a phone included, enters the code, sees which machine is asking,
+and chooses what it gets: a sign-in as themselves, or a key whose name, reach, and expiry they set there. The machine
+receives it without anything being copied back. A code works once and lasts ten minutes, and the page tells the person
+to approve only a code they asked for themselves, since anyone can send them one of their own.
+
+Acceptance:
+
+- On a machine with no browser a person starts a sign-in, enters its code on their phone, and approves it as themselves,
+  and the next command there works.
+- A person approves a code with a key limited to `guest` in `winter`, and that machine reads `winter` and nothing else.
+- The page names the machine and when it asked, and neither choice is made in advance.
+- A denied, used, or expired code gives the machine nothing, and the machine says which happened.
+- A key can still be installed by pasting it, where nobody is there to approve a code.
 
 ### Acts name the key (product:acts-name-the-key)
 

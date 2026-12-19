@@ -15,5 +15,10 @@ Engineering for `epic:access-keys`.
   where nothing comparable would set a key aside. Serves `product:key-acts-as`.
 - engineering:key-install-hidden-input — Installing a key reads it from a prompt or standard input, never from a command
   argument, and stores it readable by its owner alone. Serves `product:manage-keys`.
+- engineering:standard-device-grant — Approval by code follows the OAuth device authorization grant, RFC 8628, polling
+  interval included. Attempts to enter a code are rate-limited, so a live one cannot be found by guessing. Serves
+  `product:approve-by-code`.
+- engineering:machine-name-unverified — The name a machine gives itself is shown as its own claim, beside the address
+  the request came from. Serves `product:approve-by-code`.
 - engineering:key-ends-streams — Revoking a key or its expiry closes every event stream opened with it. Serves
   `product:key-oversight`.
