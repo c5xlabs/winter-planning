@@ -103,12 +103,16 @@ Acceptance:
 ### Every key expires (product:key-expiry)
 
 A key carries an expiry date from the day it is created, at most a year away (`decision:access-keys/longest-lifetime`),
-and its person can replace it without a gap in the work that uses it.
+and its person can replace it without a gap in the work that uses it. One created without a date lasts 90 days, or as
+long as the tenant allows if that is shorter. For its last two weeks a key shows as expiring soon wherever keys are
+listed, so its person can replace it before the work that uses it stops.
 
 Acceptance:
 
 - A person asking for a key that lasts longer than a year, or than their tenant allows, is told the longest they may
   have.
+- A key created without naming a date expires 90 days later.
+- A key ten days from its expiry shows as expiring soon on the board and in the CLI's list.
 - A key is refused after its expiry date, and the CLI says that it expired.
 - A person creates a replacement and moves a machine to it while the old key still works.
 
@@ -121,6 +125,20 @@ Acceptance:
 
 - An admin finds a key nobody has used for a month and revokes it, and its next call is refused.
 - Revoking one key leaves every other key and session working.
+
+### Keys are managed on the board and from the CLI (product:manage-keys)
+
+A person creates, lists, and revokes their own keys in their account settings on the board, or from the CLI, and a
+tenant's admins find every key in the tenant beside its members and roles. The CLI also installs a key on the machine it
+runs on, so the commands that follow there use it.
+
+Acceptance:
+
+- A person creates a key in their account settings, choosing its name, what it acts as, and when it expires, and revokes
+  it from the same place.
+- A person creates, lists, and revokes their keys from the CLI.
+- A person installs a key on a machine, and the next command there works without a sign-in.
+- An admin sees and revokes another member's key from the tenant's settings, and a contributor cannot see it.
 
 ### Acts name the key (product:acts-name-the-key)
 

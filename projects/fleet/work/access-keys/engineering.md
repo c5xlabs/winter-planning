@@ -13,5 +13,7 @@ Engineering for `epic:access-keys`.
 - engineering:session-before-key — When a machine holds both a live signed-in session and a key, the CLI uses the
   session; signing out, or the session lapsing, leaves the key in use. A person can always sign out to reach the key,
   where nothing comparable would set a key aside. Serves `product:key-acts-as`.
+- engineering:key-install-hidden-input — Installing a key reads it from a prompt or standard input, never from a command
+  argument, and stores it readable by its owner alone. Serves `product:manage-keys`.
 - engineering:key-ends-streams — Revoking a key or its expiry closes every event stream opened with it. Serves
   `product:key-oversight`.
