@@ -25,15 +25,15 @@ choreographing any of it.
 | Epic                         | Status    |
 | ---------------------------- | --------- |
 | `epic:cadence`               | delivered |
-| `epic:signals`               | planned   |
 | `epic:urgency`               | delivered |
+| `epic:access-model`          | planned   |
+| `epic:agent-identity`        | planned   |
+| `epic:sentinel-agents`       | planned   |
+| `epic:signals`               | planned   |
 | `epic:tagging`               | planned   |
 | `epic:worker-profiles`       | planned   |
 | `epic:chokepoint/chokepoint` | planned   |
 | `epic:chokepoint/epic-dwf`   | planned   |
-| `epic:sentinel-agents`       | planned   |
-| `epic:access-model`          | planned   |
-| `epic:agent-identity`        | planned   |
 
 ## Foundational seams (milestone:foundational-seams)
 

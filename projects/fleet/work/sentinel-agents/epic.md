@@ -31,6 +31,7 @@ within its scope it is alone: a single activation, never two.
 
 ## Depends on
 
+- `epic:agent-identity`, for the credential and the bounded grant a sentinel acts on the hub with.
 - `epic:worker-profiles`, loosely: an agent may run under a profile, though it does not have to.
 
 ## Requirements
