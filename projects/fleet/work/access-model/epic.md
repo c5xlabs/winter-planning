@@ -248,8 +248,7 @@ that role in that area may create the identity, change its grant, or set anythin
 Whatever acts as an identity does only what both the identity and the person it answers to may do
 (`decision:access-model/both-allow`). Adding to an identity therefore stops nothing that already acts as it, and never
 hands anyone a reach their person lacks: each use carries on with what it had, and gains the addition only if its person
-holds it. Whoever adds to an identity, directly or by adding a verb to its role, is told whose work will not gain the
-addition.
+holds it.
 
 Acceptance:
 
@@ -257,24 +256,22 @@ Acceptance:
 - A contributor's attempt to set work to run as an identity holding `admin` is refused.
 - Narrowing an identity's grant narrows every piece of work that runs as it from its next start.
 - A member who lacks `routine:edit` has a cadence running as an identity, and an admin adds `routine:edit` to that
-  identity. The cadence keeps starting, its work is refused a change to a routine, and the admin was told before saving
-  that this cadence would not gain it.
+  identity. The cadence keeps starting, and its work is refused a change to a routine.
 - The member is later granted `routine:edit`, and the cadence's work can change a routine from its next start.
 
 ### Access is managed on the board (product:access-on-the-board)
 
 The board's settings hold everything this epic lets an operator grant. Roles show as a grid, the tenant's roles across
 the top and the verbs down the side, so what each role allows reads at a glance and is changed in place. Members show
-every grant they hold, each a role and an area, and automation identities show theirs beside what acts as them. A change
-to a role's verbs or an identity's grant shows whom it affects before it is saved. Someone who manages only a project
-finds the same members and identities, kept to that project, and sees the roles without being able to change them.
+every grant they hold, each a role and an area, and automation identities show theirs beside what acts as them. Someone
+who manages only a project finds the same members and identities, kept to that project, and sees the roles without being
+able to change them.
 
 Acceptance:
 
 - A tenant admin creates a role, ticks its verbs, renames it, and removes it, and sees who holds it.
 - `admin` shows in the grid and cannot be changed, and neither can a verb the person looking does not hold.
 - A tenant admin makes a member a `contributor` in `winter` alone, and the member's entry shows that role and area.
-- Before a change to a role's verbs is saved, the operator sees the members and identities whose reach it changes.
 - A project admin sees only their project's grants and identities, and cannot change a role.
 
 ### Access is managed from the CLI (product:access-from-the-cli)
@@ -289,7 +286,6 @@ Acceptance:
 - An operator moves everyone on one role to another with one command.
 - An operator grants and revokes a member's role in the tenant or in one project.
 - An operator creates an automation identity, changes its grant, removes it, and lists what acts as it.
-- A change the board would warn about prints the same warning before it is made.
 
 ### Every piece of work answers to a person (product:accountable-user)
 

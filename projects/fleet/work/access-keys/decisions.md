@@ -1,5 +1,12 @@
 # Access keys decisions
 
+## One tenant per key (decision:access-keys/one-tenant)
+
+**Decider:** product owner
+
+A key belongs to one tenant, as the roles and automation identities it can act as do, so a leaked key exposes that
+tenant and no other. A machine that works in two tenants holds two keys.
+
 ## Longest lifetime (decision:access-keys/longest-lifetime)
 
 **Decider:** product owner

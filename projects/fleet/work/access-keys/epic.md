@@ -59,8 +59,10 @@ Acceptance:
 ### A key acts as its person or as an identity (product:key-acts-as)
 
 Whoever creates a key chooses whether it acts as them, within a role and area they pick, or as an automation identity
-(`product:access-model/automation-identities`). The choice is shown with the key and does not change afterwards, except
-that a key moves with everything else on its role when that role is replaced (`product:access-model/role-replacement`).
+(`product:access-model/automation-identities`). A key belongs to one tenant and reaches nothing in another, whatever its
+person holds there (`decision:access-keys/one-tenant`). The choice is shown with the key and does not change afterwards,
+except that a key moves with everything else on its role when that role is replaced
+(`product:access-model/role-replacement`).
 
 Acceptance:
 
@@ -69,6 +71,7 @@ Acceptance:
 - A tenant admin's key for `grok-bot`, an identity holding `guest` in `winter`, reaches exactly what that identity
   reaches.
 - Narrowing `grok-bot`'s grant narrows what its keys may do from their next call.
+- A person who belongs to two tenants makes a key in one, and a call it makes to the other is refused.
 
 ### Never above the person who made it (product:key-bounded-by-person)
 
@@ -124,7 +127,3 @@ Acceptance:
 
 - A chunk requeued through `grok-bot`'s key shows the identity, the key, and the person behind it.
 - A chunk the same person requeues from the board shows only the person.
-
-## Open questions
-
-- **Product owner:** Whether a key belongs to one tenant, or a person in several may make one that reaches them all.
