@@ -16,3 +16,14 @@ factory's compaction or clearing does to the turns it keeps. **Decider:** engine
 
 **Open.** How long a granted turn may run before the hub takes it back, what heartbeat keeps a long turn alive, and what
 happens to the output of a turn that arrives after its grant was withdrawn. **Decider:** engineering.
+
+## What a sentinel may do by itself (decision:sentinel-agents/access-decides)
+
+The role its identity holds decides, as for every other agent, with no separate approval step for sentinels. A second
+gate would put the operator back in front of each act a sentinel exists to take off their hands. **Decider:** product
+owner.
+
+## No sentinels supplied (decision:sentinel-agents/none-supplied)
+
+A tenant starts with no sentinels, and blizzard ships none, built in or ready to switch on. Which standing jobs are
+worth an agent, and how far to trust it, is for each tenant to choose. **Decider:** product owner.

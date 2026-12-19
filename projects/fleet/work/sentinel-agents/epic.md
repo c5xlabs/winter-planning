@@ -20,10 +20,11 @@ and chunks. The work wants one agent, holding the role alone, the way a lock is 
 ## The outcome
 
 A tenant defines agents that each hold a single identity within a declared scope, and the factory guarantees that no two
-sessions ever act in that role at the same time. Something happens, the one agent is woken, reacts, and stops. The first
-of them tends the garden: it answers the proposals the routines raise, approving what the operator has said it may and
-leaving the rest with a clear account of why. Others keep up maintenance, or look into why a chunk escalated. A sentinel
-is not one per factory but one per scope, and within its scope it is alone: a single activation, never two.
+sessions ever act in that role at the same time. Something happens, the one agent is woken, reacts, and stops. One might
+tend the garden: it answers the proposals the routines raise, approving what the operator has said it may and leaving
+the rest with a clear account of why. Another might keep up maintenance, or look into why a chunk escalated. A tenant
+starts with none, and has only the sentinels it defines. A sentinel is not one per factory but one per scope, and within
+its scope it is alone: a single activation, never two.
 
 ## What this epic is not
 
@@ -42,11 +43,26 @@ is not one per factory but one per scope, and within its scope it is alone: a si
 
 Each tenant configures its own sentinel agents: the role each plays, what it is told to do, and what wakes it. Beyond
 the factory's own oversight, a role may be whatever the tenant wants held by one agent, such as granting every new user
-a guest role.
+a guest role. Blizzard supplies none, so a new tenant has no sentinel until someone there defines one
+(`decision:sentinel-agents/none-supplied`).
 
 Acceptance:
 
 - A tenant defines a sentinel agent, and it runs without any change to blizzard.
+- A new tenant lists no sentinel agents, and nothing runs on its behalf.
+
+### It does what its access allows (product:acts-within-access)
+
+A sentinel acts on the hub as an automation identity (`product:access-model/automation-identities`), and whatever that
+identity's role allows it does by itself, with no further approval. What it should leave alone, though it could act, is
+said in its instructions (`decision:sentinel-agents/access-decides`). It answers to the person who defined it.
+
+Acceptance:
+
+- A gardening sentinel whose identity holds `garden:triage` in `winter` accepts a proposal there with nobody confirming
+  it.
+- The same sentinel, told to leave proposals that change the public API, leaves one open for the operator and says why.
+- A sentinel whose identity lacks `garden:triage` is refused when it tries to accept a proposal.
 
 ### Session settings stated inline (product:inline-settings)
 
@@ -137,12 +153,3 @@ Acceptance:
 
 - Naming a worker profile in place of inline settings, once `epic:worker-profiles` lands. Inline settings stay equally
   legitimate.
-
-## Open questions
-
-- **Product owner:** What an agent may do on its own authority versus propose for a human, starting with the gardening
-  agent: which proposals it may approve, and how the operator tells it. `epic:agent-access` would answer it with an
-  automation identity per agent, a role in the tenant or in the agent's project, and its wakes answer to the person who
-  defined it (`epic:access-model`).
-- **Product owner:** Whether blizzard ships the gardening agent and the escalation agent as built-in roles or as
-  examples a tenant copies.
