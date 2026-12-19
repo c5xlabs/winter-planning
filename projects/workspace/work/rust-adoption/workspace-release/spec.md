@@ -205,7 +205,7 @@ failed stable             supersede with a new version starting at candidate
 | `winter install workspace` on a launcher with version management                                    | The selected version, otherwise the highest stable version with an uploaded archive for the target. A candidate alone cannot satisfy an unselected install. |
 
 Both requests default to official assets. Only an explicit exact version can select a fork under the launcher's
-[repository and cache binding](../../../../platform/work/component-version-management/spec.md#repository-and-cache-binding).
+[repository and cache binding](../../../../platform/delivered/component-version-management/spec.md#repository-and-cache-binding).
 No separate catalog is published.
 
 ### Clean install
