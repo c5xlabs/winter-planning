@@ -55,8 +55,8 @@ Acceptance:
 ### On behalf of a person, or as an identity (product:run-modes)
 
 Work that acts on the hub declares how: on behalf of its person, reaching what that person reaches, or as an automation
-identity (`product:access-model/automation-identities`), reaching only what the identity's grant allows. Either way the
-work answers to its person (`product:access-model/accountable-user`).
+identity (`product:access-model/automation-identities`), reaching only what both the identity's grant and its person's
+allow. Either way the work answers to its person (`product:access-model/accountable-user`).
 
 Acceptance:
 
@@ -67,9 +67,11 @@ Acceptance:
 
 ### Never above the person it answers to (product:bounded-by-queuer)
 
-An agent-operator's authority is borrowed from its person and can never exceed theirs: work starts only while that
-person holds every grant it runs with, and work an agent-operator queues answers to the same person and reaches no
-further than the agent itself (`decision:agent-identity/queuer-leaves`).
+An agent-operator's authority is borrowed from its person and can never exceed theirs: work does only what both its
+identity and its person may do (`decision:access-model/both-allow`), and starts only while that person still holds
+everything it has been running with. Adding to an identity never stops the work that runs as it. Work an agent-operator
+queues answers to the same person and reaches no further than the agent itself
+(`decision:agent-identity/queuer-leaves`).
 
 Acceptance:
 
@@ -77,6 +79,8 @@ Acceptance:
 - A contributor's attempt to queue work as an identity holding `admin` anywhere is refused.
 - A person who is `admin` of `blizzard` and a guest elsewhere may queue work as a `blizzard` admin identity, and is
   refused a tenant-wide one.
+- After a verb its person lacks is added to an identity, work already set to run as it keeps starting, and is refused
+  that verb.
 - Work an agent-operator queues shows the same person as the agent's own work, and is refused any grant the agent lacks.
 
 ### Only someone who holds its reach changes it (product:edits-held-to-reach)

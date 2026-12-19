@@ -220,11 +220,21 @@ An automation identity is a named holder of one role in one area. Work can be de
 (`epic:access-keys`) or a connected assistant (`epic:mcp-server`) can act as it. Only someone who holds every verb of
 that role in that area may create the identity, change its grant, or set anything to act as it.
 
+Whatever acts as an identity does only what both the identity and the person it answers to may do
+(`decision:access-model/both-allow`). Adding to an identity therefore stops nothing that already acts as it, and never
+hands anyone a reach their person lacks: each use carries on with what it had, and gains the addition only if its person
+holds it. Whoever adds to an identity, directly or by adding a verb to its role, is told whose work will not gain the
+addition.
+
 Acceptance:
 
 - An admin of `blizzard` creates `blizzard-gardener` holding `contributor` in `blizzard`, and a cadence runs as it.
 - A contributor's attempt to set work to run as an identity holding `admin` is refused.
 - Narrowing an identity's grant narrows every piece of work that runs as it from its next start.
+- A member who lacks `routine:edit` has a cadence running as an identity, and an admin adds `routine:edit` to that
+  identity. The cadence keeps starting, its work is refused a change to a routine, and the admin was told before saving
+  that this cadence would not gain it.
+- The member is later granted `routine:edit`, and the cadence's work can change a routine from its next start.
 
 ### Every piece of work answers to a person (product:accountable-user)
 
@@ -253,8 +263,9 @@ Acceptance:
 
 ### Checked when work starts (product:checked-at-start)
 
-Work starts only while its accountable user still belongs to the tenant and holds the grant the work runs with, whether
-that is the person's own or an automation identity's. What is already running carries on to the end of its step
+Work starts only while its accountable user still belongs to the tenant and holds everything the work has been running
+with, on their own behalf or as an automation identity. Something added to the identity since, which the person never
+held, does not count against them. What is already running carries on to the end of its step
 (`decision:access-model/checked-at-start`).
 
 Acceptance:

@@ -65,18 +65,22 @@ Acceptance:
 
 - A tenant admin creates a key that acts as them, limited to `guest` in `winter`. It reads `winter`, is refused any
   change there, and does not see `blizzard`.
-- A key for `grok-bot`, an identity holding `guest` in `winter`, reaches exactly what that identity reaches.
+- A tenant admin's key for `grok-bot`, an identity holding `guest` in `winter`, reaches exactly what that identity
+  reaches.
 - Narrowing `grok-bot`'s grant narrows what its keys may do from their next call.
 
 ### Never above the person who made it (product:key-bounded-by-person)
 
 A key answers to the person who created it and never does more than they could. This is judged on every call, not only
-when the key is created, so a key loses what its person loses. A key for an automation identity stops working while its
-person does not hold that identity's grant.
+when the key is created, so a key loses what its person loses. A key for an automation identity does only what both the
+identity and its person may do (`decision:access-model/both-allow`), so adding to the identity never stops the key, and
+never gives it something its person lacks.
 
 Acceptance:
 
 - A contributor's attempt to create a key for an identity holding `admin` is refused.
+- After a verb its person lacks is added to an identity, that person's key for it keeps working, and is refused that
+  verb.
 - When a member is removed from the tenant, the next call made with any of their keys there is refused.
 
 ### Keys cannot widen access (product:keys-cannot-grant)

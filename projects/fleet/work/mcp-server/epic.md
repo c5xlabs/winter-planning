@@ -76,11 +76,11 @@ Acceptance:
 - A contributor is not offered an identity that holds `admin`.
 - Acting as the person is never selected in advance.
 
-### The connection's reach is the identity's (product:connection-reach)
+### The connection stays within its identity and its person (product:connection-reach)
 
-A connected assistant reads and does only what its identity's grant allows, and the grant is judged on every call. It is
-offered only the tools it could use, and from the first version those cover changing work as well as reading it
-(`decision:mcp-server/first-tools`).
+A connected assistant reads and does only what both its identity and the person who approved it may do
+(`decision:access-model/both-allow`), judged on every call. It is offered only the tools it could use, and from the
+first version those cover changing work as well as reading it (`decision:mcp-server/first-tools`).
 
 Acceptance:
 
@@ -89,6 +89,9 @@ Acceptance:
 - An assistant connected as a `guest` in `winter` reads `winter`'s chunks, is offered no tool that changes one, and does
   not see `blizzard`.
 - Narrowing the identity's grant narrows the assistant from its next call, without reconnecting it.
+- After a verb the approving person lacks is added to the identity, the assistant stays connected, and is refused that
+  verb.
+- When the person who approved it is removed from the tenant, the assistant's next call there is refused.
 
 ### Connections cannot widen access (product:connections-cannot-grant)
 

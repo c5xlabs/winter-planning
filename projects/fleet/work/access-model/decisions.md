@@ -1,5 +1,15 @@
 # Access by verb, per area decisions
 
+## An identity reaches only as far as its person too (decision:access-model/both-allow)
+
+**Decider:** product owner
+
+Whatever acts as an automation identity, a cadence, a key, or a connected assistant, does only what both the identity
+and the person it answers to may do. Several people's work can run as one identity, and requiring each of them to hold
+all of it would let one person's addition stop everyone else's work. Letting the addition through would be worse,
+because work would gain a reach the person answering for it does not have. A person who loses something their automation
+was running with still stops it from starting: that loss is deliberate, and half-working automations would hide it.
+
 ## Managing members takes a tenant-wide grant (decision:access-model/members-tenant-wide)
 
 **Decider:** product owner
