@@ -23,10 +23,10 @@ be given far more than its work needs.
 ## The outcome
 
 What anyone may do in a tenant is spelled out as **verbs**, each naming one kind of act: reading work, changing work,
-changing a project's configuration, setting up a work source. A **role** is a named set of verbs, and the three roles
-people hold today keep exactly their meaning. A person holds a role in an **area**: the whole tenant, or one project.
-The collaborator above holds `contributor` in `winter` and `guest` in `blizzard`, and the board shows each project's
-work with the controls that role allows.
+changing a project's configuration, setting up a work source. A **role** is a named set of verbs. Every tenant starts
+with the three roles people hold today, meaning what they mean now, and may define more of its own. A person holds a
+role in an **area**: the whole tenant, or one project. The collaborator above holds `contributor` in `winter` and
+`guest` in `blizzard`, and the board shows each project's work with the controls that role allows.
 
 A project becomes an area of its own. Until now a project has been a lens over the tenant, which anyone in the tenant
 could look through (`decision:access-model/project-areas`). A person reaches a project only through a grant that covers
@@ -58,22 +58,86 @@ assistant such as Grok Bot, can act as an identity of its own instead of as the 
 ### Verbs name the acts (product:verbs)
 
 Every act a person or an agent can take in a tenant falls under exactly one named verb, and the verbs are a fixed set
-blizzard defines, not one a tenant extends (`decision:access-model/verb-set`).
+blizzard defines, not one a tenant extends (`decision:access-model/verb-set`). Some can be held in a project or across
+the tenant:
+
+| Verb              | What it allows                                                                                  |
+| ----------------- | ----------------------------------------------------------------------------------------------- |
+| `fleet:view`      | See work, the queue, the backlog, events, the garden, and configuration.                        |
+| `transcript:read` | Read what a worker saw and did, and the analytics drawn from it.                                |
+| `chunk:ingest`    | Put work forward: ingest a chunk, or create a work item.                                        |
+| `chunk:control`   | Promote, pause, resume, requeue, restart, stop, complete, and edit work, and run a routine now. |
+| `question:answer` | Answer a question a worker asked.                                                               |
+| `gate:resolve`    | Decide an open gate.                                                                            |
+| `queue:reorder`   | Change the order of the queue and the backlog.                                                  |
+| `garden:triage`   | Accept, pass on, and edit garden proposals, and settle findings.                                |
+| `routine:edit`    | Change routines and the scopes they sweep.                                                      |
+| `cadence:edit`    | Change cadences.                                                                                |
+| `link:edit`       | Change a project's links to work sources and repositories.                                      |
+| `project:edit`    | Change a project's own settings; held tenant-wide, create a project.                            |
+| `user:manage`     | Grant and revoke roles; held tenant-wide, invite members and define roles.                      |
+
+The rest act on what the tenant owns, so they count only when held tenant-wide:
+
+| Verb              | What it allows                                                                            |
+| ----------------- | ----------------------------------------------------------------------------------------- |
+| `graph:edit`      | Change graphs.                                                                            |
+| `config:edit`     | Change forges, credentials, secrets, work sources, repositories, urgencies, and settings. |
+| `runner:add`      | Add a runner or renew its token.                                                          |
+| `runner:pause`    | Pause and resume a runner.                                                                |
+| `runner:retire`   | Retire and reinstate runners and hosts, and revoke their tokens.                          |
+| `analytics:admin` | Rebuild analytics.                                                                        |
+
+A cadence that promotes the work it mints takes `chunk:control` to set up as well as `cadence:edit`, so nobody releases
+work through a cadence that they could not release by hand (`decision:access-model/promote-verb`).
 
 Acceptance:
 
 - An operator reading the list of verbs can tell, for any act on the board or the CLI, which verb allows it.
 - A person refused an act is told which verb it needed, and in which area.
+- A person holding `fleet:view` and not `queue:reorder` sees the backlog in its order, and cannot change the order.
+- An agent holding only `fleet:view` and `garden:triage` accepts a garden proposal, and is refused when it tries to
+  change a cadence or pause a chunk.
 
 ### Roles bundle verbs (product:roles)
 
-A role is a named set of verbs. `guest`, `contributor`, and `admin` are roles every tenant has, and each allows exactly
-what it allows today (`decision:access-model/custom-roles`).
+A role is a named set of verbs, and a tenant's roles are its own to define (`decision:access-model/custom-roles`). Every
+tenant starts with three, `guest`, `contributor`, and `admin`, each allowing what it allows today. `admin` always holds
+every verb and cannot be changed or removed, so a tenant can never lock itself out. Changing a role changes the reach of
+everyone who holds it.
+
+The verbs each role starts with, and where each verb can be held:
+
+| Verb              | Held in           | `guest` | `contributor` | `admin` |
+| ----------------- | ----------------- | :-----: | :-----------: | :-----: |
+| `fleet:view`      | project or tenant |    ✓    |       ✓       |    ✓    |
+| `transcript:read` | project or tenant |         |       ✓       |    ✓    |
+| `chunk:ingest`    | project or tenant |         |       ✓       |    ✓    |
+| `chunk:control`   | project or tenant |         |       ✓       |    ✓    |
+| `question:answer` | project or tenant |         |       ✓       |    ✓    |
+| `gate:resolve`    | project or tenant |         |       ✓       |    ✓    |
+| `queue:reorder`   | project or tenant |         |       ✓       |    ✓    |
+| `garden:triage`   | project or tenant |         |       ✓       |    ✓    |
+| `routine:edit`    | project or tenant |         |               |    ✓    |
+| `cadence:edit`    | project or tenant |         |               |    ✓    |
+| `link:edit`       | project or tenant |         |               |    ✓    |
+| `project:edit`    | project or tenant |         |               |    ✓    |
+| `user:manage`     | project or tenant |         |               |    ✓    |
+| `graph:edit`      | tenant only       |         |               |    ✓    |
+| `config:edit`     | tenant only       |         |               |    ✓    |
+| `runner:add`      | tenant only       |         |               |    ✓    |
+| `runner:pause`    | tenant only       |         |               |    ✓    |
+| `runner:retire`   | tenant only       |         |               |    ✓    |
+| `analytics:admin` | tenant only       |         |               |    ✓    |
 
 Acceptance:
 
 - A tenant's roles can be listed with the verbs each holds.
-- A member whose role is unchanged can do exactly what they could before this epic.
+- A tenant's admin defines a `gardener` role holding `fleet:view` and `garden:triage`, and grants it in one project.
+- An attempt to change or remove `admin` is refused.
+- A member whose role holds `chunk:ingest` and not `chunk:control` ingests a chunk, and is refused when they try to
+  promote it.
+- **Proposed.** A role that anyone still holds cannot be removed.
 
 ### A role per area (product:area-grants)
 
@@ -101,23 +165,30 @@ Acceptance:
 
 Forges, credentials, work sources, repositories, graphs, hosts, and runners belong to the tenant, so creating or
 changing one takes a tenant-wide grant. Linking a source or a repository a project may use, and the link's own settings,
-belong to the project, so a project's admin manages them for their project
+belong to the project, so a project's admin manages them for their project. A member who holds only project grants sees
+the work sources and repositories their projects link, and the tenant's graphs, which every project shares. Forges,
+credentials, the names of secrets, hosts, and runners show only to someone with a tenant-wide grant
 (`decision:access-model/shared-record-visibility`).
 
 Acceptance:
 
 - A project admin links an existing repository to their project and sets the link's branch.
 - A project admin's attempt to change the repository itself, or to add a new work source, is refused.
+- A member granted only `winter` sees the repositories `winter` links and every graph, and no runner, credential, or
+  repository that only `blizzard` links.
 
 ### Granting stays within one's own reach (product:granting)
 
 A tenant's admins grant and revoke roles in any of its areas. A project's admins grant roles in that project. Nobody
-grants a verb they do not hold in that area, and nobody changes their own grants.
+grants a verb they do not hold in that area, whether by granting a role or by adding the verb to one, and nobody changes
+their own grants. Managing the tenant's members always takes a tenant-wide grant, even from someone who is an admin of
+every project (`decision:access-model/members-tenant-wide`).
 
 Acceptance:
 
 - A project admin makes a member a contributor in their project.
 - A project admin's attempt to grant a tenant-wide role, or a role in another project, is refused.
+- An admin of every project who holds no tenant-wide role is refused when they try to invite or remove a member.
 
 ### People and agents in one shape (product:one-grant-shape)
 
@@ -131,20 +202,23 @@ Acceptance:
 
 ### Every tenant carries over unchanged (product:carry-over)
 
-Each existing membership becomes the same role held tenant-wide, so on the day this lands nobody gains or loses anything
-and every project stays visible to everyone who saw it before. Every chunk and cadence that predates this epic is given
-a person to answer to, the one a hub administrator names for its tenant, so no work is left answering to nobody.
+Each existing membership becomes the same role held tenant-wide, so on the day this lands nobody loses anything and
+every project stays visible to everyone who saw it before. The one thing anybody gains is that a guest can see the
+backlog in its order, where before they saw its chunks and not the list. Every chunk and cadence that predates this epic
+is given a person to answer to, the one a hub administrator names for its tenant, so no work is left answering to
+nobody.
 
 Acceptance:
 
-- After the change, every member reaches exactly the projects and acts they reached before it.
+- After the change, every member reaches exactly the projects and acts they reached before it, and guests also see the
+  backlog.
 - Every chunk and cadence that existed before the change shows a person in its detail.
 
 ### Automation identities (product:automation-identities)
 
 An automation identity is a named holder of one role in one area. Work can be declared to run as it, and an access key
-(`epic:access-keys`) or a connected assistant (`epic:mcp-server`) can act as it. Only someone who holds that role in
-that area may create the identity, change its grant, or set anything to act as it.
+(`epic:access-keys`) or a connected assistant (`epic:mcp-server`) can act as it. Only someone who holds every verb of
+that role in that area may create the identity, change its grant, or set anything to act as it.
 
 Acceptance:
 
@@ -190,8 +264,3 @@ Acceptance:
 - When a member is demoted below what an automation of theirs needs, it stops starting, and starts again if they regain
   the grant.
 - A session already running when its person is removed or demoted finishes its step.
-
-## Open questions
-
-- **Product owner:** Whether an `admin` of every project, holding no tenant-wide role, may manage the tenant's members,
-  or whether managing membership always needs a tenant-wide grant.

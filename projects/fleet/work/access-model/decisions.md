@@ -1,5 +1,47 @@
 # Access by verb, per area decisions
 
+## Managing members takes a tenant-wide grant (decision:access-model/members-tenant-wide)
+
+**Decider:** product owner
+
+Someone who is an admin of every project, and holds no tenant-wide role, grants roles inside those projects and does not
+manage the tenant's members. Otherwise gathering enough projects would quietly add up to control of the tenant.
+
+## A fixed list of nineteen verbs (decision:access-model/verb-set)
+
+**Decider:** product owner
+
+The verbs are the ones blizzard checks today, with the three that covered too much divided. Triaging the garden leaves
+`chunk:control`, routines and cadences leave `graph:edit`, and a project's settings and its links leave `config:edit`,
+so an agent can be trusted with one project's garden without also holding its work or its cadences. Creating a work item
+joins `chunk:ingest`, because it puts work forward and releases nothing. Seeing the backlog takes `fleet:view`, as
+seeing the queue does: an agent that watches what is waiting should not need the power to reorder it. Verbs stay fixed
+because each one names acts blizzard itself checks.
+
+## A tenant defines its own roles (decision:access-model/custom-roles)
+
+**Decider:** product owner
+
+Roles are a tenant's own records, seeded with `guest`, `contributor`, and `admin`, and not a set blizzard ships and
+extends. Agents need reaches as varied as their work, and waiting for blizzard to add a role for each would push
+operators to grant too much. `admin` alone is fixed, so no edit can leave a tenant with nobody able to manage it.
+
+## What a project-only member sees of the tenant's records (decision:access-model/shared-record-visibility)
+
+**Decider:** product owner
+
+A member granted only some projects sees the work sources and repositories those projects link, and all the tenant's
+graphs, since every project shares them. Forges, credentials, secret names, hosts, and runners show only to someone with
+a tenant-wide grant: they belong to the tenant, and nobody needs them to work in a project.
+
+## Promoting stays part of controlling work (decision:access-model/promote-verb)
+
+**Decider:** product owner
+
+Promoting a chunk stays within `chunk:control`, not a verb of its own, so contributors keep what they can do today.
+Someone who should only suggest work, a person or an outside agent such as Grok Bot, is granted `chunk:ingest` without
+`chunk:control`, which already keeps them from releasing it.
+
 ## Reach is verbs, bundled into roles, held per area (decision:access-model/verbs-per-area)
 
 **Decider:** product owner
@@ -39,37 +81,3 @@ and handing a departed person's automations to someone else can come later.
 A chunk answers to whoever ingested it until it is promoted, and then to whoever promoted it. Ingesting is putting work
 forward and promoting is signing off on it, so the person who released it to the fleet answers for what it does; a chunk
 a cadence promotes answers to the cadence's person.
-
-## The verbs (decision:access-model/verb-set)
-
-**Decider:** product owner
-
-**Open.** Which verbs exist and how finely they cut: one verb for every change to a project's configuration, or separate
-verbs for its cadences, its garden, its links, and its routines. A finer set lets an agent be granted less, but every
-added verb is one more thing an operator must understand to read a grant. It blocks `product:verbs` and `product:roles`.
-
-## Roles a tenant defines (decision:access-model/custom-roles)
-
-**Decider:** product owner
-
-**Open.** Whether a tenant may define roles of its own from the verbs, or holds only the roles blizzard ships, with
-built-in roles added where a common need shows up. An outside agent that should put work forward and do nothing else
-fits none of the three roles. It blocks `product:roles`.
-
-## What a project-only member sees of the tenant's records (decision:access-model/shared-record-visibility)
-
-**Decider:** product owner
-
-**Open.** Whether a member granted only some projects sees the work sources and repositories those projects link, every
-one the tenant holds, or none; and whether they see the tenant's graphs, which every project shares. It blocks
-`product:tenant-records`.
-
-## Promoting as a verb of its own (decision:access-model/promote-verb)
-
-**Decider:** product owner
-
-**Open.** Whether promoting a chunk becomes its own verb, held by admins, so a contributor can put work forward and only
-an admin can release it. Contributors promote today, as part of controlling a chunk, so splitting it out takes something
-from them, the one exception to `product:carry-over`. The split also lets an outside agent such as Grok Bot suggest work
-without being able to release it, which no role it could hold today allows. It blocks `product:verbs` and
-`product:roles`.
