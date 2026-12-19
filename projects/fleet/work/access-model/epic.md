@@ -39,8 +39,8 @@ Every piece of work answers to a person. A chunk, a cadence, and anything either
 user**, passed down unchanged however deep the chain runs, so the record always names who the work is for. A chunk
 answers first to whoever ingested it, and from its promotion on to whoever promoted it: a contributor can put work
 forward, and the admin who signs off by promoting it takes it on. Work starts only while that person still belongs to
-the tenant and holds what the work needs. An operator who removes a departing employee knows that nothing of theirs
-starts again, and if something of theirs ever causes harm, someone was accountable for it.
+the tenant, and does only what they may still do. An operator who removes a departing employee knows that nothing of
+theirs starts again, and if something of theirs ever causes harm, someone was accountable for it.
 
 An automation that should not reach everything its person can runs as a named **automation identity** instead, such as
 `blizzard-gardener`, holding a role in an area of its own. The identity narrows what the work may do; it never takes the
@@ -111,7 +111,7 @@ tenants that each define a `gardener` share nothing but the word.
 
 A role still in use cannot be removed. The refusal names everything that holds it, members, invitations not yet
 accepted, automation identities, and access keys, so the operator moves them to another role first and nobody loses
-their reach as a side effect.
+their reach as a side effect (`product:role-replacement`).
 
 The verbs each role starts with, and where each verb can be held:
 
@@ -146,8 +146,23 @@ Acceptance:
   promote it.
 - A person who is `admin` in one tenant and `guest` in another changes work in the first and only watches in the second.
 - Changing `gardener` in one tenant changes nobody's reach in another.
-- **Proposed.** Removing a role that a member and an automation identity hold is refused, naming both. Once they are
-  moved to another role, it can be removed.
+- Removing a role that a member and an automation identity hold is refused, naming both. Once they are moved to another
+  role, it can be removed.
+
+### Everyone on a role moves together (product:role-replacement)
+
+An operator can move everything that holds one role to another in a single act: members, invitations not yet accepted,
+automation identities, and access keys. All of it moves or none of it does, and each keeps the area it had. An
+invitation's link still works and admits its person with the new role, and an invitation's role can be changed on its
+own as well. The limits on granting hold here too (`product:granting`): nobody moves others to a role with a verb they
+do not hold themselves, and nobody moves their own grant.
+
+Acceptance:
+
+- An admin moves everyone on `gardener` to `contributor`. Someone who held `gardener` in `winter` is a `contributor` in
+  `winter`, and `gardener`, now unused, can be removed.
+- A person opens an invitation link sent before the move and joins with the new role.
+- When any one holder cannot be moved, nothing moves, and the operator is told which and why.
 
 ### A role per area (product:area-grants)
 
@@ -251,15 +266,15 @@ Acceptance:
 The board's settings hold everything this epic lets an operator grant. Roles show as a grid, the tenant's roles across
 the top and the verbs down the side, so what each role allows reads at a glance and is changed in place. Members show
 every grant they hold, each a role and an area, and automation identities show theirs beside what acts as them. A change
-that reaches others shows whom it affects before it is saved. Someone who manages only a project finds the same members
-and identities, kept to that project, and sees the roles without being able to change them.
+to a role's verbs or an identity's grant shows whom it affects before it is saved. Someone who manages only a project
+finds the same members and identities, kept to that project, and sees the roles without being able to change them.
 
 Acceptance:
 
 - A tenant admin creates a role, ticks its verbs, renames it, and removes it, and sees who holds it.
 - `admin` shows in the grid and cannot be changed, and neither can a verb the person looking does not hold.
 - A tenant admin makes a member a `contributor` in `winter` alone, and the member's entry shows that role and area.
-- Before a change to a role is saved, the operator sees the members and identities whose reach it changes.
+- Before a change to a role's verbs is saved, the operator sees the members and identities whose reach it changes.
 - A project admin sees only their project's grants and identities, and cannot change a role.
 
 ### Access is managed from the CLI (product:access-from-the-cli)
@@ -271,6 +286,7 @@ Acceptance:
 
 - The CLI lists every verb with what it allows, and every role with the verbs it holds.
 - An operator creates a role, adds a verb to it, takes one away, and removes it.
+- An operator moves everyone on one role to another with one command.
 - An operator grants and revokes a member's role in the tenant or in one project.
 - An operator creates an automation identity, changes its grant, removes it, and lists what acts as it.
 - A change the board would warn about prints the same warning before it is made.
@@ -302,15 +318,14 @@ Acceptance:
 
 ### Checked when work starts (product:checked-at-start)
 
-Work starts only while its accountable user still belongs to the tenant and holds everything the work has been running
-with, on their own behalf or as an automation identity. Something added to the identity since, which the person never
-held, does not count against them. What is already running carries on to the end of its step
-(`decision:access-model/checked-at-start`).
+Work starts only while its accountable user still belongs to the tenant. A person who stays and loses a verb does not
+stop their work: it starts as before, and an act it may no longer take is refused when it tries. What is already running
+carries on to the end of its step (`decision:access-model/checked-at-start`).
 
 Acceptance:
 
 - When a member is removed, none of their chunks or automations starts again, and an admin can see what is waiting and
   why.
-- When a member is demoted below what an automation of theirs needs, it stops starting, and starts again if they regain
-  the grant.
-- A session already running when its person is removed or demoted finishes its step.
+- When a member loses a verb their automation uses, the automation still starts, and is refused that act with the verb
+  it needed named. Once the member regains the verb, the act succeeds from the automation's next start.
+- A session already running when its person is removed or loses a verb finishes its step.

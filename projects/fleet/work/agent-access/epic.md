@@ -68,9 +68,9 @@ Acceptance:
 ### Never above the person it answers to (product:bounded-by-queuer)
 
 An agent-operator's authority is borrowed from its person and can never exceed theirs: work does only what both its
-identity and its person may do (`decision:access-model/both-allow`), and starts only while that person still holds
-everything it has been running with. Adding to an identity never stops the work that runs as it. Work an agent-operator
-queues answers to the same person and reaches no further than the agent itself (`decision:agent-access/queuer-leaves`).
+identity and its person may do (`decision:access-model/both-allow`), and starts only while that person belongs to the
+tenant. A change to what either may do never stops the work from starting. Work an agent-operator queues answers to the
+same person and reaches no further than the agent itself (`decision:agent-access/queuer-leaves`).
 
 Acceptance:
 
@@ -89,7 +89,8 @@ the grant the automation runs with, checked against whoever makes the change at 
 
 Acceptance:
 
-- A person demoted below what their automation runs as can no longer change it, and it does not start for them.
+- A person demoted below what their automation runs as can no longer change it. It still starts, and is refused what
+  they may no longer do.
 
 ### The credential lives with the work (product:scoped-credential)
 
@@ -111,7 +112,7 @@ Acceptance:
 
 ## Left for later
 
-- Ending work already running when its person is removed or demoted; for now that work finishes its step.
+- Ending work already running when its person is removed or loses a verb; for now that work finishes its step.
 - Handing a departed person's automations to someone else, who would then answer for them.
 
 ## Open questions

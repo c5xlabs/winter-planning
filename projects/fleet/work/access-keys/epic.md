@@ -59,7 +59,8 @@ Acceptance:
 ### A key acts as its person or as an identity (product:key-acts-as)
 
 Whoever creates a key chooses whether it acts as them, within a role and area they pick, or as an automation identity
-(`product:access-model/automation-identities`). The choice is shown with the key and does not change afterwards.
+(`product:access-model/automation-identities`). The choice is shown with the key and does not change afterwards, except
+that a key moves with everything else on its role when that role is replaced (`product:access-model/role-replacement`).
 
 Acceptance:
 

@@ -7,8 +7,8 @@
 Whatever acts as an automation identity, a cadence, a key, or a connected assistant, does only what both the identity
 and the person it answers to may do. Several people's work can run as one identity, and requiring each of them to hold
 all of it would let one person's addition stop everyone else's work. Letting the addition through would be worse,
-because work would gain a reach the person answering for it does not have. A person who loses something their automation
-was running with still stops it from starting: that loss is deliberate, and half-working automations would hide it.
+because work would gain a reach the person answering for it does not have. A person's loss narrows their work the same
+way, without stopping it (`decision:access-model/checked-at-start`).
 
 ## Managing members takes a tenant-wide grant (decision:access-model/members-tenant-wide)
 
@@ -80,9 +80,11 @@ area would keep running after the person who set it up left, and nobody would an
 
 **Decider:** product owner
 
-Removing or demoting a person stops their work from starting, and leaves what is already running to finish its step. It
-is the least a first version can do and still let an operator cut off a departed employee's work; ending running work
-and handing a departed person's automations to someone else can come later.
+Removing a person from the tenant stops their work from starting, and leaves what is already running to finish its step.
+Losing a verb stops nothing from starting: the work runs and is refused what it may no longer do, so there is one rule
+for what an automation may do, and its failure says what is missing. It is the least a first version can do and still
+let an operator cut off a departed employee's work; ending running work and handing a departed person's automations to
+someone else can come later.
 
 ## Who answers for a chunk (decision:access-model/ingested-work)
 
