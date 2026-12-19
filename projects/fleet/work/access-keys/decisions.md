@@ -5,7 +5,7 @@
 **Decider:** product owner
 
 Fleet agents, keys, and connected assistants follow one rule: each does what its role allows, within what its person may
-do, so an operator who wants an assistant to manage roles grants it `user:manage`. Creating keys and approving
+do, so an operator who wants a script to manage roles gives its key `user:manage`. Creating keys and approving
 connections stay with a signed-in person, for all three alike. Anyone may make a key for themselves, so no verb holds it
 back, and a stolen key of any role could otherwise keep replacing itself after it was ended. The cost is that an agent
 setting up a new machine needs a person to create the machine's key.

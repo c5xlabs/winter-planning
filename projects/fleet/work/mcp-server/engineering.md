@@ -25,5 +25,7 @@ Engineering for `epic:mcp-server`.
 
 - **Engineering:** Whether the hub serves MCP itself or a separate process does, and how that process would hold a
   caller's credential.
-- **Engineering:** Which MCP clients, Grok Bot among them, support the specification's client registration and token
-  renewal as written.
+- **Engineering:** Whether the hub supports both ways for an app to register. Grok Bot is reported to use dynamic client
+  registration, which the specification deprecates in favor of client ID metadata documents.
+- **Engineering:** Whether a hub that is only on a Tailscale network can serve a hosted assistant, which calls from
+  outside that network, or whether it has to be opened to the internet, such as through Tailscale Funnel.

@@ -25,8 +25,8 @@ The operator adds blizzard to the assistant the way they add any other product, 
 approving the connection in their browser. On the approval page they choose who the assistant will be in blizzard. The
 page offers an automation identity such as `grok-bot` ahead of the operator's own access
 (`decision:mcp-server/connection-identity`), and the operator gives it any role they hold themselves: `guest` in one
-project to keep an eye on it, or `admin` across the tenant to oversee the whole factory. From then on the assistant sees
-and does what that identity may, and nothing else.
+project to keep an eye on it, or `contributor` across the tenant to keep the whole factory moving. From then on the
+assistant sees and does what that identity may, and nothing else.
 
 Any assistant that speaks MCP can ask, and nothing is connected until a person approves it
 (`decision:mcp-server/admitted-apps`). The connection then lasts until the operator ends it. What the assistant does is
@@ -43,6 +43,7 @@ on the record as `grok-bot`, answering to the operator who connected it.
 
 ## Left for later
 
+- Tools for configuration: graphs, cadences, projects, members, and roles. The CLI and the board cover them meanwhile.
 - Telling an assistant when something happens, such as a chunk escalating. Until then it finds out when it asks.
 
 ## Depends on
@@ -55,7 +56,8 @@ on the record as `grok-bot`, answering to the operator who connected it.
 ### Connected from the assistant (product:connect-by-approval)
 
 A person connects an assistant that supports MCP by giving it the hub's address and approving it in the browser, where
-they sign in as they always do. They never copy a credential.
+they sign in as they always do. They never copy a credential. A hosted assistant calls from its own company's servers,
+so the hub has to be reachable from the internet.
 
 Acceptance:
 
@@ -79,13 +81,13 @@ Acceptance:
 
 A connected assistant reads and does only what both its identity and the person who approved it may do
 (`decision:access-model/both-allow`), judged on every call. A connection belongs to one tenant and reaches nothing in
-another, so overseeing two tenants takes two connections. It is offered only the tools it could use, and from the first
-version those cover changing work as well as reading it (`decision:mcp-server/first-tools`).
+another, so overseeing two tenants takes two connections. It is offered only the tools it could use
+(`product:work-tools`).
 
 Acceptance:
 
-- An assistant connected as an `admin` across the tenant requeues a stalled chunk, answers a question, and changes a
-  cadence, in any of the tenant's projects.
+- An assistant connected as a `contributor` across the tenant requeues a stalled chunk and answers a question, in any of
+  the tenant's projects.
 - An assistant connected as a `guest` in `winter` reads `winter`'s chunks, is offered no tool that changes one, and does
   not see `blizzard`.
 - An assistant connected in one tenant is refused a call to another, even when the person who approved it belongs to
@@ -95,17 +97,32 @@ Acceptance:
   verb.
 - When the person who approved it is removed from the tenant, the assistant's next call there is refused.
 
+### Tools for keeping work moving (product:work-tools)
+
+The first version's tools are for moving chunks along and for questions and answers (`decision:mcp-server/first-tools`).
+An assistant can:
+
+- See the queue, the backlog, and any chunk: where it is, what happened to it, and why it stopped.
+- Ingest a chunk, and promote, pause, resume, requeue, restart, stop, or complete one.
+- Change the order of the queue and the backlog.
+- See the questions workers have asked, and answer them.
+
+Acceptance:
+
+- Asked what happened overnight, an assistant says which chunks landed, which are stuck, and why.
+- An assistant finds a chunk that escalated, reads why, and restarts it.
+- An assistant tells its person about a worker's question, and passes their answer back.
+- An assistant connected as an `admin` is offered no tool that changes a graph, a cadence, or a member.
+
 ### Only a signed-in person approves a connection (product:people-approve-connections)
 
-A connected assistant does whatever its role allows, managing members, roles, and automation identities included when it
-holds `user:manage`, and never changes its own grant. Like a key (`product:access-keys/people-create-keys`), it cannot
+A connected assistant never changes its own grant. Like a key (`product:access-keys/people-create-keys`), it cannot
 approve a connection or create a key, whatever its role, so ending a connection leaves nothing of it behind
 (`decision:access-keys/people-create-keys`).
 
 Acceptance:
 
-- An assistant connected as an `admin` changes a member's role, and is refused when it tries to create a key.
-- An assistant connected as a `contributor` is refused when it tries to change a member's role.
+- An assistant connected as an `admin` is refused when it tries to create a key or approve a connection.
 
 ### Connected until someone ends it (product:standing-connection)
 
@@ -118,7 +135,8 @@ Acceptance:
 - An assistant nobody has used for six months still answers, with no new approval.
 - The person sees each of their connections and when it was last used.
 - Ending a connection refuses the assistant's next call and leaves the identity's other connections and keys working.
-- When the person who connected it leaves the tenant, the assistant's next call is refused.
+- When the person who connected it leaves the tenant, the connection ends, and the assistant's next call is refused.
+- A person who is removed and later invited back finds their old connections still ended, and connects again.
 
 ### Its acts are its own on the record (product:connection-acts)
 

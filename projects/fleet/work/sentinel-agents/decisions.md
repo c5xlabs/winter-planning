@@ -1,5 +1,25 @@
 # Sentinel agents decisions
 
+## Reports are apart from notes (decision:sentinel-agents/reports-apart)
+
+What a sentinel tells the operator is a report it chooses to send, not its notes and not everything it did. Notes are
+what it needs for its next wake, short and rewritten each time, so a message left there would be lost or would crowd
+them out. A report sent only on purpose also keeps the feed worth reading. **Decider:** product owner.
+
+## An event is handed over once (decision:sentinel-agents/handed-over-once)
+
+An event counts as processed when it reaches a sentinel, and a time limit stops one that never finishes. Handing an
+unfinished event over again would risk doing its work twice, and an event that always fails would block every one behind
+it. The cost is that an event cut short stays unfinished unless a person, or a later wake, picks it up. **Decider:**
+product owner.
+
+## A sentinel's tools (decision:sentinel-agents/tools)
+
+A sentinel has the blizzard CLI and web lookup, and nothing else. It reads text that others wrote while holding real
+access, so it is kept off the machine it runs on, and an empty folder alone would not keep a shell from reading the rest
+of the disk. The web stays because judging a proposal or an escalation often means looking something up. **Decider:**
+product owner.
+
 ## Whether a sentinel counts toward a runner's agents (decision:sentinel-agents/agent-count)
 
 The runner's entry for the sentinels it serves says, so one runner can count its tenant sentinels and not its projects'.
@@ -24,10 +44,10 @@ up. **Decider:** product owner.
 
 ## When a runner loses a sentinel (decision:sentinel-agents/turn-timeout)
 
-A runner that has not been in touch for two minutes loses the sentinel, and so does one whose turn has run for thirty
-minutes, a limit a sentinel's definition can change. The first catches a lost machine, the second a turn stuck on a
-healthy one. Both are shorter than a worker's hour, because every other event waits behind the one in hand. A turn that
-arrives late is kept for reading and never built on. **Decider:** engineering.
+A runner that has not been in touch for two minutes loses the sentinel. That is shorter than a worker's hour, because
+every other event waits behind the one in hand. A turn stuck on a healthy machine is caught by the time limit on each
+event (`decision:sentinel-agents/handed-over-once`). A turn that arrives late is kept for reading and never built on.
+**Decider:** engineering.
 
 ## The lifetime scopes (decision:sentinel-agents/scopes)
 

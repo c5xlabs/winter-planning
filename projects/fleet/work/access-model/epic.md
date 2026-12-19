@@ -88,6 +88,9 @@ The rest act on what the tenant owns, so they count only when held tenant-wide:
 | `runner:retire`   | Retire and reinstate runners and hosts, and revoke their tokens.                          |
 | `analytics:admin` | Rebuild analytics.                                                                        |
 
+Giving the hub a configuration file takes the verb for everything the file would change, as changing each by hand does.
+One change the person may not make refuses the whole file.
+
 A cadence that promotes the work it mints takes `chunk:control` to set up as well as `cadence:edit`, so nobody releases
 work through a cadence that they could not release by hand (`decision:access-model/promote-verb`).
 
@@ -96,8 +99,22 @@ Acceptance:
 - An operator reading the list of verbs can tell, for any act on the board or the CLI, which verb allows it.
 - A person refused an act is told which verb it needed, and in which area.
 - A person holding `fleet:view` and not `queue:reorder` sees the backlog in its order, and cannot change the order.
+- A person holding `config:edit` and not `routine:edit` gives the hub a file that changes a credential and a routine.
+  Neither changes, and they are told that the routine needs `routine:edit`.
 - An agent holding only `fleet:view` and `garden:triage` accepts a garden proposal, and is refused when it tries to
   change a cadence or pause a chunk.
+
+### Reordering stays within one's projects (product:reorder-within-project)
+
+The tenant has one queue and one backlog, shared by its projects. Someone who holds `queue:reorder` in a project
+arranges that project's chunks among the places those chunks already hold, so no other project's chunk moves. Holding it
+across the tenant, they arrange everything.
+
+Acceptance:
+
+- A member with `queue:reorder` only in `winter` moves a `winter` chunk to the top. It takes the first place a `winter`
+  chunk held, and every `blizzard` chunk stays where it was.
+- The same member sees `winter`'s chunks in order, numbered from one, with nothing showing how many others are waiting.
 
 ### Roles bundle verbs (product:roles)
 
@@ -186,6 +203,22 @@ Acceptance:
 - A member with no grant covering a project does not see it in the project picker, on the board, or in events.
 - Following a link to that project's chunk shows nothing found, never a refusal.
 
+### Nothing of a hidden project shows elsewhere (product:no-project-leaks)
+
+What a person cannot reach in a project does not reach them by another way. Live updates about it go only to those who
+can see it, and updates that belong to no project go only to people with a tenant-wide grant. An export of the
+configuration holds only what the person exporting it can see. A chunk waiting on one in a project they cannot see says
+that it waits on a chunk in another project, and nothing more, and only someone who can see both projects can make one
+chunk wait on the other.
+
+Acceptance:
+
+- A member granted only `winter` has the board open while `blizzard`'s chunks move, and nothing on it changes.
+- The same member exports the configuration and gets `winter`'s, with no mention of `blizzard`.
+- The same member opens a `winter` chunk that waits on a `blizzard` one, and sees that it waits on another project,
+  without the chunk's name or a link to it.
+- The same member's attempt to make a `winter` chunk wait on a `blizzard` one answers as if that chunk did not exist.
+
 ### The tenant's own records stay the tenant's (product:tenant-records)
 
 Forges, credentials, work sources, repositories, graphs, hosts, and runners belong to the tenant, so creating or
@@ -193,10 +226,12 @@ changing one takes a tenant-wide grant. Linking a source or a repository a proje
 belong to the project, so a project's admin manages them for their project. A member who holds only project grants sees
 the work sources and repositories their projects link, and the tenant's graphs, which every project shares. Forges,
 credentials, the names of secrets, hosts, and runners show only to someone with a tenant-wide grant
-(`decision:access-model/shared-record-visibility`).
+(`decision:access-model/shared-record-visibility`). The same holds for a runner's own pages, since one runner may work
+in several projects.
 
 Acceptance:
 
+- A member granted only `winter` is refused a sign-in to a runner's own board, and follows `winter`'s work on the hub.
 - A project admin links an existing repository to their project and sets the link's branch.
 - A project admin's attempt to change the repository itself, or to add a new work source, is refused.
 - A member granted only `winter` sees the repositories `winter` links and every graph, and no runner, credential, or
@@ -230,8 +265,8 @@ Acceptance:
 Each existing membership becomes the same role held tenant-wide, so on the day this lands nobody loses anything and
 every project stays visible to everyone who saw it before. The one thing anybody gains is that a guest can see the
 backlog in its order, where before they saw its chunks and not the list. Every chunk and cadence that predates this epic
-is given a person to answer to, the one a hub administrator names for its tenant, so no work is left answering to
-nobody.
+is given a person to answer to, so no work is left answering to nobody. By default that is the member with the highest
+access in its tenant, the longest-standing one if several hold it, and a hub administrator may name someone else.
 
 Acceptance:
 
@@ -290,17 +325,36 @@ Acceptance:
 ### Every piece of work answers to a person (product:accountable-user)
 
 A chunk answers to the person who ingested it until it is promoted, and from then on to the person who promoted it
-(`decision:access-model/ingested-work`). A cadence answers to its person, and so does every chunk it mints and promotes.
-Anything a chunk or a cadence starts, a chunk, a child automation, or their own work in turn, answers to the same person
-(`decision:access-model/accountable-user`). The person shows where the work is looked at in detail, never on the board.
+(`decision:access-model/ingested-work`). Whoever accepts a garden proposal counts as having ingested the chunk it
+creates. A cadence answers to the person who set it up, whoever edits it afterwards, and so does every chunk it mints
+and promotes. Anything a chunk or a cadence starts, a chunk, a child automation, or their own work in turn, answers to
+the same person (`decision:access-model/accountable-user`). The person shows where the work is looked at in detail,
+never on the board.
 
 Acceptance:
 
 - A contributor ingests a chunk and an admin promotes it; the chunk's detail shows the admin as the person it answers
   to.
 - A cadence's detail, and the detail of every chunk it mints, shows the cadence's person.
+- An admin edits a contributor's cadence, and it still answers to the contributor.
+- A person accepts a garden proposal, and the chunk it creates shows them. When a sentinel accepts one, the chunk shows
+  the person the sentinel answers to.
 - A chunk started by an automation that another automation started still shows the person behind the first one.
 - No board card shows a person.
+
+### A hub with sign-in turned off has one operator (product:no-sign-in)
+
+A hub can run with sign-in turned off, as one on a person's own machine usually does. Everyone who reaches it is the
+same built-in operator, who holds every verb and always counts as a member, so all work answers to the operator and
+starts as it does today. Access keys and assistant connections need a person who signs in, so that hub offers neither.
+Once sign-in is turned on, the operator's work passes to a member by the rule for work that predates this epic
+(`product:carry-over`).
+
+Acceptance:
+
+- On a hub with sign-in turned off, work is ingested, promoted, and run with nobody set up as a member.
+- That hub says that access keys and assistant connections need sign-in, where each would be set up.
+- After sign-in is turned on, the operator's chunks and cadences answer to the member with the highest access.
 
 ### Acts on a chunk name their person (product:acts-by-person)
 
@@ -312,11 +366,42 @@ Acceptance:
 - A chunk's detail shows who paused it and who resumed it.
 - A person who renames their sign-in account is still shown as having taken the acts they took before.
 
+### Work is handed over when its person leaves (product:handover)
+
+Whoever removes a member chooses who takes over what answers to them: chunks not yet finished, cadences, and any other
+automation. Another admin, or the person removing them, can take it, and from then on it answers to its new person
+(`product:accountable-user`). It can also be left waiting and handed over later. Nobody hands work to someone who holds
+a verb they lack (`product:granting`), so a handover never gains reach for the one making it. Access keys and assistant
+connections are not handed over; they end.
+
+Acceptance:
+
+- An admin removes a member and hands their work to themselves. The member's cadences go on minting, and the chunks that
+  were waiting start again.
+- Before removing a member, an admin sees how many chunks and automations answer to them.
+- A member is removed with nobody chosen. Their work waits, and an admin hands it over the next day.
+- The detail of a chunk handed over shows its new person, and its history shows who had it before.
+
+### What agents did, in one list (product:agent-activity)
+
+The board's events can be narrowed to what was done by agents, and to one automation identity, access key, assistant, or
+sentinel, so an operator reads a night's acts in one place and need not open each chunk. Each entry names the act, what
+it changed, who did it, and the person they answer to.
+
+Acceptance:
+
+- An operator filters the events to `blizzard-gardener` and sees everything it changed last night, in order.
+- An operator sees only what agents did, with nothing people did by hand.
+- A member granted only `winter` sees only what agents did in `winter`.
+- The same list can be read from the CLI.
+
 ### Checked when work starts (product:checked-at-start)
 
-Work starts only while its accountable user still belongs to the tenant. A person who stays and loses a verb does not
-stop their work: it starts as before, and an act it may no longer take is refused when it tries. What is already running
-carries on to the end of its step (`decision:access-model/checked-at-start`).
+Work starts only while its accountable user still belongs to the tenant. This is checked before every step of a chunk,
+those the hub runs itself included, and before every event a sentinel takes, not only when a runner first takes the
+work. A person who stays and loses a verb does not stop their work: it starts as before, and an act it may no longer
+take is refused when it tries. What is already running carries on to the end of its step
+(`decision:access-model/checked-at-start`).
 
 Acceptance:
 
@@ -325,3 +410,5 @@ Acceptance:
 - When a member loses a verb their automation uses, the automation still starts, and is refused that act with the verb
   it needed named. Once the member regains the verb, the act succeeds from the automation's next start.
 - A session already running when its person is removed or loses a verb finishes its step.
+- A member is removed while their chunk is being built. The build finishes, and neither its review nor its delivery
+  starts until someone takes the chunk over.

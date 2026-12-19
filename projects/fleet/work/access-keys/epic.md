@@ -89,7 +89,8 @@ Acceptance:
 - A contributor's attempt to create a key for an identity holding `admin` is refused.
 - After a verb its person lacks is added to an identity, that person's key for it keeps working, and is refused that
   verb.
-- When a member is removed from the tenant, the next call made with any of their keys there is refused.
+- When a member is removed from the tenant, their keys there are revoked, and the next call made with one is refused.
+- A person who is removed and later invited back finds their old keys still revoked, and creates new ones.
 
 ### Only a signed-in person creates a key (product:people-create-keys)
 

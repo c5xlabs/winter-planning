@@ -18,8 +18,9 @@ assistant needed only now and then should still be connected when it is needed.
 
 **Decider:** product owner
 
-The first version's tools change work as well as read it, and the identity's grant alone decides which an assistant may
-use. The operator wants an assistant that can oversee the whole factory, which one that only reads cannot do.
+The first version's tools change work as well as read it: they move chunks along, and read and answer questions. The
+operator wants an assistant that keeps the factory moving, which one that only reads cannot do. Configuration can wait,
+because it changes seldom and the board and CLI already cover it.
 
 ## Who a connected assistant is (decision:mcp-server/connection-identity)
 

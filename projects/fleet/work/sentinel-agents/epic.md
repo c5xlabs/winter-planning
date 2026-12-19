@@ -33,6 +33,7 @@ per factory but one per scope, and within its scope it is alone: a single activa
 - An outside overseer. An assistant such as Grok Bot that watches the whole factory connects through `epic:mcp-server`;
   a sentinel is the fleet's own, and holds one role.
 - A builder. A sentinel has no workspace and no code, and turns what it finds into work for the fleet to do.
+- A general-purpose agent. It has the blizzard CLI and the web, and no other tool.
 - A hub with a model. The hub never holds model access; the agent runs on a runner like every other session.
 
 ## Depends on
@@ -44,8 +45,8 @@ per factory but one per scope, and within its scope it is alone: a single activa
 ### Defined by the tenant (product:tenant-defined)
 
 Each tenant configures its own sentinel agents: the role each plays, what it is told to do, and what wakes it. Beyond
-the factory's own oversight, a role may be whatever the tenant wants held by one agent, such as granting every new user
-a guest role. Blizzard supplies none, so a new tenant has no sentinel until someone there defines one
+the factory's own oversight, a role may be whatever the tenant wants held by one agent, such as deciding which waiting
+chunks are worth promoting. Blizzard supplies none, so a new tenant has no sentinel until someone there defines one
 (`decision:sentinel-agents/none-supplied`).
 
 Acceptance:
@@ -63,7 +64,8 @@ Acceptance:
 
 - A gardening sentinel whose identity holds `garden:triage` in `winter` accepts a proposal there with nobody confirming
   it.
-- The same sentinel, told to leave proposals that change the public API, leaves one open for the operator and says why.
+- The same sentinel, told to leave proposals that change the public API, leaves one open for the operator and reports
+  why (`product:operator-reports`).
 - A sentinel whose identity lacks `garden:triage` is refused when it tries to accept a proposal.
 
 ### No workspace and no code (product:no-workspace)
@@ -78,6 +80,17 @@ Acceptance:
   has.
 - A sentinel woken by an escalated chunk reads the chunk's conversations and artifacts in the hub, and creates a chunk
   for the fix it thinks is needed.
+
+### Only the blizzard CLI and the web (product:sentinel-tools)
+
+A sentinel has two tools: the blizzard CLI, through which it reads and acts on the hub, and web lookup, searching and
+reading pages. It cannot run any other command, or read or write a file on the machine it runs on, whatever the runner
+lets its workers do (`decision:sentinel-agents/tools`).
+
+Acceptance:
+
+- A sentinel looks up a library's release notes on the web, and creates a chunk that cites them.
+- A sentinel told to read a file on the runner's machine, or to run a command other than blizzard's, is refused.
 
 ### Session settings stated inline (product:inline-settings)
 
@@ -137,33 +150,42 @@ Acceptance:
 
 ### Every turn reaches the factory (product:every-turn-recorded)
 
-The factory holds every turn a sentinel takes, as it happens, so what the agent did and why is always traceable. A turn
-the factory never received is a turn that did not count.
+The factory holds every turn a sentinel takes, as it happens, so what the agent did and why is always traceable. What a
+sentinel does on the hub takes effect when it does it, and stands whatever becomes of its conversation.
 
 Acceptance:
 
 - For any act a sentinel made, the operator reads the turn that made it and the turns that led to it.
-- A turn a runner took but never delivered changes nothing the factory acts on.
+- A sentinel accepts a proposal and its runner is lost a moment later. The proposal stays accepted.
 
 ### One turn at a time (product:turn-at-a-time)
 
 A sentinel takes one turn, the runner saves it to the hub, and only then does the next begin, so the agent is never more
-than one turn ahead of what the factory holds. A runner that falls silent, or a turn that never ends, loses the sentinel
-rather than holding it (`decision:sentinel-agents/turn-timeout`), and another runner takes it up in a new conversation,
-with the last saved notes and whatever was not finished.
+than one turn ahead of what the factory holds. A runner that falls silent loses the sentinel rather than holding it
+(`decision:sentinel-agents/turn-timeout`), and another takes it up in a new conversation, with the last saved notes and
+the events still queued.
 
 Acceptance:
 
 - A sentinel's next turn does not start until its previous turn is saved at the hub.
-- When the runner running a sentinel goes silent, another takes the sentinel up, and the event it was working on is
-  handled again.
+- When the runner running a sentinel goes silent, another takes the sentinel up and goes on with the next event in its
+  queue.
 - A turn that arrives after its runner lost the sentinel can be read, marked as late, and is not built on.
 
 ### Woken, then at rest (product:wake-react-stop)
 
-An agent is not left running. An event it is declared for wakes it, such as a gardening proposal being raised or a chunk
-escalating, or so does a regular interval, such as checking that the factory is not stalled. It works through what is
-queued for it, then stops. Events arriving while it sleeps or works are queued for it, not lost and not run in parallel.
+An agent is not left running. What it is declared for wakes it: any of the events below, a regular interval, such as
+checking hourly that the factory is not stalled, or an operator waking it by hand. It works through what is queued for
+it, then stops. Events arriving while it sleeps or works are queued for it, not lost and not run in parallel.
+
+| Event                  | When it happens                                                   |
+| ---------------------- | ----------------------------------------------------------------- |
+| Proposal raised        | A gardening proposal is waiting for an answer.                    |
+| Chunk awaits promotion | A chunk is put forward, and nothing has released it to the fleet. |
+| Chunk escalated        | A chunk has stopped and needs someone to look at it.              |
+| Question asked         | A worker asked a question and is waiting for the answer.          |
+| Gate opened            | A chunk is waiting at a gate for a decision.                      |
+| Chunk delivered        | A chunk's work has landed.                                        |
 
 Acceptance:
 
@@ -171,6 +193,24 @@ Acceptance:
   then stops.
 - Two proposals arriving together are handled one after the other by the same agent.
 - An agent declared on an interval wakes on that interval with nothing else prompting it.
+- A worker asks a question, and a sentinel declared for questions, whose identity holds `question:answer`, answers it
+  and the worker goes on.
+
+### Each event is handed over once, with a time limit (product:event-time-limit)
+
+An event is processed once it reaches a sentinel, and is never handed over again, however that conversation ends. A
+sentinel has thirty minutes for each event, or whatever its definition says instead. When the time runs out its
+conversation is stopped, and it goes on with the next event in a new one, so a sentinel that goes astray never holds up
+the rest (`decision:sentinel-agents/handed-over-once`).
+
+Acceptance:
+
+- A sentinel still working on an event after thirty minutes is stopped, and starts on the next one.
+- What it did for that event before it was stopped stands.
+- The person a sentinel answers to is removed while it works through its queue. It finishes the event in hand and starts
+  on no other (`product:access-model/checked-at-start`).
+- The sentinel's history shows which conversations were cut short, by the time limit or by a lost runner, and on which
+  event. An operator can wake the sentinel by hand to look at it again.
 
 ### Notes carried from wake to wake (product:notes-between-wakes)
 
@@ -205,6 +245,24 @@ Acceptance:
 - A sentinel rotates at 250,000 tokens unless its definition says otherwise.
 - An operator sees in a sentinel's history where it rotated or compacted.
 
+### Reports for the operator (product:operator-reports)
+
+A sentinel can send the operator a report, a deliberate act of its own like accepting a proposal: a summary of what it
+did, the reason it left something alone, or an answer it was asked for. Its instructions say when it should. A report is
+written for people, where its notes are written for its next wake (`decision:sentinel-agents/reports-apart`).
+
+The board shows the reports of every sentinel in one feed, newest first, and each says which sentinel wrote it, when,
+and what it is about. A report about a chunk or a proposal shows there too ([mockup](./mockups/hub-reports.html)).
+
+Acceptance:
+
+- A gardening sentinel leaves a proposal open and reports why. The operator reads the reason in the feed, and on the
+  proposal itself.
+- A sentinel told to sum up each morning sends one report a day, and nothing else it does appears in the feed.
+- From a report, the operator reaches the conversation it came from.
+- An operator narrows the feed to one sentinel or one project, and reads the same feed from the CLI.
+- A member granted only `winter` sees no report about `blizzard`.
+
 ### Runners volunteer (product:runner-volunteers)
 
 A runner's configuration says which sentinels it serves, beside the projects it serves for chunks: the tenant's, those
@@ -237,7 +295,7 @@ Acceptance:
 - A runner whose subscription has nothing left takes up no sentinel, and another runner serving it does.
 - A runner that goes over its pace while a sentinel has three events queued finishes the one in hand, and another runner
   handles the rest.
-- A subscription that runs out partway through an event gives the sentinel up, and the event is handled again.
+- A subscription that runs out partway through an event gives the sentinel up, and another runner handles the next one.
 - A runner limited to two agents, whose sentinels count, takes up no sentinel while it works two chunks, and takes only
   one chunk while it runs a sentinel.
 - The same runner, whose sentinels do not count, runs a sentinel beside its two chunks.

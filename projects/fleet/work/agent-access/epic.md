@@ -28,8 +28,8 @@ again. With that, the factory can set up a new project on its own, and begin to 
 
 ## What this epic is not
 
-- A loosening of the builder. A worker's confinement stays exactly as it is, and an agent-operator's credential never
-  reaches a builder's session.
+- A loosening of the builder. A worker's confinement stays exactly as it is, and blizzard never gives a builder an
+  agent-operator's credential.
 - A way across the tenant wall. No agent acts in a tenant other than the one its work was queued in.
 - A second permission model. What an agent may do is stated in the verbs, roles, and areas `epic:access-model` defines
   for people.
@@ -46,23 +46,25 @@ again. With that, the factory can set up a new project on its own, and begin to 
 
 ### An identity per kind of work (product:work-identity)
 
-Work declares the kind of agent it runs as, a builder or an agent-operator, and the agent runs with that identity and no
-other.
+A graph marks which of its steps act on the hub. Those run as an agent-operator, with the access chosen for the work
+(`product:run-as-chosen`), and every other step runs as a builder.
 
 Acceptance:
 
-- Work declared to run as an agent-operator acts on the hub through its own credential.
-- Work declared to run as a builder cannot act on the hub, exactly as today.
+- A graph builds a change and then sets up a cadence. Only the step marked as acting on the hub is given access to it.
+- A step that is not marked is given no access to the hub, exactly as today, whatever the work was set to run as.
 
 ### On behalf of a person, or as an identity (product:run-modes)
 
 Work that acts on the hub declares how: on behalf of its person, reaching what that person reaches, or as an automation
 identity (`product:access-model/automation-identities`), reaching only what both the identity's grant and its person's
-allow. Either way the work answers to its person (`product:access-model/accountable-user`).
+allow. Either way the work answers to its person (`product:access-model/accountable-user`), who is whoever promoted it
+once it has been promoted.
 
 Acceptance:
 
 - Work queued on behalf of a `blizzard` admin adds a scope to `blizzard`.
+- A contributor queues work on their own behalf and an admin promotes it. It reaches what the admin reaches.
 - Work running as an identity holding `contributor` in `blizzard` is refused a change to `blizzard`'s configuration,
   even when its person is an admin there, and does not see `winter`.
 - An identity holding `admin` across the tenant adds a project to its tenant.
@@ -70,9 +72,10 @@ Acceptance:
 ### What work runs as is chosen and shown (product:run-as-chosen)
 
 Whoever queues work or sets up a cadence chooses what it runs as, on the board or from the CLI: a builder, an
-agent-operator on their own behalf, or an agent-operator as an automation identity. Left alone, it is a builder, which
-is what every agent is today: it does its chunk's work and has no access to the hub beyond that. Access is therefore
-something a person gives to work, never something work has because nobody chose.
+agent-operator on their own behalf, or an agent-operator as an automation identity. The choice covers the steps its
+graph marks as acting on the hub. Left alone, every step is a builder, which is what every agent is today: it does its
+chunk's work and has no access to the hub beyond that. Access is therefore something a person gives to work, never
+something work has because nobody chose.
 
 Acceptance:
 
@@ -118,9 +121,9 @@ Acceptance:
 
 Any runner in the tenant may be handed an agent-operator's work, and with it the privileged access that work runs with,
 whoever set the runner up or owns the machine it is on, and even when that person holds none of that access themselves.
-Whoever controls the machine could use that access while the work runs. This is an accepted risk
-(`decision:agent-access/runners-trusted`), so an operator adds only machines they trust, and blizzard says so where a
-runner is added.
+Whoever controls the machine could use that access while the work runs, and so could another agent working there at the
+same time. This is an accepted risk (`decision:agent-access/runners-trusted`), so an operator adds only machines they
+trust, and blizzard says so where a runner is added.
 
 Acceptance:
 
@@ -141,12 +144,12 @@ Acceptance:
 
 ### The credential lives with the work (product:scoped-credential)
 
-The credential an agent-operator uses is issued for its work, held only for as long as that work runs, and gone when it
-ends, so an agent's authority is never a standing key someone can pick up later.
+The credential an agent-operator uses is issued for one step of its work, held only for as long as that step runs, and
+gone when it ends, so an agent's authority is never a standing key someone can pick up later.
 
 Acceptance:
 
-- When the work ends, its credential no longer acts on the hub.
+- When the step ends, its credential no longer acts on the hub.
 
 ### Every act on the record (product:attributed-acts)
 
@@ -160,4 +163,3 @@ Acceptance:
 ## Left for later
 
 - Ending work already running when its person is removed or loses a verb; for now that work finishes its step.
-- Handing a departed person's automations to someone else, who would then answer for them.

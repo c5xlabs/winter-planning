@@ -34,11 +34,16 @@ Engineering for `epic:sentinel-agents`.
 - engineering:definition-parser — The board's form, the file, and the CLI all pass through one parser and one set of
   checks, with file references inlined as a graph's prompts are when it is minted. Serves `product:definition-file`.
 - engineering:wake-queue — Wakes are queued per sentinel and scope and drained by the holder of its lease. A wake leaves
-  the queue only once it is handled, so one interrupted partway is delivered again. Serves `product:wake-react-stop` and
+  the queue when a conversation takes it, and is never delivered twice. Serves `product:event-time-limit` and
   `product:turn-at-a-time`.
+- engineering:wake-recorded — A wake is written in the same transaction as the fact that causes it, never read off the
+  live event stream, which keeps only recent frames in memory. Serves `product:wake-react-stop`.
+- engineering:sentinel-tools — The harness refuses a sentinel every tool but the blizzard CLI and web lookup, under
+  every value of the runner's `autonomy`. Serves `product:sentinel-tools`.
 
 ## Open questions
 
 - **Engineering:** Whether the turn driver the OpenCode 2 binding already uses generalizes to driving every harness one
   turn at a time, or whether some harness cannot be driven that way.
+- **Engineering:** How each harness is held to one command, since the blizzard CLI is run through a shell.
 - **Engineering:** Whether an interval wake rides `epic:cadence`'s scheduling or needs its own.

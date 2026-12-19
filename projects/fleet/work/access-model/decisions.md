@@ -83,8 +83,7 @@ area would keep running after the person who set it up left, and nobody would an
 Removing a person from the tenant stops their work from starting, and leaves what is already running to finish its step.
 Losing a verb stops nothing from starting: the work runs and is refused what it may no longer do, so there is one rule
 for what an automation may do, and its failure says what is missing. It is the least a first version can do and still
-let an operator cut off a departed employee's work; ending running work and handing a departed person's automations to
-someone else can come later.
+let an operator cut off a departed employee's work; ending running work can come later.
 
 ## Who answers for a chunk (decision:access-model/ingested-work)
 
@@ -92,4 +91,5 @@ someone else can come later.
 
 A chunk answers to whoever ingested it until it is promoted, and then to whoever promoted it. Ingesting is putting work
 forward and promoting is signing off on it, so the person who released it to the fleet answers for what it does; a chunk
-a cadence promotes answers to the cadence's person.
+a cadence promotes answers to the cadence's person. Editing a cadence does not take it over, since fixing a schedule
+should not make someone answer for all its work, or change what that work may reach.

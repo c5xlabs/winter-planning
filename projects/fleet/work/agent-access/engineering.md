@@ -10,10 +10,10 @@ Engineering for `epic:agent-access`.
 - engineering:checked-at-the-hub — The agent's grant and the queuer's bound are enforced by the hub on every act the
   credential makes, through the same check a member's session passes (`engineering:access-model/one-check`), never by
   the runner or the agent. Serves `product:run-modes` and `product:bounded-by-queuer`.
+- engineering:hub-steps-apart — A step that acts on the hub never shares or resumes a session with one that does not, so
+  a builder's session is never handed the credential. Serves `product:work-identity`.
 
 ## Open questions
 
-- **Engineering:** How the credential reaches the agent's session without passing through a place a builder's session
-  could read it, on a runner that may run both.
 - **Engineering:** Whether the agent acts through the blizzard CLI with the issued credential, the same surface a person
   uses, or through a narrower one.

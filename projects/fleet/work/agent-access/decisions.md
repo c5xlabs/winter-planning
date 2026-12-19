@@ -1,13 +1,21 @@
 # Agents that act on the hub decisions
 
+## Instructions can change after approval (decision:agent-access/changed-instructions)
+
+**Decider:** product owner
+
+Work reads its issue when it runs, so someone who can edit that issue can change what an agent-operator is told after
+its person approved it. The risk is accepted: whoever can edit the issues of a linked source is trusted with the work
+they describe.
+
 ## Runners are trusted, at an accepted risk (decision:agent-access/runners-trusted)
 
 **Decider:** product owner
 
 Every runner is trusted with privileged access, regardless of who owns the machine it is on. The risk is accepted: that
-person could take the credential of work running there and act with it until the work ends, beyond anything they were
-granted. Only someone holding `runner:add` can bring a runner in, which is the safeguard for now, and
-`epic:untrusted-runners` would lift the need to trust the machine.
+person, or another agent working on the same machine, could take the credential of work running there and act with it
+until its step ends, beyond anything they were granted. Only someone holding `runner:add` can bring a runner in, which
+is the safeguard for now, and `epic:untrusted-runners` would lift the need to trust the machine.
 
 ## No verb is closed to agents (decision:agent-access/no-reserved-acts)
 
