@@ -1,4 +1,4 @@
-# Agent identity and capabilities decisions
+# Agents that act on the hub decisions
 
 ## When the queuer's authority changes (decision:agent-identity/queuer-leaves)
 

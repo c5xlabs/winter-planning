@@ -4,7 +4,7 @@ refinement: outline
 status: planned
 ---
 
-# Agent identity and capabilities
+# Agents that act on the hub
 
 A standalone epic; its requirements are inline below.
 

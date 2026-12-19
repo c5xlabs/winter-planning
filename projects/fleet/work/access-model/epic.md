@@ -106,6 +106,13 @@ tenant starts with three, `guest`, `contributor`, and `admin`, each allowing wha
 every verb and cannot be changed or removed, so a tenant can never lock itself out. Changing a role changes the reach of
 everyone who holds it.
 
+A role belongs to the one tenant that defined it. A person in several tenants holds a separate grant in each, and two
+tenants that each define a `gardener` share nothing but the word.
+
+A role still in use cannot be removed. The refusal names everything that holds it, members, invitations not yet
+accepted, automation identities, and access keys, so the operator moves them to another role first and nobody loses
+their reach as a side effect.
+
 The verbs each role starts with, and where each verb can be held:
 
 | Verb              | Held in           | `guest` | `contributor` | `admin` |
@@ -137,7 +144,10 @@ Acceptance:
 - An attempt to change or remove `admin` is refused.
 - A member whose role holds `chunk:ingest` and not `chunk:control` ingests a chunk, and is refused when they try to
   promote it.
-- **Proposed.** A role that anyone still holds cannot be removed.
+- A person who is `admin` in one tenant and `guest` in another changes work in the first and only watches in the second.
+- Changing `gardener` in one tenant changes nobody's reach in another.
+- **Proposed.** Removing a role that a member and an automation identity hold is refused, naming both. Once they are
+  moved to another role, it can be removed.
 
 ### A role per area (product:area-grants)
 
@@ -235,6 +245,35 @@ Acceptance:
   identity. The cadence keeps starting, its work is refused a change to a routine, and the admin was told before saving
   that this cadence would not gain it.
 - The member is later granted `routine:edit`, and the cadence's work can change a routine from its next start.
+
+### Access is managed on the board (product:access-on-the-board)
+
+The board's settings hold everything this epic lets an operator grant. Roles show as a grid, the tenant's roles across
+the top and the verbs down the side, so what each role allows reads at a glance and is changed in place. Members show
+every grant they hold, each a role and an area, and automation identities show theirs beside what acts as them. A change
+that reaches others shows whom it affects before it is saved. Someone who manages only a project finds the same members
+and identities, kept to that project, and sees the roles without being able to change them.
+
+Acceptance:
+
+- A tenant admin creates a role, ticks its verbs, renames it, and removes it, and sees who holds it.
+- `admin` shows in the grid and cannot be changed, and neither can a verb the person looking does not hold.
+- A tenant admin makes a member a `contributor` in `winter` alone, and the member's entry shows that role and area.
+- Before a change to a role is saved, the operator sees the members and identities whose reach it changes.
+- A project admin sees only their project's grants and identities, and cannot change a role.
+
+### Access is managed from the CLI (product:access-from-the-cli)
+
+Everything the board lets an operator do with roles, members, and automation identities can be done from the CLI, under
+the same limits, so access can be set up by a script as well as by hand.
+
+Acceptance:
+
+- The CLI lists every verb with what it allows, and every role with the verbs it holds.
+- An operator creates a role, adds a verb to it, takes one away, and removes it.
+- An operator grants and revokes a member's role in the tenant or in one project.
+- An operator creates an automation identity, changes its grant, removes it, and lists what acts as it.
+- A change the board would warn about prints the same warning before it is made.
 
 ### Every piece of work answers to a person (product:accountable-user)
 
