@@ -27,8 +27,9 @@ answers no question blizzard's fact log cannot already answer.
 
 ### A profile as a named bundle (product:named-profile)
 
-The model tier, effort, context ceiling, rotation thresholds, and permission posture a session runs under are carried
-under one name (`decision:worker-profiles/profile-home`).
+The settings a session runs under are carried under one name (`decision:worker-profiles/profile-home`): its models,
+effort, rotation, compaction, and accepted harnesses, the same ones a graph's sessions and a sentinel
+(`product:sentinel-agents/inline-settings`) state for themselves, and its permission posture.
 
 Acceptance:
 

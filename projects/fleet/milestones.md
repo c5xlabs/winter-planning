@@ -17,23 +17,34 @@ after the services change names, and operators keep their runners and work histo
 
 ## Autonomy (milestone:autonomy)
 
-Leave the fleet to run itself: it keeps its own schedule, takes up work the moment something happens, reaches first for
-what is most urgent, hands each piece to the runner and the settings suited to it, clears the road for a change too
-large to share it, and keeps watch over itself through agents that each hold their role alone — without the operator
-choreographing any of it.
+Leave the fleet to run itself: it keeps its own schedule and reaches first for what is most urgent. An assistant the
+operator already uses, such as Grok Bot, oversees the whole factory, while the fleet's own agents each hold one standing
+role alone, such as approving what gardening proposes. Each of them has only the access it was given, and none of it
+waits on the operator.
 
-| Epic                         | Status    |
-| ---------------------------- | --------- |
-| `epic:cadence`               | delivered |
-| `epic:signals`               | planned   |
-| `epic:urgency`               | delivered |
-| `epic:tagging`               | planned   |
-| `epic:worker-profiles`       | planned   |
-| `epic:chokepoint/chokepoint` | planned   |
-| `epic:chokepoint/epic-dwf`   | planned   |
-| `epic:sentinel-agents`       | planned   |
-| `epic:access-model`          | planned   |
-| `epic:agent-identity`        | planned   |
+| Epic                   | Status    |
+| ---------------------- | --------- |
+| `epic:cadence`         | delivered |
+| `epic:urgency`         | delivered |
+| `epic:access-model`    | planned   |
+| `epic:access-keys`     | planned   |
+| `epic:mcp-server`      | planned   |
+| `epic:agent-access`    | planned   |
+| `epic:sentinel-agents` | planned   |
+
+## Work streams (milestone:work-streams)
+
+Tune how work flows through the hub and out to the runners: trouble noticed elsewhere arrives as work, each runner takes
+the kinds of work it is meant for, a change too large to share the road gets it to itself, and each kind of session runs
+on the settings suited to it.
+
+| Epic                         | Status  |
+| ---------------------------- | ------- |
+| `epic:signals`               | planned |
+| `epic:tagging`               | planned |
+| `epic:chokepoint/chokepoint` | planned |
+| `epic:chokepoint/epic-dwf`   | planned |
+| `epic:worker-profiles`       | planned |
 
 ## Foundational seams (milestone:foundational-seams)
 
@@ -78,6 +89,7 @@ Ideas for where the fleet goes next, not yet needed by any milestone.
 | `epic:preview`                                 | planned     |
 | `epic:provider-kit`                            | planned     |
 | `epic:terraform-provider`                      | planned     |
+| `epic:untrusted-runners`                       | planned     |
 | `epic:tenant-telemetry`                        | planned     |
 | `epic:demo`                                    | planned     |
 | `epic:code-harness-window/agent-observer`      | planned     |

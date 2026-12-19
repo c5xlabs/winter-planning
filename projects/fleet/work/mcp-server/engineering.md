@@ -1,0 +1,29 @@
+# Outside agents through MCP engineering
+
+Engineering for `epic:mcp-server`.
+
+## What already holds
+
+- **The hub already signs people in for its own clients.** Its authorize endpoint redirects through the configured
+  provider and, for the CLI, exchanges a one-time code under PKCE for a session. It accepts only the built-in CLI and
+  registered runners and hosts, and has no approval page. (Blizzard `src/blizzard/hub/api/idp.py`)
+- **A runner's sign-in token is not a hub credential.** It tells the runner who a person is and expires after 60
+  seconds. It must not become the token an outside app calls the hub with. (Blizzard `src/blizzard/hub/api/idp.py`)
+
+## Brief requirements
+
+- engineering:standard-mcp-authorization — Discovery, authorization, and token exchange follow the MCP authorization
+  specification, with no client-specific path. Serves `product:connect-by-approval`.
+- engineering:connection-token-bound — An access token names one connection and is accepted only by the hub that issued
+  it. Serves `product:connection-reach`.
+- engineering:connection-token-renewal — Access tokens live at most one hour, and each renewal replaces the refresh
+  token; reuse of a replaced one ends the connection, and disuse never does. Serves `product:standing-connection`.
+- engineering:connection-one-check — Every tool call passes `engineering:access-model/one-check`; filtering the tool
+  list is never the control. Serves `product:connection-reach`.
+
+## Open questions
+
+- **Engineering:** Whether the hub serves MCP itself or a separate process does, and how that process would hold a
+  caller's credential.
+- **Engineering:** Which MCP clients, Grok Bot among them, support the specification's client registration and token
+  renewal as written.

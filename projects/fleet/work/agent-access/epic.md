@@ -1,10 +1,10 @@
 ---
-epic: agent-identity
+epic: agent-access
 refinement: outline
 status: planned
 ---
 
-# Agent identity and capabilities
+# Agents that act on the hub
 
 A standalone epic; its requirements are inline below.
 
@@ -33,6 +33,10 @@ again. With that, the factory can set up a new project on its own, and begin to 
 - A way across the tenant wall. No agent acts in a tenant other than the one its work was queued in.
 - A second permission model. What an agent may do is stated in the verbs, roles, and areas `epic:access-model` defines
   for people.
+- A credential for an agent outside the fleet. A machine's key is `epic:access-keys`, and a connected assistant is
+  `epic:mcp-server`; both outlive any one piece of work, which an agent-operator's credential never does.
+- A judgment of the machine. Every runner in the tenant is trusted (`product:runners-trusted`). Runners that need not be
+  are `epic:untrusted-runners`.
 
 ## Depends on
 
@@ -53,8 +57,8 @@ Acceptance:
 ### On behalf of a person, or as an identity (product:run-modes)
 
 Work that acts on the hub declares how: on behalf of its person, reaching what that person reaches, or as an automation
-identity (`product:access-model/automation-identities`), reaching only what the identity's grant allows. Either way the
-work answers to its person (`product:access-model/accountable-user`).
+identity (`product:access-model/automation-identities`), reaching only what both the identity's grant and its person's
+allow. Either way the work answers to its person (`product:access-model/accountable-user`).
 
 Acceptance:
 
@@ -63,11 +67,27 @@ Acceptance:
   even when its person is an admin there, and does not see `winter`.
 - An identity holding `admin` across the tenant adds a project to its tenant.
 
+### What work runs as is chosen and shown (product:run-as-chosen)
+
+Whoever queues work or sets up a cadence chooses what it runs as, on the board or from the CLI: a builder, an
+agent-operator on their own behalf, or an agent-operator as an automation identity. Left alone, it is a builder, which
+is what every agent is today: it does its chunk's work and has no access to the hub beyond that. Access is therefore
+something a person gives to work, never something work has because nobody chose.
+
+Acceptance:
+
+- Work queued without a choice runs as a builder, exactly as it would have before this epic.
+- The choices offer only the identities the person may use, and none at all to someone who may use none.
+- A chunk's detail and a cadence's detail show what it runs as, on the board and in the CLI.
+- A person who holds the access it takes changes what a cadence runs as from its detail, and the next chunk it mints
+  runs that way. Anyone else sees the choice and cannot change it.
+
 ### Never above the person it answers to (product:bounded-by-queuer)
 
-An agent-operator's authority is borrowed from its person and can never exceed theirs: work starts only while that
-person holds every grant it runs with, and work an agent-operator queues answers to the same person and reaches no
-further than the agent itself (`decision:agent-identity/queuer-leaves`).
+An agent-operator's authority is borrowed from its person and can never exceed theirs: work does only what both its
+identity and its person may do (`decision:access-model/both-allow`), and starts only while that person belongs to the
+tenant. A change to what either may do never stops the work from starting. Work an agent-operator queues answers to the
+same person and reaches no further than the agent itself (`decision:agent-access/queuer-leaves`).
 
 Acceptance:
 
@@ -75,7 +95,39 @@ Acceptance:
 - A contributor's attempt to queue work as an identity holding `admin` anywhere is refused.
 - A person who is `admin` of `blizzard` and a guest elsewhere may queue work as a `blizzard` admin identity, and is
   refused a tenant-wide one.
+- After a verb its person lacks is added to an identity, work already set to run as it keeps starting, and is refused
+  that verb.
 - Work an agent-operator queues shows the same person as the agent's own work, and is refused any grant the agent lacks.
+
+### An agent may hold any verb (product:no-reserved-acts)
+
+An agent may hold any verb a person may, managing members and their roles included, and may act as a hub administrator,
+creating tenants among the rest, when it works on behalf of a person who is one
+(`decision:agent-access/no-reserved-acts`). It never does more than the person it answers to, and never changes its own
+grant. Only creating access keys and approving connections wait for a signed-in person, as they do for everything that
+is not one (`decision:access-keys/people-create-keys`).
+
+Acceptance:
+
+- Work running as an identity that holds `user:manage` makes a member a contributor, and the record shows the agent and
+  the person it answers to.
+- Work on behalf of a hub administrator creates a tenant. The same work on behalf of anyone else is refused.
+- An agent's attempt to widen its own identity's grant, or to create an access key, is refused.
+
+### Every runner is trusted (product:runners-trusted)
+
+Any runner in the tenant may be handed an agent-operator's work, and with it the privileged access that work runs with,
+whoever set the runner up or owns the machine it is on, and even when that person holds none of that access themselves.
+Whoever controls the machine could use that access while the work runs. This is an accepted risk
+(`decision:agent-access/runners-trusted`), so an operator adds only machines they trust, and blizzard says so where a
+runner is added.
+
+Acceptance:
+
+- An admin's work runs with the admin's access on a runner that a contributor owns the machine of.
+- The same work reaches the same things on every runner that takes it.
+- Someone adding a runner is told, on the board and in the CLI, that its machine will be trusted with the access of any
+  work it runs.
 
 ### Only someone who holds its reach changes it (product:edits-held-to-reach)
 
@@ -84,7 +136,8 @@ the grant the automation runs with, checked against whoever makes the change at 
 
 Acceptance:
 
-- A person demoted below what their automation runs as can no longer change it, and it does not start for them.
+- A person demoted below what their automation runs as can no longer change it. It still starts, and is refused what
+  they may no longer do.
 
 ### The credential lives with the work (product:scoped-credential)
 
@@ -106,12 +159,5 @@ Acceptance:
 
 ## Left for later
 
-- Ending work already running when its person is removed or demoted; for now that work finishes its step.
+- Ending work already running when its person is removed or loses a verb; for now that work finishes its step.
 - Handing a departed person's automations to someone else, who would then answer for them.
-
-## Open questions
-
-- **Product owner:** Whether an agent may ever hold hub administrator, creating tenants as a person in that role can, or
-  whether that stays reserved to people.
-- **Product owner:** Which verbs an agent may never be granted, whatever its person holds: whether managing the tenant's
-  members and their roles stays with people alone.

@@ -1,6 +1,6 @@
-# Agent identity and capabilities engineering
+# Agents that act on the hub engineering
 
-Engineering for `epic:agent-identity`.
+Engineering for `epic:agent-access`.
 
 ## Brief requirements
 
