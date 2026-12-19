@@ -42,6 +42,10 @@ on the record as `grok-bot`, answering to the operator who connected it.
 - A guard on the assistant's judgment. Blizzard limits what a misled assistant can do, and does not detect that it was
   misled.
 
+## Left for later
+
+- Telling an assistant when something happens, such as a chunk escalating. Until then it finds out when it asks.
+
 ## Depends on
 
 - `epic:access-model`, for the automation identities, roles, and areas a connection is limited by.
@@ -88,8 +92,8 @@ Acceptance:
 
 ### Connections cannot widen access (product:connections-cannot-grant)
 
-**Proposed.** A connected assistant cannot create keys, approve connections, change an automation identity, or grant
-anyone a role, whatever role it holds, as with a key (`product:access-keys/keys-cannot-grant`).
+A connected assistant cannot create keys, approve connections, change an automation identity, or grant anyone a role,
+whatever role it holds, as with a key (`product:access-keys/keys-cannot-grant`).
 
 Acceptance:
 
@@ -115,8 +119,3 @@ What an assistant does is recorded under its identity, the connection it came th
 Acceptance:
 
 - A chunk an assistant ingests shows `grok-bot`, the connected app, and the person it answers to.
-
-## Open questions
-
-- **Product owner:** Whether an assistant may be told when something happens, such as a chunk escalating, or only finds
-  out when it asks.
