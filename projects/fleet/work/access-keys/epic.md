@@ -33,7 +33,7 @@ tenant.
 ## What this epic is not
 
 - A credential for the fleet's own work. An agent the fleet runs gets one that ends with its work
-  (`product:agent-identity/scoped-credential`).
+  (`product:agent-access/scoped-credential`).
 - A replacement for signing in. A person at their own machine still signs in through the browser.
 
 ## Left for later

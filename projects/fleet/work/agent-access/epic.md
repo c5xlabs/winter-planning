@@ -1,5 +1,5 @@
 ---
-epic: agent-identity
+epic: agent-access
 refinement: outline
 status: planned
 ---
@@ -70,8 +70,7 @@ Acceptance:
 An agent-operator's authority is borrowed from its person and can never exceed theirs: work does only what both its
 identity and its person may do (`decision:access-model/both-allow`), and starts only while that person still holds
 everything it has been running with. Adding to an identity never stops the work that runs as it. Work an agent-operator
-queues answers to the same person and reaches no further than the agent itself
-(`decision:agent-identity/queuer-leaves`).
+queues answers to the same person and reaches no further than the agent itself (`decision:agent-access/queuer-leaves`).
 
 Acceptance:
 

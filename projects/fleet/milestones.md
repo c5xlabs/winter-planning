@@ -29,7 +29,7 @@ waits on the operator.
 | `epic:access-model`    | planned   |
 | `epic:access-keys`     | planned   |
 | `epic:mcp-server`      | planned   |
-| `epic:agent-identity`  | planned   |
+| `epic:agent-access`    | planned   |
 | `epic:sentinel-agents` | planned   |
 
 ## Work streams (milestone:work-streams)

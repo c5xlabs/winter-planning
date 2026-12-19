@@ -15,7 +15,7 @@ tenant has. An operator who wants a collaborator to run the `winter` backlog, an
 the collaborator is a contributor everywhere or nowhere. As a tenant takes on more projects, and more people work in
 only some of them, the one word stops fitting anyone but the owner.
 
-The same gap blocks the agents. `epic:agent-identity` wants work that acts on the hub, such as setting up a cadence for
+The same gap blocks the agents. `epic:agent-access` wants work that acts on the hub, such as setting up a cadence for
 one project or restarting a stalled chunk, with a reach narrow enough to trust while nobody is watching. Three roles
 held tenant-wide cannot describe "may change `blizzard`'s cadences and garden, and nothing else", so an agent could only
 be given far more than its work needs.

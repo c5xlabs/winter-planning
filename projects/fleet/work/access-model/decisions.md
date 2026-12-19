@@ -58,7 +58,7 @@ Someone who should only suggest work, a person or an outside agent such as Grok 
 
 What a person or an agent may do is a set of verbs, bundled into named roles and held in an area, the tenant or one
 project. One shape serves members whose reach differs by project and agents whose reach must be exactly what their work
-needs, so `epic:agent-identity` grants an agent in these terms rather than inventing its own.
+needs, so `epic:agent-access` grants an agent in these terms rather than inventing its own.
 
 ## A project is an area (decision:access-model/project-areas)
 

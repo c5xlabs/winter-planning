@@ -36,8 +36,7 @@ on the record as `grok-bot`, answering to the operator who connected it.
 
 - The fleet's own standing agents. Those run on the fleet's runners and hold a role alone (`epic:sentinel-agents`); a
   connected assistant runs elsewhere and works beside them.
-- A way to run fleet work. Workers and agent-operators keep the credentials the fleet gives them
-  (`epic:agent-identity`).
+- A way to run fleet work. Workers and agent-operators keep the credentials the fleet gives them (`epic:agent-access`).
 - A second permission model. A connection is limited by the verbs, roles, and areas of `epic:access-model`.
 - A guard on the assistant's judgment. Blizzard limits what a misled assistant can do, and does not detect that it was
   misled.

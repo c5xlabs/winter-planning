@@ -34,7 +34,7 @@ is not one per factory but one per scope, and within its scope it is alone: a si
 
 ## Depends on
 
-- `epic:agent-identity`, for the credential and the bounded grant a sentinel acts on the hub with.
+- `epic:agent-access`, for the credential and the bounded grant a sentinel acts on the hub with.
 
 ## Requirements
 
@@ -141,7 +141,7 @@ Acceptance:
 ## Open questions
 
 - **Product owner:** What an agent may do on its own authority versus propose for a human, starting with the gardening
-  agent: which proposals it may approve, and how the operator tells it. `epic:agent-identity` would answer it with an
+  agent: which proposals it may approve, and how the operator tells it. `epic:agent-access` would answer it with an
   automation identity per agent, a role in the tenant or in the agent's project, and its wakes answer to the person who
   defined it (`epic:access-model`).
 - **Product owner:** Whether blizzard ships the gardening agent and the escalation agent as built-in roles or as
