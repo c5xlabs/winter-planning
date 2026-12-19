@@ -8,10 +8,10 @@ them out. A report sent only on purpose also keeps the feed worth reading. **Dec
 
 ## An event is handed over once (decision:sentinel-agents/handed-over-once)
 
-An event counts as processed when it reaches a sentinel, and a time limit stops one that never finishes. Handing an
-unfinished event over again would risk doing its work twice, and an event that always fails would block every one behind
-it. The cost is that an event cut short stays unfinished unless a person, or a later wake, picks it up. **Decider:**
-product owner.
+An event counts as processed when a sentinel has started on it, and a time limit stops one that never finishes. Handing
+an unfinished event over again would risk doing its work twice, and an event that always fails would block every one
+behind it. The cost is that an event cut short stays unfinished unless a person, or a later wake, picks it up.
+**Decider:** product owner.
 
 ## A sentinel's tools (decision:sentinel-agents/tools)
 
@@ -46,8 +46,7 @@ up. **Decider:** product owner.
 
 A runner that has not been in touch for two minutes loses the sentinel. That is shorter than a worker's hour, because
 every other event waits behind the one in hand. A turn stuck on a healthy machine is caught by the time limit on each
-event (`decision:sentinel-agents/handed-over-once`). A turn that arrives late is kept for reading and never built on.
-**Decider:** engineering.
+event (`decision:sentinel-agents/handed-over-once`). **Decider:** engineering.
 
 ## The lifetime scopes (decision:sentinel-agents/scopes)
 

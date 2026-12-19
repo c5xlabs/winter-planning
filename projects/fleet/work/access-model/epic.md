@@ -58,24 +58,24 @@ assistant such as Grok Bot, can act as an identity of its own instead of as the 
 ### Verbs name the acts (product:verbs)
 
 Every act a person or an agent can take in a tenant falls under exactly one named verb, and the verbs are a fixed set
-blizzard defines, not one a tenant extends (`decision:access-model/verb-set`). Some can be held in a project or across
-the tenant:
+blizzard defines, not one a tenant extends (`decision:access-model/verb-set`). A later epic that brings new acts brings
+the verb for them. Some can be held in a project or across the tenant:
 
-| Verb              | What it allows                                                                                  |
-| ----------------- | ----------------------------------------------------------------------------------------------- |
-| `fleet:view`      | See work, the queue, the backlog, events, the garden, and configuration.                        |
-| `transcript:read` | Read what a worker saw and did, and the analytics drawn from it.                                |
-| `chunk:ingest`    | Put work forward: ingest a chunk, or create a work item.                                        |
-| `chunk:control`   | Promote, pause, resume, requeue, restart, stop, complete, and edit work, and run a routine now. |
-| `question:answer` | Answer a question a worker asked.                                                               |
-| `gate:resolve`    | Decide an open gate.                                                                            |
-| `queue:reorder`   | Change the order of the queue and the backlog.                                                  |
-| `garden:triage`   | Accept, pass on, and edit garden proposals, and settle findings.                                |
-| `routine:edit`    | Change routines and the scopes they sweep.                                                      |
-| `cadence:edit`    | Change cadences.                                                                                |
-| `link:edit`       | Change a project's links to work sources and repositories.                                      |
-| `project:edit`    | Change a project's own settings; held tenant-wide, create a project.                            |
-| `user:manage`     | Grant and revoke roles; held tenant-wide, invite members and define roles.                      |
+| Verb              | What it allows                                                                                         |
+| ----------------- | ------------------------------------------------------------------------------------------------------ |
+| `fleet:view`      | See work, the queue, the backlog, events, the garden, and configuration.                               |
+| `transcript:read` | Read what a worker saw and did, and the analytics drawn from it.                                       |
+| `chunk:ingest`    | Put work forward: ingest a chunk, or create a work item.                                               |
+| `chunk:control`   | Promote, pause, resume, requeue, restart, stop, complete, edit, and group work, and run a routine now. |
+| `question:answer` | Answer a question a worker asked.                                                                      |
+| `gate:resolve`    | Decide an open gate.                                                                                   |
+| `queue:reorder`   | Change the order of the queue and the backlog.                                                         |
+| `garden:triage`   | Accept, pass on, and edit garden proposals, and settle findings.                                       |
+| `routine:edit`    | Change routines and the scopes they sweep.                                                             |
+| `cadence:edit`    | Change cadences.                                                                                       |
+| `link:edit`       | Change or remove a project's links to work sources and repositories; held tenant-wide, add one.        |
+| `project:edit`    | Change a project's own settings; held tenant-wide, create a project.                                   |
+| `user:manage`     | Grant and revoke roles; held tenant-wide, invite members and define roles.                             |
 
 The rest act on what the tenant owns, so they count only when held tenant-wide:
 
@@ -83,7 +83,7 @@ The rest act on what the tenant owns, so they count only when held tenant-wide:
 | ----------------- | ----------------------------------------------------------------------------------------- |
 | `graph:edit`      | Change graphs.                                                                            |
 | `config:edit`     | Change forges, credentials, secrets, work sources, repositories, urgencies, and settings. |
-| `runner:add`      | Add a runner or renew its token.                                                          |
+| `runner:add`      | Add a host or a runner, place a runner under a host, or renew either's token.             |
 | `runner:pause`    | Pause and resume a runner.                                                                |
 | `runner:retire`   | Retire and reinstate runners and hosts, and revoke their tokens.                          |
 | `analytics:admin` | Rebuild analytics.                                                                        |
@@ -101,8 +101,10 @@ Acceptance:
 - A person holding `fleet:view` and not `queue:reorder` sees the backlog in its order, and cannot change the order.
 - A person holding `config:edit` and not `routine:edit` gives the hub a file that changes a credential and a routine.
   Neither changes, and they are told that the routine needs `routine:edit`.
-- An agent holding only `fleet:view` and `garden:triage` accepts a garden proposal, and is refused when it tries to
+- A member holding only `fleet:view` and `garden:triage` accepts a garden proposal, and is refused when they try to
   change a cadence or pause a chunk.
+- A member holding `queue:reorder` and not `chunk:control` is refused when they try to group two chunks.
+- A member holding `runner:retire` and not `runner:add` is refused when they try to add a host.
 
 ### Reordering stays within one's projects (product:reorder-within-project)
 
@@ -206,14 +208,17 @@ Acceptance:
 ### Nothing of a hidden project shows elsewhere (product:no-project-leaks)
 
 What a person cannot reach in a project does not reach them by another way. Live updates about it go only to those who
-can see it, and updates that belong to no project go only to people with a tenant-wide grant. An export of the
-configuration holds only what the person exporting it can see. A chunk waiting on one in a project they cannot see says
-that it waits on a chunk in another project, and nothing more, and only someone who can see both projects can make one
-chunk wait on the other.
+can see it, and updates that belong to no project go only to people with a tenant-wide grant. A change to the shared
+queue or backlog reaches whoever can see a project it touched. The line of chunks waiting to land shows them their own
+projects' chunks, numbered among themselves (`product:reorder-within-project`). An export of the configuration holds
+only what the person exporting it can see. A chunk waiting on one in a project they cannot see says that it waits on a
+chunk in another project, and nothing more, and only someone who can see both projects can make one chunk wait on the
+other.
 
 Acceptance:
 
 - A member granted only `winter` has the board open while `blizzard`'s chunks move, and nothing on it changes.
+- A `winter` chunk moves in the queue, and the board of a member granted only `winter` shows it without a reload.
 - The same member exports the configuration and gets `winter`'s, with no mention of `blizzard`.
 - The same member opens a `winter` chunk that waits on a `blizzard` one, and sees that it waits on another project,
   without the chunk's name or a link to it.
@@ -222,17 +227,19 @@ Acceptance:
 ### The tenant's own records stay the tenant's (product:tenant-records)
 
 Forges, credentials, work sources, repositories, graphs, hosts, and runners belong to the tenant, so creating or
-changing one takes a tenant-wide grant. Linking a source or a repository a project may use, and the link's own settings,
-belong to the project, so a project's admin manages them for their project. A member who holds only project grants sees
-the work sources and repositories their projects link, and the tenant's graphs, which every project shares. Forges,
-credentials, the names of secrets, hosts, and runners show only to someone with a tenant-wide grant
+changing one takes a tenant-wide grant. So does linking a work source or a repository to a project, since a link lets
+the project's work change what it points at. Once linked, the link belongs to the project, and the project's admin
+changes its settings or removes it. A member who holds only project grants sees the work sources and repositories their
+projects link, and the tenant's graphs and urgencies, which every project shares. Forges, credentials, the names of
+secrets, hosts, and runners show only to someone with a tenant-wide grant
 (`decision:access-model/shared-record-visibility`). The same holds for a runner's own pages, since one runner may work
-in several projects.
+in several projects, and for its name on a chunk. Losing the tenant-wide grant ends a sign-in there.
 
 Acceptance:
 
 - A member granted only `winter` is refused a sign-in to a runner's own board, and follows `winter`'s work on the hub.
-- A project admin links an existing repository to their project and sets the link's branch.
+- A tenant admin links a repository to `blizzard`, and `blizzard`'s admin sets the link's branch.
+- A project admin's attempt to link a repository is refused, whether or not one of that name exists.
 - A project admin's attempt to change the repository itself, or to add a new work source, is refused.
 - A member granted only `winter` sees the repositories `winter` links and every graph, and no runner, credential, or
   repository that only `blizzard` links.
@@ -241,13 +248,15 @@ Acceptance:
 
 A tenant's admins grant and revoke roles in any of its areas. A project's admins grant roles in that project. Nobody
 grants a verb they do not hold in that area, whether by granting a role or by adding the verb to one, and nobody changes
-their own grants. Managing the tenant's members always takes a tenant-wide grant, even from someone who is an admin of
-every project (`decision:access-model/members-tenant-wide`).
+their own grants. Nor does anyone remove a person, or take a role from one, who holds a verb they lack. Managing the
+tenant's members always takes a tenant-wide grant, even from someone who is an admin of every project
+(`decision:access-model/members-tenant-wide`).
 
 Acceptance:
 
 - A project admin makes a member a contributor in their project.
 - A project admin's attempt to grant a tenant-wide role, or a role in another project, is refused.
+- A member whose role holds `user:manage` and not `graph:edit` is refused when they try to remove an admin.
 - An admin of every project who holds no tenant-wide role is refused when they try to invite or remove a member.
 
 ### People and agents in one shape (product:one-grant-shape)
@@ -257,8 +266,7 @@ and the operator reads either at a glance.
 
 Acceptance:
 
-- An agent's grant appears in the same terms as a member's: a role, an area.
-- An act a member's grant refuses is refused to an agent holding the same grant.
+- An automation identity's grant appears in the same terms as a member's: a role, an area.
 
 ### Every tenant carries over unchanged (product:carry-over)
 
@@ -287,12 +295,8 @@ holds it.
 
 Acceptance:
 
-- An admin of `blizzard` creates `blizzard-gardener` holding `contributor` in `blizzard`, and a cadence runs as it.
-- A contributor's attempt to set work to run as an identity holding `admin` is refused.
-- Narrowing an identity's grant narrows every piece of work that runs as it from its next start.
-- A member who lacks `routine:edit` has a cadence running as an identity, and an admin adds `routine:edit` to that
-  identity. The cadence keeps starting, and its work is refused a change to a routine.
-- The member is later granted `routine:edit`, and the cadence's work can change a routine from its next start.
+- An admin of `blizzard` creates `blizzard-gardener` holding `contributor` in `blizzard`, narrows it, and removes it.
+- A contributor's attempt to create an identity holding `admin`, or to change one that does, is refused.
 
 ### Access is managed on the board (product:access-on-the-board)
 
@@ -326,10 +330,11 @@ Acceptance:
 
 A chunk answers to the person who ingested it until it is promoted, and from then on to the person who promoted it
 (`decision:access-model/ingested-work`). Whoever accepts a garden proposal counts as having ingested the chunk it
-creates. A cadence answers to the person who set it up, whoever edits it afterwards, and so does every chunk it mints
-and promotes. Anything a chunk or a cadence starts, a chunk, a child automation, or their own work in turn, answers to
-the same person (`decision:access-model/accountable-user`). The person shows where the work is looked at in detail,
-never on the board.
+creates. Whoever groups a chunk into a promoted one signs off on what it adds, so the combined chunk answers to them;
+grouped into one not yet promoted, it answers to whoever it did. A cadence answers to the person who set it up, whoever
+edits it afterwards, and so does every chunk it mints and promotes. Anything a chunk or a cadence starts, a chunk, a
+child automation, or their own work in turn, answers to the same person (`decision:access-model/accountable-user`). The
+person shows where the work is looked at in detail, never on the board.
 
 Acceptance:
 
@@ -337,9 +342,8 @@ Acceptance:
   to.
 - A cadence's detail, and the detail of every chunk it mints, shows the cadence's person.
 - An admin edits a contributor's cadence, and it still answers to the contributor.
-- A person accepts a garden proposal, and the chunk it creates shows them. When a sentinel accepts one, the chunk shows
-  the person the sentinel answers to.
-- A chunk started by an automation that another automation started still shows the person behind the first one.
+- A person accepts a garden proposal, and the chunk it creates shows them.
+- A contributor groups their chunk into one an admin promoted, and the chunk's detail shows the contributor.
 - No board card shows a person.
 
 ### A hub with sign-in turned off has one operator (product:no-sign-in)
@@ -353,13 +357,13 @@ Once sign-in is turned on, the operator's work passes to a member by the rule fo
 Acceptance:
 
 - On a hub with sign-in turned off, work is ingested, promoted, and run with nobody set up as a member.
-- That hub says that access keys and assistant connections need sign-in, where each would be set up.
-- After sign-in is turned on, the operator's chunks and cadences answer to the member with the highest access.
+- After sign-in is turned on, the operator's chunks and cadences answer to the member with the highest access. In a
+  tenant with no members yet, they wait for its first admin.
 
 ### Acts on a chunk name their person (product:acts-by-person)
 
 Every act a person takes on a chunk, from requeueing, restarting, stopping, or completing it to pausing and resuming it,
-records the person who took it, and the chunk's detail shows who did what.
+records the person who took it, on the hub or on a runner's own page, and the chunk's detail shows who did what.
 
 Acceptance:
 
@@ -382,19 +386,6 @@ Acceptance:
 - A member is removed with nobody chosen. Their work waits, and an admin hands it over the next day.
 - The detail of a chunk handed over shows its new person, and its history shows who had it before.
 
-### What agents did, in one list (product:agent-activity)
-
-The board's events can be narrowed to what was done by agents, and to one automation identity, access key, assistant, or
-sentinel, so an operator reads a night's acts in one place and need not open each chunk. Each entry names the act, what
-it changed, who did it, and the person they answer to.
-
-Acceptance:
-
-- An operator filters the events to `blizzard-gardener` and sees everything it changed last night, in order.
-- An operator sees only what agents did, with nothing people did by hand.
-- A member granted only `winter` sees only what agents did in `winter`.
-- The same list can be read from the CLI.
-
 ### Checked when work starts (product:checked-at-start)
 
 Work starts only while its accountable user still belongs to the tenant. This is checked before every step of a chunk,
@@ -407,8 +398,6 @@ Acceptance:
 
 - When a member is removed, none of their chunks or automations starts again, and an admin can see what is waiting and
   why.
-- When a member loses a verb their automation uses, the automation still starts, and is refused that act with the verb
-  it needed named. Once the member regains the verb, the act succeeds from the automation's next start.
 - A session already running when its person is removed or loses a verb finishes its step.
 - A member is removed while their chunk is being built. The build finishes, and neither its review nor its delivery
   starts until someone takes the chunk over.

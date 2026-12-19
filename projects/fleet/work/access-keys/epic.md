@@ -58,6 +58,7 @@ browser is available.
 Acceptance:
 
 - A person installs a key on a machine with no browser, and the CLI there reads the queue without a sign-in.
+- On a hub with sign-in turned off, the board and the CLI say that keys need sign-in.
 - The key's value is shown once, when it is created, and never again.
 
 ### A key acts as its person or as an identity (product:key-acts-as)
@@ -135,7 +136,11 @@ Acceptance:
 
 A person creates, lists, and revokes their own keys in their account settings on the board, or from the CLI, and a
 tenant's admins find every key in the tenant beside its members and roles. The CLI also installs a key on the machine it
-runs on, so the commands that follow there use it.
+runs on, one for each tenant, so the commands that follow there use it.
+
+A command, or everything a script runs, can name the key it uses, and then it uses that key or fails. With none named, a
+person signed in on that machine is used before the key. The CLI says so when a key is installed, and shows at any time
+who it is acting as.
 
 Acceptance:
 
@@ -143,15 +148,19 @@ Acceptance:
   it from the same place.
 - A person creates, lists, and revokes their keys from the CLI.
 - A person installs a key on a machine, and the next command there works without a sign-in.
+- A person signed in on their laptop installs a `guest` key for an assistant, and is told that commands will use their
+  sign-in unless the key is named. The assistant's commands name it, and are refused a change.
+- A machine holds a key in each of two tenants, and each command uses the key of the tenant it names. One that names
+  neither is told to choose.
 - An admin sees and revokes another member's key from the tenant's settings, and a contributor cannot see it.
 
 ### A machine is approved with a code (product:approve-by-code)
 
 A machine with no browser can ask for access by showing a short code, such as `MFHE-349A`, and the address to enter it
 at. A person signed in to the hub on any other device, a phone included, enters the code, sees which machine is asking,
-and chooses what it gets: a sign-in as themselves, or a key whose name, reach, and expiry they set there. The machine
-receives it without anything being copied back. A code works once and lasts ten minutes, and the page tells the person
-to approve only a code they asked for themselves, since anyone can send them one of their own.
+and chooses what it gets: a sign-in as themselves, or a key whose tenant, name, reach, and expiry they set there. The
+machine receives it without anything being copied back. A code works once and lasts ten minutes, and the page tells the
+person to approve only a code they asked for themselves, since anyone can send them one of their own.
 
 Acceptance:
 

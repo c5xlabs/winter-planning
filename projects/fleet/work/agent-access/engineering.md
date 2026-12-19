@@ -12,6 +12,9 @@ Engineering for `epic:agent-access`.
   the runner or the agent. Serves `product:run-modes` and `product:bounded-by-queuer`.
 - engineering:hub-steps-apart — A step that acts on the hub never shares or resumes a session with one that does not, so
   a builder's session is never handed the credential. Serves `product:work-identity`.
+- engineering:fleet-session-credential — The CLI knows when it runs inside a session a runner launched, and there takes
+  only the credential the runner passed it, failing without one rather than falling back to the machine's stored session
+  or key. Serves `product:work-identity`.
 
 ## Open questions
 

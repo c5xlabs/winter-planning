@@ -47,12 +47,16 @@ again. With that, the factory can set up a new project on its own, and begin to 
 ### An identity per kind of work (product:work-identity)
 
 A graph marks which of its steps act on the hub. Those run as an agent-operator, with the access chosen for the work
-(`product:run-as-chosen`), and every other step runs as a builder.
+(`product:run-as-chosen`), and every other step runs as a builder. In a session the fleet runs, blizzard's CLI uses only
+the credential issued to that step, and none in a builder's. It never uses a sign-in or an access key stored on the
+machine, so work never acts as whoever owns the machine it landed on.
 
 Acceptance:
 
 - A graph builds a change and then sets up a cadence. Only the step marked as acting on the hub is given access to it.
-- A step that is not marked is given no access to the hub, exactly as today, whatever the work was set to run as.
+- A step that is not marked is given no access to the hub, whatever the work was set to run as.
+- An admin is signed in on the machine their runner is on. A builder's attempt there to requeue a chunk with blizzard's
+  CLI is refused, and an agent-operator's acts are its own, never the admin's.
 
 ### On behalf of a person, or as an identity (product:run-modes)
 
@@ -81,6 +85,7 @@ Acceptance:
 
 - Work queued without a choice runs as a builder, exactly as it would have before this epic.
 - The choices offer only the identities the person may use, and none at all to someone who may use none.
+- An admin sets a cadence to run as `blizzard-gardener`, and its next chunk does.
 - A chunk's detail and a cadence's detail show what it runs as, on the board and in the CLI.
 - A person who holds the access it takes changes what a cadence runs as from its detail, and the next chunk it mints
   runs that way. Anyone else sees the choice and cannot change it.
@@ -99,7 +104,10 @@ Acceptance:
 - A person who is `admin` of `blizzard` and a guest elsewhere may queue work as a `blizzard` admin identity, and is
   refused a tenant-wide one.
 - After a verb its person lacks is added to an identity, work already set to run as it keeps starting, and is refused
-  that verb.
+  that verb. Once the person is granted it, the act succeeds from the work's next start.
+- Narrowing an identity's grant narrows every piece of work that runs as it from its next start.
+- When a person loses a verb their automation uses, the automation still starts, and is refused that act with the verb
+  it needed named.
 - Work an agent-operator queues shows the same person as the agent's own work, and is refused any grant the agent lacks.
 
 ### An agent may hold any verb (product:no-reserved-acts)
@@ -135,12 +143,17 @@ Acceptance:
 ### Only someone who holds its reach changes it (product:edits-held-to-reach)
 
 Changing what a standing automation does, its instructions, its graph, its schedule, or the identity it runs as, takes
-the grant the automation runs with, checked against whoever makes the change at the moment they make it.
+the grant the automation runs with, checked against whoever makes the change at the moment they make it. The same holds
+for a promoted chunk with steps that act on the hub: sending it to another step or graph, leaving its agents a note,
+grouping work into it, or changing what it runs as takes the grant it runs with. A combined chunk keeps the choice of
+the one it was grouped into.
 
 Acceptance:
 
 - A person demoted below what their automation runs as can no longer change it. It still starts, and is refused what
   they may no longer do.
+- An admin promotes a chunk that acts on the hub on their behalf. A contributor may pause it, and is refused when they
+  restart it at another step or leave it a note.
 
 ### The credential lives with the work (product:scoped-credential)
 
@@ -154,11 +167,16 @@ Acceptance:
 ### Every act on the record (product:attributed-acts)
 
 What an agent-operator changes is recorded as the agent's act, under the identity it ran as if any, on behalf of the
-person its work answers to, so the operator can always answer who changed a setting and why.
+person its work answers to, so the operator can always answer who changed a setting and why. The board's events can be
+narrowed to what agents did, and to one automation identity, access key, assistant, or sentinel as each arrives, so a
+night's acts read in one place.
 
 Acceptance:
 
 - A change an agent made shows the agent, the identity it ran as, the work it was doing, and the person it answers to.
+- An operator filters the events to `blizzard-gardener` and sees everything it changed last night, in order.
+- An operator sees only what agents did, with nothing people did by hand, on the board or from the CLI.
+- A member granted only `winter` sees only what agents did in `winter`.
 
 ## Left for later
 

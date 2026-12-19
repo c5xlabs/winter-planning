@@ -64,15 +64,18 @@ Acceptance:
 - A person connects Grok Bot to their hub and asks it what is in the `winter` queue, and it answers from the hub.
 - An assistant the hub has never seen connects the same way, with nothing set up for it beforehand.
 - A person who declines on the approval page leaves the assistant with no access.
+- A hub with sign-in turned off says that connecting an assistant needs sign-in.
 
 ### The person chooses who it is (product:choose-identity)
 
-The approval page names the app that is asking and lets the person choose what it acts as: an automation identity they
-may use, a new identity they create there, or themselves. The assistant cannot make or change that choice.
+The approval page names the app that is asking, asks which tenant it may reach when the person belongs to several, and
+lets the person choose what it acts as: an automation identity they may use, a new identity they create there, or
+themselves. The assistant cannot make or change that choice.
 
 Acceptance:
 
 - A person creates `grok-bot` with `guest` in `winter` on the approval page and connects the assistant as it.
+- A person in two tenants chooses one on the page, and the assistant reaches that one only.
 - The page shows, before approval, the role and area the assistant will hold, and the site its access will be sent to.
 - A contributor is not offered an identity that holds `admin`.
 - Acting as the person is never selected in advance.

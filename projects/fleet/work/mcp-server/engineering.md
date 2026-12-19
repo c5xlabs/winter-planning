@@ -17,7 +17,8 @@ Engineering for `epic:mcp-server`.
 - engineering:connection-token-bound — An access token names one connection and is accepted only by the hub that issued
   it. Serves `product:connection-reach`.
 - engineering:connection-token-renewal — Access tokens live at most one hour, and each renewal replaces the refresh
-  token; reuse of a replaced one ends the connection, and disuse never does. Serves `product:standing-connection`.
+  token; reuse of a replaced one ends the connection, except a retry moments after the renewal, whose reply may have
+  been lost, and disuse never does. Serves `product:standing-connection`.
 - engineering:connection-one-check — Every tool call passes `engineering:access-model/one-check`; filtering the tool
   list is never the control. Serves `product:connection-reach`.
 

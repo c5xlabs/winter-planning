@@ -10,9 +10,9 @@ Engineering for `epic:access-keys`.
   leaked one.
 - engineering:key-checked-every-call — The hub resolves a key's expiry, revocation, grant, and person on every request,
   through `engineering:access-model/one-check`. Serves `product:key-bounded-by-person` and `product:key-oversight`.
-- engineering:session-before-key — When a machine holds both a live signed-in session and a key, the CLI uses the
-  session; signing out, or the session lapsing, leaves the key in use. A person can always sign out to reach the key,
-  where nothing comparable would set a key aside. Serves `product:key-acts-as`.
+- engineering:session-before-key — When a machine holds both a live signed-in session and a key, and the command names
+  no key, the CLI uses the session; signing out, or the session lapsing, leaves the key in use. Inside a session the
+  fleet runs neither applies (`engineering:agent-access/fleet-session-credential`). Serves `product:manage-keys`.
 - engineering:key-install-hidden-input — Installing a key reads it from a prompt or standard input, never from a command
   argument, and stores it readable by its owner alone. Serves `product:manage-keys`.
 - engineering:standard-device-grant — Approval by code follows the OAuth device authorization grant, RFC 8628, polling

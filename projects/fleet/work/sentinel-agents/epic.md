@@ -67,6 +67,7 @@ Acceptance:
 - The same sentinel, told to leave proposals that change the public API, leaves one open for the operator and reports
   why (`product:operator-reports`).
 - A sentinel whose identity lacks `garden:triage` is refused when it tries to accept a proposal.
+- The chunk made from a proposal a sentinel accepted shows the person the sentinel answers to.
 
 ### No workspace and no code (product:no-workspace)
 
@@ -90,7 +91,8 @@ lets its workers do (`decision:sentinel-agents/tools`).
 Acceptance:
 
 - A sentinel looks up a library's release notes on the web, and creates a chunk that cites them.
-- A sentinel told to read a file on the runner's machine, or to run a command other than blizzard's, is refused.
+- A sentinel told to read a file on the runner's machine, or to run a command other than blizzard's, is refused. So is
+  one told to have the blizzard CLI read the file for it.
 
 ### Session settings stated inline (product:inline-settings)
 
@@ -141,42 +143,36 @@ Acceptance:
 
 The factory guarantees that no two conversations of one sentinel run in the same lifetime scope at the same time,
 including while a runner is lost. Whoever runs a sentinel holds it for as long as they keep in touch with the hub, and
-once they lose it, nothing more they send is accepted.
+once they lose it, nothing more they try to do on the hub is accepted. A runner that falls silent loses the sentinel
+rather than holding it (`decision:sentinel-agents/turn-timeout`), and another takes it up in a new conversation, with
+the last saved notes and the events still queued.
 
 Acceptance:
 
 - However many runners can run an agent, at most one conversation of it runs in its scope at any moment.
 - A runner that lost a sentinel and comes back is refused when its agent tries to act on the hub.
+- When the runner running a sentinel goes silent, another takes the sentinel up and goes on with the next event in its
+  queue.
 
 ### Every turn reaches the factory (product:every-turn-recorded)
 
-The factory holds every turn a sentinel takes, as it happens, so what the agent did and why is always traceable. What a
-sentinel does on the hub takes effect when it does it, and stands whatever becomes of its conversation.
+A sentinel's conversation is saved to the hub as it happens, so an operator can follow it live and read afterwards what
+it did and why. If its runner is lost, the last moments may not have been saved, and the conversation says that it was
+cut short. What a sentinel does on the hub takes effect when it does it, and stands whatever becomes of its
+conversation.
 
 Acceptance:
 
-- For any act a sentinel made, the operator reads the turn that made it and the turns that led to it.
+- For an act a sentinel made, the operator reads the conversation that led to it.
+- An operator watches a sentinel's turns appear while it works.
 - A sentinel accepts a proposal and its runner is lost a moment later. The proposal stays accepted.
-
-### One turn at a time (product:turn-at-a-time)
-
-A sentinel takes one turn, the runner saves it to the hub, and only then does the next begin, so the agent is never more
-than one turn ahead of what the factory holds. A runner that falls silent loses the sentinel rather than holding it
-(`decision:sentinel-agents/turn-timeout`), and another takes it up in a new conversation, with the last saved notes and
-the events still queued.
-
-Acceptance:
-
-- A sentinel's next turn does not start until its previous turn is saved at the hub.
-- When the runner running a sentinel goes silent, another takes the sentinel up and goes on with the next event in its
-  queue.
-- A turn that arrives after its runner lost the sentinel can be read, marked as late, and is not built on.
 
 ### Woken, then at rest (product:wake-react-stop)
 
 An agent is not left running. What it is declared for wakes it: any of the events below, a regular interval, such as
 checking hourly that the factory is not stalled, or an operator waking it by hand. It works through what is queued for
-it, then stops. Events arriving while it sleeps or works are queued for it, not lost and not run in parallel.
+it, then stops. Events arriving while it sleeps or works are queued for it, not lost and not run in parallel. At most
+one interval wake waits at a time.
 
 | Event                  | When it happens                                                   |
 | ---------------------- | ----------------------------------------------------------------- |
@@ -193,37 +189,55 @@ Acceptance:
   then stops.
 - Two proposals arriving together are handled one after the other by the same agent.
 - An agent declared on an interval wakes on that interval with nothing else prompting it.
+- An hourly sentinel paused for a week checks once when it is resumed, not once for each hour it missed.
 - A worker asks a question, and a sentinel declared for questions, whose identity holds `question:answer`, answers it
   and the worker goes on.
 
 ### Each event is handed over once, with a time limit (product:event-time-limit)
 
-An event is processed once it reaches a sentinel, and is never handed over again, however that conversation ends. A
-sentinel has thirty minutes for each event, or whatever its definition says instead. When the time runs out its
-conversation is stopped, and it goes on with the next event in a new one, so a sentinel that goes astray never holds up
-the rest (`decision:sentinel-agents/handed-over-once`).
+An event is processed once a sentinel has started on it, and is never handed over again, however that conversation ends.
+If the sentinel cannot start at all, because a sign-in has expired or a model is refused, the event stays in the queue
+and the sentinel says what is wrong. A sentinel has thirty minutes for each event, or whatever its definition says
+instead. When the time runs out its conversation is stopped, and it goes on with the next event in a new one, so a
+sentinel that goes astray never holds up the rest (`decision:sentinel-agents/handed-over-once`).
 
 Acceptance:
 
 - A sentinel still working on an event after thirty minutes is stopped, and starts on the next one.
 - What it did for that event before it was stopped stands.
+- A runner's sign-in to its model has expired while five events are queued. All five are still queued once it is
+  renewed.
 - The person a sentinel answers to is removed while it works through its queue. It finishes the event in hand and starts
   on no other (`product:access-model/checked-at-start`).
 - The sentinel's history shows which conversations were cut short, by the time limit or by a lost runner, and on which
   event. An operator can wake the sentinel by hand to look at it again.
 
+### A spending limit, as a chunk has (product:sentinel-spend-limit)
+
+A sentinel's definition can set a limit in dollars on what it spends in a day, counted the way a chunk's limit counts.
+When it reaches the limit it finishes the event in hand and is paused, saying why, until an operator resumes it. As with
+a chunk, there is no limit unless one is set.
+
+Acceptance:
+
+- A sentinel limited to ten dollars a day reaches it, finishes its event, and shows as paused by its limit with what it
+  spent. Its events go on queuing.
+- The limit counts what the sentinel spent on every runner that ran it.
+- A sentinel's page shows what it spent over the last day, whether or not it has a limit.
+
 ### Notes carried from wake to wake (product:notes-between-wakes)
 
 Each wake is a new conversation, opening with the sentinel's instructions, its notes, and what woke it
-(`decision:sentinel-agents/fresh-each-wake`). Before it stops it updates the notes with what the next wake should know:
-what it left for the operator and why, and what it is still watching. The notes have a limit on their size, so a wake
-costs about the same however long the sentinel has served. Its earlier conversations stay in the hub, and it can look
-one up when the notes are not enough.
+(`decision:sentinel-agents/fresh-each-wake`). After each event it updates the notes with what its next conversation
+should know: what it left for the operator and why, and what it is still watching. The notes have a limit on their size,
+so a wake costs about the same however long the sentinel has served. Its earlier conversations stay in the hub, and it
+can look one up when the notes are not enough.
 
 Acceptance:
 
 - A sentinel that left a proposal for the operator on one wake knows on the next that it did, and why.
 - A sentinel woken on a different runner from its last wake opens with the same notes.
+- A sentinel cut short on its sixth event opens next time with what it noted after the fifth.
 - A sentinel's hundredth wake opens with no more than its instructions, its notes, and the event.
 - A sentinel asked about something its notes leave out finds it in an earlier conversation.
 
@@ -231,9 +245,9 @@ Acceptance:
 
 Events can arrive faster than a sentinel finishes them, so one conversation might run for days. A sentinel's definition
 takes the same two settings a graph's sessions do. **Rotation** ends a conversation that has grown past a limit, such as
-250,000 tokens or a number of turns: the sentinel finishes the event in hand, updates its notes, and goes on with its
-queue in a new conversation. **Compaction** covers a single event that outgrows the conversation by itself, summarizing
-it in place so the work can finish. Both have defaults, so no sentinel is left without bounds.
+250,000 tokens: the sentinel finishes the event in hand, updates its notes, and goes on with its queue in a new
+conversation. **Compaction** covers a single event that outgrows the conversation by itself, summarizing it in place so
+the work can finish. Both have defaults, so no sentinel is left without bounds.
 
 Acceptance:
 
@@ -301,6 +315,19 @@ Acceptance:
 - The same runner, whose sentinels do not count, runs a sentinel beside its two chunks.
 - A sentinel that waits because every runner serving it is held back says so on its page, and says what holds them.
 
+### Who may manage and read a sentinel (product:sentinel-verb)
+
+This epic adds one verb to those of `product:access-model/verbs`, `sentinel:edit`, held tenant-wide and given to
+`admin`: define, change, pause, wake, or remove a sentinel, and correct its notes. Seeing a sentinel takes `fleet:view`,
+and reading its notes and conversations takes `transcript:read`, each held everywhere the sentinel's identity reaches,
+since it may speak of anything it can see.
+
+Acceptance:
+
+- A contributor sees a sentinel and reads its conversations, and is refused when they try to pause it.
+- A member granted only `winter` does not see a sentinel whose identity reaches the whole tenant.
+- A member granted only `winter` reads the conversations of a sentinel whose identity reaches only `winter`.
+
 ### Sentinels are managed on the board and from the CLI (product:manage-sentinels)
 
 The board has a page for the tenant's sentinels, showing for each what it is doing now, asleep, working, or waiting for
@@ -327,3 +354,4 @@ Acceptance:
 
 - Naming a worker profile in place of inline settings, once `epic:worker-profiles` lands. Inline settings stay equally
   legitimate.
+- The hub's tools from `epic:mcp-server` in place of the CLI, so that a sentinel needs no shell at all.
