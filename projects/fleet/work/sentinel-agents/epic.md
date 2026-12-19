@@ -32,7 +32,6 @@ within its scope it is alone: a single activation, never two.
 ## Depends on
 
 - `epic:agent-identity`, for the credential and the bounded grant a sentinel acts on the hub with.
-- `epic:worker-profiles`, loosely: an agent may run under a profile, though it does not have to.
 
 ## Requirements
 
@@ -45,6 +44,15 @@ a guest role.
 Acceptance:
 
 - A tenant defines a sentinel agent, and it runs without any change to blizzard.
+
+### Session settings stated inline (product:inline-settings)
+
+A sentinel agent's definition states the settings its sessions run under, such as model tier and effort, directly.
+
+Acceptance:
+
+- A tenant defines a sentinel agent with its settings inline, and its sessions run under them with no worker profile
+  defined anywhere.
 
 ### One per scope (product:sentinel-scope)
 
@@ -120,6 +128,11 @@ Acceptance:
 
 - A runner that has not volunteered never runs a sentinel agent.
 - With no volunteer available, the agent's queued wakes wait and the operator can see that they are waiting.
+
+## Left for later
+
+- Naming a worker profile in place of inline settings, once `epic:worker-profiles` lands. Inline settings stay equally
+  legitimate.
 
 ## Open questions
 
