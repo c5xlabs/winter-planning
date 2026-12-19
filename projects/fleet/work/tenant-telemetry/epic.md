@@ -50,8 +50,8 @@ Acceptance:
 
 ### Only a tenant's own story (product:own-story-only)
 
-A tenant receives the spans of its own requests and chunks and the fact rows that name it. The hub's sweep spans are the
-hub's own: they carry no tenant, and no tenant ever receives them.
+A tenant receives the spans of its own requests, chunks, and sentinels, and the fact rows that name it. The hub's sweep
+spans are the hub's own: they carry no tenant, and no tenant ever receives them.
 
 Acceptance:
 
@@ -68,5 +68,5 @@ Acceptance:
 ## Open questions
 
 - **Product owner:** Whether a tenant's destination receives the platform spans of the requests it made, or only the
-  spans of its own chunks. Sweep spans are settled: they never go to a tenant.
+  spans of its own chunks and sentinels. Sweep spans are settled: they never go to a tenant.
 - **Product owner:** Whether per-tenant fact egress belongs here or in `initiative:fact-egress`.

@@ -167,6 +167,22 @@ Acceptance:
 - An operator watches a sentinel's turns appear while it works.
 - A sentinel accepts a proposal and its runner is lost a moment later. The proposal stays accepted.
 
+### Each event a sentinel handles is a trace (product:sentinel-traces)
+
+A chunk's steps already reach the operator's observability backend as traces (`initiative:tracing`). A sentinel works no
+chunk, so each event it handles becomes a trace of its own, sent to the same place and only where tracing is turned on.
+It shows how long the event waited, each time the model was run, the commands the sentinel used, what it spent, and how
+the event ended. Like a chunk's, it never carries what was said: no instructions, notes, reports, or conversation.
+
+Acceptance:
+
+- An operator asks their backend why a proposal took an hour to be answered, and sees that it waited fifty minutes
+  behind other events and was worked on for ten.
+- One conversation handles three events, and the operator sees three traces, each with its own commands and cost.
+- From the trace of an event about an escalated chunk, the operator reaches the trace of the step that escalated.
+- An event cut short by its time limit or a lost runner still has a trace, and the trace says which it was.
+- An operator compares what each sentinel spent last week in the same backend they use for chunks.
+
 ### Woken, then at rest (product:wake-react-stop)
 
 An agent is not left running. What it is declared for wakes it: any of the events below, a regular interval, such as

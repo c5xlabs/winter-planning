@@ -25,6 +25,9 @@ Engineering for `epic:access-model`.
   and keys. Serves `product:role-replacement`.
 - engineering:actors-by-user-id — Every act's record names its person by user id, never by a sign-in handle or a
   placeholder, so an act stays attributed after a rename. Serves `product:acts-by-person`.
+- engineering:caller-on-spans — A hub request's span carries the kind of caller, the automation identity's name if any,
+  the verb checked, and whether it was allowed, all read from the credential the hub checked. A key, connection, or
+  agent adds its own kind and id when its epic lands. No span names the person; the hub's own record does.
 - engineering:start-check-warns-first — The start check ships able to only log what it would refuse, as route
   authorization did, so a tenant's unattributed work is found before any of it is stopped. Serves
   `product:checked-at-start` and `product:carry-over`.

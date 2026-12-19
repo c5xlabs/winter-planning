@@ -21,6 +21,9 @@ Engineering for `epic:mcp-server`.
   been lost, and disuse never does. Serves `product:standing-connection`.
 - engineering:connection-one-check — Every tool call passes `engineering:access-model/one-check`; filtering the tool
   list is never the control. Serves `product:connection-reach`.
+- engineering:tool-call-spans — Each tool call is a span with the tool's name, the connection's id, and the outcome,
+  never its arguments or result. It is always kept, since the 1% default for requests outside a step would lose nearly
+  all of them, and it starts its own trace whatever trace context the assistant sends.
 
 ## Open questions
 

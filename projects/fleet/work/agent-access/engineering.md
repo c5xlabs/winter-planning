@@ -15,6 +15,9 @@ Engineering for `epic:agent-access`.
 - engineering:fleet-session-credential — The CLI knows when it runs inside a session a runner launched, and there takes
   only the credential the runner passed it, failing without one rather than falling back to the machine's stored session
   or key. Serves `product:work-identity`.
+- engineering:hub-acts-in-step-trace — An agent-operator's commands, and the hub requests they make, nest in the trace
+  of its step as a builder's do. The spans go out through the runner, so the session never holds a trace backend's
+  credential.
 
 ## Open questions
 

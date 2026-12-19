@@ -2,6 +2,12 @@
 
 Engineering for `epic:sentinel-agents`.
 
+## What already holds
+
+- **Every step trace is keyed by a chunk and its epoch.** The hub and the runner derive the same ids from that key, and
+  the runner's span receiver drops any span outside the presenting lease's step. A sentinel has no chunk, so it needs a
+  key of its own and a receiver that accepts it. (`epic:tracing/fleet-spans`, `epic:tracing/platform-spans`)
+
 ## Brief requirements
 
 - engineering:no-hub-model — The hub schedules sentinel agents and never runs one; every session runs on a volunteered
@@ -44,6 +50,15 @@ Engineering for `epic:sentinel-agents`.
 - engineering:sentinel-cli — Inside a sentinel's session the CLI offers only the hub's commands, for the one hub and
   credential it was given, and takes text from the command or standard input, never from a path. Otherwise an option
   such as `--body-file` would read any file on the machine. Serves `product:sentinel-tools`.
+- engineering:wake-trace — A wake's trace and span ids are derived from the wake's id, under a prefix of their own, so
+  the hub and the runner fill in one trace with no message between them. The hub tells the root once the wake closes, so
+  a lost runner still leaves one, and links it to the step that caused the wake. Serves `product:sentinel-traces`.
+- engineering:wake-trace-context — The trace context handed to the CLI is the current wake's, replaced at each wake and
+  never fixed for the conversation, and the runner accepts only spans of the wake in hand. Serves
+  `product:sentinel-traces`.
+- engineering:wake-trace-contract — Sentinel spans join the published trace contract, with the sentinel's name, scope,
+  wake kind, and outcome as attributes. Invocations reuse the chunk's invocation span, and tokens and cost sit on the
+  root once. Serves `product:sentinel-traces`.
 
 ## Open questions
 
