@@ -1,7 +1,7 @@
 ---
 epic: winter-rebrand/product-identity
 refinement: final
-status: ready
+status: delivered
 ---
 
 # Present one Winter Fleet product

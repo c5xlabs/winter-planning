@@ -20,9 +20,9 @@ breaking release one minor later.
 
 **2. product-identity** (8)
 
-The [board, help and operator guidance](./product-identity/sequence.md) can now recommend commands the reader has. The
-operator should recognize Winter Fleet even on a loading screen, while a project the operator named Blizzard keeps its
-name.
+The [board, help and operator guidance](../../delivered/winter-rebrand/product-identity/sequence.md) can now recommend
+commands the reader has. The operator should recognize Winter Fleet even on a loading screen, while a project the
+operator named Blizzard keeps its name.
 
 - Depends on: client-adoption, for the commands available on participating machines.
 
