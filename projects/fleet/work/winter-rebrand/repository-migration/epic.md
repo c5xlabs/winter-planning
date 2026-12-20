@@ -23,7 +23,7 @@ repositories, such as infrastructure and developer context, to their new address
 
 ## Depends on
 
-- `epic:winter-rebrand/client-adoption` for the writer hold that keeps the hub from writing during transfer.
+- `epic:winter-rebrand/automation-hold` for the writer hold that keeps the hub from writing during transfer.
 - `epic:winter-rebrand/product-identity` for the release's user-facing name and guidance.
 - `epic:winter-rebrand/python-package` for the renamed distribution the release publishes.
 - `epic:winter-rebrand/service-runtime` for installable services and their upgrade instructions.

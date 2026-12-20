@@ -13,7 +13,7 @@ after the services change names, and operators keep their runners and work histo
 | --------------------------- | ----------- |
 | `epic:cli-context`          | delivered   |
 | `epic:fleet-cli-release`    | in-progress |
-| `initiative:winter-rebrand` | ready       |
+| `initiative:winter-rebrand` | in-progress |
 
 ## Autonomy (milestone:autonomy)
 

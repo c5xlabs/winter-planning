@@ -21,4 +21,5 @@ scripts or stored data.
 
 ## Depends on
 
-`epic:winter-rebrand/client-adoption` so live callers no longer select the Python package by executable name.
+- `epic:winter-rebrand/client-adoption` so live callers no longer select the Python package by executable name.
+- `epic:winter-rebrand/automation-hold` for the hold the renamed build must keep.

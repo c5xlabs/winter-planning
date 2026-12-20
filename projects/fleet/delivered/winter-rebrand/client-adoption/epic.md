@@ -1,7 +1,7 @@
 ---
 epic: winter-rebrand/client-adoption
 refinement: final
-status: ready
+status: delivered
 external: github:paul-gross/blizzard#2948
 ---
 
@@ -17,12 +17,13 @@ alone can leave a worker able to publish an artifact but unable to signal that i
 ## The outcome
 
 An operator switches one role at a time on existing hosts. A worker can ask a question, resume and finish through the
-installed Winter tools while the original Python services run. The operator can account for older assignments before
-retiring their commands. The operator can also hold automated work while changing which instructions and repository
-addresses the fleet uses, then resume it deliberately. Once the fleet's own callers have switched, the Python client
-commands announce their deprecation and name the Winter command replacing each.
+installed Winter tools while the original Python services run. Once the fleet's own callers have switched, the Python
+client commands announce their deprecation and name the Winter command replacing each.
 
 ## Left for later
+
+Holding the hub's own work during a move, and listing the assignments that still use older commands. Both belong to
+`epic:winter-rebrand/automation-hold`.
 
 Starting daemons, migrating stores or replacing host-local drivers. Those calls belong to
 `epic:winter-rebrand/service-runtime`.

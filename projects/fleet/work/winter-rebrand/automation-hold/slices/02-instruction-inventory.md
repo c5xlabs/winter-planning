@@ -4,8 +4,9 @@ name: instruction-inventory
 
 # Find callers and outstanding instructions
 
-Build the [read-only inventory](../spec.md#data) for `product:outstanding-assignments`, `product:worker-entry` and
-`engineering:instruction-inventory` under `engineering:identity-boundary`.
+Build the [read-only inventory](../spec.md#data) for `product:outstanding-assignments`,
+`product:winter-rebrand/client-adoption/worker-entry` and `engineering:instruction-inventory` under
+`engineering:identity-boundary`.
 
 ## Change
 

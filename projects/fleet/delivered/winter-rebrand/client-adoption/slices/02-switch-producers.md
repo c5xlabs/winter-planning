@@ -2,8 +2,6 @@
 name: switch-producers
 depends-on:
   - stage-roles
-  - instruction-inventory
-  - writer-hold
 code:
   - blizzard/src/blizzard/runner/runtime.py::Runtime
   - blizzard/src/blizzard/runner/harness/harness_shared.py::build_identity_env
@@ -13,8 +11,7 @@ code:
 
 # Switch commands issued to new workers
 
-Apply the [producer map](../spec.md#interfaces) and [dispositions](../spec.md#data) for `product:worker-entry`,
-`product:outstanding-assignments`, `engineering:role-selection` and `engineering:instruction-inventory` under
+Apply the [producer map](../spec.md#interfaces) for `product:worker-entry` and `engineering:role-selection` under
 `decision:winter-rebrand/context-entry`.
 
 ## Change
@@ -32,10 +29,9 @@ Apply the [producer map](../spec.md#interfaces) and [dispositions](../spec.md#da
   absent binary: each warns without secrets, exits successfully and reports no receipt. Ordinary asks fail.
 - `blizzard:journey` and the answer-wake case in `blizzard:crash-sweep-ci` run the mock worker's default
   `winter runner ask`, observe the leased question at the hub and resume with the answer.
-- `blizzard:service-test-scoped` checks effective packaged prompts, local guidance and new assignments. Repeating a
-  disposition preserves prior evidence and creates no second lease.
-- `blizzard:service-test-scoped` defers an unsafe same-name mint. Reverse from a previously unselected role with queued
-  and resumed Winter assignments; both still run their commands and hooks before selection cleanup.
+- `blizzard:service-test-scoped` checks effective packaged prompts, local guidance and new assignments.
+- `blizzard:service-test-scoped` reverses from a previously unselected role with queued and resumed Winter assignments;
+  both still run their commands and hooks before selection cleanup.
 
 ## Out of scope
 

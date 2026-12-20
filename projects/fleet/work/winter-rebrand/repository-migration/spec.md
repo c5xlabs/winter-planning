@@ -14,7 +14,7 @@ and repository id identify three distinct records. None derives from the new Git
 | Fleet and host operators | Suspend affected ingest, annotation, close and delivery writers; account for pending writes. Rebind stored records, owner-scoped credentials, checkout remotes and deployment settings. Keep affected writes fenced on partial success. |
 
 Before transfer, pause affected claims and local starts, stop new submissions, finish outstanding deliveries at the old
-address, then obtain the [writer hold](../client-adoption/spec.md#domain). Wait for in-flight worker effects and
+address, then obtain the [writer hold](../automation-hold/spec.md#domain). Wait for in-flight worker effects and
 external jobs to settle. Recheck under hold: inspect every nonterminal or resumable delivery for `git_commit` origins,
 open turns, pending submissions and partial `merged/<owner/repo>` markers. Any dependency on the old coordinates,
 unresolved write or unverified hold postpones transfer. Do not edit historical evidence or replay landed branches.
