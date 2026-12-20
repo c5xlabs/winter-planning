@@ -2,6 +2,7 @@
 epic: winter-rebrand/client-adoption
 refinement: final
 status: ready
+external: github:paul-gross/blizzard#2948
 ---
 
 # Switch agents and operators to the Rust clients
