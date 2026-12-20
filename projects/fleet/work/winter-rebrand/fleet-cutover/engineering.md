@@ -41,7 +41,7 @@ Acceptance:
 
 - Exercise failure before reopen, interrupted restoration and failure after the controlled job starts. Resuming the
   procedure first checks actual state and never repeats an irreversible action by default.
-- A failure after automation resumes requires fresh confirmation of the writer hold, external write restrictions and
-  each runner's hub and host pauses. Account for intervening effects before any further release.
+- A failure after automation resumes requires the schedules off again, external write restrictions and each runner's hub
+  and host pauses, all freshly confirmed. Account for intervening effects before any further release.
 - Restoring the old build does not assume the forge transfer was reversed. Verify work-source mappings and access before
   resuming or keep delivery disabled.

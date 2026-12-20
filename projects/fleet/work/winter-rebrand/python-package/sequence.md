@@ -11,8 +11,7 @@ scale.
 Build the current wheel and image in isolation. A comparison that already catches missing resources can explain what
 changed when thousands of paths move.
 
-- Depends on: `epic:winter-rebrand/client-adoption` for the workflow to compare across builds and
-  `epic:winter-rebrand/automation-hold` for the writer hold it probes.
+- Depends on: `epic:winter-rebrand/client-adoption` for the workflow to compare across builds.
 - Check first: `epic:feature-removal/python-clients` has shipped, so the baseline and the move start without them.
 
 **2. mock-layout** (2)

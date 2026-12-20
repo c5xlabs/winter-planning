@@ -27,7 +27,7 @@ Use every row but the worker row of the [settings map](../spec.md#interfaces) an
   `Caddyfile`, interpolating the new name first. Add `packaging/docker/preflight.sh`, which resolves each pair from the
   shell and `.env` as Compose does and rejects a conflict, and have the install and upgrade guides run it before every
   `docker compose up`.
-- Keep the keys inside the renamed files, including the hub's `hold.directory`.
+- Keep the keys inside the renamed files.
 
 ## Acceptance
 
@@ -41,8 +41,6 @@ Use every row but the worker row of the [settings map](../spec.md#interfaces) an
   and restart reuses the file without a second init. Repeat with supported old inputs.
 - `blizzard:compose-smoke` runs `packaging/docker/preflight.sh` before `docker compose up`: it passes and the stack
   starts with replacement Compose names only, and it refuses a conflicting pair before any container starts.
-- `blizzard:service-test-scoped` holds and releases a hub whose `hold.directory` is set in `winter-hub.toml`, through
-  its `request.json` and `status.json`.
 
 ## Out of scope
 

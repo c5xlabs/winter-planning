@@ -11,8 +11,8 @@ points** on a 1, 2, 3, 5, 8, 13, 20 scale.
 Record the actual mounts, keys, builds, runner pauses and trace consumers, and which settings change. Check that every
 owner can recover what they manage.
 
-- Depends on: `epic:winter-rebrand/automation-hold` for outstanding assignments, `epic:winter-rebrand/service-runtime`
-  for the settings map and `epic:winter-rebrand/repository-migration` for the release and prior artifacts.
+- Depends on: `epic:winter-rebrand/service-runtime` for the settings map and `epic:winter-rebrand/repository-migration`
+  for the release and prior artifacts.
 
 **2. recovery-drill** (3)
 

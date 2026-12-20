@@ -19,10 +19,9 @@ Apply the [live procedure](../spec.md#flows) and [recovery boundary](../spec.md#
   `deploy/release.env` change and apply it through the dedicated Compose override. Switch service builds, verify mounts,
   migrate and start in order. Compare identity, work and the retained hub address before clearing temporary pauses.
   Record new effects, reconcile delivery access and follow the first queued job.
-- Extend `blizzard-infra:prod-procedures` beyond the hosted hub to cover every host, writer acknowledgement, drain,
-  postponement, the window site, the merged pin, the persistent updater override and first-job evidence. Include
-  reloading the window site, reacquiring the writer hold, suspending jobs and restricting writes after a failed
-  reopening.
+- Extend `blizzard-infra:prod-procedures` beyond the hosted hub to cover every host, the schedules, drain, postponement,
+  the window site, the merged pin, the persistent updater override and first-job evidence. Include reloading the window
+  site, turning the schedules off, suspending jobs and restricting writes after a failed reopening.
 
 ## Acceptance
 
@@ -38,5 +37,5 @@ Apply the [live procedure](../spec.md#flows) and [recovery boundary](../spec.md#
   operator environment's existing saved session without a new login and one fresh `winter hub login` through the same
   callback. A rejected session or failed sign-in keeps admission closed.
 - `blizzard-infra:prod-procedures` records the first job's route and output without re-enrolment or duplicate work. A
-  failure records the recovery path, renewed hold generation, external restrictions and runner pauses. Reconcile all
+  failure records the recovery path, schedules turned off again, external restrictions and runner pauses. Reconcile all
   intervening effects before proceeding.

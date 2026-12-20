@@ -8,6 +8,18 @@ The fleet operator carries out the live switch to the Rust clients by hand, deci
 following a scripted or tested procedure. It runs once on one installation, so codifying it would cost more than the
 judgment it replaces.
 
+## Blizzard is down for the moves (decision:winter-rebrand/down-for-moves)
+
+**Decider:** product owner
+
+Blizzard is down while the repository transfers and while the installation is cut over. Pausing the runners does not
+stop the hub, which still starts scheduled work and delivers to the forge, so beforehand the operator also turns off the
+schedules and lets open deliveries finish. The hub then has nothing of its own to do when it first starts again, with
+the runners still paused, and the operator checks it before turning anything back on.
+
+A switch that keeps the hub up but idle was considered. It would be used once or twice on one installation, so building
+and proving it would cost more than the downtime.
+
 ## Hub image name (decision:winter-rebrand/hub-image)
 
 **Decider:** product owner

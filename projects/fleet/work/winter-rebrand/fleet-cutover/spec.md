@@ -18,8 +18,8 @@ prior availability and observed effects. Record paths and key ids, never values 
 Apply the [settings map](../service-runtime/spec.md#interfaces) under `decision:winter-rebrand/runtime-names` and
 `decision:winter-rebrand/infra-names`. Rehearse both directions on isolated copies with disposable credentials, isolated
 workspaces and no production egress. Include one eligible queued job, a paused runner, an interrupted restore and a
-failure after the first claim. Missing access, backup, rollback artifact, unreachable host or
-[unresolved assignment](../automation-hold/spec.md#data) blocks the window.
+failure after the first claim. Missing access, backup, rollback artifact, unreachable host or open work that still calls
+a removed command blocks the window.
 
 For each operator, automation account and worker environment, journal the
 [effective client](../../../delivered/winter-rebrand/client-adoption/spec.md#system): role, target, version, binary
@@ -50,10 +50,9 @@ runs host commands for the window. Reopening restores the journalled site.
 | Verifying | Both pauses persist across service restart. Confirm the stored local pause before starting each host and compare live reports afterwards.                    |
 | Reopening | Clearing either pause can permit work. Journal the transition before the first clear. Record all claims, resumes and effects, even if a command times out.   |
 
-Pauses do not stop hub automation. Require the [writer hold](../automation-hold/spec.md#domain) on the prior, target and
-recovery builds. Keep its control directory outside restored volumes. Verify the generation and current process after
-each start. Any new durable work, including unexpected boot reconciliation, requires reconciliation before restoration,
-even before a runner resumes.
+Pauses do not stop hub automation. Under `decision:winter-rebrand/down-for-moves`, turn off the schedules and finish
+open deliveries before stopping, so the hub has none of its own work to start on any build. Any new durable work,
+including unexpected boot reconciliation, requires reconciliation before restoration, even before a runner resumes.
 
 ## Flows
 
@@ -64,12 +63,12 @@ even before a runner resumes.
 fencing   record original modes; freeze outside writers, deployments and scheduled shippers
           winter hub runner pause <id> for new claims; winter runner pause --dir <root> --runner <id> on each host
           await both brakes, completion of in-flight ticks and reconciliation of racing claims on every host
-          request writer hold, wait for active turns and acknowledgement, then restrict forge egress
+          turn off the schedules, finish open deliveries, then restrict forge egress
 draining  keep daemons ticking; observe winter runner status, held leases, worker/judge/shell processes,
           takeovers and outbound submissions until no live invocation or unacknowledged work remains
           retain parked leases, sessions and worktrees; list their ids separately from running processes
           deadline or ambiguous state → postpone; no chunk pause, shutdown signal or forced retry to drain
-          confirm the same hold and zero active turns again after final submissions
+          confirm the schedules are off and no delivery is open after final submissions
 stopped   stop host units, then hub; exclude other writers; seal the recovery set
           restore-test that exact set offline and match the stopped stores to their sealed fingerprints
           switch caller selections (and cache roots if required) before applying renamed settings
@@ -84,23 +83,23 @@ in the same environments before restarting the previous services. Repeat the cli
 effective hook environment before reopening.
 
 On postponement before stopping, keep the original processes and reconcile pending writes. Restore prior network access,
-release only a window-owned hold, then remove only temporary pauses and restore previously active timers and jobs. A
-lost acknowledgement or unknown owner keeps the affected control closed pending reconciliation.
+then remove only temporary pauses and restore previously active schedules, timers and jobs. A lost acknowledgement or
+unknown owner keeps the affected control closed pending reconciliation.
 
 For a stopped hosted hub, use a dedicated Compose override, not the normal installer or first-bring-up path. Merge the
 target pin from the unmerged `deploy/release.env` change [repository migration](../repository-migration/spec.md#flows)
 prepared, then resolve `release.env` then `.env`, refuse an unresolved image hold, verify the pinned digest and
-signature and retain the original project and explicitly named external data volume. Render and compare mounts and the
-control directory against the [upgrade inventory](../service-runtime/spec.md#flows). Override the hosted `mkdir`
-entrypoint itself: run a one-off migration with the pinned executable and no dependencies, then recreate only the hub
-with explicit `host`, the same mounts and hold. Never start the prior image with new settings. On restore use the prior
-digest, settings and command map together.
+signature and retain the original project and explicitly named external data volume. Render and compare mounts against
+the [upgrade inventory](../service-runtime/spec.md#flows). Override the hosted `mkdir` entrypoint itself: run a one-off
+migration with the pinned executable and no dependencies, then recreate only the hub with explicit `host`, the same
+mounts. Never start the prior image with new settings. On restore use the prior digest, settings and command map
+together.
 
 Persist the override in the managed updater service environment (`BLIZZARD_UPDATE_COMPOSE_OVERRIDE_FILE`) and use the
 same configuration for manual recreations. Require it on every managed run. Before restoring the timer, render Compose
-as the updater and verify the image, external volume, protected control mount, inventory guard and explicit startup
-command. A missing override or drift stops recreation before replacing the running container. On subsequent upgrades
-take a fresh stopped-store fingerprint. Recheck the hold and inventory on every new boot.
+as the updater and verify the image, external volume, inventory guard and explicit startup command. A missing override
+or drift stops recreation before replacing the running container. On subsequent upgrades take a fresh stopped-store
+fingerprint. Recheck the inventory on every new boot.
 
 Compare `/api/health` and `/api/ready` with the pin and store revisions. Match `GET /api/host/runners` to fresh
 `winter hub runner-host get` reports and `runner list` standing, including identities, bindings and both brakes. Under
@@ -109,20 +108,20 @@ environment read through its existing saved session without a new login and comp
 through the same callback. Compare the hub inventory to the drained snapshot. A missing report, empty volume, stale
 binary, second owner, rejected session, failed sign-in or unexplained change keeps admission closed.
 
-On deliberate reopen, record the recovery boundary, restore controlled network access, verify forge access and release
-the window-owned writer hold. Account for deferred passes and turns. Clear only window-owned pauses with
-`winter hub runner resume` and `winter runner start`. Preserve original pauses and any new independent reason to stay
-paused. Start with one previously available runner. Follow the first queued chunk through `winter hub chunk get` and the
+On deliberate reopen, record the recovery boundary, restore controlled network access, verify forge access and restore
+the schedules. Clear only window-owned pauses with `winter hub runner resume` and `winter runner start`. Preserve
+original pauses and any new independent reason to stay paused. Start with one previously available runner. Follow the
+first queued chunk through `winter hub chunk get` and the
 [worker flow](../../../delivered/winter-rebrand/client-adoption/spec.md#flows). Compare route, attempts and published
 outputs. The rehearsal controls eligibility through fixture data; a live runner may claim more than one job. Never rely
 on queue order to restrict it. If the live queue is empty, check the first subsequent job. Restore the remaining runners
 after identity checks and external writers after access checks.
 
 On any failure during or after reopening, suspend upstream jobs and timers, reload the window site, reapply both runner
-pauses and request a fresh writer hold immediately. Restrict forge egress and account for every effect since release,
+pauses and turn the schedules off immediately. Restrict forge egress and account for every effect since release,
 including interrupted turns, scheduled work and racing claims. Treat these as uncertain until reconciled. Require both
-pause acknowledgements and confirmation of the new hold generation from the current process before continuing. An
-unreachable writer or lost reply keeps access closed and rules out automatic restoration.
+pause acknowledgements and confirmation that the schedules are off before continuing. An unreachable writer or lost
+reply keeps access closed and rules out automatic restoration.
 
 ## Data
 
