@@ -6,6 +6,7 @@ epics:
   - default-delivery
   - opencode-1
   - model-defaults
+  - python-clients
 ---
 
 # Feature removal
@@ -26,6 +27,7 @@ holding up the rest. `epic:feature-removal/graph-retries` takes the retry limit 
 runner, and `epic:feature-removal/default-delivery` turns the fixed default graph name into a setting.
 `epic:feature-removal/opencode-1` ends support for a harness version the fleet has moved off, and
 `epic:feature-removal/model-defaults` leaves the choice of model and effort to the graph.
+`epic:feature-removal/python-clients` drops the Python commands that `winter hub` and `winter runner` replaced.
 
 ## Stance
 

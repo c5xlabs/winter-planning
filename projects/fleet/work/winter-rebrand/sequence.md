@@ -13,8 +13,8 @@ upgrade. Finish by showing that the same fleet can do new work. The six epics to
 worker can finish it with `winter runner`, including the hooks the harness runs for it. Record which older assignments
 still need the Blizzard commands. Prove the switch in isolation, then, still on the original Blizzard services, drain
 hosts and activate the updated hooks and a hold that stops the hub from starting scheduled work or writing to the forge
-while instructions change. Then deprecate the Python clients; a separately authorized breaking release, outside every
-epic, removes them one minor later.
+while instructions change. Then deprecate the Python clients; `epic:feature-removal/python-clients` removes them in a
+separately authorized breaking release one minor later.
 
 - Check first: `epic:fleet-cli-parity` covers the live calls and `epic:cli-context` supplies the guidance for each
   installed role. Where the native target differs, obtain staged builds from `epic:fleet-cli-release` before the
@@ -35,8 +35,7 @@ image with the previous build while the service entry points and configuration s
 packaging mistakes from the operational changes that follow.
 
 - Depends on: client-adoption, so moving the Python package does not change how agents call live services.
-- Check first: the separately authorized release removing the deprecated Python clients, which no epic owns, has
-  shipped, so the move never carries them.
+- Check first: `epic:feature-removal/python-clients` has shipped, so the move never carries them.
 
 **4. service-runtime** (20)
 

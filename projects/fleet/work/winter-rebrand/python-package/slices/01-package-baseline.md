@@ -8,8 +8,8 @@ depends-on:
 
 Build the [comparison](../spec.md#data) around the [wheel and image build](../spec.md#flows) for
 `product:package-continuity` and `engineering:package-equivalence` under `engineering:identity-boundary`. The baseline
-builds from the revision after the Python live-client removal under `decision:winter-rebrand/compatibility`, a release
-no epic owns, so it waits until that release has shipped.
+builds from the revision after the Python live-client removal in `epic:feature-removal/python-clients`, so it waits
+until that has shipped.
 
 ## Change
 
