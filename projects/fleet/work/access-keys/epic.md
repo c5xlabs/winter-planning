@@ -1,7 +1,7 @@
 ---
 epic: access-keys
-refinement: outline
-status: planned
+refinement: final
+status: ready
 ---
 
 # Access keys
@@ -148,6 +148,8 @@ Acceptance:
   it from the same place.
 - A person creates, lists, and revokes their keys from the CLI.
 - A person installs a key on a machine, and the next command there works without a sign-in.
+- A person installs a key that holds `runner:add` on a new machine, and the machine joins the fleet as a runner host
+  without a sign-in.
 - A person signed in on their laptop installs a `guest` key for an assistant, and is told that commands will use their
   sign-in unless the key is named. The assistant's commands name it, and are refused a change.
 - A machine holds a key in each of two tenants, and each command uses the key of the tenant it names. One that names

@@ -1,5 +1,24 @@
 # Sentinel agents decisions
 
+## Landed behind one flag (decision:sentinel-agents/behind-a-flag)
+
+The epic lands behind one `fleet` flag, `sentinels`, off until the whole path works, then on, then retired. A sentinel
+half built would hold real access with no time limit, no tool lockdown, or no page to stop it from. The hub queues the
+events and the runner runs them, so one answer has to cover both. The flag guards what `bzh:flag-hides-behavior` says it
+does; the named lease and other parts nothing calls need no guard. The cost is that the routes, keys, and commands are
+released before they do anything, and only additions to them are free from then on. **Decider:** engineering.
+
+## How a sentinel is held to the CLI (decision:sentinel-agents/tool-channel)
+
+A sentinel runs the blizzard CLI through one tool the runner supplies, which takes a command's arguments and runs it
+with no shell. Allowing a shell and only the CLI's commands in it was tried: Claude Code still ran `ls` and `id` under
+such a rule, and its documentation says these rules are no security boundary. **Decider:** engineering.
+
+## Interval wakes keep their own time (decision:sentinel-agents/interval-wakes)
+
+An interval is kept by the sentinels' own pass, which reuses how a cadence reads a spacing and nothing else of it. A
+cadence decides what is due from the chunks it minted, and a sentinel's wake mints none. **Decider:** engineering.
+
 ## Reports are apart from notes (decision:sentinel-agents/reports-apart)
 
 What a sentinel tells the operator is a report it chooses to send, not its notes and not everything it did. Notes are

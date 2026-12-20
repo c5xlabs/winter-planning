@@ -31,3 +31,11 @@ replacing keys often, while a forgotten or leaked key still stops working by its
 A key acts as its person within a chosen role, or as an automation identity, from the first version. An outside agent is
 the case that most needs a reach of its own, so keys that only ever act as their person would leave it holding a
 person's authority.
+
+## Keys land behind one flag (decision:access-keys/flag)
+
+**Decider:** engineering
+
+Keys land behind one feature flag, `access-keys`, scope `hub`, and it turns on once every requirement is met. Without it
+a release could let someone create a key before anyone could revoke it or see what it did. While the flag is off, a key
+presented to the hub is an unknown credential, so turning it off again also stops every key.

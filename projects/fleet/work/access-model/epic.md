@@ -1,7 +1,7 @@
 ---
 epic: access-model
-refinement: outline
-status: planned
+refinement: final
+status: ready
 ---
 
 # Access by verb, per area
@@ -52,6 +52,12 @@ assistant such as Grok Bot, can act as an identity of its own instead of as the 
 - A policy language. There are no conditions, exceptions, or deny rules: a grant only ever adds verbs in an area.
 - A way across the tenant wall. Every area lies inside one tenant, and nothing here reaches another.
 - A change to hub administrators. Creating tenants and naming hub administrators stays as it is today.
+
+## Left for later
+
+- What each role may do on a runner's own pages. Until then anyone who may sign in there, a guest included, can requeue
+  a chunk, take one over, or change the workspace prompt, as today. Access on the runner is a problem of its own, and no
+  epic holds it yet. Pausing or resuming a chunk there is still checked by the hub.
 
 ## Requirements
 

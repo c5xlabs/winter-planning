@@ -26,11 +26,11 @@ waits on the operator.
 | ---------------------- | --------- |
 | `epic:cadence`         | delivered |
 | `epic:urgency`         | delivered |
-| `epic:access-model`    | planned   |
-| `epic:access-keys`     | planned   |
-| `epic:mcp-server`      | planned   |
-| `epic:agent-access`    | planned   |
-| `epic:sentinel-agents` | planned   |
+| `epic:access-model`    | ready     |
+| `epic:access-keys`     | ready     |
+| `epic:mcp-server`      | ready     |
+| `epic:agent-access`    | ready     |
+| `epic:sentinel-agents` | ready     |
 
 ## Work streams (milestone:work-streams)
 

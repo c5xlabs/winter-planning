@@ -1,0 +1,33 @@
+---
+name: config-apply-verbs
+depends-on:
+  - narrowed-reads
+code:
+  - blizzard/src/blizzard/hub/api/config.py::_apply
+  - blizzard/src/blizzard/hub/domain/config/authoring.py::ConfigAuthoring
+  - blizzard/src/blizzard/hub/domain/config_apply/service.py::ConfigApplication
+---
+
+# A configuration file needs each change's verb
+
+Judges a configuration file by the verb of everything it would change. It delivers that rule of `product:verbs`, and
+keeps hidden names hidden, from [surfaces.md](../spec/surfaces.md) §Applying a file.
+
+## Change
+
+- The route takes `fleet:view` in any area. After planning and before the first write, each planned change is judged by
+  its own verb and area.
+- One missing verb writes nothing and answers with every one missing.
+- A section the caller may neither read nor change is refused before any name in it is looked up, and a hidden record
+  answers as a missing one.
+- An admin's files apply as before.
+
+## Acceptance
+
+- A file that changes a credential and a routine, from a caller with `config:edit` and not `routine:edit`, changes
+  neither and names `routine:edit` and its area. Verify with `blizzard:component-test-scoped`.
+- A census fails a kind of record with no verb. Verify with `blizzard:unit-test-scoped`.
+- A cadence made to promote also needs `chunk:control`, and a record left unchanged needs nothing. Verify with
+  `blizzard:component-test-scoped`.
+- A caller granted only `winter` gets the same answer for a hidden project, credential, or repository as for one that
+  does not exist. Verify with `blizzard:component-test-scoped`.

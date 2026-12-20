@@ -5,8 +5,9 @@ Engineering for `epic:sentinel-agents`.
 ## What already holds
 
 - **Every step trace is keyed by a chunk and its epoch.** The hub and the runner derive the same ids from that key, and
-  the runner's span receiver drops any span outside the presenting lease's step. A sentinel has no chunk, so it needs a
-  key of its own and a receiver that accepts it. (`epic:tracing/fleet-spans`, `epic:tracing/platform-spans`)
+  the runner's span receiver takes only spans of the presenting lease's chunk. A sentinel has no chunk and no lease of
+  that kind, so it needs a key of its own and a receiver that accepts it. (`epic:tracing/fleet-spans`,
+  `epic:tracing/platform-spans`)
 
 ## Brief requirements
 
@@ -59,8 +60,3 @@ Engineering for `epic:sentinel-agents`.
 - engineering:wake-trace-contract — Sentinel spans join the published trace contract, with the sentinel's name, scope,
   wake kind, and outcome as attributes. Invocations reuse the chunk's invocation span, and tokens and cost sit on the
   root once. Serves `product:sentinel-traces`.
-
-## Open questions
-
-- **Engineering:** How each harness is held to one command, since the blizzard CLI is run through a shell.
-- **Engineering:** Whether an interval wake rides `epic:cadence`'s scheduling or needs its own.

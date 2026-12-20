@@ -1,0 +1,36 @@
+---
+name: board-reach
+depends-on:
+  - narrowed-chunk-views
+  - narrowed-stream
+code:
+  - blizzard/web/projects/hub/src/app/core/auth/session.domain.ts::hasPermission
+  - blizzard/web/projects/hub/src/app/core/auth/nav-access.model.ts::navAccess
+  - blizzard/web/projects/hub/src/app/board/chunk-dock/chunk-detail.ts::ChunkDetail
+---
+
+# The board follows reach per project
+
+Shows each project's work with the controls its viewer's role allows there. It delivers the board half of
+`product:project-areas`, `product:area-grants`, and `product:no-project-leaks` with the `can` of
+[surfaces.md](../spec/surfaces.md) §Board.
+
+## Change
+
+- `can(verb, projectId?)` over the caller's reach replaces `hasPermission` everywhere, and a chunk, cadence, or project
+  passes its own project.
+- The project picker, the filters, and the navigation show what the caller reaches. Runner and setup pages need the
+  tenant-wide view.
+- A chunk waiting on a hidden one says it waits on a chunk in another project, with no name or link. A chunk with no
+  runner name shows none.
+- A link to a hidden chunk shows nothing found.
+
+## Acceptance
+
+- A viewer who is `contributor` in `winter` and `guest` in `blizzard` gets controls on the first's chunks alone, and an
+  unscoped control by the tenant-wide verb. Verify with `web:unit-test-scoped`.
+- A viewer granted only `winter` sees no other project in the picker, no runner or setup page, and the waiting line
+  without a name. Verify with `web:unit-test-scoped` and `web:story-render`.
+- That viewer's board stays still while `blizzard` moves, shows a `winter` queue move without a reload, and shows
+  nothing found for a `blizzard` link. Verify with `blizzard:ui-scoped`.
+- No use of `hasPermission` is left. Verify with `web:unit-test-scoped`.

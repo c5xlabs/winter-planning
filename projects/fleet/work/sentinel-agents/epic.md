@@ -1,7 +1,7 @@
 ---
 epic: sentinel-agents
-refinement: outline
-status: planned
+refinement: final
+status: ready
 ---
 
 # Sentinel agents

@@ -1,5 +1,13 @@
 # Agents that act on the hub decisions
 
+## What an agent acts through (decision:agent-access/agent-surface)
+
+**Decider:** engineering
+
+An agent-operator uses the blizzard CLI with the credential issued to its step. It already covers everything a person
+can do on the hub, and the hub, not the surface, limits the agent; a narrower one would need a command added for each
+new kind of work, and would limit nothing the check does not.
+
 ## Instructions can change after approval (decision:agent-access/changed-instructions)
 
 **Decider:** product owner
@@ -34,3 +42,15 @@ A person's removal stops their work from starting, whether it runs on their beha
 not: the work starts and is refused what its person may no longer do. Either way a session already running finishes its
 step, as `decision:access-model/checked-at-start` sets for all work. No work starts with authority its person no longer
 holds, or after their membership ends.
+
+## One flag until every part has landed (decision:agent-access/one-flag)
+
+**Decider:** engineering
+
+The epic lands behind one flag, `agent-access`, of scope `fleet`, since the hub grants the access and the runner hands
+it over. While it is off, every chunk and cadence is a builder, and a runner neither sets `BLIZZARD_FLEET`, declares
+`hub-access`, nor asks for a token, so a session is exactly what it is today. A graph that declares `acts_on_hub` mints,
+with a warning that names the flag, and the node is served as one that does not. What is complete without an
+agent-operator is not behind it: the tables, the removal of tokens from what a runner stores, the CLI's own rule for a
+fleet session, and the events filter. The flag turns on once the checks on who may change such work have landed with the
+rest, because work that holds access would otherwise be open to anyone who may edit it.

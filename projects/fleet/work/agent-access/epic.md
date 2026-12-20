@@ -1,7 +1,7 @@
 ---
 epic: agent-access
-refinement: outline
-status: planned
+refinement: final
+status: ready
 ---
 
 # Agents that act on the hub
@@ -41,6 +41,7 @@ again. With that, the factory can set up a new project on its own, and begin to 
 ## Depends on
 
 - `epic:access-model`, for the grant an agent-operator holds and the check that holds it to it.
+- `epic:access-keys`, for the rule that only a signed-in person creates a key, and for narrowing the events to one key.
 
 ## Requirements
 

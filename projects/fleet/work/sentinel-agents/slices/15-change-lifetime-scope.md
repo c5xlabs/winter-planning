@@ -1,0 +1,25 @@
+---
+name: change-lifetime-scope
+depends-on:
+  - hand-over-wakes
+---
+
+# Change a lifetime scope safely
+
+Moves a sentinel's queue when its lifetime scope changes, without two conversations in one scope. Delivers the rest of
+`product:sentinel-scope`; shaped by `decision:sentinel-agents/scopes`. Spec
+[definition.md](../spec/definition.md#domain). Behind the flag.
+
+## Change
+
+- A change of `lifetime_scope` moves queued wakes to the new seats in order, with the spec's rules for interval and
+  by-hand wakes.
+- Old conversations finish their event and stop with `scope-changed`. No new seat is offered until all have ended.
+
+## Acceptance
+
+- From tenant to project with a conversation running: it finishes, and only then is a project's seat offered
+  (`blizzard:component-test-scoped`).
+- Queued events keep their order in both directions, one interval wake at most waits at a seat, and a by-hand wake with
+  no project is queued for each project the identity sees (`blizzard:component-test-scoped`).
+- The old seats' notes stay readable (`blizzard:component-test-scoped`).

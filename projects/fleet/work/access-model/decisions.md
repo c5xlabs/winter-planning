@@ -93,3 +93,21 @@ A chunk answers to whoever ingested it until it is promoted, and then to whoever
 forward and promoting is signing off on it, so the person who released it to the fleet answers for what it does; a chunk
 a cadence promotes answers to the cadence's person. Editing a cadence does not take it over, since fixing a schedule
 should not make someone answer for all its work, or change what that work may reach.
+
+## Project grants arrive behind one flag (decision:access-model/landing)
+
+**Decider:** engineering
+
+Nothing here removes or narrows a released surface, so every change is additive and no expand-and-contract run is owed.
+One hub flag, `project-access`, is off until the epic is whole. It guards the surfaces that can give anyone a reach
+other than a built-in role across the tenant: creating, editing, moving, and removing roles, granting in an area,
+automation identities, and an invitation's role and project. With none of those, every grant is a carried-over
+membership or a built-in role granted tenant-wide. Every such role holds `fleet:view`, so no read is narrowed, no record
+is hidden, and a boundary still being built leaks nothing. The check, the narrowed store, and the changed verbs
+therefore land unflagged. The flag hides ways to grant and never relaxes the check: turning it off again leaves grants
+already made in force.
+
+The person work answers to, the acts recorded, and handover are complete in themselves and land unflagged. The start
+check only logs until every place that starts work asks it, work can be handed over, and an operator can see what waits.
+Only then does the hub accept `[access] start_check`, so nobody can turn on a check that stops half the starts, or one
+they cannot recover from.

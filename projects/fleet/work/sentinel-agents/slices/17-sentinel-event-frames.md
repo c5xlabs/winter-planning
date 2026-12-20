@@ -1,0 +1,28 @@
+---
+name: sentinel-event-frames
+depends-on:
+  - seat-states
+  - record-turns
+  - sentinel-reports
+code:
+  - blizzard/src/blizzard/foundation/hub_event_types.py::HubEventType
+  - blizzard/src/blizzard/hub/events/broker.py::EventBroker
+---
+
+# Live frames for sentinels
+
+Tells open pages when a sentinel changes or speaks. Delivers the live half of `product:every-turn-recorded` and
+`product:manage-sentinels`. Spec [surfaces.md](../spec/surfaces.md#http). Behind the flag.
+
+## Change
+
+- Adds `sentinel-changed` and `sentinel-turns` to the hub's event stream, published after the write they tell of.
+- Each goes only to a subscriber who sees the whole of the area concerned. `sentinel-turns` carries no text.
+
+## Acceptance
+
+- A change of standing, queue, wake, conversation, or report sends `sentinel-changed` once
+  (`blizzard:component-test-scoped`).
+- A subscriber granted only `winter` receives neither frame for a tenant-wide sentinel
+  (`blizzard:component-test-scoped`).
+- The frames join the stream contract as additions (`blizzard:sse-contract`, `blizzard:compat`).

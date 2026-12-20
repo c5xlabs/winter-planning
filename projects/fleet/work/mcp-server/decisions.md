@@ -1,5 +1,36 @@
 # Outside agents through MCP decisions
 
+## The hub serves MCP (decision:mcp-server/served-by-the-hub)
+
+**Decider:** engineering
+
+The hub process serves MCP, rather than a process beside it. A separate one would have to hold each caller's credential,
+or one of its own that can act as anybody, and would be another thing for an operator to deploy and keep in step.
+
+## How an app registers (decision:mcp-server/client-registration)
+
+**Decider:** engineering
+
+The hub accepts both client ID metadata documents and dynamic registration. The specification prefers the first and
+deprecates the second, but the Grok consumer app does not document which it uses, and an assistant the hub turns away at
+this step cannot be connected at all.
+
+## Reaching a hub on a private network (decision:mcp-server/public-listener)
+
+**Decider:** engineering
+
+A hosted assistant calls from its own company's servers, so some part of the hub has to be on the internet. A second,
+optional listener serves only what the assistant calls, so a hub on a Tailscale network publishes that one port, with
+Tailscale Funnel or a proxy of its own, and its board, its sign-in, and the approval page stay private.
+
+## Unfinished work stays behind a flag (decision:mcp-server/rollout-flag)
+
+**Decider:** engineering
+
+The epic lands behind one hub flag, `mcp-server`, beside `[mcp] enabled`. `enabled` is a supported key an operator may
+set in any release that carries it, so it cannot also mean that the work behind it is unfinished: a release cut between
+two slices would offer a half-built server. Once the flag is on and retired, `enabled` alone decides.
+
 ## Which apps may ask (decision:mcp-server/admitted-apps)
 
 **Decider:** product owner

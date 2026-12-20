@@ -1,7 +1,7 @@
 ---
 epic: mcp-server
-refinement: outline
-status: planned
+refinement: final
+status: ready
 ---
 
 # Outside agents through MCP
@@ -50,6 +50,7 @@ on the record as `grok-bot`, answering to the operator who connected it.
 
 - `epic:access-model`, for the automation identities, roles, and areas a connection is limited by.
 - `epic:access-keys`, for standing credentials that act as an identity, and the record and oversight of what they do.
+- `epic:agent-access`, for narrowing the events to one assistant.
 
 ## Requirements
 

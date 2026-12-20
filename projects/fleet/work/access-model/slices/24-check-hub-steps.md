@@ -1,0 +1,26 @@
+---
+name: check-hub-steps
+depends-on:
+  - check-claims
+code:
+  - blizzard/src/blizzard/hub/domain/delivery/reconcile.py::FlowLineReconciler
+  - blizzard/src/blizzard/hub/domain/delivery/flows.py::FlowLine
+---
+
+# The start check, at a step the hub runs
+
+Judges a delivery before the hub begins it, and lets others pass one that waits. It builds the hub-step row of
+[work.md](../spec/work.md) §Starting a step for `product:checked-at-start`.
+
+## Change
+
+- A chunk whose person has left is not submitted. One already in the line whose visit has had no turn takes none and is
+  not eligible, so those behind it pass.
+- A visit that has had a turn goes on to its end.
+
+## Acceptance
+
+- Built to enforce, a waiting submission is passed and takes its turn once its person is back; one with a turn behind it
+  finishes. Verify with `blizzard:component-test-scoped`.
+- The line's order is unchanged while everyone belongs to the tenant, and when the check only logs. Verify with
+  `blizzard:unit-test-scoped`.
