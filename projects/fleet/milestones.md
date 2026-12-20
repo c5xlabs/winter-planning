@@ -89,6 +89,7 @@ kept up to date, and what is no longer useful is announced as going, then taken 
 | `epic:feature-removal/default-delivery` | planned |
 | `epic:feature-removal/opencode-1`       | planned |
 | `epic:feature-removal/model-defaults`   | planned |
+| `epic:feature-removal/python-clients`   | planned |
 | `epic:version-upgrades`                 | planned |
 
 ## Future state

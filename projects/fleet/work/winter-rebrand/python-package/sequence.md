@@ -13,8 +13,7 @@ changed when thousands of paths move.
 
 - Depends on: `epic:winter-rebrand/client-adoption` for the workflow to compare across builds and the writer hold it
   probes.
-- Check first: the separately authorized release removing the Python `blizzard hub` and `blizzard runner` clients, which
-  no epic owns, has shipped, so the baseline and the move start without them.
+- Check first: `epic:feature-removal/python-clients` has shipped, so the baseline and the move start without them.
 
 **2. mock-layout** (2)
 
