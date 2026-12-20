@@ -19,14 +19,15 @@ Apply the [settings map](../service-runtime/spec.md#interfaces) under `decision:
 `decision:winter-rebrand/infra-names`. Rehearse both directions on isolated copies with disposable credentials, isolated
 workspaces and no production egress. Include one eligible queued job, a paused runner, an interrupted restore and a
 failure after the first claim. Missing access, backup, rollback artifact, unreachable host or
-[unresolved assignment](../client-adoption/spec.md#data) blocks the window.
+[unresolved assignment](../automation-hold/spec.md#data) blocks the window.
 
 For each operator, automation account and worker environment, journal the
-[effective client](../client-adoption/spec.md#system): role, target, version, binary digest, cache location and winning
-selection file including any inherited workspace pin. Back up the original selection or its absence. Preinstall the
-verified candidate in a distinct version entry in the caller's actual cache before downtime; retain prior bytes. If a
-staged build occupies the same version and target with different bytes, use a separate cache reachable by that caller or
-postpone. Never overwrite a selected entry. Installation alone does not select the release.
+[effective client](../../../delivered/winter-rebrand/client-adoption/spec.md#system): role, target, version, binary
+digest, cache location and winning selection file including any inherited workspace pin. Back up the original selection
+or its absence. Preinstall the verified candidate in a distinct version entry in the caller's actual cache before
+downtime; retain prior bytes. If a staged build occupies the same version and target with different bytes, use a
+separate cache reachable by that caller or postpone. Never overwrite a selected entry. Installation alone does not
+select the release.
 
 ## Domain
 
@@ -49,7 +50,7 @@ runs host commands for the window. Reopening restores the journalled site.
 | Verifying | Both pauses persist across service restart. Confirm the stored local pause before starting each host and compare live reports afterwards.                    |
 | Reopening | Clearing either pause can permit work. Journal the transition before the first clear. Record all claims, resumes and effects, even if a command times out.   |
 
-Pauses do not stop hub automation. Require the [writer hold](../client-adoption/spec.md#domain) on the prior, target and
+Pauses do not stop hub automation. Require the [writer hold](../automation-hold/spec.md#domain) on the prior, target and
 recovery builds. Keep its control directory outside restored volumes. Verify the generation and current process after
 each start. Any new durable work, including unexpected boot reconciliation, requires reconciliation before restoration,
 even before a runner resumes.
@@ -112,10 +113,10 @@ On deliberate reopen, record the recovery boundary, restore controlled network a
 the window-owned writer hold. Account for deferred passes and turns. Clear only window-owned pauses with
 `winter hub runner resume` and `winter runner start`. Preserve original pauses and any new independent reason to stay
 paused. Start with one previously available runner. Follow the first queued chunk through `winter hub chunk get` and the
-[worker flow](../client-adoption/spec.md#flows). Compare route, attempts and published outputs. The rehearsal controls
-eligibility through fixture data; a live runner may claim more than one job. Never rely on queue order to restrict it.
-If the live queue is empty, check the first subsequent job. Restore the remaining runners after identity checks and
-external writers after access checks.
+[worker flow](../../../delivered/winter-rebrand/client-adoption/spec.md#flows). Compare route, attempts and published
+outputs. The rehearsal controls eligibility through fixture data; a live runner may claim more than one job. Never rely
+on queue order to restrict it. If the live queue is empty, check the first subsequent job. Restore the remaining runners
+after identity checks and external writers after access checks.
 
 On any failure during or after reopening, suspend upstream jobs and timers, reload the window site, reapply both runner
 pauses and request a fresh writer hold immediately. Restrict forge egress and account for every effect since release,

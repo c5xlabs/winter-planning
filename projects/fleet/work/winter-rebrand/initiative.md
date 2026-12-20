@@ -4,6 +4,7 @@ refinement: final
 epics:
   - client-adoption
   - product-identity
+  - automation-hold
   - python-package
   - service-runtime
   - repository-migration
@@ -28,6 +29,7 @@ set of places where an old name can still select a command, credential or store.
 
 With `epic:winter-rebrand/client-adoption`, people and agents can finish real work through Winter while the original
 services still run. `epic:winter-rebrand/product-identity` makes the board and guidance describe those same tools.
+`epic:winter-rebrand/automation-hold` lets an operator hold the hub still before anything moves.
 `epic:winter-rebrand/python-package` gives maintainers a Winter build, and `epic:winter-rebrand/service-runtime` gives
 operators distinct commands for managing the services even when they are stopped.
 

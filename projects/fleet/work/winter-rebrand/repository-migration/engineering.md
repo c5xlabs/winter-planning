@@ -13,7 +13,7 @@ Acceptance:
   The same logical records and links survive both runs.
 - Missing, conflicting or unauthorized mappings stop the affected operation. No redirect carries a credential or
   substitutes for a verified destination.
-- Require a confirmed `engineering:winter-rebrand/client-adoption/writer-hold` and no unfinished work tied to old
+- Require a confirmed `engineering:winter-rebrand/automation-hold/writer-hold` and no unfinished work tied to old
   delivery coordinates before transfer. Preserve historical origin and merge evidence unchanged.
 
 ## Verify release origin (engineering:artifact-provenance)

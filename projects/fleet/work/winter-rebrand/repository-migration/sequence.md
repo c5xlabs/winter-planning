@@ -31,7 +31,7 @@ The repository owners move the existing project. Reconnect its work sources, sto
 Verify a new acquisition and the original issue's work before resuming automation.
 
 - Depends on: transfer-inventory for the before-and-after comparison, release-rehearsal for publication and recovery
-  checks before transfer and `epic:winter-rebrand/client-adoption` for the writer hold.
+  checks before transfer and `epic:winter-rebrand/automation-hold` for the writer hold.
 - Check first: confirm all candidate promotions are complete or explicitly set aside on every release line.
 
 **5. official-install** (3)

@@ -3,7 +3,7 @@ name: transfer-bindings
 depends-on:
   - transfer-inventory
   - release-rehearsal
-  - epic:winter-rebrand/client-adoption
+  - epic:winter-rebrand/automation-hold
 ---
 
 # Reconcile the transfer without recreating work

@@ -28,4 +28,4 @@ waits on.
 
 ## Out of scope
 
-- Draining hosts, deploying under the hold and publishing operator-facing producers: `activate-producers`.
+- Draining hosts, deploying and publishing operator-facing producers: `activate-producers`.
