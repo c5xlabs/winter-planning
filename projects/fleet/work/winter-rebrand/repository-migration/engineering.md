@@ -13,8 +13,8 @@ Acceptance:
   The same logical records and links survive both runs.
 - Missing, conflicting or unauthorized mappings stop the affected operation. No redirect carries a credential or
   substitutes for a verified destination.
-- Require a confirmed `engineering:winter-rebrand/automation-hold/writer-hold` and no unfinished work tied to old
-  delivery coordinates before transfer. Preserve historical origin and merge evidence unchanged.
+- Require Blizzard to be down under `decision:winter-rebrand/down-for-moves`, with no unfinished work tied to old
+  delivery coordinates, before transfer. Preserve historical origin and merge evidence unchanged.
 
 ## Verify release origin (engineering:artifact-provenance)
 

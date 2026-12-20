@@ -1,9 +1,10 @@
 ---
-name: transfer-bindings
-depends-on:
-  - transfer-inventory
-  - release-rehearsal
-  - epic:winter-rebrand/automation-hold
+
+name: transfer-bindings depends-on:
+
+- transfer-inventory
+- release-rehearsal
+
 ---
 
 # Reconcile the transfer without recreating work
@@ -15,12 +16,13 @@ Implement the [owner procedure](../spec.md#system), [conditional edits](../spec.
 
 ## Change
 
-- Prepare direct references and the owner-run transfer procedure. Drain affected deliveries, verify the writer hold,
-  refresh the baseline and postpone on unresolved old coordinates or pending promotions. Verify the transferred project
-  at the new address before applying conditional edits.
+- Prepare direct references and the owner-run transfer procedure. Finish affected deliveries, turn off the schedules,
+  stop Blizzard under `decision:winter-rebrand/down-for-moves`, refresh the baseline and postpone on unresolved old
+  coordinates or pending promotions. Verify the transferred project at the new address before applying conditional
+  edits.
 - Rebind existing source and repository ids, credentials and links. Reconcile extensions, workflows, permissions,
-  remotes and worktrees. Stop on partial or conflicting edits and re-read before continuing. Keep the hold through
-  binding and access verification; release it only after reconciling all writes.
+  remotes and worktrees. Stop on partial or conflicting edits and re-read before continuing. Keep the runners paused and
+  the schedules off through binding and access verification; restore them only after reconciling all writes.
 - Under both runner pauses, reconcile stored basic workspace URLs with matching seeds and remotes. Verify the effective
   record and a disposable acquisition before reopening.
 
@@ -35,6 +37,6 @@ Implement the [owner procedure](../spec.md#system), [conditional edits](../spec.
 - `blizzard:manual-transfer-rehearsal` requires the public Blizzard handoff and blocks on an outstanding candidate on
   any line until promoted or permanently set aside.
 - `blizzard:manual-transfer-rehearsal` blocks on an outstanding commit, a partially landed multi-repository delivery or
-  an unconfirmed hold. After completion at the original address, transfer preserves evidence and repeats no merge.
+  a running hub or host. After completion at the original address, transfer preserves evidence and repeats no merge.
 - `blizzard:manual-transfer-rehearsal` catches a stale seeded record after a file-only edit. Interrupt between record
   and remote updates, resume safely and acquire the expected branch without disturbing a held worktree or subscription.

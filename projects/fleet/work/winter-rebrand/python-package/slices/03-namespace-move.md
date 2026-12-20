@@ -46,7 +46,6 @@ the post-removal revision the baseline builds from, so it carries no Python live
   serve the bundled apps from the renamed wheel and image, which report the same release and serve the original workflow
   and data.
 - `blizzard:package-comparison` upgrades the baseline environment in place by each documented path. Each console script
-  belongs to the renamed distribution alone, `import blizzard` fails, and both services start on the installation copy
-  and pass the writer-hold probe.
+  belongs to the renamed distribution alone, `import blizzard` fails, and both services start on the installation copy.
 - `blizzard:flag-lifecycle`, `blizzard:compat` and `blizzard:rehearsal` cover a pre-move tag against the candidate.
   Check the expected release set, window and prior-wheel helper results; a missing expected registry fails the check.

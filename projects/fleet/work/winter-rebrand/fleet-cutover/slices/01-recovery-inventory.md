@@ -1,8 +1,7 @@
 ---
 name: recovery-inventory
 depends-on:
-  - epic:winter-rebrand/automation-hold
-  - epic:winter-rebrand/service-runtime
+    - epic:winter-rebrand/service-runtime
   - epic:winter-rebrand/repository-migration
 ---
 
@@ -21,12 +20,12 @@ Build the [operator journal](../spec.md#system) and [recovery set](../spec.md#da
 - Capture each effective client selection, cache, target and digest, including workspace pins. Retain the earlier
   selections and bytes and stage the verified published clients separately.
 - Build `blizzard-infra:fleet-recovery` to inspect a disposable installation and verify a consistent recovery set.
-  Include unresolved instructions, required owner access and availability of previous builds.
+  Include open work that still calls older commands, required owner access and availability of previous builds.
 
 ## Acceptance
 
 - `blizzard-infra:fleet-recovery` detects an omitted host, wrong volume, missing key, active writer, unavailable
-  rollback build, missing owner access or unresolved assignment. No secret appears in the report.
+  rollback build, missing owner access or open work that still calls a removed command. No secret appears in the report.
 - `blizzard-infra:fleet-recovery` checks the stopped hub store together with the companion files, host stores,
   credentials and ownership required to restore it.
 - `blizzard-infra:fleet-recovery` reports each setting's classification and the inventoried trace collectors and saved

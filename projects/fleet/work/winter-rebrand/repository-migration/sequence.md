@@ -30,8 +30,8 @@ from the new repository's release workflow while keeping the prior pin's origina
 The repository owners move the existing project. Reconnect its work sources, stored runner workspaces and checkouts.
 Verify a new acquisition and the original issue's work before resuming automation.
 
-- Depends on: transfer-inventory for the before-and-after comparison, release-rehearsal for publication and recovery
-  checks before transfer and `epic:winter-rebrand/automation-hold` for the writer hold.
+- Depends on: transfer-inventory for the before-and-after comparison, and release-rehearsal for publication and recovery
+  checks before transfer.
 - Check first: confirm all candidate promotions are complete or explicitly set aside on every release line.
 
 **5. official-install** (3)

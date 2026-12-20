@@ -13,13 +13,14 @@ and repository id identify three distinct records. None derives from the new Git
 | Versioned changes        | Point clone instructions, workflow references, release scripts, image metadata, workspace declarations and infra consumers at verified destinations. A merge cannot transfer ownership, grant access or change a deployed pin.          |
 | Fleet and host operators | Suspend affected ingest, annotation, close and delivery writers; account for pending writes. Rebind stored records, owner-scoped credentials, checkout remotes and deployment settings. Keep affected writes fenced on partial success. |
 
-Before transfer, pause affected claims and local starts, stop new submissions, finish outstanding deliveries at the old
-address, then obtain the [writer hold](../automation-hold/spec.md#domain). Wait for in-flight worker effects and
-external jobs to settle. Recheck under hold: inspect every nonterminal or resumable delivery for `git_commit` origins,
-open turns, pending submissions and partial `merged/<owner/repo>` markers. Any dependency on the old coordinates,
-unresolved write or unverified hold postpones transfer. Do not edit historical evidence or replay landed branches.
-Independent open PRs remain in the transfer inventory. After transfer keep the hold through binding and access
-verification; release it and restore only temporary pauses after reconciling all writes.
+Before transfer, pause every runner, turn off the schedules, stop new submissions and finish outstanding deliveries at
+the old address. Wait for in-flight worker effects and external jobs to settle, then inspect every nonterminal or
+resumable delivery for `git_commit` origins, open turns, pending submissions and partial `merged/<owner/repo>` markers.
+Any dependency on the old coordinates or unresolved write postpones transfer. Then stop the runner hosts and the hub
+under `decision:winter-rebrand/down-for-moves`. Do not edit historical evidence or replay landed branches. Independent
+open PRs remain in the transfer inventory. After transfer start the hub with the runners still paused and the schedules
+off, since the stored records are edited through it. Rebind and verify access, then start the hosts and restore the
+schedules and only the temporary pauses.
 
 ## Domain
 

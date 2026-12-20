@@ -20,8 +20,8 @@ Exercise the [pause states](../spec.md#domain), [restart](../spec.md#flows) and 
   effects against the journal without assuming the repository moved back.
 - Apply the window Caddy site at fencing, reload it after a failure past release and restore the journalled site at
   reopen.
-- Recreate the hub through the actual updater after restoring its timer under hold in the isolated drill. Repeat with a
-  missing override. Fail separately after releasing automation while a delivery is in flight.
+- Recreate the hub through the actual updater after restoring its timer, with the schedules off, in the isolated drill.
+  Repeat with a missing override. Fail separately after releasing automation while a delivery is in flight.
 
 ## Acceptance
 
@@ -35,8 +35,8 @@ Exercise the [pause states](../spec.md#domain), [restart](../spec.md#flows) and 
 - `blizzard-infra:fleet-recovery` restores one consistent set, verifies decryption and keeps starts blocked on an
   interruption. A possible claim or external write requires reconciliation instead of snapshot replacement.
 - `blizzard-infra:fleet-recovery` postpones without killing or replaying the worker and restores only temporary
-  controls. In the successful run no earlier image starts, no cadence or delivery fires under hold, and deferred work
-  resumes once. Unexpected boot effects require reconciliation.
-- `blizzard-infra:fleet-recovery` checks the recreated hub's explicit command, inventory guard, mounts and fresh
-  acknowledgement. A missing override prevents replacement. Failure after release stops upstream jobs and external
-  writes, restores both pauses and blocks further release until the pending effect and new hold are confirmed.
+  controls. In the successful run no earlier image starts, no cadence or delivery fires while the schedules are off, and
+  restoring them starts work once. Unexpected boot effects require reconciliation.
+- `blizzard-infra:fleet-recovery` checks the recreated hub's explicit command, inventory guard and mounts. A missing
+  override prevents replacement. Failure after release stops upstream jobs and external writes, restores both pauses and
+  blocks further release until the pending effect is reconciled and the schedules are confirmed off.

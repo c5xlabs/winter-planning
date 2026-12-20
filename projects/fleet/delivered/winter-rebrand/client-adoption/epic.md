@@ -22,8 +22,9 @@ client commands announce their deprecation and name the Winter command replacing
 
 ## Left for later
 
-Holding the hub's own work during a move, and listing the assignments that still use older commands. Both belong to
-`epic:winter-rebrand/automation-hold`.
+Listing the assignments that still use older commands, which `epic:feature-removal/python-clients` checks before it
+removes them. Blizzard is down for the moves under `decision:winter-rebrand/down-for-moves`, so nothing here holds the
+hub.
 
 Starting daemons, migrating stores or replacing host-local drivers. Those calls belong to
 `epic:winter-rebrand/service-runtime`.

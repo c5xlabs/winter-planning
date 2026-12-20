@@ -23,6 +23,5 @@ safe or whether new work must be reconciled first.
 ## Depends on
 
 - `epic:winter-rebrand/client-adoption` for the known working agent workflow.
-- `epic:winter-rebrand/automation-hold` for the writer hold and the inventory of old assignments.
 - `epic:winter-rebrand/service-runtime` for the service and settings map.
 - `epic:winter-rebrand/repository-migration` for the verified release and reconciled work sources.
