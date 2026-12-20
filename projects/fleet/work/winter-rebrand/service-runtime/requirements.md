@@ -4,8 +4,8 @@ For `epic:winter-rebrand/service-runtime`.
 
 ## Keep local maintenance available (product:service-commands)
 
-An operator manages each daemon as `winter-hubd` or `winter-runnerd`, distinct from the `winter hub` and `winter runner`
-clients. `decision:winter-rebrand/service-names` governs the local commands.
+An operator manages each daemon as `winter-fleet hub` or `winter-fleet runner`, distinct from the `winter hub` and
+`winter runner` clients. `decision:winter-rebrand/service-names` governs the local commands.
 
 Acceptance:
 

@@ -16,9 +16,13 @@ pass by accident when the previous package remains installed, then ship a wheel 
 ## The outcome
 
 A contributor can build Winter Fleet from a clean checkout and install the resulting wheel on a clean machine. Operators
-get the same functioning services and embedded applications. The package change alone asks nothing of existing client
-scripts or stored data.
+get the same functioning services and embedded applications. Operators run the services with `winter-fleet`. Their
+existing `blizzard` commands still work for one release and say what to run instead, and no stored data or configuration
+changes.
 
 ## Depends on
 
 `epic:winter-rebrand/client-adoption` so live callers no longer select the Python package by executable name.
+
+`epic:feature-removal/python-clients` comes after this epic: the live clients stay under the old command names and are
+removed with them.

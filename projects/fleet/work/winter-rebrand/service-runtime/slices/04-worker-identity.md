@@ -3,10 +3,10 @@ name: worker-identity
 depends-on:
   - epic:winter-rebrand/python-package
 code:
-  - blizzard/src/blizzard/runner/harness/harness_shared.py::build_identity_env
-  - blizzard/src/blizzard/runner/harness/wiring.py::REFUSED_PREFIXES
-  - blizzard/src/blizzard/runner/lifecycle/takeover.py::bounded_takeover_env
-  - blizzard/src/blizzard/runner/process/child_env.py::ChildEnv.for_check
+  - blizzard/src/winter_fleet/runner/harness/harness_shared.py::build_identity_env
+  - blizzard/src/winter_fleet/runner/harness/wiring.py::REFUSED_PREFIXES
+  - blizzard/src/winter_fleet/runner/lifecycle/takeover.py::bounded_takeover_env
+  - blizzard/src/winter_fleet/runner/process/child_env.py::ChildEnv.for_check
   - blizzard/projects/fleet-cli-core/src/trace.rs::Trace::finish
 ---
 

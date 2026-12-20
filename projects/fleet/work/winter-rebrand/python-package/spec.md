@@ -37,27 +37,27 @@ and the renamed application. No import fallback or duplicate package.
 
 ## Interfaces
 
-`product:package-continuity`: keep the console-script keys in `[project.scripts]`. Only their import targets move.
+`product:service-command`, `product:package-continuity`: one new operator script, and the three old names on the same
+implementation. Maintainer tools take the new prefix with no alias, since no release documents them.
 
 ```text
-blizzard                         → M.cli.entry:blizzard → M.cli.main:blizzard
-blizzard-hub / blizzard-runner   → M.cli.entry:hub / runner → M.hub.cli:hub / M.runner.cli:runner
-blizzard-export-openapi          → M.tools.openapi:main
-blizzard-export-contracts        → M.tools.contracts:main
-blizzard-compat                  → M.tools.compat.cli:main
-change-note and flag tools       → corresponding M.tools modules
+winter-fleet                     → M.cli.entry:winter_fleet
+blizzard                         → M.cli.entry:blizzard      # deprecated
+blizzard-hub / blizzard-runner   → M.cli.entry:hub / runner  # deprecated
+winter-fleet-export-openapi, winter-fleet-export-contracts, winter-fleet-compat,
+winter-fleet-change-notes, winter-fleet-flag-lifecycle → corresponding M.tools modules
 ```
 
 Reject a second distribution owning any of these scripts, in a fresh environment or after an in-place upgrade. The wheel
-owns none of `winter`, `winter-hub`, `winter-runner`. The [service entry points](../service-runtime/spec.md#system)
-extend this mapping separately.
+owns none of `winter`, `winter-hub`, `winter-runner`. The [service entry points](../service-runtime/spec.md#system) keep
+this mapping.
 
-`engineering:namespace-integrity`: start from a revision after the Python live-client removal under
-`decision:winter-rebrand/compatibility`, where no
-[ledger](../../../delivered/winter-rebrand/client-adoption/spec.md#interfaces) row in `tests/fleet-cli/<role>.json` is
-`implemented`. Refuse the move from any other revision. `M.hub.cli:hub` and `M.runner.cli:runner` then register only
-`excluded` local maintenance commands and the bare daemon start, and `contracts/cli/` lists the same commands before and
-after the move.
+`winter-fleet hub` and `winter-fleet runner` carry the commands that work on the machine's own service: the `excluded`
+rows of the [ledger](../../../delivered/winter-rebrand/client-adoption/spec.md#interfaces) in
+`tests/fleet-cli/<role>.json`, and the commands that keep a stopped-host mode. An `implemented` row with no such mode
+stays under the old names only; under `winter-fleet` it fails with its `winter hub` or `winter runner` replacement. The
+old names carry everything they had. Each prints its notice to stderr once per invocation. Processes the services start
+themselves use `winter-fleet`, so they print none.
 
 ## Flows
 
@@ -93,11 +93,11 @@ both client archives for each target. When the distribution changes, advance the
 ## Data
 
 `engineering:package-equivalence`: compare isolated before/after builds at the same version and inputs. The baseline
-builds from the post-removal revision the move starts from.
+builds from the revision the move starts from.
 
 | Baseline                                                                                    | Allowed difference                                                                                                                                                                                                                                        |
 | ------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Wheel inventory, metadata, script map                                                       | D and M at declared package, import and build-path positions; regenerated packaging hashes for changed files only.                                                                                                                                        |
+| Wheel inventory, metadata, script map                                                       | D and M at declared package, import and build-path positions; the script changes above; regenerated packaging hashes for changed files only.                                                                                                              |
 | Static assets, graphs, prompts, migration trees                                             | Strip the package prefix for comparison. Match resource bytes, referenced bundles, revision ids, parents, heads and upgrade/downgrade behavior. Only module references in migration code move.                                                            |
 | OpenAPI, generated clients, `contracts/` exports                                            | Match structured output, including extensions and trace names. Allow only individually identified build paths. Any other delta fails.                                                                                                                     |
 | Span names, trace attributes, instrumentation scope names emitted by the installed workflow | None.                                                                                                                                                                                                                                                     |

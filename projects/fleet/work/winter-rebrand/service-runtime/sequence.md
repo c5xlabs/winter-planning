@@ -1,16 +1,16 @@
 # Name and operate the Winter services: sequence
 
-An operator with a stopped runner cannot start its daemon through `winter runner start`, and some local operations still
-need the Python executable. The work gives every local operation a home in `winter-hubd` or `winter-runnerd`, teaches
-each producer and reader the Winter settings, runs the new commands through the installed container and host units, and
-proves the upgrade with each supported spelling before trace names break once. The seven slices total **21 relative
-points** on a 1, 2, 3, 5, 8, 13, 20 scale.
+Operators already run the services with `winter-fleet`, while the settings and traces behind it still carry the old
+name. The work accounts for every local operation in `winter-fleet hub` or `winter-fleet runner`, teaches each producer
+and reader the Winter settings, runs the new commands through the installed container and host units, and proves the
+upgrade with each supported spelling before trace names break once. The seven slices total **21 relative points** on a
+1, 2, 3, 5, 8, 13, 20 scale.
 
 ## Slices
 
 ### A. Local commands
 
-The service executables have to exist before the updater or the supervisors can call them.
+Every local operation needs an owner before the updater or the supervisors rely on the new command alone.
 
 **1. local-commands** (5)
 
@@ -72,14 +72,14 @@ Check both supported paths and publish the mapping. Leave withdrawal of old name
 
 ### D. Trace names
 
-The one breaking change comes last in the story, in the release that ships the Winter services.
+The one breaking change comes last in the story, in the release that removes the old command names.
 
 **7. trace-names** (3)
 
 Rename every trace name in one schema raise, and teach the runner's span receiver to take a previous client's spans. The
 upgrade note carries the mapping for saved queries, boards and triggers.
 
-- Depends on: local-commands, so the renamed services ship with the new names.
+- Depends on: local-commands, so every emitter is accounted for before its names change.
 
 ## Story map
 

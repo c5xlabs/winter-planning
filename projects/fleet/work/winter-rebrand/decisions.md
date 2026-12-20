@@ -39,10 +39,10 @@ product's `WH_` and `WR_` names.
 
 **Decider:** product owner
 
-Trace names change outright in one breaking trace-schema raise, in the release that ships `winter-hubd` and
-`winter-runnerd`: service names and `winter.fleet.*` attributes replace the Blizzard ones with no release recording
-both. A span carries one service name, so the break is unavoidable, and doubling every attribute or span to soften it
-would cost every trace for a transition the upgrade note already covers.
+Trace names change outright in one breaking trace-schema raise, in the release that removes the old command names and
+settings: service names and `winter.fleet.*` attributes replace the Blizzard ones with no release recording both. A span
+carries one service name, so the break is unavoidable, and doubling every attribute or span to soften it would cost
+every trace for a transition the upgrade note already covers.
 
 ## Blizzard as an instance name (decision:winter-rebrand/instance-name)
 
@@ -57,9 +57,10 @@ means that deployed hub, not the software it runs.
 
 **Decider:** product owner and engineering
 
-`winter-hubd` and `winter-runnerd` replace `blizzard-hub` and `blizzard-runner`, one executable per role that both hosts
-the daemon and carries its local maintenance. Nearly every local operation sets up, repairs or inspects that daemon's
-own store and configuration, so a second executable per role would split one job across two names.
+`winter-fleet` replaces `blizzard` as the one executable that hosts the Python daemons and carries their local
+maintenance, as `winter-fleet hub` and `winter-fleet runner`. `blizzard-hub` and `blizzard-runner` get no replacement of
+their own: each only repeats a `blizzard` subcommand. The names `winter-hubd` and `winter-runnerd` stay free for
+`initiative:go-hub-daemon` and `initiative:go-runner-daemon`.
 
 ## Runtime names (decision:winter-rebrand/runtime-names)
 
@@ -106,7 +107,7 @@ session location usable across that boundary: the Rust clients themselves read `
 
 Use one documented upgrade and restore procedure because the operator can coordinate the hub and all runner hosts, and
 deprecate released names under the existing release policy and leave breaking removals to a separately authorized
-release rather than maintaining parallel interfaces indefinitely. Two breaks happen inside the migration: the Python
-`blizzard hub` and `blizzard runner` clients are removed in the minor after their deprecation and before the package
-moves, so no one maintains or renames a client the Rust ones replace, and trace names change under
-`decision:winter-rebrand/trace-break`.
+release rather than maintaining parallel interfaces indefinitely. The package is renamed first, and `blizzard`,
+`blizzard-hub` and `blizzard-runner` keep working for one minor with a notice. The minor after removes those three names
+together with the Python live clients, which never get a `winter-fleet` spelling, and changes trace names under
+`decision:winter-rebrand/trace-break`. Operators then meet one breaking release rather than two.
