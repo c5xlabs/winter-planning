@@ -11,22 +11,22 @@ and its documentation live in each product's own repositories.
 The repository is organized by project, then by initiative and epic: one folder per project under `projects/`, and
 inside each, one folder per initiative or standalone epic, with an initiative's epics inside its folder.
 
-| Path                                                  | What it holds                                                                                                          |
-| ----------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `charter/`                                            | The suite's mission and the personas more than one product serves                                                      |
-| `projects/platform/`                                  | The platform: the `winter` launcher, distribution, and the extension contract                                          |
-| `projects/workspace/`                                 | Winter Workspace: repositories, feature environments, and services for agents                                          |
-| `projects/fleet/`                                     | Winter Fleet: a hub and its runners, running coding agents unattended                                                  |
-| `projects/<project>/charter/`                         | The project's mission, and the personas only that project serves                                                       |
-| `projects/<project>/milestones.md`                    | The project's unreached milestones, in the order they are meant to be reached, then the ideas no milestone needs yet   |
-| `projects/<project>/delivered.md`                     | The project's reached milestones, newest first                                                                         |
-| `projects/<project>/decisions.md`                     | Decisions that span the project's epics or that no epic owns                                                           |
-| `projects/<project>/work/`                            | Live epics and initiatives, one folder each                                                                            |
-| `projects/<project>/delivered/`                       | Delivered epics, frozen as they shipped                                                                                |
-| `projects/<project>/research/`                        | Findings that stop short of a choice, one folder per subject                                                           |
-| `projects/<project>/work/<initiative>/initiative.md`  | An initiative's intent                                                                                                 |
-| `projects/<project>/work/<initiative>/<epic>/epic.md` | An epic's intent: its problem and outcome                                                                              |
-| `projects/<project>/work/<initiative>/<epic>/…`       | `requirements.md`, `mockups/`, `engineering.md`, `assumptions.md`, `spec.md` or `spec/`, `slices/`, and `decisions.md` |
+| Path                                                  | What it holds                                                                                                                                |
+| ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `charter/`                                            | The suite's mission and the personas more than one product serves                                                                            |
+| `projects/platform/`                                  | The platform: the `winter` launcher, distribution, and the extension contract                                                                |
+| `projects/workspace/`                                 | Winter Workspace: repositories, feature environments, and services for agents                                                                |
+| `projects/fleet/`                                     | Winter Fleet: a hub and its runners, running coding agents unattended                                                                        |
+| `projects/<project>/charter/`                         | The project's mission, and the personas only that project serves                                                                             |
+| `projects/<project>/milestones.md`                    | The project's unreached milestones, in the order they are meant to be reached, then any evergreen one, then the ideas no milestone needs yet |
+| `projects/<project>/delivered.md`                     | The project's reached milestones, newest first                                                                                               |
+| `projects/<project>/decisions.md`                     | Decisions that span the project's epics or that no epic owns                                                                                 |
+| `projects/<project>/work/`                            | Live epics and initiatives, one folder each                                                                                                  |
+| `projects/<project>/delivered/`                       | Delivered epics, frozen as they shipped                                                                                                      |
+| `projects/<project>/research/`                        | Findings that stop short of a choice, one folder per subject                                                                                 |
+| `projects/<project>/work/<initiative>/initiative.md`  | An initiative's intent                                                                                                                       |
+| `projects/<project>/work/<initiative>/<epic>/epic.md` | An epic's intent: its problem and outcome                                                                                                    |
+| `projects/<project>/work/<initiative>/<epic>/…`       | `requirements.md`, `mockups/`, `engineering.md`, `assumptions.md`, `spec.md` or `spec/`, `slices/`, and `decisions.md`                       |
 
 A standalone epic sits directly under `work/` without an initiative folder. A delivered epic moves to the same path
 under its project's `delivered/` and is not edited afterwards. Epics migrated from earlier planning may still carry part
@@ -102,6 +102,7 @@ code:                         # where the behaviour it changes lives today
 
 - `planned`, `ready`, `in-progress`, `delivered` — a milestone chart's status for each epic, matching the epic's own
   `status:`.
+- **Evergreen.** — a milestone that always stays open, even with nothing in it.
 - **Proposed.** — a requirement not yet agreed.
 - **Open.** — a decision not yet made; **Decider:** names who makes it.
 

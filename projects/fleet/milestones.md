@@ -2,7 +2,7 @@
 
 Where the fleet is headed, as destinations in the operator's work, in the order they are meant to be reached. Each
 milestone names the epics needed to reach it; each epic's own status is the truth, so this is a plan, not a status
-board. Once a milestone is reached, it moves to the [delivered ledger](./delivered.md).
+board. Once a milestone is reached, it moves to the [delivered ledger](./delivered.md); an evergreen one always stays.
 
 ## Winter migration (milestone:winter-migration)
 
@@ -77,6 +77,18 @@ that arrive the way the phone's own do.
 | `epic:pwa`     | planned |
 | `epic:android` | planned |
 | `epic:ios`     | planned |
+
+## Maintenance (milestone:maintenance)
+
+**Evergreen.** Run a fleet that stays current and carries nothing nobody uses: the tools and versions it is built on are
+kept up to date, and what is no longer useful is announced as going, then taken away.
+
+| Epic                                    | Status  |
+| --------------------------------------- | ------- |
+| `epic:feature-removal/graph-retries`    | planned |
+| `epic:feature-removal/default-delivery` | planned |
+| `epic:feature-removal/opencode-1`       | planned |
+| `epic:feature-removal/model-defaults`   | planned |
 
 ## Future state
 
