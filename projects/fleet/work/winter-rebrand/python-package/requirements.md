@@ -22,5 +22,21 @@ Acceptance:
 
 - On a copy of an existing installation, each service starts with its original settings and serves the same work.
   Built-in graphs, prompts and browser assets remain available outside the source tree.
-- Existing supported entry points still reach the intended service. The same Rust clients can complete a workflow before
-  and after the package change without editing the command or parsing its result differently.
+- `blizzard`, `blizzard-hub` and `blizzard-runner` still reach the intended service under
+  `decision:winter-rebrand/compatibility`. The same Rust clients can complete a workflow before and after the package
+  change without editing the command or parsing its result differently.
+
+## Run the services by the new name (product:service-command)
+
+An operator runs and maintains the services with `winter-fleet`, and can tell which of their commands to change before
+the old names go. The names follow `decision:winter-rebrand/service-names`.
+
+Acceptance:
+
+- Every command that hosts, sets up, repairs or inspects a machine's own hub or runner has the same arguments, output
+  and exit status under `winter-fleet` as under `blizzard`.
+- `winter-fleet` offers no command that only talks to a running hub or runner. Trying one names its `winter hub` or
+  `winter runner` replacement.
+- Each old name prints one notice naming its replacement, and never on the data stream a script reads.
+- The image, service units, deployment scripts and documentation use `winter-fleet`, so a new installation sees no
+  notice.

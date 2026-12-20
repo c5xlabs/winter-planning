@@ -13,25 +13,26 @@ Part of `initiative:feature-removal`; its requirements are inline below.
 
 An operator can talk to a running hub or runner with two sets of commands that do the same thing: `blizzard hub` and
 `blizzard runner`, and the `winter hub` and `winter runner` that replaced them. The older set only prints a notice
-saying so. Whoever changes a command has to keep both in step, and the Python package cannot take its new name while it
-still carries a client nobody should use.
+saying so. Whoever changes a command has to keep both in step, and the old `blizzard` command names cannot go while they
+are the only way in to a client nobody should use.
 
 ## The outcome
 
-`winter hub` and `winter runner` are the only way to talk to a running hub or runner. `blizzard` keeps the commands that
-set up, repair, or inspect a machine's own hub or runner, until `epic:winter-rebrand/service-runtime` renames them.
+`winter hub` and `winter runner` are the only way to talk to a running hub or runner. The `blizzard`, `blizzard-hub` and
+`blizzard-runner` commands go in the same release: `winter-fleet` already carries what sets up, repairs, or inspects a
+machine's own hub or runner.
 
 ## What this epic is not
 
 - The warning before removal, which `epic:winter-rebrand/client-adoption` gives.
 - A removal of anything that works on a stopped host. Setting a runner's token before the host first starts, or adding a
-  workspace while it is down, has no `winter runner` equivalent; `epic:winter-rebrand/service-runtime` moves those uses
-  to `winter-runnerd`.
+  workspace while it is down, has no `winter runner` equivalent; `winter-fleet runner` keeps those uses.
 
 ## Depends on
 
 - `epic:winter-rebrand/client-adoption`, shipped in an earlier release, so the notice came first.
 - `epic:winter-rebrand/product-identity`, so the board, help, and guides no longer tell anyone to run a removed command.
+- `epic:winter-rebrand/python-package`, shipped in an earlier release, so `winter-fleet` came first.
 
 ## Requirements
 

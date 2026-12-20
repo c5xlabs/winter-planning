@@ -12,7 +12,7 @@ upgrade. Finish by showing that the same fleet can do new work. The six epics to
 [Stage the Rust clients locally](../../delivered/winter-rebrand/client-adoption/sequence.md). An operator can submit
 work with `winter hub`, and a worker can finish it with `winter runner`, including the hooks the harness runs for it.
 Then deprecate the Python clients; `epic:feature-removal/python-clients` removes them in a separately authorized
-breaking release one minor later.
+breaking release.
 
 - Check first: `epic:fleet-cli-parity` covers the live calls and `epic:cli-context` supplies the guidance for each
   installed role. Where the native target differs, obtain staged builds from `epic:fleet-cli-release` before the
@@ -28,19 +28,19 @@ operator named Blizzard keeps its name.
 
 **3. python-package** (8)
 
-[Move the distribution, imports and build references together](./python-package/sequence.md). Compare the wheel and the
-image with the previous build while the service entry points and configuration still behave the same way. That isolates
-packaging mistakes from the operational changes that follow.
+[Move the distribution, imports and build references together](./python-package/sequence.md). Operators run the services
+with `winter-fleet`, and the old command names keep working with a notice. Configuration and data stay as they are,
+which isolates packaging mistakes from the changes that follow.
 
 - Depends on: client-adoption, so moving the Python package does not change how agents call live services.
-- Check first: `epic:feature-removal/python-clients` has shipped, so the move never carries them.
+- Check first: the release before this one is promoted, so a fix to it never has to cross the rename.
 
 **4. service-runtime** (20)
 
-Give the operator a way to [start a stopped service and repair its store](./service-runtime/sequence.md) without
-confusing those actions with commands sent to a running daemon. Carry the settings and credentials through both ends of
-each call. The release that ships the renamed services also renames traces in one break. The operator can now rehearse
-the upgrade without waiting for a breaking release to remove old spellings.
+[Account for every local operation](./service-runtime/sequence.md) an operator runs on a stopped service. Carry the
+settings and credentials through both ends of each call. The release that removes the old command names also renames
+traces in one break. The operator can now rehearse the upgrade without waiting for a breaking release to remove old
+spellings.
 
 - Depends on: python-package, for the distribution that owns the local executables.
 

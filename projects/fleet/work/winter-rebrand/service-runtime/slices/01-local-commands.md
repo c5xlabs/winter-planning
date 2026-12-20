@@ -3,22 +3,22 @@ name: local-commands
 depends-on:
   - epic:winter-rebrand/python-package
 code:
-  - blizzard/src/blizzard/cli/entry.py::hub
-  - blizzard/src/blizzard/cli/entry.py::runner
-  - blizzard/src/blizzard/runner/harness/opencode_v2/declaration.py::driver_command
-  - blizzard/src/blizzard/cli/dev.py::check_invariants_cmd
+  - blizzard/src/winter_fleet/cli/entry.py::hub
+  - blizzard/src/winter_fleet/cli/entry.py::runner
+  - blizzard/src/winter_fleet/runner/harness/opencode_v2/declaration.py::driver_command
+  - blizzard/src/winter_fleet/cli/dev.py::check_invariants_cmd
 ---
 
-# Bind service and maintenance commands
+# Account for service and maintenance commands
 
 Under `decision:winter-rebrand/service-names`, implement the [operation inventory](../spec.md#system) for
 `product:service-commands` and `engineering:local-ownership`.
 
 ## Change
 
-- Map all Python leaves, aliases and stopped-host modes to an owner. Add service entry points and read-only hub
-  configuration validation. Keep store locks and document operations that still require hub access.
-- Resolve the installed sibling for local driver calls. Preserve existing script bindings to the same implementation.
+- Map all Python leaves, aliases and stopped-host modes to an owner in `winter-fleet`. Add read-only hub configuration
+  validation. Keep store locks and document operations that still require hub access.
+
 - Extend the inventory beyond the two role trees to hidden developer commands and deployment subprocesses. Retain
   offline and live invariant checks.
 

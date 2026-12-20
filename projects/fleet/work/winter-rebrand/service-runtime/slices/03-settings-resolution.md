@@ -3,8 +3,8 @@ name: settings-resolution
 depends-on:
   - epic:winter-rebrand/python-package
 code:
-  - blizzard/src/blizzard/hub/config.py::HubConfig
-  - blizzard/src/blizzard/hub/api/door.py::DOOR_HEADER
+  - blizzard/src/winter_fleet/hub/config.py::HubConfig
+  - blizzard/src/winter_fleet/hub/api/door.py::DOOR_HEADER
   - blizzard/projects/hub-cli/src/sessions.rs::Sessions
 ---
 

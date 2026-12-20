@@ -3,16 +3,16 @@ name: trace-names
 depends-on:
   - local-commands
 code:
-  - blizzard/src/blizzard/foundation/trace_attributes.py::TRACE_SCHEMA_VERSION
-  - blizzard/src/blizzard/hub/domain/observability/tracing/attributes.py::DEFAULT_SERVICE_NAME
-  - blizzard/src/blizzard/runner/tracing/attributes.py::DEFAULT_SERVICE_NAME
-  - blizzard/src/blizzard/runner/tracing/config.py::RESERVED_SERVICE_NAMES
-  - blizzard/src/blizzard/runner/tracing/receiver.py::CLI_SERVICE_NAME
-  - blizzard/src/blizzard/runner/tracing/receiver.py::PROGRAM_SERVICE_NAME
-  - blizzard/src/blizzard/runner/tracing/receiver.py::_rebuilt
-  - blizzard/src/blizzard/runner/tracing/receiver.py::_stamped_attributes
-  - blizzard/src/blizzard/runner/harness/claude_code/telemetry_plan.py::CLAUDE_CODE_SERVICE_NAME
-  - blizzard/src/blizzard/foundation/cli_spans.py::SCOPE_NAME
+  - blizzard/src/winter_fleet/foundation/trace_attributes.py::TRACE_SCHEMA_VERSION
+  - blizzard/src/winter_fleet/hub/domain/observability/tracing/attributes.py::DEFAULT_SERVICE_NAME
+  - blizzard/src/winter_fleet/runner/tracing/attributes.py::DEFAULT_SERVICE_NAME
+  - blizzard/src/winter_fleet/runner/tracing/config.py::RESERVED_SERVICE_NAMES
+  - blizzard/src/winter_fleet/runner/tracing/receiver.py::CLI_SERVICE_NAME
+  - blizzard/src/winter_fleet/runner/tracing/receiver.py::PROGRAM_SERVICE_NAME
+  - blizzard/src/winter_fleet/runner/tracing/receiver.py::_rebuilt
+  - blizzard/src/winter_fleet/runner/tracing/receiver.py::_stamped_attributes
+  - blizzard/src/winter_fleet/runner/harness/claude_code/telemetry_plan.py::CLAUDE_CODE_SERVICE_NAME
+  - blizzard/src/winter_fleet/foundation/cli_spans.py::SCOPE_NAME
   - blizzard/projects/fleet-cli-core/src/trace.rs::Trace::finish
 ---
 
@@ -21,7 +21,7 @@ code:
 Apply the trace names of the [interfaces](../spec.md#interfaces) for `product:trace-names` and
 `engineering:trace-schema` under `decision:winter-rebrand/trace-break`. This is the epic's one breaking change: it
 breaks saved trace queries, boards and triggers, and lands under the change policy in `docs/versioning.md`, in the
-release that first ships `winter-hubd` and `winter-runnerd`.
+release that removes the old command names.
 
 ## Change
 
