@@ -122,6 +122,7 @@ Ideas for where the fleet goes next, not yet needed by any milestone.
 | `epic:ui-redesign`                             | planned     |
 | `epic:resilience/provider-outages`             | planned     |
 | `epic:documentation`                           | planned     |
+| `epic:node-checks`                             | planned     |
 | `epic:media`                                   | planned     |
 | `epic:monorepo-foundation/moon-adoption`       | planned     |
 | `epic:monorepo-foundation/flat-project-layout` | planned     |
