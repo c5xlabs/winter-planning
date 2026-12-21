@@ -37,13 +37,13 @@ responses, generated API types or saved content. Keep `urn:blizzard:problem:*` a
 `product:actionable-guidance`: a suggested action carries the operation, target scope, execution location and applicable
 installation. The renderer quotes each argument for the shown shell and excludes credentials.
 
-| Source                  | Rendering rule                                                                                                                                                                                 |
-| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Hub board error or help | `winter hub chunk get <chunk-id> --tenant <tenant-id> --hub-url <hub>` with `<hub>` from `GET /api/me`'s `public_url` and the selected tenant's id.                                            |
-| Setup                   | `setup/config-cli.model.ts` and urgency hints use the registered hub command with the original record slug. Preserve required operands and scope.                                              |
-| Runner recovery         | Compose new takeover hints at `runner/lifecycle/takeover.py` with the host, directory and runner selection intact. Display peer-supplied commands verbatim with their origin.                  |
-| Missing daemon          | `projects/runner-cli/src/operator.rs` points to the owning host's [service operation](../../../work/winter-rebrand/service-runtime/spec.md#system). `winter runner start` clears a pause only. |
-| Help and guides         | Link the installed role's `context [TOPIC]`. The migration index maps Blizzard → Winter Fleet, `blizzard hub` and `blizzard runner` → their live roles or versioned host operations.           |
+| Source                  | Rendering rule                                                                                                                                                                       |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Hub board error or help | `winter hub chunk get <chunk-id> --tenant <tenant-id> --hub-url <hub>` with `<hub>` from `GET /api/me`'s `public_url` and the selected tenant's id.                                  |
+| Setup                   | `setup/config-cli.model.ts` and urgency hints use the registered hub command with the original record slug. Preserve required operands and scope.                                    |
+| Runner recovery         | Compose new takeover hints at `runner/lifecycle/takeover.py` with the host, directory and runner selection intact. Display peer-supplied commands verbatim with their origin.        |
+| Missing daemon          | `projects/runner-cli/src/operator.rs` points to the owning host's [service operation](../service-runtime/spec.md#system). `winter runner start` clears a pause only.                 |
+| Help and guides         | Link the installed role's `context [TOPIC]`. The migration index maps Blizzard → Winter Fleet, `blizzard hub` and `blizzard runner` → their live roles or versioned host operations. |
 
 ```python
 # src/blizzard/wire/me.py, served by GET /api/me (src/blizzard/hub/api/me.py)

@@ -16,7 +16,7 @@ after the services change names, and operators keep their runners and work histo
 | `epic:winter-rebrand/client-adoption`      | delivered   |
 | `epic:winter-rebrand/product-identity`     | delivered   |
 | `epic:winter-rebrand/python-package`       | delivered   |
-| `epic:winter-rebrand/service-runtime`      | in-progress |
+| `epic:winter-rebrand/service-runtime`      | delivered   |
 | `epic:winter-rebrand/repository-migration` | in-progress |
 | `epic:winter-rebrand/fleet-cutover`        | ready       |
 | `epic:winter-rebrand/trace-names`          | ready       |

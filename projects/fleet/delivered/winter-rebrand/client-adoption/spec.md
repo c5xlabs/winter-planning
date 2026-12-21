@@ -36,12 +36,12 @@ Provision the launcher and selected runner component in that same environment fo
 mock-driven crash tests. Use the staged role from the tested revision. Probe from the worker's directory before spawn,
 without an absolute test-only launcher path or an ask-command override.
 
-| Producer                                             | Consumer                                                                                                                                                                                         |
-| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `runner/harness/harness_shared.py`                   | `BLIZZARD_RUNNER_ASK_CMD` defaults to `winter runner ask`; inspect explicit overrides separately. Retain the [worker identity](../../../work/winter-rebrand/service-runtime/spec.md#interfaces). |
-| `runner/harness/worker_hooks.py` and harness bundles | `winter runner heartbeat` and `winter runner session-end` inherit the lease and trace parent. No token in argv, output or diagnostics.                                                           |
-| Preamble, workspace prompts, hook instructions       | Only worker verbs for a lease. `winter runner context` and `winter hub context` resolve locally under `decision:winter-rebrand/context-entry`.                                                   |
-| Host harness processes                               | OpenCode `drive` and `attend` use the [local tooling](../../../work/winter-rebrand/service-runtime/spec.md#system), even on a host with no Python client on the worker PATH.                     |
+| Producer                                             | Consumer                                                                                                                                                               |
+| ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `runner/harness/harness_shared.py`                   | `BLIZZARD_RUNNER_ASK_CMD` defaults to `winter runner ask`; inspect explicit overrides separately. Retain the [worker identity](../service-runtime/spec.md#interfaces). |
+| `runner/harness/worker_hooks.py` and harness bundles | `winter runner heartbeat` and `winter runner session-end` inherit the lease and trace parent. No token in argv, output or diagnostics.                                 |
+| Preamble, workspace prompts, hook instructions       | Only worker verbs for a lease. `winter runner context` and `winter hub context` resolve locally under `decision:winter-rebrand/context-entry`.                         |
+| Host harness processes                               | OpenCode `drive` and `attend` use the [local tooling](../service-runtime/spec.md#system), even on a host with no Python client on the worker PATH.                     |
 
 For every installed binding, record the effective settings path, ownership, mode, digest and previous bundle selection.
 On the stopped host, back up runner-owned files. Reuse the binding's `scaffold_runtime` renderers from the new wheel

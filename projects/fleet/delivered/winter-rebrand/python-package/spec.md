@@ -49,8 +49,8 @@ winter-fleet-change-notes, winter-fleet-flag-lifecycle → corresponding M.tools
 ```
 
 Reject a second distribution owning any of these scripts, in a fresh environment or after an in-place upgrade. The wheel
-owns none of `winter`, `winter-hub`, `winter-runner`. The
-[service entry points](../../../work/winter-rebrand/service-runtime/spec.md#system) keep this mapping.
+owns none of `winter`, `winter-hub`, `winter-runner`. The [service entry points](../service-runtime/spec.md#system) keep
+this mapping.
 
 `winter-fleet hub` and `winter-fleet runner` carry the commands that work on the machine's own service: the `excluded`
 rows of the [ledger](../../../delivered/winter-rebrand/client-adoption/spec.md#interfaces) in
