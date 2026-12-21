@@ -120,7 +120,7 @@ Ideas for where the fleet goes next, not yet needed by any milestone.
 | `epic:advanced-delivery/trains`                | planned     |
 | `epic:advanced-deployment`                     | planned     |
 | `epic:retention`                               | planned     |
-| `epic:ui-design-language`                      | in-progress |
+| `epic:ui-design-language`                      | delivered   |
 | `epic:ui-redesign`                             | planned     |
 | `epic:resilience/provider-outages`             | planned     |
 | `epic:documentation`                           | planned     |
