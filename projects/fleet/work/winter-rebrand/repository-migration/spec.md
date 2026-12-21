@@ -140,7 +140,8 @@ verifier postpones transfer.
 
 `product:companion-references`, `engineering:reference-inventory`: each row records current URL, destination, move or
 retain, owner, versioned references, operator actions and remaining redirect or access dependency. Every companion moves
-under `decision:winter-rebrand/companion-names`.
+under `decision:winter-rebrand/companion-names`. The [transfer inventory](./research/transfer-inventory/inventory.md)
+holds what a reading of the live repositories and hosts found.
 
 | Current repository   | Destination              | References to reconcile                                                                               |
 | -------------------- | ------------------------ | ----------------------------------------------------------------------------------------------------- |
