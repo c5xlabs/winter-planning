@@ -113,3 +113,10 @@ headers beside the old ones. 0.9 removes the three old names, the Python live cl
 spelling, and the old settings, files and headers together, and changes trace names under
 `decision:winter-rebrand/trace-break`. Operators then meet one breaking release rather than two, and every old setting
 has a minor with both names first.
+
+## Leave store verification out of the rename (decision:winter-rebrand/no-store-check)
+
+The rename does not add a check that an upgrade starts against the store it stopped. Starting on a wrong or empty volume
+is a risk the rename neither causes nor widens, the updater already copies the stopped store before every upgrade, and a
+fingerprint, inventory and lock subsystem is more than that rare mistake is worth. The image and the packaged units
+start the new commands without it.

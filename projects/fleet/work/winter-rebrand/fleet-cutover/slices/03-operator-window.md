@@ -25,7 +25,7 @@ Apply the [live procedure](../spec.md#flows) and [recovery boundary](../spec.md#
 
 ## Acceptance
 
-- `blizzard-infra:prod-procedures` records the final set id, isolated restore, fingerprint, identity and decryption
+- `blizzard-infra:prod-procedures` records the final set id, isolated restore, store checksums, identity and decryption
   checks before migration. Missing evidence or failure leaves admission closed and the original stores unmigrated.
 - `blizzard-infra:prod-procedures` records, before reopening, a registration or administration request from outside the
   window site refused, and the journalled site restored at reopen.

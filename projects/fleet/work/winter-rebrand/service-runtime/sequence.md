@@ -2,15 +2,14 @@
 
 Operators already run the services with `winter-fleet`, while the settings and traces behind it still carry the old
 name. The work accounts for every local operation in `winter-fleet hub` or `winter-fleet runner`, teaches each producer
-and reader the Winter settings, runs the new commands through the installed container and host units, and proves the
-upgrade with each supported spelling before trace names break once. The seven slices total **21 relative points** on a
-1, 2, 3, 5, 8, 13, 20 scale.
+and reader the Winter settings, and proves the upgrade with each supported spelling before trace names break once. The
+six slices total **18 relative points** on a 1, 2, 3, 5, 8, 13, 20 scale.
 
 ## Slices
 
 ### A. Local commands
 
-Every local operation needs an owner before the updater or the supervisors rely on the new command alone.
+Every local operation needs an owner before the updater relies on the new command alone.
 
 **1. local-commands** (5)
 
@@ -51,22 +50,14 @@ and keep every filter matching the identity names rather than the shared `WR_` p
 
 ### C. Upgrade in place
 
-With commands and settings in place, the installed supervisors can start the new services, and both supported paths can
-be proved end to end.
+With commands and settings in place, both supported paths can be proved end to end.
 
-**5. supervised-startup** (3)
-
-Check the stopped stores against the recovery point and run the new commands through the installed container and host
-units. Rehearse restarts in place before asking an operator to switch an installation.
-
-- Depends on: local-commands for executable names and settings-resolution for mount and configuration selection.
-
-**6. upgrade-evidence** (2)
+**5. upgrade-evidence** (2)
 
 Check both supported paths and publish the mapping. Leave withdrawal of old names to a later release.
 
-- Depends on: supervised-startup for the effective commands and settings after a restart, and worker-identity for the
-  worker call both legs must keep.
+- Depends on: local-commands and settings-resolution for the commands and settings both legs start with, and
+  worker-identity for the worker call both legs must keep.
 
 ---
 
@@ -74,7 +65,7 @@ Check both supported paths and publish the mapping. Leave withdrawal of old name
 
 The one breaking change comes last in the story, in the release that removes the old command names.
 
-**7. trace-names** (3)
+**6. trace-names** (3)
 
 Rename every trace name in one schema raise, and teach the runner's span receiver to take a previous client's spans. The
 upgrade note carries the mapping for saved queries, boards and triggers.
@@ -99,13 +90,11 @@ flowchart TD
   end
   subgraph C["C. Upgrade in place"]
     direction TB
-    S5["5. Supervised startup (3)"]
-    S6["6. Upgrade evidence (2)"]
-    S5 --> S6
+    S5["5. Upgrade evidence (2)"]
   end
   subgraph D["D. Trace names"]
     direction TB
-    S7["7. Trace names (3)"]
+    S6["6. Trace names (3)"]
   end
   %% Hidden links stack independent blocks and entries in reading order.
   A ~~~ B

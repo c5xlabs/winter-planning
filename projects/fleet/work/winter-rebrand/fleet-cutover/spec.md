@@ -70,7 +70,7 @@ draining  keep daemons ticking; observe winter runner status, held leases, worke
           deadline or ambiguous state → postpone; no chunk pause, shutdown signal or forced retry to drain
           confirm the schedules are off and no delivery is open after final submissions
 stopped   stop host units, then hub; exclude other writers; seal the recovery set
-          restore-test that exact set offline and match the stopped stores to their sealed fingerprints
+          restore-test that exact set offline and match each restored store file to its stopped checksum
           switch caller selections (and cache roots if required) before applying renamed settings
           verify target, version and digest from each real caller directory with its actual environment
 verifying verify existing mounts before migration; start hub, confirm hub pauses, then migrate and check each host
@@ -90,16 +90,14 @@ For a stopped hosted hub, use a dedicated Compose override, not the normal insta
 target pin from the unmerged `deploy/release.env` change [repository migration](../repository-migration/spec.md#flows)
 prepared, then resolve `release.env` then `.env`, refuse an unresolved image hold, verify the pinned digest and
 signature and retain the original project and explicitly named external data volume. Render and compare mounts against
-the [upgrade inventory](../service-runtime/spec.md#flows). Override the hosted `mkdir` entrypoint itself: run a one-off
-migration with the pinned executable and no dependencies, then recreate only the hub with explicit `host`, the same
-mounts. Never start the prior image with new settings. On restore use the prior digest, settings and command map
-together.
+the recovery inventory. Override the hosted `mkdir` entrypoint itself: run a one-off migration with the pinned
+executable and no dependencies, then recreate only the hub with explicit `host`, the same mounts. Never start the prior
+image with new settings. On restore use the prior digest, settings and command map together.
 
 Persist the override in the managed updater service environment (`BLIZZARD_UPDATE_COMPOSE_OVERRIDE_FILE`) and use the
 same configuration for manual recreations. Require it on every managed run. Before restoring the timer, render Compose
-as the updater and verify the image, external volume, inventory guard and explicit startup command. A missing override
-or drift stops recreation before replacing the running container. On subsequent upgrades take a fresh stopped-store
-fingerprint. Recheck the inventory on every new boot.
+as the updater and verify the image, external volume and explicit startup command. A missing override or drift stops
+recreation before replacing the running container.
 
 Compare `/api/health` and `/api/ready` with the pin and store revisions. Match `GET /api/host/runners` to fresh
 `winter hub runner-host get` reports and `runner list` standing, including identities, bindings and both brakes. Under
@@ -128,8 +126,10 @@ reply keeps access closed and rules out automatic restoration.
 `product:restore-or-resume`, `engineering:recovery-boundary`: capture stopped SQLite roots with sidecars or consistent
 Postgres dumps plus mounted files. Include `data/auth/{signing-keys,secret-keys}`, each `data/host.db` and
 `data/secret-keys`, external key generations, settings, sessions and deployment files. Restore-test the set together.
-Keep original permissions. During the live window, restore the **final sealed set** to isolated storage with network and
-service startup disabled. Verify the manifest, [store fingerprints](../service-runtime/spec.md#flows), revisions, ids,
+Keep original permissions. When sealing a set, record a `sha256sum` of each stopped store file (each SQLite database
+with its WAL and journal, each Postgres dump) in the journal; this one-time check stands in for any store verification
+in the product, under `decision:winter-rebrand/no-store-check`. During the live window, restore the **final sealed set**
+to isolated storage with network and service startup disabled. Verify the manifest, the store checksums, revisions, ids,
 work and decryption with the matching keys. Record the set id and result in the journal. A failed or incomplete restore
 blocks migration and keeps admission closed. A prior fixture drill cannot authorize this set.
 
