@@ -1,7 +1,7 @@
 ---
 name: trace-names
 depends-on:
-  - local-commands
+  - epic:winter-rebrand/service-runtime
 code:
   - blizzard/src/winter_fleet/foundation/trace_attributes.py::TRACE_SCHEMA_VERSION
   - blizzard/src/winter_fleet/hub/domain/observability/tracing/attributes.py::DEFAULT_SERVICE_NAME

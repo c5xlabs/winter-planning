@@ -1,9 +1,9 @@
 # Name and operate the Winter services: sequence
 
-Operators already run the services with `winter-fleet`, while the settings and traces behind it still carry the old
-name. The work accounts for every local operation in `winter-fleet hub` or `winter-fleet runner`, teaches each producer
-and reader the Winter settings, and proves the upgrade with each supported spelling before trace names break once. The
-six slices total **18 relative points** on a 1, 2, 3, 5, 8, 13, 20 scale.
+Operators already run the services with `winter-fleet`, while the settings behind it still carry the old name. The work
+accounts for every local operation in `winter-fleet hub` or `winter-fleet runner`, teaches each producer and reader the
+Winter settings, and proves the upgrade with each supported spelling. The five slices total **15 relative points** on a
+1, 2, 3, 5, 8, 13, 20 scale.
 
 ## Slices
 
@@ -59,19 +59,6 @@ Check both supported paths and publish the mapping. Leave withdrawal of old name
 - Depends on: local-commands and settings-resolution for the commands and settings both legs start with, and
   worker-identity for the worker call both legs must keep.
 
----
-
-### D. Trace names
-
-The one breaking change comes last in the story, in the release that removes the old command names.
-
-**6. trace-names** (3)
-
-Rename every trace name in one schema raise, and teach the runner's span receiver to take a previous client's spans. The
-upgrade note carries the mapping for saved queries, boards and triggers.
-
-- Depends on: local-commands, so every emitter is accounted for before its names change.
-
 ## Story map
 
 ```mermaid
@@ -92,16 +79,10 @@ flowchart TD
     direction TB
     S5["5. Upgrade evidence (2)"]
   end
-  subgraph D["D. Trace names"]
-    direction TB
-    S6["6. Trace names (3)"]
-  end
   %% Hidden links stack independent blocks and entries in reading order.
   A ~~~ B
   A --> C
   B --> C
-  A --> D
-  C ~~~ D
 ```
 
-Blocks A and B can run at the same time, and D can run beside C.
+Blocks A and B can run at the same time.

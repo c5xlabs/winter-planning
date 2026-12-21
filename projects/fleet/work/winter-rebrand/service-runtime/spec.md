@@ -51,25 +51,6 @@ The deployment repository's own Compose file, installer and updater settings kee
 development, test and CI tooling take the prefix of the role they configure with no alias, since no release supports
 them; one that configures neither role alone, or that shared code reads in both, keeps its name.
 
-`product:trace-names`, `engineering:trace-schema`: trace names change under `decision:winter-rebrand/trace-break`. Every
-`blizzard.*` span attribute, resource attribute and instrumentation scope name becomes `winter.fleet.*` with its path
-unchanged, for example `blizzard.chunk.id` → `winter.fleet.chunk.id` and `blizzard.cli` → `winter.fleet.cli`, beside
-Workspace's `winter.*` names in the same backend. Service names `blizzard-hub`, `blizzard-runner`, `blizzard-chunk`,
-`blizzard-worker-program` and `blizzard-claude-code` become `winter-hub`, `winter-runner`, `winter-chunk`,
-`winter-worker-program` and `winter-claude-code`, and the clients' `blizzard-cli` becomes `winter-fleet-cli`, leaving
-the bare `winter` names to the launcher. Keep the `blizzard-*/v*/` seeds that `foundation/trace_ids.py` derives trace
-and span ids from, so a chunk open across the upgrade keeps one trace. Every emitter switches in the release that
-removes the old command names, and no span records both spellings. That release raises the trace schema version, now
-`winter.fleet.trace.schema_version`, and the instrumentation scope version together. Its upgrade note maps each old name
-for saved queries, boards and triggers, and states that services `winter-hub` and `winter-runner` are the daemons
-`winter-fleet hub` and `winter-fleet runner` host, not the same-named client executables, whose spans carry
-`winter-fleet-cli`. The runner's span receiver is Fleet's only reader of the previous names. From a client of the
-previous release it admits the `blizzard.cli` scope and `blizzard.cli.command`, and rewrites both to their
-`winter.fleet.*` names before stamping, so the forwarded span carries no `blizzard.` name. Because its stamps no longer
-overwrite them, it drops every other sender-set `blizzard.*` attribute from the spans, data points and log records it
-forwards. `RESERVED_SERVICE_NAMES` reserves both spellings, and `worker_program_services` refuses either spelling of the
-CLI scope.
-
 ## Flows
 
 ```text
@@ -104,12 +85,11 @@ surface | previous spelling | replacement and mode | first available release | d
 ```
 
 Keep both spellings on one implementation. Check supported-only and replacement-only inputs separately against
-`contracts/cli`, `contracts/config` and `blizzard-compat`. The release's only new allowances are the `trace` surface
-findings of the schema raise, one per supported line in `contracts/compat/allowances.toml`; every other surface passes
-without one. Mark deprecated Click and config entries where applicable. Keep migration text out of stdout. Compare
-resolved executable paths and settings sources, including service restarts and spawned drivers, with the deprecation
-rows. An old spelling in active use blocks retirement. Only a separately authorized breaking release after the published
-window may remove a spelling (`engineering:additive-transition`, `decision:winter-rebrand/compatibility`).
+`contracts/cli`, `contracts/config` and `blizzard-compat`. Every surface passes without a new allowance. Mark deprecated
+Click and config entries where applicable. Keep migration text out of stdout. Compare resolved executable paths and
+settings sources, including service restarts and spawned drivers, with the deprecation rows. An old spelling in active
+use blocks retirement. Only a separately authorized breaking release after the published window may remove a spelling
+(`engineering:additive-transition`, `decision:winter-rebrand/compatibility`).
 
 Run the prior installation with its own commands. From separate copies, run the candidate once with supported old inputs
 and once with replacement-only inputs. In the second leg exclude deprecated binaries from the installation and remove
