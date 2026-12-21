@@ -15,11 +15,11 @@ prior availability and observed effects. Record paths and key ids, never values 
 | Each host owner  | Host id, root, unit and drop-ins, installed wheel and dependency hashes, worker files, workspaces, environment bindings, runner ids, hub and local pause facts and reasons. Names repeat across hosts.                                                                                                                                                                             |
 | Repository owner | Direct destination, [binding revisions and access](../repository-migration/spec.md#interfaces), pending deliveries and outstanding owner actions.                                                                                                                                                                                                                                  |
 
-Apply the [settings map](../service-runtime/spec.md#interfaces) under `decision:winter-rebrand/runtime-names` and
-`decision:winter-rebrand/infra-names`. Rehearse both directions on isolated copies with disposable credentials, isolated
-workspaces and no production egress. Include one eligible queued job, a paused runner, an interrupted restore and a
-failure after the first claim. Missing access, backup, rollback artifact, unreachable host or open work that still calls
-a removed command blocks the window.
+Apply the [settings map](../../../delivered/winter-rebrand/service-runtime/spec.md#interfaces) under
+`decision:winter-rebrand/runtime-names` and `decision:winter-rebrand/infra-names`. Rehearse both directions on isolated
+copies with disposable credentials, isolated workspaces and no production egress. Include one eligible queued job, a
+paused runner, an interrupted restore and a failure after the first claim. Missing access, backup, rollback artifact,
+unreachable host or open work that still calls a removed command blocks the window.
 
 For each operator, automation account and worker environment, journal the
 [effective client](../../../delivered/winter-rebrand/client-adoption/spec.md#system): role, target, version, binary
@@ -56,8 +56,9 @@ including unexpected boot reconciliation, requires reconciliation before restora
 
 ## Flows
 
-`product:in-place-cutover`: use [service operations](../service-runtime/spec.md#system) under
-`decision:winter-rebrand/service-names`. The window covers every host under `decision:winter-rebrand/compatibility`.
+`product:in-place-cutover`: use [service operations](../../../delivered/winter-rebrand/service-runtime/spec.md#system)
+under `decision:winter-rebrand/service-names`. The window covers every host under
+`decision:winter-rebrand/compatibility`.
 
 ```text
 fencing   record original modes; freeze outside writers, deployments and scheduled shippers

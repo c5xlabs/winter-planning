@@ -37,9 +37,9 @@ data stay as they are, which isolates packaging mistakes from the changes that f
 
 **4. service-runtime** (20)
 
-[Account for every local operation](./service-runtime/sequence.md) an operator runs on a stopped service. Carry the
-settings and credentials through both ends of each call. The operator can now rehearse the upgrade without waiting for a
-breaking release to remove old spellings.
+[Account for every local operation](../../delivered/winter-rebrand/service-runtime/sequence.md) an operator runs on a
+stopped service. Carry the settings and credentials through both ends of each call. The operator can now rehearse the
+upgrade without waiting for a breaking release to remove old spellings.
 
 - Depends on: python-package, for the distribution that owns the local executables.
 
