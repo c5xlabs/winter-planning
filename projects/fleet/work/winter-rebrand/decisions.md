@@ -107,8 +107,9 @@ session location usable across that boundary: the Rust clients themselves read `
 
 Use one documented upgrade and restore procedure because the operator can coordinate the hub and all runner hosts, and
 deprecate released names under the existing release policy and leave breaking removals to a separately authorized
-release rather than maintaining parallel interfaces indefinitely. The package is renamed first, in 0.7, and `blizzard`,
-`blizzard-hub` and `blizzard-runner` keep working with a notice. 0.8 adds the Winter settings, files and headers beside
-the old ones. 0.9 removes the three old names, the Python live clients, which never get a `winter-fleet` spelling, and
-the old settings, files and headers together, and changes trace names under `decision:winter-rebrand/trace-break`.
-Operators then meet one breaking release rather than two, and every old setting has a minor with both names first.
+release rather than maintaining parallel interfaces indefinitely. 0.7 renames the package, and `blizzard`,
+`blizzard-hub` and `blizzard-runner` keep working with a notice; the same release adds the Winter settings, files and
+headers beside the old ones. 0.9 removes the three old names, the Python live clients, which never get a `winter-fleet`
+spelling, and the old settings, files and headers together, and changes trace names under
+`decision:winter-rebrand/trace-break`. Operators then meet one breaking release rather than two, and every old setting
+has a minor with both names first.
