@@ -8,6 +8,7 @@ epics:
   - service-runtime
   - repository-migration
   - fleet-cutover
+  - trace-names
 ---
 
 # Rebrand Blizzard as Winter Fleet
@@ -29,7 +30,8 @@ set of places where an old name can still select a command, credential or store.
 With `epic:winter-rebrand/client-adoption`, people and agents can finish real work through Winter while the original
 services still run. `epic:winter-rebrand/product-identity` makes the board and guidance describe those same tools.
 `epic:winter-rebrand/python-package` gives maintainers a Winter build and operators the `winter-fleet` command, and
-`epic:winter-rebrand/service-runtime` gives the services' settings and traces their Winter names.
+`epic:winter-rebrand/service-runtime` gives the services' settings their Winter names. `epic:winter-rebrand/trace-names`
+renames the traces later, in the release that removes the old names.
 
 Contributors and operators find the project and its releases at one new address through
 `epic:winter-rebrand/repository-migration`. With `epic:winter-rebrand/fleet-cutover` the operator can move an

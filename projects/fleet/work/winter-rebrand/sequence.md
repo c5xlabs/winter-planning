@@ -2,8 +2,8 @@
 
 A queued assignment can outlive the command it tells a worker to run. Switch callers while the old services are
 available, then change what people see and what maintainers build. Move the release source before relying on it for the
-upgrade. Finish by showing that the same fleet can do new work. The six epics total **77 relative points** on a 1, 2, 3,
-5, 8, 13, 20 scale.
+upgrade. Finish by showing that the same fleet can do new work. The seven epics total **80 relative points** on a 1, 2,
+3, 5, 8, 13, 20 scale.
 
 ## Epics
 
@@ -38,9 +38,8 @@ data stay as they are, which isolates packaging mistakes from the changes that f
 **4. service-runtime** (20)
 
 [Account for every local operation](./service-runtime/sequence.md) an operator runs on a stopped service. Carry the
-settings and credentials through both ends of each call. The release that removes the old command names also renames
-traces in one break. The operator can now rehearse the upgrade without waiting for a breaking release to remove old
-spellings.
+settings and credentials through both ends of each call. The operator can now rehearse the upgrade without waiting for a
+breaking release to remove old spellings.
 
 - Depends on: python-package, for the distribution that owns the local executables.
 
@@ -66,6 +65,13 @@ evidence. Once new work can start, account for its effects before restoring an e
   repository-migration, for the verified release and work sources.
 - Check first: every host is accounted for, and the prior build and its data can be restored together.
 
+**7. trace-names** (3)
+
+Rename every trace name in one schema raise, in the release that removes the old command names. Neither the repository
+move nor the cutover waits for it.
+
+- Depends on: service-runtime, for the account of every emitter.
+
 ## Story map
 
 ```mermaid
@@ -76,6 +82,7 @@ flowchart TD
   E4["4. Service runtime (20)"]
   E5["5. Repository migration (13)"]
   E6["6. Fleet cutover (8)"]
+  E7["7. Trace names (3)"]
   E1 --> E2
   E1 --> E3
   %% Keep independent entries in reading order without adding a prerequisite.
@@ -87,6 +94,7 @@ flowchart TD
   E1 --> E6
   E4 --> E6
   E5 --> E6
+  E4 --> E7
 ```
 
 Product identity can proceed alongside the Python package and service work once clients have switched.
