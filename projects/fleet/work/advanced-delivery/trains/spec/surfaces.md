@@ -56,10 +56,10 @@ class FlowPlaceState(StrEnum):
 
 ### Repositories API
 
-| Route                                            | Change                                                                                                                                                                                                                                                                                                                                         |
-| ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `POST /api/repositories`, `PATCH …/{repository}` | Request gains `batch_size`, `batch_wait_seconds`, `train_prefix`, `staging_prefix`; `landing_policy` admits `forge-queue`. `422 batching_not_applicable`, `422 forge_capability_missing` ([capabilities.md](./capabilities.md#the-batching-settings)). A write that falls back answers `200`/`201` with a `warnings` entry naming the fallback |
-| `GET /api/repositories/{repository}`             | `RepositorySummary` gains the four settings and the last probe: the probed capabilities it showed, when it was taken, `advance_refused_at`                                                                                                                                                                                                     |
+| Route                                            | Change                                                                                                                                                                                                                                                                                                                                |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `POST /api/repositories`, `PATCH …/{repository}` | Request gains `batch_size`, `batch_wait_seconds`, `train_prefix`, `staging_prefix`; `landing_policy` admits `forge-queue`. `422 batching_not_applicable`, `422 forge_capability_missing` ([capabilities.md](./capabilities.md#the-batching-settings)). A write that falls back answers `200`/`201` with a warning naming the fallback |
+| `GET /api/repositories/{repository}`             | `RepositorySummary` gains the four settings and the last probe: the probed capabilities it showed, when it was taken, `advance_refused_at`                                                                                                                                                                                            |
 
 The schema lists each policy's fallback. `EscalationCause` gains `forge-queue-removed` and `forge-queue-stalled` in the
 OpenAPI enum. `openapi/hub.openapi.json` is re-exported and the web client regenerated.
@@ -125,8 +125,8 @@ for each new cause.
 - Every wire field name above other than `batch`, `last_batch`, `hold`, and `batch_id` is a placeholder; the spec names
   their contents, not their names. Engineering.
 - The field `in-forge-queue` places carry the forge's position in. Engineering.
-- The shape of the fallback warning: `RepositorySummary.warnings` today is a deprecated list of `OldFieldWarning`
-  (`field`, `forge_id`, `forge_slug`, `message`). Engineering.
+- The shape of the fallback warning: `RepositorySummary` carries no warnings list since 0.7 removed `warnings`, so the
+  fallback warning is a new, additive field. Engineering.
 - `FlowChangedPayload` and `FlowFactView` require `submission_id` and `chunk_id`; a batch fact or a hold has neither,
   and the spec does not say how the wire carries that. Engineering.
 - The shape of the probe on `RepositorySummary` ([capabilities.md](./capabilities.md#open-questions)). Engineering.
