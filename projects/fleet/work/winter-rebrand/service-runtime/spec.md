@@ -49,7 +49,7 @@ own role's name.
 The deployment repository's own Compose file, installer and updater settings keep their `BLIZZARD_` names under
 `decision:winter-rebrand/infra-names` and set the product's `WH_` names when they configure it. Variables read only by
 development, test and CI tooling take the prefix of the role they configure with no alias, since no release supports
-them.
+them; one that configures neither role alone, or that shared code reads in both, keeps its name.
 
 `product:trace-names`, `engineering:trace-schema`: trace names change under `decision:winter-rebrand/trace-break`. Every
 `blizzard.*` span attribute, resource attribute and instrumentation scope name becomes `winter.fleet.*` with its path
