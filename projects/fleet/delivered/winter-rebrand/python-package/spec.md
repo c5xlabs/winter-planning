@@ -49,7 +49,7 @@ winter-fleet-change-notes, winter-fleet-flag-lifecycle → corresponding M.tools
 ```
 
 Reject a second distribution owning any of these scripts, in a fresh environment or after an in-place upgrade. The wheel
-owns none of `winter`, `winter-hub`, `winter-runner`. The [service entry points](../service-runtime/spec.md#system) keep
+owns none of `winter`, `winter-hub`, `winter-runner`. The [service entry points](../../../work/winter-rebrand/service-runtime/spec.md#system) keep
 this mapping.
 
 `winter-fleet hub` and `winter-fleet runner` carry the commands that work on the machine's own service: the `excluded`
@@ -89,7 +89,7 @@ local release metadata, without publishing. Preserve the
 [tagged inventory](../../../delivered/fleet-cli-release/spec.md#data) and both client archives for each target. When the
 distribution changes, advance the root `fleet-cli-release.toml` to schema 2 with the explicit publisher
 `paul-gross/blizzard` and retain the launcher pins. Keep older tags verifiable. The
-[transfer rehearsal](../repository-migration/spec.md#flows) switches the publisher later.
+[transfer rehearsal](../../../work/winter-rebrand/repository-migration/spec.md#flows) switches the publisher later.
 
 ## Data
 

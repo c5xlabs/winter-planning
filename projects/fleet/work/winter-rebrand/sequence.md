@@ -28,7 +28,7 @@ operator named Blizzard keeps its name.
 
 **3. python-package** (8)
 
-[Move the distribution, imports and build references together](./python-package/sequence.md). Operators run the services
+[Move the distribution, imports and build references together](../../delivered/winter-rebrand/python-package/sequence.md). Operators run the services
 with `winter-fleet`, and the old command names keep working with a notice. Configuration and data stay as they are,
 which isolates packaging mistakes from the changes that follow.
 
