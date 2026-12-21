@@ -1,7 +1,7 @@
 ---
 name: recovery-inventory
 depends-on:
-    - epic:winter-rebrand/service-runtime
+  - epic:winter-rebrand/service-runtime
   - epic:winter-rebrand/repository-migration
 ---
 

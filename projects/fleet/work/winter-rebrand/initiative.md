@@ -4,7 +4,7 @@ refinement: final
 epics:
   - client-adoption
   - product-identity
-    - python-package
+  - python-package
   - service-runtime
   - repository-migration
   - fleet-cutover

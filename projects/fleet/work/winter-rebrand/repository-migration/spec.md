@@ -99,9 +99,9 @@ published asset against the tagged source independently of the installer's check
 verified candidate during its bake; stable promotion follows the existing release rules from the same commit, changing
 only the version. Do not wait for stable promotion to start the candidate's fleet trial.
 
-Extend the [distribution-aware inventory and verifier](../../../delivered/winter-rebrand/python-package/spec.md#flows) together for the new origin.
-Reject tags before `v0.2.0-rc.2` before any network lookup. After transfer look up tags and downloads at the new
-address, but use the tagged root marker to verify original attestations, wheel URLs and images:
+Extend the [distribution-aware inventory and verifier](../../../delivered/winter-rebrand/python-package/spec.md#flows)
+together for the new origin. Reject tags before `v0.2.0-rc.2` before any network lookup. After transfer look up tags and
+downloads at the new address, but use the tagged root marker to verify original attestations, wheel URLs and images:
 
 ```text
 absent on a verified complete tree → Blizzard, original inventory without client assets
@@ -118,13 +118,13 @@ files, image reference, SBOMs, checksums and applicable compatibility reports. M
 actual distribution and release URL. Reject missing, extra, duplicate or mismatched files. Local verification consumes
 staged files and fixture metadata; only published verification establishes provenance.
 
-Use the [package identity](../../../delivered/winter-rebrand/python-package/spec.md#system) under `decision:winter-rebrand/python-names`. Compare
-archive checksums, role, target, handoff, executable version, wheel metadata, image revision and multi-arch index digest
-to the tag's build record. A `v{X.Y.Z}-rc.{N}` tag's wheel and image report `{X.Y.Z}rc{N}`, keeping `N`. Resolve any
-deployment repository's `BLIZZARD_HUB_IMAGE` hold, kept under `decision:winter-rebrand/infra-names`, before accepting
-the effective pin. Missing artifacts, failed installs or mixed revisions leave the prior pin in force. Never substitute
-latest, retag, rebuild or append to old releases. Retain verified prior bytes and digest-addressed image access
-independent of redirects and old-owner grants.
+Use the [package identity](../../../delivered/winter-rebrand/python-package/spec.md#system) under
+`decision:winter-rebrand/python-names`. Compare archive checksums, role, target, handoff, executable version, wheel
+metadata, image revision and multi-arch index digest to the tag's build record. A `v{X.Y.Z}-rc.{N}` tag's wheel and
+image report `{X.Y.Z}rc{N}`, keeping `N`. Resolve any deployment repository's `BLIZZARD_HUB_IMAGE` hold, kept under
+`decision:winter-rebrand/infra-names`, before accepting the effective pin. Missing artifacts, failed installs or mixed
+revisions leave the prior pin in force. Never substitute latest, retag, rebuild or append to old releases. Retain
+verified prior bytes and digest-addressed image access independent of redirects and old-owner grants.
 
 The infrastructure updater checks the signing workflow as well as the digest. Bind each new image,
 `ghcr.io/c5xlabs/winter-fleet-hub` under `decision:winter-rebrand/hub-image`, to the `c5xlabs/winter-fleet` release

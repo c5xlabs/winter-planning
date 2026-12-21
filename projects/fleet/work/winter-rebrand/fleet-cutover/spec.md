@@ -90,9 +90,9 @@ For a stopped hosted hub, use a dedicated Compose override, not the normal insta
 target pin from the unmerged `deploy/release.env` change [repository migration](../repository-migration/spec.md#flows)
 prepared, then resolve `release.env` then `.env`, refuse an unresolved image hold, verify the pinned digest and
 signature and retain the original project and explicitly named external data volume. Render and compare mounts against
-the recovery inventory. Override the hosted `mkdir` entrypoint itself: run a one-off migration with the pinned
-executable and no dependencies, then recreate only the hub with explicit `host`, the same mounts. Never start the prior
-image with new settings. On restore use the prior digest, settings and command map together.
+the [required inventory](#system). Override the hosted `mkdir` entrypoint itself: run a one-off migration with the
+pinned executable and no dependencies, then recreate only the hub with explicit `host`, the same mounts. Never start the
+prior image with new settings. On restore use the prior digest, settings and command map together.
 
 Persist the override in the managed updater service environment (`BLIZZARD_UPDATE_COMPOSE_OVERRIDE_FILE`) and use the
 same configuration for manual recreations. Require it on every managed run. Before restoring the timer, render Compose
