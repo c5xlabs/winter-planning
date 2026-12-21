@@ -13,7 +13,7 @@ render the product and role separately from the current tenant, project, runner 
 | Hub                                        | Boot sidebar and app bar in `shell/app.html`, login and invite headings, side-nav brand, inaccessible and failed-load states identify the hub.                                                     |
 | Runner                                     | Local panel heading, connecting, disconnected and error states identify the runner host even without a selected runner.                                                                            |
 | `web/projects/fleet/src/lib/shell`         | `board-header` and `mobile-appbar` use the same product mark and role label as the desktop navigation. Compact marks retain the accessible name.                                                   |
-| Distribution                               | Both Angular outputs and the [wheel's embedded apps](../../../work/winter-rebrand/python-package/spec.md#flows) carry the same title, icon and shell name. A placeholder index is not a built app. |
+| Distribution                               | Both Angular outputs and the [wheel's embedded apps](../python-package/spec.md#flows) carry the same title, icon and shell name. A placeholder index is not a built app. |
 
 ## Domain
 
