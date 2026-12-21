@@ -1,7 +1,7 @@
 ---
 epic: winter-rebrand/python-package
 refinement: final
-status: ready
+status: in-progress
 ---
 
 # Rename the Python package and its build
