@@ -37,6 +37,6 @@ Exercise the [pause states](../spec.md#domain), [restart](../spec.md#flows) and 
 - `blizzard-infra:fleet-recovery` postpones without killing or replaying the worker and restores only temporary
   controls. In the successful run no earlier image starts, no cadence or delivery fires while the schedules are off, and
   restoring them starts work once. Unexpected boot effects require reconciliation.
-- `blizzard-infra:fleet-recovery` checks the recreated hub's explicit command, inventory guard and mounts. A missing
-  override prevents replacement. Failure after release stops upstream jobs and external writes, restores both pauses and
-  blocks further release until the pending effect is reconciled and the schedules are confirmed off.
+- `blizzard-infra:fleet-recovery` checks the recreated hub's explicit command and mounts. A missing override prevents
+  replacement. Failure after release stops upstream jobs and external writes, restores both pauses and blocks further
+  release until the pending effect is reconciled and the schedules are confirmed off.

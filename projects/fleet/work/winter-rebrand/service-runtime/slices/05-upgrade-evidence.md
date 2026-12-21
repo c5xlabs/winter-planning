@@ -1,8 +1,9 @@
 ---
 name: upgrade-evidence
 depends-on:
+  - local-commands
+  - settings-resolution
   - worker-identity
-  - supervised-startup
 ---
 
 # Publish the supported upgrade mapping
@@ -23,3 +24,5 @@ under `decision:winter-rebrand/compatibility`.
   removal or broad exceptions.
 - `blizzard:rehearsal` compares effective executable and settings sources through restart and driver invocation,
   including environment aliases outside the compatibility export. Both legs must reach the same original work.
+- `blizzard:image-smoke` and `blizzard:gate`'s unit guard show the image and the packaged units start and migrate
+  through `winter-fleet` commands, and the image starts the same store again after a restart.

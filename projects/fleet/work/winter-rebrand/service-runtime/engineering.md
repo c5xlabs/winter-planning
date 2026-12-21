@@ -13,9 +13,6 @@ Acceptance:
   service units and container startup with no legacy executable on the lookup path.
 - An offline operation never falls through to another target or starts an extra daemon. A restart leaves one owner per
   configured service instance.
-- Before any upgrade migration, compare the actual store to an independent record of the previous installation. Missing
-  or replacement storage stops the upgrade even with valid configuration. A stale copy with the same identifiers and
-  schema must fail the comparison against the stopped installation.
 
 ## Migrate the two ends together (engineering:runtime-contracts)
 

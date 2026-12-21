@@ -14,7 +14,7 @@ daemon and carry every hub or runner host operation below under `decision:winter
 | Runner host service     | `init`, `migrate`, `host`, `host --check`, `ingest`, `store reset`, `transcript backfill` and `reship`, `harness status`, `external-usage probe`, `prompt list`, `get`, `diff` and `status`.                                                                        |
 | Local harness           | `opencode compatibility`, `drive` and `attend`. `opencode_v2/declaration.py` resolves the installed sibling beside `sys.executable`; the adapter builds the role prefix once for both invocation paths. Missing sibling fails locally.                              |
 | Split operations        | For `tick`, membership, `token set`, `prompt install`, `prompt clear` and host record commands, retain each supported stopped-host branch in maintenance tooling. Live branches use the running host. A host-wide tick needs a running host.                        |
-| Supervisor              | Compose or systemd owns start, stop and restart. Replace the existing launch target in place, including pre-start and drop-ins. One supervisor per root, one host process for all its runners.                                                                      |
+| Supervisor              | Compose or systemd owns start, stop and restart. The image and the packaged units start and migrate through `winter-fleet` commands. One supervisor per root, one host process for all its runners.                                                                 |
 
 Join `tests/fleet-cli/inventory.py` spellings and role ledgers to `projects/<role>-cli/commands.json` by command **and
 mode**. Each excluded leaf, alias and local branch maps to a service invocation or a documented refusal. Stopped-host
@@ -91,23 +91,8 @@ supplied. Resolve the health port through the same setting pair as the listener.
 
 ```text
 new installation → documented first boot; retain existing scaffold-if-absent semantics
-managed upgrade → verify the pre-stop inventory, sealed with stopped-store fingerprints after drain
-  compare effective mount source, root, backend, database location, revision and expected project/host ids
-  match each stopped store to its sealed fingerprint with other writers excluded through migration
-  read existing store without creating it; empty/missing/mismatched or unreadable → stop before init or migrate
-  on match → explicit migrate, then explicit host against the same pinned mounts; never run default bootstrap
 explicit maintenance → bypass container default boot; daemon startup never migrates
 ```
-
-For SQLite hash the stopped database and any journal or WAL as a set before opening it. For Postgres compare a
-deterministic digest over the schema and ordered data in the backup snapshot and the fenced database. Record
-fingerprints outside the stores. A stale copy with matching ids and schema fails. Consume this check only for that
-migration; normal writes invalidate a content digest. After migration refresh the expected revision before starting the
-daemon. Subsequent starts still verify the inventory and mount identities.
-
-For systemd, reload the installed units and inspect effective `ExecStartPre`, `ExecStart`, drop-ins, service user and
-root. Reject obsolete executable paths or a second enabled owner. A preflight or migration failure must prevent daemon
-launch. Verify the running executable and process count again after restart.
 
 ## Data
 
