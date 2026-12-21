@@ -76,8 +76,8 @@ prove write authority. Exercise writes on controlled records before releasing au
 `product:release-origin`, `engineering:artifact-provenance`: use `epic:fleet-cli-release` outputs under
 `engineering:platform/release-automation/release-asset-layout` and `decision:platform/component-install/release-source`.
 
-Recheck the transfer gate of the [public Blizzard handoff](../../fleet-cli-release/spec.md#operator-handoff) immediately
-before transfer.
+Recheck the transfer gate of the
+[public Blizzard handoff](../../../delivered/fleet-cli-release/spec.md#operator-handoff) immediately before transfer.
 
 ```text
 local rehearsal → staged role packages, wheel and image from one revision; no destination upload
