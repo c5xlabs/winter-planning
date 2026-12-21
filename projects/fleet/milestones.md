@@ -9,11 +9,16 @@ board. Once a milestone is reached, it moves to the [delivered ledger](./deliver
 Operate an existing Blizzard installation as **Winter Fleet**. Agents use `winter hub` and `winter runner` before and
 after the services change names, and operators keep their runners and work history.
 
-| Epic                        | Status      |
-| --------------------------- | ----------- |
-| `epic:cli-context`          | delivered   |
-| `epic:fleet-cli-release`    | delivered   |
-| `initiative:winter-rebrand` | in-progress |
+| Epic                                       | Status      |
+| ------------------------------------------ | ----------- |
+| `epic:cli-context`                         | delivered   |
+| `epic:fleet-cli-release`                   | delivered   |
+| `epic:winter-rebrand/client-adoption`      | delivered   |
+| `epic:winter-rebrand/product-identity`     | delivered   |
+| `epic:winter-rebrand/python-package`       | in-progress |
+| `epic:winter-rebrand/service-runtime`      | in-progress |
+| `epic:winter-rebrand/repository-migration` | ready       |
+| `epic:winter-rebrand/fleet-cutover`        | ready       |
 
 ## Autonomy (milestone:autonomy)
 
