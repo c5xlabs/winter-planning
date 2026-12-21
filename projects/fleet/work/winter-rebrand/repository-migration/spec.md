@@ -81,11 +81,13 @@ Recheck the transfer gate of the
 
 ```text
 local rehearsal → staged role packages, wheel and image from one revision; no destination upload
-publisher switch, before the first new tag → image ghcr.io/c5xlabs/winter-fleet-hub in .github/workflows/release.yml
-  and push.yml, scripts/release-inventory.sh, the Compose image default in packaging/docker/compose.yaml and
+publisher switch, before the first new tag → publisher in fleet-cli-release.toml, which the inventory and requirements
+  scripts read; image ghcr.io/c5xlabs/winter-fleet-hub in .github/workflows/release.yml and push.yml; the default lookup
+  in scripts/verify-release.sh and release_set.py; the Compose image default in packaging/docker/compose.yaml and
   .env.example, and docs/install.md, upgrade.md, verifying.md and ci.md
   # examples naming a release before transfer (docs/rollback.md, upgrade.md, versioning.md) keep its original image
   # the :latest default resolves once the first stable release at the new origin publishes
+a 0.7 patch after transfer → the same switch on release/0.7, with the scripts that accept both publishers, before its tag
 first release after transfer → c5xlabs/winter-fleet, new v{version} tag → exact commit
   role archives → separate winter-hub and winter-runner archives + .sha256 per target
   scripts/release-inventory.sh → wheel, hashed requirements, image digest reference, SHA256SUMS
