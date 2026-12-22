@@ -1,10 +1,10 @@
 # ❄️ Winter requirements
 
-Winter is the suite by [C5X Labs](https://github.com/c5xlabs) for developer-owned automation across software development
-and more capable, efficient agents: **Winter Workspace**, **Winter Fleet**, and the shared platform that enables them.
-People can carry their automation between projects, and teams or organizations can govern its use. This repository holds
-the suite's requirements content only — charters, milestones, epics, and the requirements and specs behind them. Code
-and its documentation live in each product's own repositories.
+[Winter](https://github.com/c5xlabs/winter) is the suite by [C5X Labs](https://github.com/c5xlabs) for developer-owned
+automation across software development and more capable, efficient agents: **Winter Workspace**, **Winter Fleet**, and
+the shared platform that enables them. People can carry their automation between projects, and teams or organizations
+can govern its use. This repository holds the suite's requirements content only — charters, milestones, epics, and the
+requirements and specs behind them. Code and its documentation live in each product's own repositories.
 
 ## Contents
 
@@ -126,7 +126,12 @@ to the root; written in full, it carries its owner's epic id, `engineering:fleet
 cited as plain text; find one by searching for the heading or file carrying it. Browse the live work under each
 project's `work/`, such as [`projects/fleet/work/`](./projects/fleet/work/).
 
+## Contributing
+
+winter-planning is built by its maintainers and the agents they run. Ideas and suggestions are very welcome.
+[CONTRIBUTING.md](./CONTRIBUTING.md) says how a change lands here.
+
 ## License
 
-Source-available under the Functional Source License 1.1 (FSL-1.1-ALv2). Each release converts to Apache License 2.0 two
-years after it ships. See LICENSE.
+Source-available under the Functional Source License 1.1 (FSL-1.1-ALv2). Each version converts to Apache License 2.0 two
+years after it is made available. See [LICENSE](./LICENSE).
