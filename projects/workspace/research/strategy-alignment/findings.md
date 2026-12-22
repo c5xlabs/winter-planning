@@ -62,28 +62,24 @@ already own reproducible builds, local/CI checks, test tiers, isolated executabl
 discipline, and governed contributor guidance. Project invariants complement these records rather than duplicating their
 checklists. Parity validation, context navigation, and release acceptance retain their own bounds.
 
-The existing engineering context contributes principles rather than Python tooling:
+The engineering context of the Python implementation contributes principles rather than Python tooling:
 
-- `winter-context:/architecture/system-architecture.md`, **Core tenet: interchangeability**: Winter defines backend
-  operations; arbitrary backend argument passthrough defeats substitutability.
-- `winter-context:/architecture/dependency-injection.md`, **Rule** and **When app config IS the right injection**:
-  explicit collaborators, module-shaped configuration, and bounded loader/lifecycle exceptions.
-- `winter-context:/architecture/repository-pattern.md`, **Layout** and **What stays out**: isolate external I/O;
-  distinguish reads from domain-significant mutations; keep cross-system orchestration outside individual adapters.
-- `winter-context:/architecture/domain-modeling.md`, **Parameters outside the domain**, and
-  `winter-context:/architecture/error-handling.md`, **Rule**: domain types where justified, explicit failures, and
-  handling only where recovering, transforming, or reporting.
-- `winter-context:/architecture/subprocess.md`, **Rule**: shell-free execution by default, with an explicit
-  operator-owned exception whose environment-expansion exposure remains documented rather than claimed safe by
-  substitution checks.
-- `winter-context:/standards/testing.md`, **Assertion patterns by layer** and **Convention tests**: seam-based fakes,
-  real-I/O evidence where external formats can drift, and self-tested architectural checks.
-- `winter-context:/architecture/winter-cli.md`, **Tracing**, and `winter-context:/verification/winter.md`,
-  **winter:manual-tracing**: preserve context across parallel and nested work, exclude sensitive span content, prevent
-  invocation context entering managed service launches, and bound export shutdown without changing command outcomes.
-- `winter-context:/verification/winter.md`, destructive-operation methods: verify actual state and filesystem effects in
-  disposable scopes, not only process status. A source override is not a sandbox, and preflight refusal guarantees do
-  not imply rollback after an external operation partially executes.
+- **Interchangeable backends:** Winter defines backend operations; arbitrary backend argument passthrough defeats
+  substitutability.
+- **Injection:** explicit collaborators, module-shaped configuration, and bounded loader/lifecycle exceptions.
+- **External I/O:** isolate it; distinguish reads from domain-significant mutations; keep cross-system orchestration
+  outside individual adapters.
+- **Domain and errors:** domain types where justified, explicit failures, and handling only where recovering,
+  transforming, or reporting.
+- **Subprocesses:** shell-free execution by default, with an explicit operator-owned exception whose
+  environment-expansion exposure remains documented rather than claimed safe by substitution checks.
+- **Testing:** seam-based fakes, real-I/O evidence where external formats can drift, and self-tested architectural
+  checks.
+- **Tracing:** preserve context across parallel and nested work, exclude sensitive span content, prevent invocation
+  context entering managed service launches, and bound export shutdown without changing command outcomes.
+- **Destructive operations:** verify actual state and filesystem effects in disposable scopes, not only process status.
+  A source override is not a sandbox, and preflight refusal guarantees do not imply rollback after an external operation
+  partially executes.
 
 Python-specific pytest, Ruff, Pyright, container, sentinel, and import conventions do not become Rust requirements.
 Shared Rust conventions and available verification methods belong in governed application context. Neither historical
