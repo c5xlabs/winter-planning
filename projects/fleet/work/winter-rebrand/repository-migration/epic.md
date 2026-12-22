@@ -19,7 +19,7 @@ the wrong place.
 Contributors find the existing project, issues and history at `c5xlabs/winter-fleet`. Operators can obtain the
 corresponding services and clients there, and can still verify and retrieve the builds released before the move.
 Existing project links still identify the same work. Maintainers can repoint existing checkouts of the companion
-repositories, such as infrastructure and developer context, to their new addresses.
+repositories, such as mock tooling and developer context, to their new addresses.
 
 ## Depends on
 

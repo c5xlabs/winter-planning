@@ -39,8 +39,8 @@ Maintainers can update existing checkouts and create a working environment from 
 
 Acceptance:
 
-- The address list covers infrastructure, mock tooling, developer context, usage guidance and the development workspace.
-  It identifies what moves, what stays and which owner must act.
+- The address list covers mock tooling, developer context, usage guidance and the development workspace. It identifies
+  what moves, what stays and which owner must act.
 - A fresh environment resolves the intended repositories and guidance. An existing one can update remotes without
   discarding local changes, branches or worktrees.
 - The operator can identify any remaining reference that relies on a redirect or on access granted only to the previous

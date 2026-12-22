@@ -142,16 +142,17 @@ verifier postpones transfer.
 
 `product:companion-references`, `engineering:reference-inventory`: each row records current URL, destination, move or
 retain, owner, versioned references, operator actions and remaining redirect or access dependency. Every companion moves
-under `decision:winter-rebrand/companion-names`. The [transfer inventory](./research/transfer-inventory/inventory.md)
-holds what a reading of the live repositories and hosts found.
+under `decision:winter-rebrand/companion-names`; the operator's own infrastructure repository stays. The
+[transfer inventory](./research/transfer-inventory/inventory.md) holds what a reading of the live repositories and hosts
+found.
 
-| Current repository   | Destination              | References to reconcile                                                                               |
-| -------------------- | ------------------------ | ----------------------------------------------------------------------------------------------------- |
-| `blizzard-infra`     | `winter-fleet-infra`     | Private checkout declaration, deployment scripts, registry access, image holds and operational graphs |
-| `blizzard-mock`      | `winter-fleet-mock`      | Fixture remotes, sibling paths, provisioning and CI checkout permissions                              |
-| `blizzard-context`   | `winter-fleet-context`   | Project and extension URLs in `.winter/config.toml`, bindings and installed guidance                  |
-| `blizzard-usage`     | `winter-fleet-usage`     | Project and extension URLs in `.winter/config.toml`, bindings and installed guidance                  |
-| `blizzard-workspace` | `winter-fleet-workspace` | Bootstrap, repository list, local overrides, source checkouts, worktrees and work sources             |
+| Current repository   | Destination              | References to reconcile                                                                   |
+| -------------------- | ------------------------ | ----------------------------------------------------------------------------------------- |
+| `blizzard-infra`     | stays                    | References to the moved repositories, image holds and operational graphs                  |
+| `blizzard-mock`      | `winter-fleet-mock`      | Fixture remotes, sibling paths, provisioning and CI checkout permissions                  |
+| `blizzard-context`   | `winter-fleet-context`   | Project and extension URLs in `.winter/config.toml`, bindings and installed guidance      |
+| `blizzard-usage`     | `winter-fleet-usage`     | Project and extension URLs in `.winter/config.toml`, bindings and installed guidance      |
+| `blizzard-workspace` | `winter-fleet-workspace` | Bootstrap, repository list, local overrides, source checkouts, worktrees and work sources |
 
 Resolve a clean environment without redirects. For existing clones match the common Git directory and expected
 fetch/push URLs once. Preserve local names, changes, branches and tracking refs. Skip matching URLs; report custom
