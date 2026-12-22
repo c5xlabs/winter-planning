@@ -31,7 +31,7 @@ Releases from `c5xlabs/winter-fleet` publish the hub image as `ghcr.io/c5xlabs/w
 
 **Decider:** product owner
 
-`winter-fleet-infra` keeps its own `BLIZZARD_` installer and updater settings, because they configure the Blizzard
+`blizzard-infra` keeps its own `BLIZZARD_` installer and updater settings, because they configure the Blizzard
 installation under `decision:winter-rebrand/instance-name`; only the values it passes to the released product use that
 product's `WH_` and `WR_` names.
 
@@ -84,10 +84,12 @@ The Python distribution is `winter-fleet` and its import package `winter_fleet`.
 
 **Decider:** repository owners
 
-Every companion moves under the product's name and none consolidates: `blizzard-infra` → `winter-fleet-infra`,
-`blizzard-mock` → `winter-fleet-mock`, `blizzard-context` → `winter-fleet-context`, `blizzard-usage` →
-`winter-fleet-usage` and `blizzard-workspace` → `winter-fleet-workspace`. One `winter-fleet-` prefix keeps the
-companions beside the repository they serve.
+Every companion moves under the product's name and none consolidates: `blizzard-mock` → `winter-fleet-mock`,
+`blizzard-context` → `winter-fleet-context`, `blizzard-usage` → `winter-fleet-usage` and `blizzard-workspace` →
+`winter-fleet-workspace`. One `winter-fleet-` prefix keeps the companions beside the repository they serve.
+
+`paul-gross/blizzard-infra` is not a companion. It holds one operator's private deployment rather than part of the
+product, so it keeps its owner, name and visibility.
 
 ## Installed guidance (decision:winter-rebrand/context-entry)
 
