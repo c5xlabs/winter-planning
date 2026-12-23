@@ -7,7 +7,7 @@ depends-on:
   - narrowed-chunk-views
   - narrowed-export
   - project-reorder
-  - runner-sign-in
+  - runner-sessions
 code:
   - blizzard/src/winter_fleet/hub/api/members.py::list_members
   - blizzard/src/winter_fleet/hub/api/members.py::grant_membership
