@@ -8,7 +8,8 @@ depends-on:
 # Turn project access on
 
 Turns `project-access` on by default, so tenants can define roles and grant them in a project. It completes the rollout
-of `product:roles`, `product:area-grants`, and `product:automation-identities` under `decision:access-model/landing`.
+of `product:roles`, `product:area-grants`, and `product:automation-identities` under `decision:access-model/landing`. It
+merges only once a tagged release carries the flag off, since a flag may not first ship turned on.
 
 ## Change
 

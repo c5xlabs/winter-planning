@@ -8,6 +8,7 @@ depends-on:
   - area-grants
   - identity-routes
   - role-moves
+  - invitation-grants
   - config-apply-verbs
 ---
 
@@ -27,8 +28,9 @@ across every surface at once.
 ## Acceptance
 
 - No answer, live update, export, or refusal the person receives holds an id, slug, name, or count from the other
-  project, and a seeded leak fails the test. Verify with `blizzard:service-test-scoped`.
+  project, beyond what `decision:access-model/inferred-facts` accepts, and a seeded leak fails the test. Verify with
+  `blizzard:service-test-scoped`.
 - The person is refused a runner's sign-in, works in their own project, and loses their stream when the grant is
   revoked. Verify with `blizzard:service-test-scoped`.
-- An admin, a contributor, and a guest upgraded from the release before reach exactly what they reached, and the guest
-  also the backlog. Verify with `blizzard:rehearsal`.
+- An admin, a contributor, and a guest in a store migrated from the revision before this epic reach exactly what they
+  reached, and the guest also the backlog. Verify with `blizzard:component-test-scoped`.

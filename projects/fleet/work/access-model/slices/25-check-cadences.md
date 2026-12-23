@@ -3,8 +3,8 @@ name: check-cadences
 depends-on:
   - check-claims
 code:
-  - blizzard/src/blizzard/hub/domain/cadence/sweep.py::TenantCadence
-  - blizzard/src/blizzard/hub/domain/cadence/mint.py::CadenceMint
+  - blizzard/src/winter_fleet/hub/domain/cadence/sweep.py::TenantCadence
+  - blizzard/src/winter_fleet/hub/domain/cadence/mint.py::CadenceMint
 ---
 
 # The start check, at a cadence

@@ -5,10 +5,11 @@ depends-on:
   - accountable-record
   - step-starts
   - grant-rules
+  - narrowed-stream
 code:
-  - blizzard/src/blizzard/hub/api/members.py::revoke_membership
-  - blizzard/src/blizzard/hub/auth/memberships.py::TenantMembers
-  - blizzard/src/blizzard/foundation/events/broker.py::EventBroker
+  - blizzard/src/winter_fleet/hub/api/members.py::revoke_membership
+  - blizzard/src/winter_fleet/hub/auth/memberships.py::TenantMembers
+  - blizzard/src/winter_fleet/foundation/events/broker.py::EventBroker
 ---
 
 # Handing work over
@@ -22,7 +23,8 @@ over their own records in the same two functions.
 
 - `GET /members/{user}/work` counts what answers to a member. `POST /handovers` passes it on.
 - Removing a member takes an optional `hand_to`. Without one their work waits, and can be handed over later.
-- The taker is an admin of the tenant or the person handing over, and never holds a verb the giver lacks.
+- The taker is a member of the tenant, is an admin of it or the person handing over, and never holds a verb the giver
+  lacks.
 - Removal ends every grant the person held and their live streams, and withdraws the start of a paused step no runner
   has reported. A lease reported later revives it.
 
@@ -34,6 +36,7 @@ over their own records in the same two functions.
   `blizzard:component-test-scoped`.
 - A taker who is no admin, or who holds a verb the giver lacks, is refused and nothing is removed. Verify with
   `blizzard:component-test-scoped`.
+- A chunk promoted while a handover runs answers to its promoter. Verify with `blizzard:postgres-uow-concurrency`.
 - A crash after any batch is finished by running the handover again. Verify with `blizzard:crash-sweep-ci`.
 - A withdrawn start begins nothing when the chunk is resumed, and a late report of an earlier lease revives it. Verify
   with `blizzard:component-test-scoped`.

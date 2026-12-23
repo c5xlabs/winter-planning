@@ -1,5 +1,35 @@
 # Access by verb, per area decisions
 
+## Which client gains the new commands (decision:access-model/new-commands)
+
+**Open.** Whether the commands this epic adds go to `winter hub` alone or to the Python client too. The Python client
+leaves in 0.9, so a second copy would be written to be deleted. The spec and slices are written for `winter hub` alone.
+It blocks [cli-people-work](./slices/36-cli-people-work.md) and [cli-grants](./slices/37-cli-grants.md). **Decider:**
+product owner.
+
+## How a runner's sign-in is renewed (decision:access-model/runner-session)
+
+**Open.** A lost grant must reach a runner's pages within minutes, so the spec shortens a sign-in there from eight hours
+to fifteen minutes. As written, renewing it reloads the page, which loses an unsaved edit, and the pages stop within
+fifteen minutes of the hub going down. The choices are to accept that, or to keep the page and renew behind it, with a
+grace period while the hub cannot be reached. It blocks [runner-sign-in](./slices/17-runner-sign-in.md). **Decider:**
+product owner.
+
+## What the top of the list means within one project (decision:access-model/top-of-list)
+
+**Open.** Promoting or demoting to the top needs only `chunk:control` today, and puts the chunk ahead of every
+project's. Someone granted one project would so pass work they cannot see, which moving a chunk within the queue
+forbids. The choices are to let it stand, or to take "top" as the first place their project already holds unless they
+hold `queue:reorder` across the tenant. It blocks [project-reorder](./slices/12-project-reorder.md). **Decider:**
+product owner.
+
+## What a project-only member may still infer (decision:access-model/inferred-facts)
+
+**Open.** Three things can tell a member granted one project that another exists, though never its name: gaps in ids
+that count upward, a refusal that a slug is taken, and a refusal that an issue is already held by "a chunk in another
+project". Hiding them would mean renumbering released ids or accepting work twice. It blocks
+[prove-project-wall](./slices/43-prove-project-wall.md). **Decider:** product owner.
+
 ## An identity reaches only as far as its person too (decision:access-model/both-allow)
 
 **Decider:** product owner
@@ -21,19 +51,19 @@ manage the tenant's members. Otherwise gathering enough projects would quietly a
 
 **Decider:** product owner
 
-The verbs are the ones blizzard checks today, with the three that covered too much divided. Triaging the garden leaves
-`chunk:control`, routines and cadences leave `graph:edit`, and a project's settings and its links leave `config:edit`,
-so an agent can be trusted with one project's garden without also holding its work or its cadences. Creating a work item
-joins `chunk:ingest`, because it puts work forward and releases nothing. Seeing the backlog takes `fleet:view`, as
-seeing the queue does: an agent that watches what is waiting should not need the power to reorder it. Verbs stay fixed
-because each one names acts blizzard itself checks.
+The verbs are the ones Winter Fleet checks today, with the three that covered too much divided. Triaging the garden
+leaves `chunk:control`, routines and cadences leave `graph:edit`, and a project's settings and its links leave
+`config:edit`, so an agent can be trusted with one project's garden without also holding its work or its cadences.
+Creating a work item joins `chunk:ingest`, because it puts work forward and releases nothing. Seeing the backlog takes
+`fleet:view`, as seeing the queue does: an agent that watches what is waiting should not need the power to reorder it.
+Verbs stay fixed because each one names acts Winter Fleet itself checks.
 
 ## A tenant defines its own roles (decision:access-model/custom-roles)
 
 **Decider:** product owner
 
-Roles are a tenant's own records, seeded with `guest`, `contributor`, and `admin`, and not a set blizzard ships and
-extends. Agents need reaches as varied as their work, and waiting for blizzard to add a role for each would push
+Roles are a tenant's own records, seeded with `guest`, `contributor`, and `admin`, and not a set Winter Fleet ships and
+extends. Agents need reaches as varied as their work, and waiting for Winter Fleet to add a role for each would push
 operators to grant too much. `admin` alone is fixed, so no edit can leave a tenant with nobody able to manage it.
 
 ## What a project-only member sees of the tenant's records (decision:access-model/shared-record-visibility)
@@ -105,7 +135,10 @@ automation identities, and an invitation's role and project. With none of those,
 membership or a built-in role granted tenant-wide. Every such role holds `fleet:view`, so no read is narrowed, no record
 is hidden, and a boundary still being built leaks nothing. The check, the narrowed store, and the changed verbs
 therefore land unflagged. The flag hides ways to grant and never relaxes the check: turning it off again leaves grants
-already made in force.
+already made in force. An operator may turn it on in any release that carries it, so the two surfaces that can give a
+person less than the tenant, granting in an area and inviting into one, land only after every read, the live stream,
+reordering, and the runner's sign-in keep to a project. The flag is declared off in one tagged release before a later
+one turns it on.
 
 The person work answers to, the acts recorded, and handover are complete in themselves and land unflagged. The start
 check only logs until every place that starts work asks it, work can be handed over, and an operator can see what waits.

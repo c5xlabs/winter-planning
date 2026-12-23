@@ -3,10 +3,10 @@ name: reach-resolution
 depends-on:
   - role-grant-records
 code:
-  - blizzard/src/blizzard/hub/auth/models.py::ResolvedIdentity
-  - blizzard/src/blizzard/hub/api/auth_session.py::granted
-  - blizzard/src/blizzard/hub/api/me.py::me
-  - blizzard/src/blizzard/wire/me.py::MeResponse
+  - blizzard/src/winter_fleet/hub/auth/models.py::ResolvedIdentity
+  - blizzard/src/winter_fleet/hub/api/auth_session.py::granted
+  - blizzard/src/winter_fleet/hub/api/me.py::me
+  - blizzard/src/winter_fleet/wire/me.py::MeResponse
 ---
 
 # A caller's reach
@@ -23,8 +23,9 @@ Resolves each signed-in request to a `Principal` whose reach is read from its gr
   if any, the met reach, and the hub permissions. The existing union alias of that name in the session module is
   renamed.
 - With sign-in off, the caller is `operator`, with every verb at the tenant.
-- `GET /me` adds `grants`, `reach`, and `sign_in`; `role` and `permissions` keep describing the tenant-wide grant
-  ([surfaces.md](../spec/surfaces.md) §HTTP).
+- `GET /me` adds `grants`, `reach`, and `sign_in`; `role` and `permissions` keep describing the tenant-wide grant, and
+  `role` is `pending` for a member who holds none, never null ([surfaces.md](../spec/surfaces.md) §HTTP).
+- A grant whose person holds no membership counts for nothing.
 - Today's gates compare the tenant-wide part of the reach, so every answer is as before.
 
 ## Acceptance
@@ -35,4 +36,7 @@ Resolves each signed-in request to a `Principal` whose reach is read from its gr
   tenant-wide grant resolves to their projects alone. Verify with `blizzard:component-test-scoped`.
 - With sign-in off, `GET /me` answers the operator with every verb and `sign_in` false, and nobody is a member. Verify
   with `blizzard:component-test-scoped`.
-- The schema and web client are current. Verify with `blizzard:openapi-drift` and `web:client-drift`.
+- A member with no tenant-wide grant still reads as acting in their tenant on the released board and clients: no
+  released response property became nullable. Verify with `blizzard:compat` and `web:unit-test-scoped`.
+- The schema, the web client, and the change note are current. Verify with `blizzard:openapi-drift`, `web:client-drift`,
+  and `blizzard:change-notes`.

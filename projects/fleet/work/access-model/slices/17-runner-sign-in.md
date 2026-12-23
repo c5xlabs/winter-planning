@@ -3,11 +3,11 @@ name: runner-sign-in
 depends-on:
   - reach-resolution
 code:
-  - blizzard/src/blizzard/hub/api/idp.py::authorize
-  - blizzard/src/blizzard/hub/domain/runners/federation.py::FederationClient
-  - blizzard/src/blizzard/runner/auth/validate.py::FederationToken
-  - blizzard/src/blizzard/runner/auth/session.py::SessionLength
-  - blizzard/src/blizzard/runner/auth/session.py::RunnerSession
+  - blizzard/src/winter_fleet/hub/api/idp.py::authorize
+  - blizzard/src/winter_fleet/hub/domain/runners/federation.py::FederationClient
+  - blizzard/src/winter_fleet/runner/auth/validate.py::FederationToken
+  - blizzard/src/winter_fleet/runner/auth/session.py::SessionLength
+  - blizzard/src/winter_fleet/runner/auth/session.py::RunnerSession
 ---
 
 # Runner sign-in by tenant-wide reach
@@ -20,7 +20,8 @@ delivers `engineering:runner-sign-in` and the sign-in half of `product:tenant-re
 
 - The hub mints the federation token only for a member with `fleet:view` at the tenant. Anyone else gets today's refusal
   of an unknown client.
-- The token gains `verbs`, and `role` always names a built-in role, so a released runner still reads it.
+- The token gains `verbs`, and `role` always names a built-in role, so a released runner still reads it. The runner's
+  own `[auth]` policy still comes before either.
 - The runner keeps the verbs in its session. The session ends after `auth.session_seconds` or 15 minutes, whichever is
   shorter, and signs in again through the hub. The settings page and a change note say so.
 
@@ -32,4 +33,6 @@ delivers `engineering:runner-sign-in` and the sign-in half of `product:tenant-re
   Verify with `blizzard:component-test-scoped`.
 - A person who loses their tenant-wide grant is out of the runner's pages once their session ends, at most 15 minutes
   after it began. Verify with `blizzard:service-test-scoped`.
+- A superuser, a user's role, and a default role that the runner's `[auth]` names each still win over the token. Verify
+  with `blizzard:unit-test-scoped`.
 - The change note passes. Verify with `blizzard:change-notes`.

@@ -2,13 +2,14 @@
 name: chunk-acts
 depends-on:
   - one-gate
+  - actors-by-id
 code:
-  - blizzard/src/blizzard/hub/domain/operations/restart.py::RestartService
-  - blizzard/src/blizzard/hub/domain/operations/stop.py::StopService
-  - blizzard/src/blizzard/hub/domain/execution/decisions.py::RequeueService
-  - blizzard/src/blizzard/hub/domain/operations/pause.py::PauseService
-  - blizzard/src/blizzard/hub/domain/operations/promote.py::PromoteService
-  - blizzard/src/blizzard/hub/domain/execution/questions.py::QuestionService
+  - blizzard/src/winter_fleet/hub/domain/operations/restart.py::RestartService
+  - blizzard/src/winter_fleet/hub/domain/operations/stop.py::StopService
+  - blizzard/src/winter_fleet/hub/domain/execution/decisions.py::RequeueService
+  - blizzard/src/winter_fleet/hub/domain/operations/pause.py::PauseService
+  - blizzard/src/winter_fleet/hub/domain/operations/promote.py::PromoteService
+  - blizzard/src/winter_fleet/hub/domain/execution/questions.py::QuestionService
 ---
 
 # Who did what to a chunk
@@ -21,7 +22,8 @@ Records each person's act on a chunk in the transaction that makes it, and lists
 
 - A revision adds `acts`. `IWriteActRepository` records an act inside the caller's transaction, from the `Principal`.
 - The services behind every mutating chunk route, questions, decisions, dependencies, and queue order included, take the
-  `Principal` and record one act. A request that changes nothing records none.
+  `Principal` and record one act. A request that changes nothing records none, so a repeated pause or resume no longer
+  writes a fact either.
 - `GET /chunks/{id}/acts` answers a chunk's acts, newest first, in pages.
 
 ## Acceptance
@@ -31,4 +33,5 @@ Records each person's act on a chunk in the transaction that makes it, and lists
 - The acts route shows who paused a chunk and who resumed it, by current name, and answers 404 for a chunk the caller
   cannot see. Verify with `blizzard:component-test-scoped`.
 - A crash between a change and its act leaves neither. Verify with `blizzard:crash-sweep-ci`.
-- The store and HTTP contracts are current. Verify with `blizzard:store-contract` and `blizzard:openapi-drift`.
+- The store and HTTP contracts, the web client, and the change note are current. Verify with `blizzard:store-contract`,
+  `blizzard:openapi-drift`, `web:client-drift`, and `blizzard:change-notes`.

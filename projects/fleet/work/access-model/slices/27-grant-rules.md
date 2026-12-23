@@ -3,10 +3,10 @@ name: grant-rules
 depends-on:
   - one-gate
 code:
-  - blizzard/src/blizzard/hub/auth/memberships.py::membership_change_refusal
-  - blizzard/src/blizzard/hub/auth/memberships.py::assignable_roles
-  - blizzard/src/blizzard/hub/auth/memberships.py::revocable
-  - blizzard/src/blizzard/hub/auth/invitations.py::InvitationService
+  - blizzard/src/winter_fleet/hub/auth/memberships.py::membership_change_refusal
+  - blizzard/src/winter_fleet/hub/auth/memberships.py::assignable_roles
+  - blizzard/src/winter_fleet/hub/auth/memberships.py::revocable
+  - blizzard/src/winter_fleet/hub/auth/invitations.py::InvitationService
 ---
 
 # The rules of granting
@@ -31,4 +31,6 @@ invitation routes onto them.
 - A member whose role holds `user:manage` and not `graph:edit` cannot remove an admin, and an admin of every project
   with no tenant-wide role cannot invite or remove anyone. Verify with `blizzard:component-test-scoped`.
 - Two admins removing each other leave one. Verify with `blizzard:postgres-uow-concurrency`.
-- Today's member and invitation tests pass unchanged. Verify with `blizzard:component-test-scoped`.
+- Today's tests of the member and invitation routes pass unchanged; those that call the replaced rule directly move to
+  the new one. Verify with `blizzard:component-test-scoped`.
+- In a tenant with no admin a hub administrator still grants any role. Verify with `blizzard:component-test-scoped`.

@@ -2,25 +2,26 @@
 name: awaiting-person
 depends-on:
   - check-claims
+  - narrowed-chunk-views
 code:
-  - blizzard/src/blizzard/wire/chunk.py::ChunkSummary
-  - blizzard/src/blizzard/hub/api/chunks.py::list_chunks
-  - blizzard/src/blizzard/hub/api/chunk_views.py::ChunkViewAssembler
+  - blizzard/src/winter_fleet/wire/chunk.py::ChunkSummary
+  - blizzard/src/winter_fleet/hub/api/chunks.py::list_chunks
+  - blizzard/src/winter_fleet/hub/api/chunk_views.py::ChunkViewAssembler
   - blizzard/web/projects/fleet/src/lib/chunk/chunk-card/chunk-blocked.ts::ChunkBlocked
 ---
 
 # What waits for a person
 
-Marks each chunk whose person has left, and lists them. It delivers "an admin can see what is waiting and why" of
-`product:checked-at-start`, from `AwaitingPersonView` in [work.md](../spec/work.md) §Starting a step and the filter of
-[surfaces.md](../spec/surfaces.md) §HTTP.
+Marks each chunk and cadence whose person has left, and lists the chunks. It delivers "an admin can see what is waiting
+and why" of `product:checked-at-start`, from `AwaitingPersonView` in [work.md](../spec/work.md) §Starting a step and the
+filter of [surfaces.md](../spec/surfaces.md) §HTTP.
 
 ## Change
 
-- An unfinished chunk whose person holds no membership carries `awaiting_person` beside its status. Detail names the
-  person, and the summary never does.
-- `GET /chunks?awaiting_person=true` lists those chunks, and both CLIs' chunk list takes the filter.
-- The board card shows the marker as it shows `blocked`.
+- An unfinished chunk whose person holds no membership carries `awaiting_person` beside its status, and so does an
+  enabled cadence. Detail names the person, and the summary and the cadence list never do.
+- `GET /chunks?awaiting_person=true` lists those chunks.
+- The board card shows the marker as it shows `blocked`, and the cadence list shows its own.
 
 ## Acceptance
 
@@ -28,4 +29,5 @@ Marks each chunk whose person has left, and lists them. It delivers "an admin ca
   person is back; a finished chunk never has it. Verify with `blizzard:component-test-scoped`.
 - The filter lists exactly the marked chunks the caller can see. Verify with `blizzard:component-test-scoped`.
 - The card shows the marker and names nobody. Verify with `web:unit-test-scoped` and `web:story-render`.
-- Both CLIs take the filter alike. Verify with `blizzard:cli-contract` and `fleet-cli:slice`.
+- The schema, the web client, and the change note are current. Verify with `blizzard:openapi-drift`, `web:client-drift`,
+  and `blizzard:change-notes`.

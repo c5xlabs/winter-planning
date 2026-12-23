@@ -4,9 +4,9 @@ depends-on:
   - accountable-record
   - step-starts
 code:
-  - blizzard/src/blizzard/hub/domain/execution/claim.py::ClaimAdmission
-  - blizzard/src/blizzard/hub/domain/execution/claim.py::ClaimDeniedDependency
-  - blizzard/src/blizzard/hub/api/fleet.py::peek_matched_queue
+  - blizzard/src/winter_fleet/hub/domain/execution/claim.py::ClaimAdmission
+  - blizzard/src/winter_fleet/hub/domain/execution/claim.py::ClaimDeniedDependency
+  - blizzard/src/winter_fleet/hub/api/fleet.py::peek_matched_queue
 ---
 
 # The start check, at a claim
@@ -21,7 +21,8 @@ first two rows of [work.md](../spec/work.md) §Starting a step for `product:chec
 - `StartCheck.judge` reads the person's membership and grants inside the caller's transaction. A missing membership is
   the only refusal; otherwise it answers the reach the step starts with.
 - A runner's claim is judged after its prerequisites, and a refused one answers `claim-dependency`. A chunk whose person
-  has left is not offered.
+  has left is offered by none of the peeks and holds no runner's place in the queue.
+- A start the check judges writes its person on the `step_starts` row.
 - While the check only logs, the chunk is still offered, the claim goes ahead, and one `start-unattributed` event a day
   names the chunk and why.
 
