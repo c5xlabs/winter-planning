@@ -1,5 +1,6 @@
 ---
 name: narrowed-store
+external: github:c5xlabs/winter-fleet#2990
 code:
   - blizzard/src/winter_fleet/hub/tenancy.py::StoreScope
   - blizzard/src/winter_fleet/hub/store/scoped.py::ScopedStatements

@@ -1,5 +1,6 @@
 ---
 name: actors-by-id
+external: github:c5xlabs/winter-fleet#2992
 code:
   - blizzard/src/winter_fleet/hub/api/user_names.py::user_names
   - blizzard/src/winter_fleet/hub/domain/operations/pause.py::PauseService

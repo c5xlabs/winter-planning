@@ -1,5 +1,6 @@
 ---
 name: one-gate
+external: github:c5xlabs/winter-fleet#2991
 depends-on:
   - regate-acts
   - reach-resolution

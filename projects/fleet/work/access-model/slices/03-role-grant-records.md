@@ -1,5 +1,6 @@
 ---
 name: role-grant-records
+external: github:c5xlabs/winter-fleet#2988
 depends-on:
   - verb-vocabulary
 code:
