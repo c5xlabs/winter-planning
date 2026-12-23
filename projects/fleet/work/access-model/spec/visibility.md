@@ -87,20 +87,20 @@ What a reach without the tenant-wide view gets, where the predicate alone does n
 reader may not see becomes null where it can be null today, and an empty string or an empty list where it cannot, so no
 released client meets a shape it cannot read:
 
-| Surface                        | Shown                                                                                                                                                                                                                                        |
-| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Queue and backlog              | Visible chunks, `position` counted from the first of them. `next_cursor` is the last visible chunk's id, and the hub re-reads its rank; a cursor whose chunk has left the list starts from the top. A reorder's own answer is this same view |
-| Line waiting to land           | Flows of linked repositories. The line is judged over every submission, then filtered and renumbered, `arrival` included; a turn, verdict, landing, or record entry of a hidden chunk is omitted, not marked                                 |
-| A chunk's wait on a hidden one | `blocked` counts and names visible prerequisites only, null when there are none; `blocked_elsewhere: true` stands for any hidden one                                                                                                         |
-| A chunk's neighborhood         | Visible neighbours only                                                                                                                                                                                                                      |
-| A chunk's runner               | The runner, workspace, environments, and host are hidden wherever a view carries them: the summary, `route` (null whole), usage, questions, decisions, requeue notes, runs, events, and the takeover command                                 |
-| A chunk's other references     | `delete_refusal` and a work item's `web_url` name a hidden chunk as "a chunk in another project" or not at all                                                                                                                               |
-| Work sources and repositories  | Those a visible project links, with their forge's and credential's id, slug, and name hidden                                                                                                                                                 |
-| Events and activity            | Rows of visible chunks, open escalations included. Rows with no chunk go to tenant-wide viewers only, and so does a filter by runner                                                                                                         |
-| Urgencies                      | `open_chunks` counts visible chunks                                                                                                                                                                                                          |
-| Configuration export           | Visible projects and what they link, graphs' names, and urgencies. `omitted` names the sections left out, `forges`, `credentials`, `secrets`, and `settings`, which are empty. It is a copy to read: applied back, it is refused             |
-| Configuration changes          | Rows with a visible `project_id`                                                                                                                                                                                                             |
-| Analytics, spend, transcripts  | Projects where `transcript:read` is held, `fleet:view` for spend                                                                                                                                                                             |
+| Surface                        | Shown                                                                                                                                                                                                                                                                                                                                        |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Queue and backlog              | Visible chunks, `position` counted from the first of them. `next_cursor` is the last visible chunk's id, and the hub re-reads its rank; a cursor whose chunk has left the list starts from the top. A reorder's own answer is this same view                                                                                                 |
+| Line waiting to land           | Flows of linked repositories. The line is judged over every submission, then filtered and renumbered, `arrival` included; a turn, verdict, landing, or record entry of a hidden chunk is omitted, not marked                                                                                                                                 |
+| A chunk's wait on a hidden one | `blocked` counts and names visible prerequisites only, null when there are none; `blocked_elsewhere: true` stands for any hidden one                                                                                                                                                                                                         |
+| A chunk's neighborhood         | Visible neighbours only                                                                                                                                                                                                                                                                                                                      |
+| A chunk's runner               | The runner, workspace, environments, and host are hidden wherever a view carries them: the summary, `route` (null whole), usage, questions, decisions, requeue notes, runs, events, and the takeover command                                                                                                                                 |
+| A chunk's other references     | `delete_refusal` and a work item's `web_url` name a hidden chunk as "a chunk in another project" or not at all                                                                                                                                                                                                                               |
+| Work sources and repositories  | Those a visible project links, with their forge's and credential's id, slug, and name hidden                                                                                                                                                                                                                                                 |
+| Events and activity            | Rows of visible chunks, open escalations included. Rows with no chunk go to tenant-wide viewers only, and so does a filter by runner                                                                                                                                                                                                         |
+| Urgencies                      | `open_chunks` counts visible chunks                                                                                                                                                                                                                                                                                                          |
+| Configuration export           | Visible projects and what they link, each routine's graph by name, and urgencies. For a caller without the tenant-wide view alone, `omitted` names the sections left empty: `forges`, `credentials`, `secrets`, and `settings`. It is a copy to read: applying refuses a document that carries `omitted`. Everyone else's export is as today |
+| Configuration changes          | Rows with a visible `project_id`                                                                                                                                                                                                                                                                                                             |
+| Analytics, spend, transcripts  | Projects where `transcript:read` is held, `fleet:view` for spend                                                                                                                                                                                                                                                                             |
 
 ## Live stream
 
@@ -128,9 +128,10 @@ def deliver(sub: Subscriber, frame: Frame) -> bool:          # replay and live a
 | `runner-changed`, `host-changed`                            | `TenantOnly`                                                                                                                                    |
 
 A narrowed subscriber's SSE `id` is the frame's `cursor`, so gaps in a count reveal nothing; a tenant-wide one keeps the
-numeric id. `Last-Event-ID` accepts either. An id the ring does not know replays what the ring holds, as today. A
-narrowed subscriber's payload also omits `runner_id`, `runner_name`, and `key`, whose number counts every project's
-rows.
+numeric id. `Last-Event-ID` accepts either from a tenant-wide subscriber. From a narrowed one a number is an id the ring
+does not know, since how it was answered would tell how many events the tenant has. An id the ring does not know replays
+what the ring holds, as today. A narrowed subscriber's payload also omits `runner_id`, `runner_name`, and `key`, whose
+number counts every project's rows.
 
 ## Reordering within a project
 
@@ -148,4 +149,11 @@ def arrange(ranked: list[Ranked], act: Reorder | Place, may: AllProjects | froze
 ```
 
 `may` is `reach.where(queue:reorder)`. A named or anchoring chunk that the caller can see and may not reorder answers
-`403` naming `queue:reorder` and its project; one they cannot see answers today's `409 not_in_list`.
+`403` naming `queue:reorder` and its project; one they cannot see answers today's `409 not_in_list`. The board therefore
+anchors a move only on chunks its viewer may reorder: the nearest one above, else the nearest below.
+
+Promoting and demoting follow the same rule (`decision:access-model/top-of-list`). The chunk joins the end of the list
+it enters and is then placed by `arrange`, with `may` as `reach.where(chunk:control)`: `to_top` is the first place those
+projects' chunks hold, and `after_chunk_id` the place after that chunk among them. An anchor the caller sees and does
+not control answers `403` naming `chunk:control` and its project, and one they cannot see `409 not_in_list`. Held
+tenant-wide, both act as today.

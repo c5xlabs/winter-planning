@@ -14,7 +14,8 @@ Stamps each gated request's span with what `Access` decided. It delivers `engine
 ## Change
 
 - `blizzard.verb`, `blizzard.allowed`, and, for a caller with an identity, `blizzard.automation_identity` join
-  `blizzard.caller`, all written by `Access`, under whichever prefix the trace dictionary has when this lands.
+  `blizzard.caller`, all written by `Access`, which a runner's or host's own request never passes, under whichever
+  prefix the trace dictionary has when this lands.
 - The trace dictionary and the tracing page describe them.
 
 ## Acceptance

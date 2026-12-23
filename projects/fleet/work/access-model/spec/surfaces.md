@@ -28,15 +28,21 @@ All under `/api`, in the request's tenant. Mutations are judged by [reach.md](./
 | `POST /identities`                      | `user:manage`, the area       | `{name, role_id, area}` → 201                                               |
 | `PATCH /identities/{id}`                | `user:manage`, both areas     | `{name?, role_id?, area?}`                                                  |
 | `DELETE /identities/{id}`               | `user:manage`, the area       | 204; 409 `identity-in-use {users}` (`assume:identity-in-use`)               |
-| `GET /chunks/{id}/acts`                 | `fleet:view`, the chunk       | `[ActView]`, newest first, keyset-paged                                     |
+| `GET /chunks/{id}/acts`                 | `fleet:view`, the chunk       | `?cursor=&limit=` → `ActPageView`, newest first                             |
 | `POST /admin/tenants/{id}/carry-over`   | hub `tenant:admin`            | `{user_id}`: moves everything whose newest cause is `carried-over`          |
 
-`{user}` is a user id or an exact username (`assume:grant-by-username`). `{area}` is `tenant` or a project's id or slug.
-A project the caller cannot reach is a 404 in either place.
+`{user}` is a user id or an exact username (`assume:grant-by-username`). `{area}` is `tenant` or a project's id or slug,
+and always means the tenant when it reads `tenant`: a project with that slug is named by its id. The CLI turns
+`--project` into the id before it calls. A project the caller cannot reach is a 404 in either place.
 
 With `project-access` off, a request to `POST /invitations` or `PUT /members/{user}` that carries `role_id`,
 `project_id`, or a role's id is refused with the flag's own answer rather than read without the field: an invitation to
-one project must never become one to the whole tenant.
+one project must never become one to the whole tenant. This is an exception to `bzh:flag-hides-behavior`, which reads
+such a field as absent, and holds from the change that declares the flag.
+
+`guest`, `contributor`, and `admin` stay the names of the built-in roles: no other role takes one, even after that role
+is renamed or removed, because released clients send them. A request that names a built-in role by such a word means
+that role under whatever name it has now, and answers `422 role-not-found` once it is removed.
 
 ```python
 class RoleView(WireModel):
@@ -65,10 +71,20 @@ class MeResponse(WireModel):            # additions; `role` and `permissions` st
     sign_in: bool                       # false under auth.mode = "none"
 
 class ChunkDetail(WireModel):           # additions
-    accountable: PersonRef              # {user_id, name}
-    accountable_history: list[AccountableView]   # {person, cause, at}, newest first
-    awaiting_person: AwaitingPersonView | None
-    blocked_elsewhere: bool             # in ChunkSummary too
+    accountable: PersonRef | None = None         # {user_id, name}; null only from a hub that predates it
+    accountable_history: list[AccountableView] = []   # {person, cause, at}, newest first
+    awaiting_person: AwaitingPersonView | None = None   # in ChunkSummary too
+    blocked_elsewhere: bool = False     # in ChunkSummary too; absent from a hub that predates it, like the rest
+
+class ActView(WireModel):
+    act_id: str; at: str; kind: str; verb: Permission | Unrecognized | None
+    subject: SubjectRef                 # {kind, id, name}, the name as it was then
+    person: PersonRef | None            # null when a runner acted and named nobody
+    identity: IdentityRef | None        # {identity_id, name}, the name as it was then
+    via: str; via_name: str | None      # open: later epics add kinds. A runner's name only with the tenant-wide view
+
+class ActPageView(WireModel):
+    entries: list[ActView]; next_cursor: str | None    # the last entry's act_id; null on the last page
 ```
 
 `CadenceView` gains `accountable`, in its detail only, and `awaiting_person` ([work.md](./work.md) §Starting a step).

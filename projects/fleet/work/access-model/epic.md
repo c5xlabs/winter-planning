@@ -2,7 +2,7 @@
 epic: access-model
 external: github:c5xlabs/winter-fleet#2985
 refinement: final
-status: ready
+status: in-progress
 ---
 
 # Access by verb, per area

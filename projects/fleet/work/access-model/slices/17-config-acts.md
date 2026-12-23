@@ -1,0 +1,26 @@
+---
+name: config-acts
+depends-on:
+  - chunk-acts
+code:
+  - blizzard/src/winter_fleet/hub/domain/config/authoring.py::ConfigAuthoring
+  - blizzard/src/winter_fleet/hub/domain/graph/lifecycle.py::GraphLifecycleService
+---
+
+# Who changed the configuration
+
+Records who changed a configured record, by a route or from a file. It delivers `product:acts-by-person` for
+configuration ([work.md](../spec/work.md) §Acts).
+
+## Change
+
+- The services behind projects, links, forges, credentials, secrets, work sources, repositories, urgencies, and graphs
+  take the `Principal` and record their act.
+- A configuration file records one act for each record it changes.
+
+## Acceptance
+
+- Each kind of record writes its act with its name as it was then, and none holds a secret's value. Verify with
+  `blizzard:component-test-scoped`.
+- An applied file writes one act per changed record and none for the rest, and a file that fails writes none. Verify
+  with `blizzard:component-test-scoped`.

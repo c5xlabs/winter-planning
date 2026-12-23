@@ -1,31 +1,51 @@
 # Access by verb, per area decisions
 
-## Which client gains the new commands (decision:access-model/new-commands)
+## New commands go to the Rust client (decision:access-model/new-commands)
 
-**Open.** Whether the commands this epic adds go to `winter hub` alone or to the Python client too. The Python client
-leaves in 0.9, so a second copy would be written to be deleted. The spec and slices are written for `winter hub` alone.
-It blocks `product:access-from-the-cli`. **Decider:** product owner.
+**Decider:** product owner
 
-## How a runner's sign-in is renewed (decision:access-model/runner-session)
+The commands this epic adds go to `winter hub` alone. The Python client leaves in 0.9, so a second copy would be written
+to be deleted.
 
-**Open.** A lost grant must reach a runner's pages within minutes, so the spec shortens a sign-in there from eight hours
-to fifteen minutes. As written, renewing it reloads the page, which loses an unsaved edit, and the pages stop within
-fifteen minutes of the hub going down. The choices are to accept that, or to keep the page and renew behind it, with a
-grace period while the hub cannot be reached. It blocks `engineering:runner-sign-in`. **Decider:** product owner.
+## A runner's sign-in is confirmed behind the page (decision:access-model/runner-session)
 
-## What the top of the list means within one project (decision:access-model/top-of-list)
+**Decider:** product owner
 
-**Open.** Promoting or demoting to the top needs only `chunk:control` today, and puts the chunk ahead of every
-project's. Someone granted one project would so pass work they cannot see, which moving a chunk within the queue
-forbids. The choices are to let it stand, or to take "top" as the first place their project already holds unless they
-hold `queue:reorder` across the tenant. It blocks `product:reorder-within-project`. **Decider:** product owner.
+A lost grant reaches a runner's pages within 15 minutes. The runner asks the hub again behind the open page, rather than
+sending the browser back to sign in, which would reload the page and lose an unsaved edit. While the hub cannot be
+reached a sign-in keeps working for a grace period, since a runner's pages are most needed when the hub is down.
+
+## Work moves ahead only of its own project's (decision:access-model/top-of-list)
+
+**Decider:** product owner
+
+Someone who controls work in one project places a promoted or demoted chunk only among the places that project's work
+already holds, whether they ask for the top or for the place after another chunk. Otherwise promoting would pass work
+they cannot see, which moving a chunk within the queue forbids.
+
+## An invitation adds, and never lowers (decision:access-model/invite-a-member)
+
+**Decider:** product owner
+
+Someone who is already a member and accepts an invitation into a project gains the role it names there. It never takes
+away what they hold. Spending the invitation for nothing, as today, would leave the person without the work they were
+invited to.
+
+## Work waits when an outsider removes its person (decision:access-model/outside-handover)
+
+**Decider:** product owner
+
+A hub administrator who is no member of the tenant may remove a member, as today, and does not choose who takes over.
+The work waits for an admin of the tenant, who knows whose it should be.
 
 ## What a project-only member may still infer (decision:access-model/inferred-facts)
 
-**Open.** Three things can tell a member granted one project that another exists, though never its name: gaps in ids
-that count upward, a refusal that a slug is taken, and a refusal that an issue is already held by "a chunk in another
-project". Hiding them would mean renumbering released ids or accepting work twice. It blocks the proof of
-`product:no-project-leaks`. **Decider:** product owner.
+**Decider:** product owner
+
+Four things may tell a member granted one project that another exists, though never its name: gaps in ids that count
+upward, a refusal that a slug is taken, a refusal that an issue is already held by "a chunk in another project", and a
+chunk that stands first in its own line to land yet waits. Hiding them would mean renumbering released ids or accepting
+work twice.
 
 ## An identity reaches only as far as its person too (decision:access-model/both-allow)
 
