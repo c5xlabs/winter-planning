@@ -4,31 +4,28 @@
 
 **Open.** Whether the commands this epic adds go to `winter hub` alone or to the Python client too. The Python client
 leaves in 0.9, so a second copy would be written to be deleted. The spec and slices are written for `winter hub` alone.
-It blocks [cli-people-work](./slices/36-cli-people-work.md) and [cli-grants](./slices/37-cli-grants.md). **Decider:**
-product owner.
+It blocks `product:access-from-the-cli`. **Decider:** product owner.
 
 ## How a runner's sign-in is renewed (decision:access-model/runner-session)
 
 **Open.** A lost grant must reach a runner's pages within minutes, so the spec shortens a sign-in there from eight hours
 to fifteen minutes. As written, renewing it reloads the page, which loses an unsaved edit, and the pages stop within
 fifteen minutes of the hub going down. The choices are to accept that, or to keep the page and renew behind it, with a
-grace period while the hub cannot be reached. It blocks [runner-sign-in](./slices/17-runner-sign-in.md). **Decider:**
-product owner.
+grace period while the hub cannot be reached. It blocks `engineering:runner-sign-in`. **Decider:** product owner.
 
 ## What the top of the list means within one project (decision:access-model/top-of-list)
 
 **Open.** Promoting or demoting to the top needs only `chunk:control` today, and puts the chunk ahead of every
 project's. Someone granted one project would so pass work they cannot see, which moving a chunk within the queue
 forbids. The choices are to let it stand, or to take "top" as the first place their project already holds unless they
-hold `queue:reorder` across the tenant. It blocks [project-reorder](./slices/12-project-reorder.md). **Decider:**
-product owner.
+hold `queue:reorder` across the tenant. It blocks `product:reorder-within-project`. **Decider:** product owner.
 
 ## What a project-only member may still infer (decision:access-model/inferred-facts)
 
 **Open.** Three things can tell a member granted one project that another exists, though never its name: gaps in ids
 that count upward, a refusal that a slug is taken, and a refusal that an issue is already held by "a chunk in another
-project". Hiding them would mean renumbering released ids or accepting work twice. It blocks
-[prove-project-wall](./slices/43-prove-project-wall.md). **Decider:** product owner.
+project". Hiding them would mean renumbering released ids or accepting work twice. It blocks the proof of
+`product:no-project-leaks`. **Decider:** product owner.
 
 ## An identity reaches only as far as its person too (decision:access-model/both-allow)
 

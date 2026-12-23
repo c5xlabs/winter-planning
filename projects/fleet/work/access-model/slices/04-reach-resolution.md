@@ -1,5 +1,6 @@
 ---
 name: reach-resolution
+external: github:c5xlabs/winter-fleet#2989
 depends-on:
   - role-grant-records
 code:

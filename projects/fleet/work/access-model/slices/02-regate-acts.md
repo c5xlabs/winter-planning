@@ -1,5 +1,6 @@
 ---
 name: regate-acts
+external: github:c5xlabs/winter-fleet#2987
 depends-on:
   - verb-vocabulary
 code:

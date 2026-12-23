@@ -1,5 +1,6 @@
 ---
 name: verb-vocabulary
+external: github:c5xlabs/winter-fleet#2986
 code:
   - blizzard/src/winter_fleet/auth_core/__init__.py::Permission
   - blizzard/src/winter_fleet/hub/auth/permissions.py::ROLE_PERMISSIONS

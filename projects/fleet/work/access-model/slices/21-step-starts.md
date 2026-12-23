@@ -1,5 +1,6 @@
 ---
 name: step-starts
+external: github:c5xlabs/winter-fleet#2993
 code:
   - blizzard/src/winter_fleet/hub/domain/execution/claim.py::ClaimService
   - blizzard/src/winter_fleet/hub/domain/execution/apply.py::ApplyService
