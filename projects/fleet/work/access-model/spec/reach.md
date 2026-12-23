@@ -213,21 +213,38 @@ A runner that predates `verbs` reads `role`, always one it knows. A runner that 
 runner's own [auth] policy still comes first: a superuser, a user, or a default role it names replaces the token's
 verbs with that role's, as it replaces the token's role today.
 
-decision:access-model/runner-session. A session keeps the token's `sub` and lasts auth.session_seconds, as today. A
-runner, or its host, holds in memory when the hub last confirmed each person, the sign-in counting as the first time.
-  confirmed under 10 minutes ago      -> served
-  10 to 15 minutes ago                -> served, and the hub is asked meanwhile, once however many requests come
-  15 minutes ago or more              -> the hub is asked first
-Its answer replaces the verbs held for that person. A refusal ends their sessions there. No answer, from a hub that cannot
-be reached or fails, keeps the last verbs until one hour after the last confirmation, and then the page says that the hub
-must be back before anyone signs in. A live stream asks by the same rule while it is open, and ends when its session does.
+decision:access-model/runner-session. A session lasts auth.session_seconds, 8 hours by default, as today, and keeps the
+token's `sub`. What changes is that the host checks the person with the hub again while it lasts. Its store holds, for
+each person, when the hub last confirmed them and with which verbs, and when it last refused them, so a restart forgets
+neither. A sign-in counts as a confirmation. By the time since the last one:
+  under 10 minutes     -> served
+  10 to 15 minutes     -> served, and the hub is asked meanwhile, once however many requests come
+  15 minutes or more   -> the hub is asked first
+  none recorded        -> the hub is asked first, and without an answer nothing is served
 
   POST /api/fleet/sign-ins/confirm {user_id}      runner or host credential; the credential's tenant
   200 {username, role, verbs}                     a member whose reach allows fleet:view at Tenant
   403 sign-in-ended                               anyone else
+  401, or any other 403                           the credential itself is refused: revoked, or its runner or host retired
 
-A hub that predates the route answers 404, and the session then lasts as it does today. A session minted before this keeps
-no `sub`, and lasts as it was minted to.
+The answer decides:
+  200               its verbs replace those held for the person
+  sign-in-ended     every session the person began before it ends, for good; a new sign-in starts afresh
+  credential        every session on the host ends the same way, with no grace
+  404               a hub that predates the route: the session lasts as it does today
+  anything else,    no answer. The last verbs serve until one hour after the last confirmation. Then nothing is served
+  or none           until the hub answers, and the page says so
+
+An ask without an answer is not repeated for 30 seconds, for anyone on the host. Until the hub answers again, later asks
+go out behind the page and requests are answered at once from what is recorded, so an outage holds up only the requests
+waiting on its first ask. A live stream asks by the same rules while it is open, and ends when its session does.
+
+A registered host reads sessions, under its recorded identity, while the hub is unreachable and before the first answer
+after a restart, as well as once answered. While the hub refuses the host, answers as another, or predates hosts, it
+reads none, as today. A new sign-in still needs an answered report.
+
+So a lost grant is felt within 15 minutes while the hub answers, up to an hour after the last confirmation while it
+cannot be reached, and at its expiry for a session minted before this, which keeps no `sub`.
 ```
 
 ## Spans

@@ -7,13 +7,18 @@
 The commands this epic adds go to `winter hub` alone. The Python client leaves in 0.9, so a second copy would be written
 to be deleted.
 
-## A runner's sign-in is confirmed behind the page (decision:access-model/runner-session)
+## People on a runner's pages are checked again behind the page (decision:access-model/runner-session)
 
 **Decider:** product owner
 
-A lost grant reaches a runner's pages within 15 minutes. The runner asks the hub again behind the open page, rather than
-sending the browser back to sign in, which would reload the page and lose an unsaved edit. While the hub cannot be
-reached a sign-in keeps working for a grace period, since a runner's pages are most needed when the hub is down.
+This is about the people who open a runner's pages, not about the runner's own credential. Their session keeps its
+length, 8 hours unless the host sets another. While it lasts, the runner checks the person with the hub again, so a lost
+grant is felt within 15 minutes. It asks behind the open page, since sending the browser back to sign in would reload
+the page and lose an unsaved edit.
+
+While the hub cannot be reached, a session keeps working for up to an hour after the last check, since a runner's pages
+are most needed when the hub is down. A lost grant can then take that hour to be felt. A session from before the upgrade
+is not checked, and runs to its expiry.
 
 ## Work moves ahead only of its own project's (decision:access-model/top-of-list)
 

@@ -4,7 +4,7 @@ depends-on:
   - narrowed-chunk-views
   - narrowed-export
   - project-reorder
-  - runner-sign-in
+  - runner-sessions
   - area-grants
   - identity-routes
   - role-moves
