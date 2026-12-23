@@ -91,7 +91,7 @@ gate(verb, at=of_chunk)           # the chunk's project; siblings: of_question, 
 gate(verb, at=anywhere)           # lists and streams: 403 only if held nowhere, then narrowed to reach.where(verb)
 gate(verb, at=each_of(of_finding))   # every record the body names. One the caller cannot see answers as a missing one
 gate(verb, at=of_flow)            # the projects that link the flow's repository
-gate(verb, at=the_calls_project)  # a deprecated route that names no project: the tenant's only one, as today
+gate(verb, at=the_calls_project)  # a deprecated route that names no project: the only one the caller sees
 gate(user:manage, or_hub=membership:grant-any)   # tenant; also any holder of membership:grant-any, member or not
 gate(verb, at=in_body)            # ingest and creation: the project the body names, or the one its chunk or its work
                                   # items belong to, read through narrowed stores
@@ -104,7 +104,8 @@ An `of_*` locator reads one row through stores narrowed to the projects the prin
 before anything is read, as today; then the record or the body's project is located, and a missing or hidden one answers
 as missing; then the verb is compared in that area. Runner and host credentials keep their own gates and never pass this
 one. `TenantBoundAdmitting` and `require_hub` stay as they are. A deprecated route takes the gate of the route that
-replaces it.
+replaces it. A call that names no project means the only one its caller can see, and `project_required` lists those they
+can see, so a hidden project changes neither answer.
 
 A refusal keeps its released type, `urn:blizzard:problem:permission-required`, and gains `verb` and `area`. Its `detail`
 reads `needs <verb> in <area>`, which every client already prints.
@@ -160,6 +161,11 @@ def grant_refusal(actor: Principal, subject: Holder, area: Area, to: Role | None
 def invitation_refusal(actor, role, area) -> GrantRefusal | None:
     # issue, edit, revoke: VerbNeeded and BeyondActor, which a holder of membership:grant-any is excused, as above
 
+def accepted(existing: Role | None, invited: Role) -> Role:   # decision:access-model/invite-a-member; in one area
+    # none yet -> invited. Otherwise invited only when its verbs there include every one of existing's, else existing.
+    # An invitation into a project touches that project's grant alone. One to the tenant, accepted by a member, changes
+    # nothing, as today.
+
 def removal_refusal(actor, member) -> GrantRefusal | None:
     # user:manage at Tenant; OwnGrant; OutranksActor over the member's whole reach; LastAdmin
 
@@ -206,9 +212,22 @@ allows fleet:view at Tenant; anyone else gets today's refusal of an unknown clie
 A runner that predates `verbs` reads `role`, always one it knows. A runner that reads `verbs` ignores `role`. The
 runner's own [auth] policy still comes first: a superuser, a user, or a default role it names replaces the token's
 verbs with that role's, as it replaces the token's role today.
-The session cookie of a runner, or of its host, lives 15 minutes or auth.session_seconds, whichever is shorter. Then it
-signs in to the hub again through the browser's hub session, so losing the tenant-wide grant ends the sign-in there
-within that time.
+
+decision:access-model/runner-session. A session keeps the token's `sub` and lasts auth.session_seconds, as today. A
+runner, or its host, holds in memory when the hub last confirmed each person, the sign-in counting as the first time.
+  confirmed under 10 minutes ago      -> served
+  10 to 15 minutes ago                -> served, and the hub is asked meanwhile, once however many requests come
+  15 minutes ago or more              -> the hub is asked first
+Its answer replaces the verbs held for that person. A refusal ends their sessions there. No answer, from a hub that cannot
+be reached or fails, keeps the last verbs until one hour after the last confirmation, and then the page says that the hub
+must be back before anyone signs in. A live stream asks by the same rule while it is open, and ends when its session does.
+
+  POST /api/fleet/sign-ins/confirm {user_id}      runner or host credential; the credential's tenant
+  200 {username, role, verbs}                     a member whose reach allows fleet:view at Tenant
+  403 sign-in-ended                               anyone else
+
+A hub that predates the route answers 404, and the session then lasts as it does today. A session minted before this keeps
+no `sub`, and lasts as it was minted to.
 ```
 
 ## Spans
@@ -220,6 +239,7 @@ within that time.
 | `blizzard.verb`                | Every gated request       | The verb the gate names                                                            |
 | `blizzard.allowed`             | Every gated request       | Boolean; false for a 403 and for a record hidden from the caller                   |
 
-`Access` stamps all four (`engineering:caller-on-spans`). They take the prefix the trace dictionary uses when they land,
-which `epic:winter-rebrand/trace-names` changes for every attribute at once. They join
-`contracts/traces/dictionary.json` as additions, so the trace schema version stays.
+`Access` stamps all four (`engineering:caller-on-spans`); a runner's or host's own request never passes it and keeps
+today's caller stamp. They take the prefix the trace dictionary uses when they land, which
+`epic:winter-rebrand/trace-names` changes for every attribute at once. They join `contracts/traces/dictionary.json` as
+additions, so the trace schema version stays.

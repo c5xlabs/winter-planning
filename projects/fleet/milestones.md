@@ -28,15 +28,15 @@ operator already uses, such as Grok Bot, oversees the whole factory, while the f
 role alone, such as approving what gardening proposes. Each of them has only the access it was given, and none of it
 waits on the operator.
 
-| Epic                   | Status    |
-| ---------------------- | --------- |
-| `epic:cadence`         | delivered |
-| `epic:urgency`         | delivered |
-| `epic:access-model`    | ready     |
-| `epic:access-keys`     | ready     |
-| `epic:mcp-server`      | ready     |
-| `epic:agent-access`    | ready     |
-| `epic:sentinel-agents` | ready     |
+| Epic                   | Status      |
+| ---------------------- | ----------- |
+| `epic:cadence`         | delivered   |
+| `epic:urgency`         | delivered   |
+| `epic:access-model`    | in-progress |
+| `epic:access-keys`     | ready       |
+| `epic:mcp-server`      | ready       |
+| `epic:agent-access`    | ready       |
+| `epic:sentinel-agents` | ready       |
 
 ## Work streams (milestone:work-streams)
 
