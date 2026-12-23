@@ -19,6 +19,6 @@ Proves removal and handover over a real hub and runner with `start_check = "enfo
 
 - A member removed during a build sees it finish; neither its review nor its delivery starts until someone takes the
   chunk over, and then both do. Verify with `blizzard:service-test-scoped`.
-- Nothing else of theirs starts, the waiting list names each, and a handover the next day lets them all go on. Verify
-  with `blizzard:service-test-scoped`.
+- Nothing else of theirs starts, each chunk and cadence is marked as waiting, and a handover the next day lets them all
+  go on. Verify with `blizzard:service-test-scoped`.
 - A person who loses a verb and stays stops nothing. Verify with `blizzard:service-test-scoped`.

@@ -18,12 +18,12 @@ Shows a chunk's person, who had it before, and who did what to it. It delivers t
 ## Change
 
 - Chunk detail shows the person, the history, the acts, and, for a waiting chunk, whose departure it waits on. Cadence
-  detail shows the person.
+  detail shows the person and the same wait.
 - No card, row, or list shows a person.
 
 ## Acceptance
 
 - The detail shows the admin who promoted a contributor's chunk, both in its history, who paused and who resumed it, and
-  whom a waiting chunk answers to. Verify with `web:unit-test-scoped` and `web:story-render`.
+  whom a waiting chunk or cadence answers to. Verify with `web:unit-test-scoped` and `web:story-render`.
 - The history and acts scroll inside the dock at desktop and phone widths. Verify with `web:shell-sweep`.
 - No board card names a person. Verify with `blizzard:ui-scoped`.

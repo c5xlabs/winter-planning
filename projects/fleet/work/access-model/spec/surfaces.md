@@ -13,7 +13,7 @@ All under `/api`, in the request's tenant. Mutations are judged by [reach.md](./
 | `PATCH /roles/{role_id}`, `If-Match`    | `user:manage`, tenant         | `{name?, add?, remove?}` → `RoleView`; 409 `revision-conflict`              |
 | `DELETE /roles/{role_id}`               | `user:manage`, tenant         | 204; 409 `role-in-use {holders}`                                            |
 | `POST /roles/{role_id}/moves`           | `user:manage`, tenant         | `{to_role_id}` → `{moved: HolderCounts}`; 409 `role-move-refused {holders}` |
-| `GET /members`                          | `user:manage`, anywhere       | `[MemberView]`; a project's manager sees that project's grants and holders  |
+| `GET /members?project=`                 | `user:manage`, anywhere       | `[MemberView]`; a project's manager sees that project's grants and holders  |
 | `PUT /members/{user}`                   | `user:manage`, tenant, or_hub | `{role}`: the tenant-wide grant, by built-in name or role id                |
 | `PUT /members/{user}/grants/{area}`     | `user:manage`, the area       | `{role_id}` → `MemberView`                                                  |
 | `DELETE /members/{user}/grants/{area}`  | `user:manage`, the area       | 204                                                                         |
@@ -21,7 +21,8 @@ All under `/api`, in the request's tenant. Mutations are judged by [reach.md](./
 | `DELETE /members/{user}?hand_to={user}` | `user:manage`, tenant, or_hub | 204: removes the person from the tenant                                     |
 | `POST /handovers`                       | `user:manage`, tenant         | `{from_user_id, to_user_id}` → `{chunks, cadences}`                         |
 | `GET /chunks?awaiting_person=true`      | `fleet:view`, anywhere        | As the chunk list                                                           |
-| `POST /invitations`                     | `user:manage`, tenant, or_hub | gains `role_id`, `project_id`                                               |
+| `GET /invitations`                      | `user:manage`, tenant, or_hub | gains each one's `role_id` and `project_id`                                 |
+| `POST /invitations`                     | `user:manage`, tenant, or_hub | gains `role_id`, `project_id`; names exactly one of `role` and `role_id`    |
 | `PATCH /invitations/{id}`               | `user:manage`, tenant, or_hub | `{role_id}`; 409 once accepted, revoked, or expired                         |
 | `GET /identities`                       | `user:manage`, anywhere       | `[IdentityView]`                                                            |
 | `POST /identities`                      | `user:manage`, the area       | `{name, role_id, area}` → 201                                               |
@@ -32,6 +33,10 @@ All under `/api`, in the request's tenant. Mutations are judged by [reach.md](./
 
 `{user}` is a user id or an exact username (`assume:grant-by-username`). `{area}` is `tenant` or a project's id or slug.
 A project the caller cannot reach is a 404 in either place.
+
+With `project-access` off, a request to `POST /invitations` or `PUT /members/{user}` that carries `role_id`,
+`project_id`, or a role's id is refused with the flag's own answer rather than read without the field: an invitation to
+one project must never become one to the whole tenant.
 
 ```python
 class RoleView(WireModel):
@@ -47,7 +52,9 @@ class GrantView(WireModel):
 
 class MemberView(WireModel):            # additions
     grants: list[GrantView]
-    removable: bool                     # `role` stays: the tenant-wide role's built-in name, else null
+    removable: bool
+    # `role` stays, never null, here and in `InvitationView`, `MeTenant`, and `MeResponse` once a tenant is resolved: the
+    # tenant-wide role's built-in name, else `pending`, the released word for a role that allows nothing
 
 class IdentityView(WireModel):
     identity_id: str; name: str; grant: GrantView; used_by: list[UseRef]; usable: bool   # may_act_as for this caller
@@ -61,23 +68,24 @@ class ChunkDetail(WireModel):           # additions
     accountable: PersonRef              # {user_id, name}
     accountable_history: list[AccountableView]   # {person, cause, at}, newest first
     awaiting_person: AwaitingPersonView | None
-    blocked_elsewhere: bool
+    blocked_elsewhere: bool             # in ChunkSummary too
 ```
 
-`CadenceView` gains `accountable`, in its detail only. `GET /me` reads each tenant's grants on a `StoreScope` of its
-own, one for each membership in `membership_facts`. `MeTenant.permissions`, `ChunkSummary`, and the SSE payloads carry
-no person.
+`CadenceView` gains `accountable`, in its detail only, and `awaiting_person` ([work.md](./work.md) §Starting a step).
+`GET /me` reads each tenant's grants on a `StoreScope` of its own, one for each membership in `membership_facts`.
+`MeTenant.permissions`, `ChunkSummary`, and the SSE payloads carry no person.
 
 ## Applying a file
 
 ```python
-# Inside ConfigAuthoring's one transaction, after the plan is made and before its first write. A record the file leaves
-# unchanged plans no write and needs no verb.
+# After ConfigAuthoring has made its plan and before it opens its transaction. A record the file leaves unchanged plans
+# no write and needs no verb. A cadence's right to promote is asked of its own project, not once for the file.
 VERB_OF: Mapping[RecordKind, tuple[Permission, AreaOf]] = {
     WORK_SOURCE, SECRET, REPOSITORY, FORGE, CREDENTIAL, REPOSITORY_CHECKS,
     URGENCY, URGENCY_ORDER, TENANT_SETTINGS:   (config:edit, tenant),
     PROJECT:                                   (project:edit, tenant to create, else the project),
     PROJECT_SOURCE_LINK, PROJECT_REPOSITORY_LINK: (link:edit, tenant to create, else the project),
+    LANDING_ORDER:                             (link:edit, the project),   # the plan's positions, which are no write
     WORKSPACE_CHECKS:                          (project:edit, the project),
     LINK_CHECKS:                               (link:edit, the project),
     SCOPE, ROUTINE:                            (routine:edit, the project),
@@ -94,7 +102,9 @@ reach is planned as a creation, so it answers the same as a name nobody uses.
 
 ## CLI
 
-Added to `winter hub`, with the Click twin the parity suite requires for as long as `blizzard hub` ships.
+Added to `winter hub` alone. The Python client, `blizzard hub`, leaves in 0.9 and gains nothing
+(`decision:access-model/new-commands`), so the parity suite lists these commands and options as the native client's own.
+Its existing commands go on working against the same routes.
 
 ```text
 winter hub verb list
@@ -119,8 +129,8 @@ winter hub chunk acts CHUNK
 winter hub admin carry-over --tenant T USER
 ```
 
-`ROLE` is a name or an id, and no longer a fixed choice. Every command takes `--json`. A 403 prints the verb and the
-area: `Error: needs cadence:edit in blizzard`.
+`chunk list` gains `--awaiting-person`. `ROLE` is a name or an id, and no longer a fixed choice. Every command takes
+`--json`. A 403 prints the verb and the area: `Error: needs cadence:edit in blizzard`.
 
 ## Board
 
@@ -131,6 +141,6 @@ area: `Error: needs cadence:edit in blizzard`.
 | `settings/identities`    | Each identity's grant and what acts as it                                                                                                                         |
 | Chunk and cadence detail | The person, the history of who had it, and the chunk's acts                                                                                                       |
 
-Controls follow `can(verb, projectId?)` over `MeResponse.reach`, which replaces `hasPermission`, and the server's own
-`editable`, `assignable_role_ids`, `revocable`, and `usable`. The three pages show to anyone who holds `user:manage`
-anywhere.
+Controls follow `can(verb, projectId?)` over `MeResponse.reach`, and over `permissions` for a hub-level one, which
+replaces `hasPermission`, and the server's own `editable`, `assignable_role_ids`, `revocable`, and `usable`. The three
+pages show to anyone who holds `user:manage` anywhere.

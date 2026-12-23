@@ -3,10 +3,10 @@ name: accountable-views
 depends-on:
   - accountable-record
 code:
-  - blizzard/src/blizzard/hub/api/chunk_detail.py::ChunkDetailLoader
-  - blizzard/src/blizzard/wire/chunk.py::ChunkDetail
-  - blizzard/src/blizzard/wire/cadence.py::CadenceView
-  - blizzard/src/blizzard/hub/api/cadences.py::get_cadence
+  - blizzard/src/winter_fleet/hub/api/chunk_detail.py::ChunkDetailLoader
+  - blizzard/src/winter_fleet/wire/chunk.py::ChunkDetail
+  - blizzard/src/winter_fleet/wire/cadence.py::CadenceView
+  - blizzard/src/winter_fleet/hub/api/cadences.py::get_cadence
 ---
 
 # Detail shows the person

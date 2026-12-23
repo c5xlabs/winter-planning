@@ -17,8 +17,9 @@ Shows each project's work with the controls its viewer's role allows there. It d
 
 ## Change
 
-- `can(verb, projectId?)` over the caller's reach replaces `hasPermission` everywhere, and a chunk, cadence, or project
-  passes its own project.
+- `can(verb, projectId?)` over the caller's reach, and over `permissions` for a hub-level one, replaces `hasPermission`
+  everywhere, and a chunk, cadence, or project passes its own project. `hasPermission` is deleted.
+- A refusal for a missing verb makes the board read the caller's reach again.
 - The project picker, the filters, and the navigation show what the caller reaches. Runner and setup pages need the
   tenant-wide view.
 - A chunk waiting on a hidden one says it waits on a chunk in another project, with no name or link. A chunk with no
@@ -33,4 +34,4 @@ Shows each project's work with the controls its viewer's role allows there. It d
   without a name. Verify with `web:unit-test-scoped` and `web:story-render`.
 - That viewer's board stays still while `blizzard` moves, shows a `winter` queue move without a reload, and shows
   nothing found for a `blizzard` link. Verify with `blizzard:ui-scoped`.
-- No use of `hasPermission` is left. Verify with `web:unit-test-scoped`.
+- A hub administrator still finds the hub's settings. Verify with `web:unit-test-scoped`.

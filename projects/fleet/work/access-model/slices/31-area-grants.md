@@ -2,17 +2,22 @@
 name: area-grants
 depends-on:
   - role-routes
+  - narrowed-chunk-views
+  - narrowed-export
+  - project-reorder
+  - runner-sign-in
 code:
-  - blizzard/src/blizzard/hub/api/members.py::list_members
-  - blizzard/src/blizzard/hub/api/members.py::grant_membership
-  - blizzard/src/blizzard/wire/user.py::MemberView
+  - blizzard/src/winter_fleet/hub/api/members.py::list_members
+  - blizzard/src/winter_fleet/hub/api/members.py::grant_membership
+  - blizzard/src/winter_fleet/wire/user.py::MemberView
 ---
 
 # Granting a role in an area
 
 Grants and revokes a member's role in the tenant or in one project. It delivers `product:area-grants` and
 `product:granting` through the API from the member rows of [surfaces.md](../spec/surfaces.md) §HTTP, with a member named
-as `assume:grant-by-username` has it. Its new routes are behind `project-access`.
+as `assume:grant-by-username` has it. Its new routes are behind `project-access`, and it waits for every read, the
+stream, reordering, and the runner's sign-in to keep to a project (`decision:access-model/landing`).
 
 ## Change
 
@@ -20,7 +25,8 @@ as `assume:grant-by-username` has it. Its new routes are behind `project-access`
   member.
 - The member list answers to anyone with `user:manage` somewhere, with each grant, its role and area, and what the
   caller may do to it. A project's manager sees that project's grants and holders only.
-- `PUT /members/{user}` also takes a role's id.
+- `PUT /members/{user}` also takes a role's id, refused while the flag is off. The deprecated user routes take the same
+  gates and rules.
 
 ## Acceptance
 

@@ -7,7 +7,7 @@ depends-on:
 
 # Guidance for agents that use the hub
 
-Tells an agent using Blizzard what its access means and how to read a refusal. It updates `blizzard-usage` for
+Tells an agent using Winter Fleet what its access means and how to read a refusal. It updates `blizzard-usage` for
 `product:verbs`, `product:project-areas`, and `product:handover`.
 
 ## Change

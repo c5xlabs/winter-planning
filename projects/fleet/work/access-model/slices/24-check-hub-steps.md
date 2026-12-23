@@ -1,10 +1,10 @@
 ---
 name: check-hub-steps
 depends-on:
-  - check-claims
+  - check-next-step
 code:
-  - blizzard/src/blizzard/hub/domain/delivery/reconcile.py::FlowLineReconciler
-  - blizzard/src/blizzard/hub/domain/delivery/flows.py::FlowLine
+  - blizzard/src/winter_fleet/hub/domain/delivery/reconcile.py::FlowLineReconciler
+  - blizzard/src/winter_fleet/hub/domain/delivery/flows.py::FlowLine
 ---
 
 # The start check, at a step the hub runs
@@ -16,7 +16,8 @@ Judges a delivery before the hub begins it, and lets others pass one that waits.
 
 - A chunk whose person has left is not submitted. One already in the line whose visit has had no turn takes none and is
   not eligible, so those behind it pass.
-- A visit that has had a turn goes on to its end.
+- A visit that has had a turn goes on to its end, under a submission that replaced its first one too.
+- The line, wherever it is shown, says a passed submission waits for a person and not that it is next.
 
 ## Acceptance
 

@@ -1,6 +1,6 @@
 # Reach
 
-Verbs, roles, grants, and the one check. Paths are relative to Blizzard's `src/blizzard/`.
+Verbs, roles, grants, and the one check. Paths are relative to Winter Fleet's `src/winter_fleet/`.
 
 ## Domain
 
@@ -77,9 +77,11 @@ every verb at `Tenant` (`product:no-sign-in`).
 class Access:                                   # request-scoped
     principal: Principal
     def require(self, verb: Permission, area: Area) -> None: ...
+    # a verb held in no area                      -> the 403 below, before anything is read. Its area is "tenant" for a
+    #                                              tenant gate and "project" for any other, since none is located yet
     # allowed                                   -> record the check on the span, return
     # Project(p) and not reach.covers(p)        -> the 404 of that record kind, as for an id that does not exist
-    # otherwise                                 -> 403 permission_required {verb, area: "tenant" | project slug}
+    # otherwise                                 -> 403 permission_required {verb, area: "tenant" | "project" | project slug}
 
 # Each tenant route declares exactly one gate; a census test fails a route with none or two.
 gate(verb)                        # at Tenant
@@ -87,15 +89,25 @@ gate(verb, at=project_path)       # {project} in the path
 gate(verb, at=of_chunk)           # the chunk's project; siblings: of_question, of_decision, of_proposal, of_finding,
                                   # of_routine, of_scope, of_cadence, of_work_item, of_link
 gate(verb, at=anywhere)           # lists and streams: 403 only if held nowhere, then narrowed to reach.where(verb)
-gate(user:manage, or_hub=membership:grant-any)   # tenant; also a hub administrator who is no member, as today
-gate(verb, at=in_body)            # ingest and creation: the project the body names
+gate(verb, at=each_of(of_finding))   # every record the body names. One the caller cannot see answers as a missing one
+gate(verb, at=of_flow)            # the projects that link the flow's repository
+gate(verb, at=the_calls_project)  # a deprecated route that names no project: the tenant's only one, as today
+gate(user:manage, or_hub=membership:grant-any)   # tenant; also any holder of membership:grant-any, member or not
+gate(verb, at=in_body)            # ingest and creation: the project the body names, or the one its chunk or its work
+                                  # items belong to, read through narrowed stores
 member()                          # a signed-in member's own things, whatever their role; refuses any via but Session
 member(else_=gate(…))             # the record is the caller's own: member(). Otherwise: that gate
 ```
 
 An `of_*` locator reads one row through stores narrowed to the projects the principal's reach covers
-([visibility.md](./visibility.md)), so a hidden record is not found before any verb is compared. Runner and host
-credentials keep their own gates and never pass this one. `TenantBoundAdmitting` and `require_hub` stay as they are.
+([visibility.md](./visibility.md)). Every gate judges in one order: a verb the caller holds in no area answers 403
+before anything is read, as today; then the record or the body's project is located, and a missing or hidden one answers
+as missing; then the verb is compared in that area. Runner and host credentials keep their own gates and never pass this
+one. `TenantBoundAdmitting` and `require_hub` stay as they are. A deprecated route takes the gate of the route that
+replaces it.
+
+A refusal keeps its released type, `urn:blizzard:problem:permission-required`, and gains `verb` and `area`. Its `detail`
+reads `needs <verb> in <area>`, which every client already prints.
 
 A second verb is asked for beside the gate in these cases only:
 
@@ -110,28 +122,31 @@ A second verb is asked for beside the gate in these cases only:
 
 Only the routes whose gate changes; every other route keeps its verb and gains an area.
 
-| Act                                                                    | Gate today      | Gate                                                 |
-| ---------------------------------------------------------------------- | --------------- | ---------------------------------------------------- |
-| Read the backlog                                                       | `queue:reorder` | `fleet:view`, anywhere                               |
-| Group chunks                                                           | `queue:reorder` | `chunk:control`, every named chunk's project         |
-| Create a work item                                                     | `chunk:control` | `chunk:ingest`, the item's project                   |
-| Accept, pass on, edit, or create a proposal; settle a finding          | `chunk:control` | `garden:triage`, its project                         |
-| Create, edit, retire, or enable a routine or a scope                   | `graph:edit`    | `routine:edit`, its project                          |
-| Create, edit, retire, or enable a cadence                              | `graph:edit`    | `cadence:edit`, its project                          |
-| Link a work source or repository to a project                          | `config:edit`   | `link:edit`, tenant; checked before the name is read |
-| Edit or remove a link, or a project's landing order                    | `config:edit`   | `link:edit`, the project                             |
-| Edit a project's workspace checks                                      | `config:edit`   | `project:edit`, the project                          |
-| Edit a link's checks                                                   | `config:edit`   | `link:edit`, the project                             |
-| Create a project                                                       | `config:edit`   | `project:edit`, tenant                               |
-| Edit a project                                                         | `config:edit`   | `project:edit`, the project                          |
-| Add a host, renew its token, or place a runner under it or take it out | `runner:retire` | `runner:add`, tenant                                 |
-| List forges, credentials, secret names, hosts, runners, settings       | `fleet:view`    | `fleet:view`, tenant                                 |
+| Act                                                                    | Gate today        | Gate                                                 |
+| ---------------------------------------------------------------------- | ----------------- | ---------------------------------------------------- |
+| Read the backlog                                                       | `queue:reorder`   | `fleet:view`, anywhere                               |
+| Group chunks                                                           | `queue:reorder`   | `chunk:control`, every named chunk's project         |
+| Create a work item                                                     | `chunk:control`   | `chunk:ingest`, the item's project                   |
+| Accept, pass on, edit, or create a proposal; settle a finding          | `chunk:control`   | `garden:triage`, its project                         |
+| Create, edit, retire, or enable a routine or a scope                   | `graph:edit`      | `routine:edit`, its project                          |
+| Create, edit, retire, or enable a cadence                              | `graph:edit`      | `cadence:edit`, its project                          |
+| Link a work source or repository to a project                          | `config:edit`     | `link:edit`, tenant; checked before the name is read |
+| Edit or remove a link, or a project's landing order                    | `config:edit`     | `link:edit`, the project                             |
+| Edit a project's workspace checks                                      | `config:edit`     | `project:edit`, the project                          |
+| Edit a link's checks                                                   | `config:edit`     | `link:edit`, the project                             |
+| Create a project                                                       | `config:edit`     | `project:edit`, tenant                               |
+| Edit a project                                                         | `config:edit`     | `project:edit`, the project                          |
+| Add a host, renew its token, or place a runner under it or take it out | `runner:retire`   | `runner:add`, tenant                                 |
+| List forges, credentials, secret names, hosts, runners, settings       | `fleet:view`      | `fleet:view`, tenant                                 |
+| Read subscriptions, the environment timeline, or a runner's next claim | `fleet:view`      | `fleet:view`, tenant                                 |
+| Read a transcript from the environment timeline                        | `transcript:read` | `transcript:read`, tenant                            |
 
 ## Granting
 
 ```python
 # hub/auth/grants.py. Judged inside the identity unit, on rows that unit read (as TenantMembers.change does today).
 def grant_refusal(actor: Principal, subject: Holder, area: Area, to: Role | None) -> GrantRefusal | None:
+    # First, for everyone: today's MembershipRoleRefused, for a built-in name that is no membership's role.
     # A holder of membership:grant-any changing a tenant-wide grant or removing a member is judged by OwnGrant and
     # LastAdmin alone, and may name a person who is no member yet, as today.
     # Everyone else, in order; the first that applies
@@ -140,7 +155,7 @@ def grant_refusal(actor: Principal, subject: Holder, area: Area, to: Role | None
     # NotAMember       subject is a person with no membership in the tenant
     # OutranksActor    subject.reach.verbs_in(area) ⊄ actor.reach.verbs_in(area)
     # BeyondActor      to is not None and to's verbs that count in area ⊄ actor.reach.verbs_in(area)
-    # LastAdmin        the change leaves no member holding admin at Tenant
+    # LastAdmin        the subject holds admin at Tenant, the change takes it away, and no other member holds it
 
 def invitation_refusal(actor, role, area) -> GrantRefusal | None:
     # issue, edit, revoke: VerbNeeded and BeyondActor, which a holder of membership:grant-any is excused, as above
@@ -162,7 +177,8 @@ def may_act_as(actor, identity) -> bool:
 ```
 
 A membership says a person belongs to the tenant; grants say what they reach there. A member may hold none. Revoking a
-project grant, even a member's only one, never ends the membership.
+project grant, even a member's only one, never ends the membership. Ending a membership revokes every grant its person
+holds in the tenant, in the same unit, and a grant whose person holds no membership counts for nothing.
 
 ```python
 def move_role(actor, source: Role, target: Role) -> Moved:   # engineering:role-move-atomic
@@ -175,7 +191,8 @@ def remove_role(actor, role) -> None:   # refused with 409 role_in_use {holders}
 
 After a commit that changes what a person, an identity, or a role reaches, the hub ends every open event stream whose
 principal it changed, whatever credential opened it. The broker registers a stream under its user, its identity, and its
-credential. Clients reconnect and are narrowed afresh.
+credential, then reads the reach again, so a change committed while the stream was opening is not missed. Clients
+reconnect and are narrowed afresh.
 
 ## Runner sign-in
 
@@ -186,7 +203,9 @@ allows fleet:view at Tenant; anyone else gets today's refusal of an unknown clie
   role   "guest" | "contributor" | "admin"   the built-in role's original name; "guest" for a role the tenant defined
   verbs  ["fleet:view", "chunk:control", …]  the verbs held at Tenant, sorted
 
-A runner that predates `verbs` reads `role`, always one it knows. A runner that reads `verbs` ignores `role`.
+A runner that predates `verbs` reads `role`, always one it knows. A runner that reads `verbs` ignores `role`. The
+runner's own [auth] policy still comes first: a superuser, a user, or a default role it names replaces the token's
+verbs with that role's, as it replaces the token's role today.
 The session cookie of a runner, or of its host, lives 15 minutes or auth.session_seconds, whichever is shorter. Then it
 signs in to the hub again through the browser's hub session, so losing the tenant-wide grant ends the sign-in there
 within that time.
@@ -201,5 +220,6 @@ within that time.
 | `blizzard.verb`                | Every gated request       | The verb the gate names                                                            |
 | `blizzard.allowed`             | Every gated request       | Boolean; false for a 403 and for a record hidden from the caller                   |
 
-`Access` stamps all four (`engineering:caller-on-spans`). They join `contracts/traces/dictionary.json` as additions, so
-the trace schema version stays.
+`Access` stamps all four (`engineering:caller-on-spans`). They take the prefix the trace dictionary uses when they land,
+which `epic:winter-rebrand/trace-names` changes for every attribute at once. They join
+`contracts/traces/dictionary.json` as additions, so the trace schema version stays.

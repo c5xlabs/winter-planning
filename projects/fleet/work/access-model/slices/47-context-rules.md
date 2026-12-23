@@ -16,8 +16,8 @@ domain pages now contradict.
 
 ## Change
 
-- The tenancy and project pages of the domain describe a project as an area reached by a grant, and describe roles,
-  verbs, identities, and granting.
+- The tenancy and project pages of the domain describe a project as an area reached by a grant, in place of the words
+  that said it was becoming one, and describe roles, verbs, identities, and granting.
 - The work, cadence, garden, claim, and pause pages say who work answers to, when a start is checked, and what happens
   to a chunk whose person has left.
 - The architecture gains rules for a new tenant route's gate, its recorded act, the person behind a newly minted chunk,
@@ -30,4 +30,5 @@ domain pages now contradict.
   and `blizzard-context:manual-reference-check`.
 - A reader given only the harness places a new route's gate, act, and person correctly. Verify with
   `blizzard-context:manual-cold-eval`.
-- The pages lint. Verify with `blizzard-context:markdown-lint` and `blizzard-context:markdown-format`.
+- The pages lint. Verify with `blizzard-context:markdown-lint`, `blizzard-context:markdown-format`, and
+  `blizzard-context:registry-drift`.

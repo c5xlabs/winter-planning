@@ -1,7 +1,9 @@
 ---
 name: role-moves
 depends-on:
-  - role-routes
+  - area-grants
+  - identity-routes
+  - invitation-grants
 ---
 
 # Moving everyone off a role

@@ -64,8 +64,8 @@ assistant such as Grok Bot, can act as an identity of its own instead of as the 
 ### Verbs name the acts (product:verbs)
 
 Every act a person or an agent can take in a tenant falls under exactly one named verb, and the verbs are a fixed set
-blizzard defines, not one a tenant extends (`decision:access-model/verb-set`). A later epic that brings new acts brings
-the verb for them. Some can be held in a project or across the tenant:
+Winter Fleet defines, not one a tenant extends (`decision:access-model/verb-set`). A later epic that brings new acts
+brings the verb for them. Some can be held in a project or across the tenant:
 
 | Verb              | What it allows                                                                                         |
 | ----------------- | ------------------------------------------------------------------------------------------------------ |

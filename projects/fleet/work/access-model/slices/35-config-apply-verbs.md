@@ -3,9 +3,9 @@ name: config-apply-verbs
 depends-on:
   - narrowed-reads
 code:
-  - blizzard/src/blizzard/hub/api/config.py::_apply
-  - blizzard/src/blizzard/hub/domain/config/authoring.py::ConfigAuthoring
-  - blizzard/src/blizzard/hub/domain/config_apply/service.py::ConfigApplication
+  - blizzard/src/winter_fleet/hub/api/config.py::_apply
+  - blizzard/src/winter_fleet/hub/domain/config/authoring.py::ConfigAuthoring
+  - blizzard/src/winter_fleet/hub/domain/config_apply/service.py::ConfigApplication
 ---
 
 # A configuration file needs each change's verb
@@ -15,11 +15,13 @@ keeps hidden names hidden, from [surfaces.md](../spec/surfaces.md) §Applying a 
 
 ## Change
 
-- The route takes `fleet:view` in any area. After planning and before the first write, each planned change is judged by
-  its own verb and area.
+- The route takes `fleet:view` in any area. After planning and before the transaction opens, each planned change, the
+  landing order included, is judged by its own verb and area.
 - One missing verb writes nothing and answers with every one missing.
 - A section the caller may neither read nor change is refused before any name in it is looked up, and a hidden record
   answers as a missing one.
+- The errors that name an unknown forge, credential, urgency, or project, which come before the plan, tell the caller
+  nothing the section's own refusal would not.
 - An admin's files apply as before.
 
 ## Acceptance

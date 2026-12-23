@@ -3,9 +3,9 @@ name: adopt-operator-work
 depends-on:
   - accountable-record
 code:
-  - blizzard/src/blizzard/hub/auth/service.py::AuthService
-  - blizzard/src/blizzard/hub/domain/tenancy/administration.py::TenantAdministration
-  - blizzard/src/blizzard/hub/api/admin_tenants.py::router
+  - blizzard/src/winter_fleet/hub/auth/service.py::AuthService
+  - blizzard/src/winter_fleet/hub/domain/tenancy/administration.py::TenantAdministration
+  - blizzard/src/winter_fleet/hub/api/admin_tenants.py::router
 ---
 
 # The operator's work finds its person

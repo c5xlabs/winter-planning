@@ -20,5 +20,5 @@ Adds the settings page for automation identities. It delivers the identity half 
 
 - A project admin sees only their project's identities, creates one, narrows it, and removes it. Verify with
   `blizzard:ui-scoped`.
-- An identity's grant renders as a member's does. Verify with `web:story-render`.
+- An identity's grant and a member's are one component. Verify with `web:unit-test-scoped` and `web:story-render`.
 - With the flag off the page and its entry are absent. Verify with `web:unit-test-scoped`.

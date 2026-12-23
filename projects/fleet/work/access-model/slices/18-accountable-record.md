@@ -3,14 +3,14 @@ name: accountable-record
 depends-on:
   - chunk-acts
 code:
-  - blizzard/src/blizzard/hub/domain/chunk/ingest.py::IngestService
-  - blizzard/src/blizzard/hub/domain/operations/promote.py::PromoteService
-  - blizzard/src/blizzard/hub/domain/operations/queue.py::GroupService
-  - blizzard/src/blizzard/hub/domain/cadence/mint.py::CadenceMint
-  - blizzard/src/blizzard/hub/domain/cadence/services.py::CadenceAuthoring
-  - blizzard/src/blizzard/hub/domain/garden/runs/run.py::RunService
-  - blizzard/src/blizzard/hub/domain/garden/proposals/closure.py::GardenProposalClosureService
-  - blizzard/src/blizzard/hub/domain/work_items/editing.py::WorkItemEditService
+  - blizzard/src/winter_fleet/hub/domain/chunk/ingest.py::IngestService
+  - blizzard/src/winter_fleet/hub/domain/operations/promote.py::PromoteService
+  - blizzard/src/winter_fleet/hub/domain/operations/queue.py::GroupService
+  - blizzard/src/winter_fleet/hub/domain/cadence/mint.py::CadenceMint
+  - blizzard/src/winter_fleet/hub/domain/cadence/services.py::CadenceAuthoring
+  - blizzard/src/winter_fleet/hub/domain/garden/runs/run.py::RunService
+  - blizzard/src/winter_fleet/hub/domain/garden/proposals/closure.py::GardenProposalClosureService
+  - blizzard/src/winter_fleet/hub/domain/work_items/editing.py::WorkItemEditService
 ---
 
 # The person work answers to

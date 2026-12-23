@@ -1,6 +1,7 @@
 # Work and its person
 
-Who work answers to, when it may start, and who did what to it. Paths are relative to Blizzard's `src/blizzard/`.
+Who work answers to, when it may start, and who did what to it. Paths are relative to Winter Fleet's
+`src/winter_fleet/`.
 
 ## Domain
 
@@ -51,16 +52,21 @@ class StartCheck:                                    # product:checked-at-start
 The check judges a start once. `step_starts` ([store.md](./store.md)) holds one row for each visit that has started.
 While that row is live, `ended_at` null, the visit has started and nothing judges it again. It ends in the transaction
 that moves the chunk off the node, releases its route, or restarts, stops, completes, or deletes it, and when it is
-withdrawn (§Handing work over). An ended row counts as none.
+withdrawn (§Handing work over). An ended row counts as none. The store writes that end a visit end its row themselves,
+and a census fails one that does not: a transition, a migration, a restart, and every write of `route_released`, which a
+stop, a completion, a detach, a runner's retirement, a requeue, a landing, and a hub step each make. A detach during a
+hub step ends its row like any release, and the step's next turn starts it again: below, a visit has had a turn while
+its row is live. A gate, a node a person judges, is claimed by nobody and writes no row, and a decision a runner raises
+within a step leaves the step's row live.
 
-| Start                                                                       | Where the check runs                                                                        | `PersonLeft`                                                                                                                                                          |
-| --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| A runner's claim                                                            | `ClaimAdmission.node`, after the unmet-prerequisite rung                                    | `409 claim-dependency`, the refusal of a chunk that waits on another, with a detail that names the wait for a person. Every runner reads it as "not now"              |
-| What a runner is offered                                                    | `peek_matched_queue`                                                                        | Skipped. The claim still decides                                                                                                                                      |
-| The next runner step                                                        | `ApplyService._transition`, after the completion is accepted                                | The transition is recorded, and the chunk is let go or held (below)                                                                                                   |
-| A runner step the hub moves a held chunk onto: after a landing or a restart | The unit that writes the move                                                               | The move is recorded, and the chunk is let go or held (below)                                                                                                         |
-| A step the hub runs                                                         | `FlowLineReconciler.submit`, and `_take_turn` under its lock when the visit has had no turn | No submission, or the turn is not taken. `FlowLine.eligible` is false for a submission whose visit has had no turn and whose person has left, so those behind it pass |
-| A cadence's mint                                                            | `TenantCadence.due`, and again in the unit that mints                                       | Nothing is minted. The missed moments owe one run, as any missed schedule does                                                                                        |
+| Start                                                                       | Where the check runs                                                                        | `PersonLeft`                                                                                                                                                                                                                                                                                                                          |
+| --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A runner's claim                                                            | `ClaimAdmission.node`, after the unmet-prerequisite rung                                    | `409 claim-dependency`, the refusal of a chunk that waits on another, with a detail that names the wait for a person. Every runner reads it as "not now"                                                                                                                                                                              |
+| What a runner is offered                                                    | `peek_matched_queue`                                                                        | Skipped as a chunk the runner is not eligible for, not as a blocked one, which a runner that holds its place would wait at. The other two answers to "what is next", a runner's next claim and the legacy peek, skip it too. The claim still decides                                                                                  |
+| The next runner step                                                        | `ApplyService._transition`, after the completion is accepted                                | The transition is recorded, and the chunk is let go or held (below)                                                                                                                                                                                                                                                                   |
+| A runner step the hub moves a held chunk onto: after a landing or a restart | The unit that writes the move                                                               | The move is recorded, and the chunk is let go or held (below)                                                                                                                                                                                                                                                                         |
+| A step the hub runs                                                         | `FlowLineReconciler.submit`, and `_take_turn` under its lock when the visit has had no turn | No submission, or the turn is not taken. `FlowLine.eligible` is false for a submission whose visit has had no turn and whose person has left, so those behind it pass, and its standing reads as waiting for a person, not as next. The visit, not the submission, has had a turn: a submission that replaces another keeps its turns |
+| A cadence's mint                                                            | `TenantCadence.due`, and again in the unit that mints                                       | Nothing is minted. The missed moments owe one run, as any missed schedule does                                                                                                                                                                                                                                                        |
 
 The hub's requeue releases the route, so the claim that follows is judged; a runner's own requeue keeps its route and is
 the same visit.
@@ -68,14 +74,16 @@ the same visit.
 A step here is one visit to a node: its retries, nudges, checks, judge, resumed sessions, and a hub step's later polls
 start no new one and are not checked.
 
-| The chunk whose next step may not start                                           | What the hub does                                                                                                                                                                                                                                                           |
-| --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Neither the next step nor the last one a runner ran on this route is a shell step | Lets go: releases the route with cause `person-left` and answers `migrated`                                                                                                                                                                                                 |
-| Either is a shell step, whose working files would be lost                         | Holds: keeps the route and the environment, and answers `next` with no envelope, on which a runner keeps its binding. `GET /fleet/chunks/{id}/envelope` answers `409 person-left` while the visit has no live `step_starts` row, and the runner asks again at its next tick |
+| The chunk whose next step may not start                                           | What the hub does                                                                                                                                                                                                                                                                                                                                                   |
+| --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Neither the next step nor the last one a runner ran on this route is a shell step | Lets go: releases the route with cause `person-left` and answers `migrated`                                                                                                                                                                                                                                                                                         |
+| Either is a shell step, whose working files would be lost                         | Holds: keeps the route and the environment, and answers `next` with no envelope, on which a runner keeps its binding. `GET /fleet/chunks/{id}/envelope` answers `409 person-left` while the visit has no live `step_starts` row and the check, set to enforce, still says `PersonLeft`; a missing row alone refuses nothing. The runner asks again at its next tick |
 
 The flow driver's pass judges again each chunk that is held this way, and writes its start once someone has taken it
-over or its person is back. A completion replayed after either answer gets that answer again, looked up before the route
-token is checked, as a replayed migration's is.
+over or its person is back. A handover, and a membership that begins, wakes the driver. A completion replayed after
+either answer gets that answer again, looked up before the route token is checked, as a replayed migration's is: the
+`person-left` release names the transition it followed. Letting a chunk go sends `queue-changed`, as any release that
+makes a chunk ready does.
 
 ```mermaid
 sequenceDiagram
@@ -105,16 +113,18 @@ start_check = "log"   # "log" | "enforce"; read at each pass. engineering:start-
 ```
 
 Under `log` a start that would be refused goes ahead and writes one `start-unattributed` event (warning) naming the
-chunk and why, at most once per chunk per day. The default is `log` in the release that ships this epic and `enforce` in
-the next minor.
+chunk, or for a mint the cadence, and why, at most once for each per day. The default is `log` in the release that ships
+this epic and `enforce` in the next minor.
 
 A held chunk keeps its status. `ChunkDetail` and `ChunkSummary` carry a derived marker beside it, like `blocked`. Every
-unfinished chunk whose person holds no membership carries it, under `log` too, where it shows what `enforce` would stop:
+unfinished chunk whose person holds no membership carries it, under `log` too, where it shows what `enforce` would stop.
+`CadenceView` carries the same marker for a cadence that is enabled, so an admin sees everything that waits
+(`product:checked-at-start`):
 
 ```python
 class AwaitingPersonView(WireModel):
     since: str              # when the person's membership ended
-    person: PersonRef | None    # in ChunkDetail only; null in ChunkSummary, so no card names anyone
+    person: PersonRef | None    # in a detail only; null in ChunkSummary and in the cadence list, so no card names anyone
 ```
 
 ## Handing work over
@@ -122,10 +132,12 @@ class AwaitingPersonView(WireModel):
 ```python
 def hand_over(actor: Principal, from_: UserId, to: UserId) -> HandedOver:
     # user:manage at Tenant, and all of:
-    #   to is the actor, or a member holding admin at Tenant
+    #   to is a member of the tenant, and is the actor or holds admin at Tenant
     #   actor.reach.includes(reach_of(to))             else 403 outranks-actor
     # One unit per 200 subjects, newest first: every chunk not done, stopped, or deleted, and every cadence not removed,
-    # that answers to from_. Writes one HANDED_OVER fact each. Running it again finishes whatever a crash left.
+    # that answers to from_. Each unit takes the locks promotion and grouping take and reads each subject's person again
+    # under them, so one promoted meanwhile keeps its new person. Writes one HANDED_OVER fact each. Running it again
+    # finishes whatever a crash left.
 
 def remove_member(actor: Principal, member: UserId, hand_to: UserId | None) -> Removed:
     # One identity unit: judge removal_refusal and the handover's rules; write the membership's end and a revocation of
@@ -161,14 +173,15 @@ class Act:
 ```
 
 Services take the `Principal` and pass it to `IWriteActRepository.record(act, transaction=…)`; a census test fails a
-mutating gated route whose service records none. A request that changes nothing writes none.
+mutating gated route whose service records none. A request that changes nothing writes none: a pause of a paused chunk
+and a resume of a running one are read under the chunk's lock and write neither a fact nor an act.
 
-| Today                                                                   | Becomes                                                                                                                                                                    |
-| ----------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `set_by`, `stopped_by`, `requeued_by`, and their like hold a username   | They hold a user id. Views resolve it to the person's current name; `operator`, `fold`, and `hub` are written as they are. The `by` of a live update carries that name too |
-| A runner's own page pauses or resumes a chunk as the literal `operator` | The runner sends the signed-in person's id, as below                                                                                                                       |
-| `requeue.noted` from a runner names nobody                              | `RequeueNoted` gains `by_user_id`                                                                                                                                          |
-| `PauseReported.by` on a runner's own pause is whatever the client sent  | The signed-in person's id; the request field is ignored                                                                                                                    |
+| Today                                                                   | Becomes                                                                                                                                                                                                                                                                                                                                                                                          |
+| ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `set_by`, `stopped_by`, `requeued_by`, and their like hold a username   | They hold a user id. The hub resolves it wherever it leaves the hub: every view, the activity feed, the `by` of a live update, a refusal that says who acted first, and what a runner is sent, a worker's prompt included. A field that shows a username today shows the person's current username, so nobody's name changes on the page. A value that is no user's id is shown as it is written |
+| A runner's own page pauses or resumes a chunk as the literal `operator` | The runner sends the signed-in person's id, as below                                                                                                                                                                                                                                                                                                                                             |
+| `requeue.noted` from a runner names nobody                              | `RequeueNoted` gains `by_user_id`                                                                                                                                                                                                                                                                                                                                                                |
+| `PauseReported.by` on a runner's own pause is whatever the client sent  | `PauseReported` gains `by_user_id`, the signed-in person's id, and `by` is then their username. With no signed-in person, as from the runner's own CLI, `by` is what the client sent, as today. The runner's floor clear does the same                                                                                                                                                           |
 
 ```http
 POST /api/fleet/chunks/{chunk_id}/pause        # and /resume; runner credential

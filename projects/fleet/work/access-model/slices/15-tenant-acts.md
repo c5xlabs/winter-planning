@@ -3,11 +3,11 @@ name: tenant-acts
 depends-on:
   - chunk-acts
 code:
-  - blizzard/src/blizzard/hub/domain/config/authoring.py::ConfigAuthoring
-  - blizzard/src/blizzard/hub/auth/memberships.py::TenantMembers
-  - blizzard/src/blizzard/hub/auth/invitations.py::InvitationService
-  - blizzard/src/blizzard/hub/domain/cadence/services.py::CadenceLifecycle
-  - blizzard/src/blizzard/hub/domain/graph/lifecycle.py::GraphLifecycleService
+  - blizzard/src/winter_fleet/hub/domain/config/authoring.py::ConfigAuthoring
+  - blizzard/src/winter_fleet/hub/auth/memberships.py::TenantMembers
+  - blizzard/src/winter_fleet/hub/auth/invitations.py::InvitationService
+  - blizzard/src/winter_fleet/hub/domain/cadence/services.py::CadenceLifecycle
+  - blizzard/src/winter_fleet/hub/domain/graph/lifecycle.py::GraphLifecycleService
 ---
 
 # Every changing route records its act
