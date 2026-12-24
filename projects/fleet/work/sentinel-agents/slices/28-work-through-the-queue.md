@@ -3,8 +3,8 @@ name: work-through-the-queue
 depends-on:
   - sentinel-driver
 code:
-  - blizzard/src/blizzard/runner/lifecycle/session.py::rotation_breach
-  - blizzard/src/blizzard/runner/throttle/gate.py::ThrottleGate
+  - blizzard/src/winter_fleet/runner/lifecycle/session.py::rotation_breach
+  - blizzard/src/winter_fleet/runner/throttle/gate.py::ThrottleGate
 ---
 
 # Work through a queue within limits

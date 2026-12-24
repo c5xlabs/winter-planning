@@ -4,8 +4,8 @@ depends-on:
   - definition-parser
   - epic:agent-access
 code:
-  - blizzard/src/blizzard/auth_core/__init__.py::Permission
-  - blizzard/src/blizzard/hub/auth/permissions.py::ROLE_PERMISSIONS
+  - blizzard/src/winter_fleet/auth_core/__init__.py::Permission
+  - blizzard/src/winter_fleet/hub/auth/permissions.py::ROLE_PERMISSIONS
 ---
 
 # Define a sentinel

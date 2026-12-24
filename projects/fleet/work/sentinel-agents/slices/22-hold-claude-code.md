@@ -3,13 +3,13 @@ name: hold-claude-code
 depends-on:
   - sentinel-launch-seam
 code:
-  - blizzard/src/blizzard/runner/harness/claude_code/declaration.py::ClaudeCodeDeclaration
-  - blizzard/src/blizzard/runner/harness/claude_code/adapter.py::ClaudeCodeAdapter
+  - blizzard/src/winter_fleet/runner/harness/claude_code/declaration.py::ClaudeCodeDeclaration
+  - blizzard/src/winter_fleet/runner/harness/claude_code/adapter.py::ClaudeCodeAdapter
 ---
 
 # Claude Code held to the tools
 
-Gives Claude Code a sentinel launch that reaches web lookup and the `blizzard` tool and nothing else. Delivers
+Gives Claude Code a sentinel launch that reaches web lookup and the `winter` tool and nothing else. Delivers
 `engineering:sentinel-tools` for this harness; shaped by `decision:sentinel-agents/tools`. Spec
 [runner.md](../spec/runner.md#held-to-two-tools). Nothing calls the launch yet.
 
@@ -27,7 +27,7 @@ Gives Claude Code a sentinel launch that reaches web lookup and the `blizzard` t
 - The launch is the same under every value of `autonomy` (`blizzard:unit-test-scoped`).
 - Notes never appear in the process's arguments (`blizzard:unit-test-scoped`).
 - Against the mock, a session told to run `ls` or read a file cannot, one that reports an extra tool is stopped, and the
-  `blizzard` tool works on the first message and after a resume (`blizzard:component-test-scoped`,
+  `winter` tool works on the first message and after a resume (`blizzard:component-test-scoped`,
   `blizzard-mock:unit-test-scoped`).
 - Against the live harness, neither a command nor a file read succeeds, and web search and web fetch both answer
   (`blizzard:manual-sentinel-lockdown`).

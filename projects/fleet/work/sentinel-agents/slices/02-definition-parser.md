@@ -1,8 +1,8 @@
 ---
 name: definition-parser
 code:
-  - blizzard/src/blizzard/hub/domain/graph/model.py::SessionDecl
-  - blizzard/src/blizzard/hub/domain/graph/model.py::SESSION_KNOWN_KEYS
+  - blizzard/src/winter_fleet/hub/domain/graph/model.py::SessionDecl
+  - blizzard/src/winter_fleet/hub/domain/graph/model.py::SESSION_KNOWN_KEYS
 ---
 
 # The definition parser

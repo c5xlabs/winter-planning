@@ -5,9 +5,9 @@ depends-on:
   - change-lifetime-scope
 ---
 
-# Sentinels in Blizzard's own rules
+# Sentinels in Winter Fleet's own rules
 
-Adds sentinels to the domain model that agents building Blizzard work from. Serves `product:exclusive-role` and
+Adds sentinels to the domain model that agents building Winter Fleet work from. Serves `product:exclusive-role` and
 `product:sentinel-tools`. Sources [definition.md](../spec/definition.md) and [wakes.md](../spec/wakes.md).
 
 ## Change

@@ -22,6 +22,5 @@ agent's side of `product:notes-between-wakes` and `product:operator-reports`. Sp
 
 - Through the tool server, `notes set` then `notes get` answers the pending notes, and a report reaches the feed
   (`blizzard:component-test-scoped`).
-- `report` outside a sentinel exits non-zero and sends nothing, in both CLIs (`blizzard:unit-test-scoped`,
-  `fleet-cli:slice`).
+- `report` outside a sentinel exits non-zero and sends nothing (`fleet-cli:slice`).
 - `conversation list --search` finds an earlier conversation of the same seat (`blizzard:component-test-scoped`).

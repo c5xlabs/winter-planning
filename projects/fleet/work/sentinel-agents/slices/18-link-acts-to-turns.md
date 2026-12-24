@@ -13,8 +13,8 @@ Ties what a sentinel changed to the turn that changed it. Delivers that bullet o
 
 ## Change
 
-- `acts` gains `call_id`, written from `X-Blizzard-Call` on a request made with a conversation's credential and ignored
-  on any other.
+- `acts` gains `call_id`, written from `X-Winter-Call` on a request made with a conversation's credential and ignored on
+  any other.
 - Stored turns list the call ids they made. A conversation's wakes list their acts, and an act with a call id names its
   conversation and turn.
 

@@ -3,7 +3,7 @@ name: hand-over-wakes
 depends-on:
   - take-a-sentinel
 code:
-  - blizzard/src/blizzard/runner/hub/client.py::IHubClient
+  - blizzard/src/winter_fleet/runner/hub/client.py::IHubClient
 ---
 
 # Hand over each event once

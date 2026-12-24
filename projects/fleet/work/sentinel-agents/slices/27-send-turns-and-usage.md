@@ -5,8 +5,8 @@ depends-on:
   - record-turns
   - spend-limit
 code:
-  - blizzard/src/blizzard/runner/harness/transcript.py::NormalizedTurn
-  - blizzard/src/blizzard/runner/harness/claude_code/normalizer.py::NORMALIZER_VERSION
+  - blizzard/src/winter_fleet/runner/harness/transcript.py::NormalizedTurn
+  - blizzard/src/winter_fleet/runner/harness/claude_code/normalizer.py::NORMALIZER_VERSION
 ---
 
 # Send turns and spending as they happen

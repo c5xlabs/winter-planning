@@ -3,10 +3,10 @@ name: runner-conversation-store
 depends-on:
   - serve-sentinels
 code:
-  - blizzard/src/blizzard/runner/store/schema.py::usage_facts
-  - blizzard/src/blizzard/runner/usage/recorder.py::UsageRecorder
-  - blizzard/src/blizzard/runner/store/internal/invariants.py::UsageAttributedOnce
-  - blizzard/src/blizzard/runner/lifecycle/retention.py::RetentionPrune
+  - blizzard/src/winter_fleet/runner/store/schema.py::usage_facts
+  - blizzard/src/winter_fleet/runner/usage/recorder.py::UsageRecorder
+  - blizzard/src/winter_fleet/runner/store/internal/invariants.py::UsageAttributedOnce
+  - blizzard/src/winter_fleet/runner/lifecycle/retention.py::RetentionPrune
 ---
 
 # The runner's record of a conversation

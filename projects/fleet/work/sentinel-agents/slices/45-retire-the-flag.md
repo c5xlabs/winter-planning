@@ -3,7 +3,7 @@ name: retire-the-flag
 depends-on:
   - turn-sentinels-on
 code:
-  - blizzard/src/blizzard/foundation/flags/registry.toml::retired
+  - blizzard/src/winter_fleet/foundation/flags/registry.toml::retired
 ---
 
 # Retire the flag

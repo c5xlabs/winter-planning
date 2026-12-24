@@ -18,6 +18,7 @@ Documents sentinels for the people who define them and run them. Serves `product
   waits, and how to look at a cut-short event again. It says that the feature is behind its flag.
 - The runner settings page gains `sentinels` and `sentinel_env`; the tracing page, the wake's trace; the spend page, the
   daily limit; the page on OpenCode, what web search needs.
+- The page tells an operator to install the hub client on each host whose runners serve sentinels.
 - The page says which harness versions were checked for the tool lockdown.
 
 ## Acceptance

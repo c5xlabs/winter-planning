@@ -3,9 +3,9 @@ name: serve-sentinels
 depends-on:
   - define-sentinels
 code:
-  - blizzard/src/blizzard/runner/config_keys.py::HOST_REGISTRY
-  - blizzard/src/blizzard/wire/runner.py::RunnerRegistrationRequest
-  - blizzard/src/blizzard/runner/lifecycle/registration.py::Registration
+  - blizzard/src/winter_fleet/runner/config_keys.py::HOST_REGISTRY
+  - blizzard/src/winter_fleet/wire/runner.py::RunnerRegistrationRequest
+  - blizzard/src/winter_fleet/runner/lifecycle/registration.py::Registration
 ---
 
 # Which sentinels a runner serves

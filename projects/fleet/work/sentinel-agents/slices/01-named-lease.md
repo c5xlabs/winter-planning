@@ -1,7 +1,7 @@
 ---
 name: named-lease
 code:
-  - blizzard/src/blizzard/hub/domain/kernel/locks.py::LockNamespace
+  - blizzard/src/winter_fleet/hub/domain/kernel/locks.py::LockNamespace
 ---
 
 # A named lease

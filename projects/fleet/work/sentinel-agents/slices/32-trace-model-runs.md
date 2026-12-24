@@ -4,9 +4,9 @@ depends-on:
   - trace-wakes
   - take-up-sentinels
 code:
-  - blizzard/src/blizzard/runner/tracing/receiving.py::TelemetryReceiver
-  - blizzard/src/blizzard/runner/tracing/receiver.py::admit
-  - blizzard/src/blizzard/hub/api/trace_continuation.py::TraceGatedFastAPI
+  - blizzard/src/winter_fleet/runner/tracing/receiving.py::TelemetryReceiver
+  - blizzard/src/winter_fleet/runner/tracing/receiver.py::admit
+  - blizzard/src/winter_fleet/hub/api/trace_continuation.py::TraceGatedFastAPI
 ---
 
 # Trace the model's runs and commands

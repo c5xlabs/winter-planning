@@ -1,6 +1,6 @@
 # On the runner
 
-Serving, launching, and holding a sentinel's session. Paths are relative to Blizzard's `src/blizzard/`.
+Serving, launching, and holding a sentinel's session. Paths are relative to Winter Fleet's `src/winter_fleet/`.
 
 ## Configuration
 
@@ -35,6 +35,7 @@ class RunnerRegistrationRequest:    # additions
 
 ```text
 runner/sentinels/: step Sentinels, after Fill and before Advance in runner/loop/tick.py
+  hub_client() is None                    -> take nothing; the runner's status and log say why (below)
   gate = ThrottleGate(ctx).claims(Spawner(ctx).brakes())      # engineering:sentinel-throttle: the gate Fill asks
   braked or declining                     -> take nothing
   one conversation at a time per seat, as many seats as are waiting; take until `conversation` is null
@@ -55,7 +56,7 @@ sequenceDiagram
     R->>H: started
     H-->>R: limit_at
     loop while the turn runs
-        S->>R: blizzard call
+        S->>R: winter call
         R->>H: the CLI, under the conversation's token
         R->>H: turns, renewals
     end
@@ -91,7 +92,7 @@ environment         the base allowlist of process/child_env.py, and from [worker
                     the declaration's new `sign_in_env` (Claude Code: CLAUDE_CONFIG_DIR, ANTHROPIC_API_KEY,
                     ANTHROPIC_AUTH_TOKEN, ANTHROPIC_BASE_URL, CLAUDE_CODE_OAUTH_TOKEN; OpenCode: XDG_DATA_HOME),
                     and the names in the runner's `sentinel_env = ["OPENROUTER_API_KEY"]`, for providers no list can hold;
-                    BLIZZARD_SENTINEL_SOCKET and BLIZZARD_SENTINEL_SECRET for the tool server alone. No hub token
+                    WR_SENTINEL_SOCKET and WR_SENTINEL_SECRET for the tool server alone. No hub token
 first message       three parts and nothing else: the instructions, the notes, the wake
 later messages      the wake
 model's first reply the first assistant event of the turn in the harness's own output stream that is not a provider
@@ -105,15 +106,15 @@ runner's store and sent again, after the conversation ends and after a restart t
 
 ### Held to two tools
 
-The session gets web search, web fetch, and one tool, `blizzard`, from a server the runner starts
+The session gets web search, web fetch, and one tool, `winter`, from a server the runner starts
 (`decision:sentinel-agents/tool-channel`). No harness is given a shell or a file tool, so there is no command pattern to
 get around (`engineering:sentinel-tools`).
 
 ```jsonc
-// runner/sentinels/tool_server.py: an MCP server over stdio, started by the harness as `blizzard-runner sentinel-tool`
+// runner/sentinels/tool_server.py: an MCP server over stdio, started by the harness as `winter-fleet runner sentinel-tool`
 {
-  "name": "blizzard",
-  "description": "Run one blizzard hub command. …how to read what woke you, save notes, send a report, and find an earlier conversation",
+  "name": "winter",
+  "description": "Run one winter hub command. …how to read what woke you, save notes, send a report, and find an earlier conversation",
   "inputSchema": {
     "type": "object",
     "required": ["args"],
@@ -131,21 +132,32 @@ each call
   1. ask the runner, over the socket and with the secret, for the wake in hand: token, hub URL, tenant, traceparent.
      A call made before `started` is answered waits for it, within the call's own time limit. Refused if `started` fails,
      and after the wake closes.
-  2. run `blizzard hub` from the runner's own installation (the interpreter it runs on, so the version is its own and none
-     has to be found), argv as given, never through a shell, in the conversation's directory, with a cleared
-     environment and: BLIZZARD_FLEET=1, BLIZZARD_SENTINEL=1, BLIZZARD_LEASE_TOKEN (the secret), BLIZZARD_HUB_TOKEN, BZ_HUB_URL,
-     BZ_HUB_TENANT, BLIZZARD_TRACEPARENT, BLIZZARD_RUNNER_URL, and BLIZZARD_CALL_ID, a new call_<ulid>
+  2. run the hub client the conversation started with (below), argv as given, never through a shell, in the conversation's
+     directory, with a cleared environment and: the variables agent-access gives an agent that may act on the hub, holding
+     the wake's token, the hub's URL, and the tenant; WR_LEASE_TOKEN (the secret), WR_WORKER_URL, and WR_TRACEPARENT, as a
+     worker has them; WH_SENTINEL=1; and WH_CALL_ID, a new call_<ulid>
   3. answer with its exit code, stdout, and stderr, 64 KiB in all, and the call id. Time limit: 120 s
+```
+
+The hub client is the native `winter hub`, which is installed apart from the runner's services. An older one would
+ignore `WH_SENTINEL` and open any file it was told to, so the runner checks the client before it trusts it.
+
+```python
+# runner/sentinels/hub_client.py. Asked before `take`; a conversation keeps the answer it started with
+def hub_client() -> Path | None:
+    # `winter which hub`, offline, from the runner's data directory with the runner service's own PATH and HOME: the
+    # client's own executable, run directly from then on, so no `.winterrc` can change it partway through.
+    # None when there is no launcher or no installed client, or when its version is older than the runner's own release.
 ```
 
 A declaration gains `sentinel_launch`, `None` by default. A harness without one is never sent with `take`, so it is
 never handed a conversation, and a harness added later serves no sentinel until it is held to the tools.
 
-| Harness     | Launch                                                                                                                                                                                                                                                                                                                                                               |
-| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Claude Code | `--tools "WebSearch,WebFetch" --strict-mcp-config --mcp-config <file> --setting-sources "" --disable-slash-commands --permission-mode dontAsk --allowedTools WebSearch WebFetch mcp__blizzard__blizzard`, on the first message and every resume. None of the runner's hooks, plugins, agents, or operator settings                                                   |
-| OpenCode 1  | `OPENCODE_CONFIG_CONTENT` with the server under `mcp` and `permission: {"*": "deny", "webfetch": "allow", "websearch": "allow", "blizzard_blizzard": "allow"}`; never `--auto`. `XDG_CONFIG_HOME` is a folder in the conversation's directory holding only the operator's `provider` section, so no rule or agent of theirs outranks these. The prompt goes on stdin |
-| OpenCode 2  | The same server from a config beside the conversation's directory, with `codemode: false`; `DriveRequest.rules` denying `*`, then allowing `webfetch`, `websearch`, and `blizzard_blizzard`; every ask rejected                                                                                                                                                      |
+| Harness     | Launch                                                                                                                                                                                                                                                                                                                                                           |
+| ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Claude Code | `--tools "WebSearch,WebFetch" --strict-mcp-config --mcp-config <file> --setting-sources "" --disable-slash-commands --permission-mode dontAsk --allowedTools WebSearch WebFetch mcp__winter__winter`, on the first message and every resume. None of the runner's hooks, plugins, agents, or operator settings                                                   |
+| OpenCode 1  | `OPENCODE_CONFIG_CONTENT` with the server under `mcp` and `permission: {"*": "deny", "webfetch": "allow", "websearch": "allow", "winter_winter": "allow"}`; never `--auto`. `XDG_CONFIG_HOME` is a folder in the conversation's directory holding only the operator's `provider` section, so no rule or agent of theirs outranks these. The prompt goes on stdin |
+| OpenCode 2  | The same server from a config beside the conversation's directory, with `codemode: false`; `DriveRequest.rules` denying `*`, then allowing `webfetch`, `websearch`, and `winter_winter`; every ask rejected                                                                                                                                                      |
 
 Web search needs turning on in OpenCode. Version 1 offers it to every provider only with `OPENCODE_ENABLE_EXA=1`, which
 the launch sets. Version 2 asks which search provider to use until its configuration names one, and an ask is rejected
@@ -157,7 +169,8 @@ epic lands first adds the dependency.
 
 These replace what `harness.autonomy` would choose. Web fetch is denied for loopback and link-local hosts where the
 harness has such a rule. A prompt goes to Claude Code on stdin, so notes never show in the process list, under any
-harness.
+harness. `IProcessLauncher.launch`, which gives every child an empty stdin today, takes the text to write; a worker's
+launch still passes none.
 
 ```python
 def confirm_lockdown(session) -> None:
@@ -170,12 +183,13 @@ def confirm_lockdown(session) -> None:
 ### The CLI inside it
 
 ```text
-engineering:sentinel-cli. With BLIZZARD_SENTINEL set, blizzard hub, and winter hub as its twin:
+engineering:sentinel-cli. With WH_SENTINEL set, winter hub:
   refuses login, logout, whoami, key, connection, context, and --hub-url, --tenant, --as-key
-  refuses every option or argument that names a local path, to read or to write. Each is marked "path" in commands.json,
-    and a test fails an unmarked one. A command whose body comes from a file reads stdin: `-` is the only value accepted
-  never opens a file, a browser, or an editor, keys.json and sessions.json included
-  sends X-Blizzard-Call: <BLIZZARD_CALL_ID>, which the hub writes on every act of that request
+  refuses every option or argument that names a local path, to read or to write. Each has the kind "file" in
+    commands.json, which marks only some of them today, and a test fails an unmarked one. A command whose body comes
+    from a file reads stdin: `-` is the only value accepted
+  never opens a file, a browser, or an editor, the stored sessions and keys included
+  sends X-Winter-Call: <WH_CALL_ID>, which the hub writes on every act of that request
 ```
 
 ## Stopping and restarting
