@@ -5,9 +5,9 @@ depends-on:
   - public-listener
   - connection-record
 code:
-  - blizzard/src/blizzard/hub/app.py::lifespan
-  - blizzard/src/blizzard/hub/app.py::create_app
-  - blizzard/src/blizzard/hub/api/trace_continuation.py::TraceGatedFastAPI
+  - blizzard/src/winter_fleet/hub/app.py::lifespan
+  - blizzard/src/winter_fleet/hub/app.py::create_app
+  - blizzard/src/winter_fleet/hub/api/trace_continuation.py::TraceGatedFastAPI
 ---
 
 # The MCP endpoint and its first tool
@@ -22,9 +22,9 @@ Serves `POST /mcp` and the seam every tool is declared through, with `list_chunk
   and origin of `public_url`.
 - Each call resolves its token to a connection's `Principal`. Without a live one it answers the 401 challenge of
   [Discovery](../spec.md#discovery). No other route accepts the token.
-- A tool declares its verb, how its area is found, whether it only reads, and the function it runs. `tools/list` offers
-  those whose verb the reach holds, in the spec's order and with its cache hints; `tools/call` passes the one check
-  whether or not the tool was offered.
+- A tool declares its verb, how its area is found, whether it only reads, whether it destroys, and the function it runs.
+  `tools/list` offers those whose verb the reach holds, in the spec's order and with its cache hints; `tools/call`
+  passes the one check whether or not the tool was offered.
 - Results are structured and capped at 32 KiB, and a refusal carries the problem's own detail.
 - The census of gated routes counts each tool as a route, and exempts `/mcp` by name.
 

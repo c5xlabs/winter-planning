@@ -3,8 +3,8 @@ name: tool-call-spans
 depends-on:
   - mcp-endpoint
 code:
-  - blizzard/src/blizzard/foundation/platform_tracing/internal/sampling.py::sampler
-  - blizzard/src/blizzard/hub/api/trace_continuation.py::TraceGatedFastAPI
+  - blizzard/src/winter_fleet/foundation/platform_tracing/internal/sampling.py::sampler
+  - blizzard/src/winter_fleet/hub/api/trace_continuation.py::TraceGatedFastAPI
 ---
 
 # A span for each tool call

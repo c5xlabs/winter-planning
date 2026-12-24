@@ -20,7 +20,7 @@ fetch rules are the substance of the change.
 
 - Each rejected case has its own test with the transport faked: a bad URL, a host that resolves to any address that is
   not global unicast, a redirect, a slow answer, an oversized one, the wrong type, a different `client_id`, and a client
-  without `none` (`blizzard:unit-test-scoped`).
+  whose stated methods leave out `none`. One that states no method is accepted (`blizzard:unit-test-scoped`).
 - The connection goes to the address that was checked, when the name resolves differently a second time
   (`blizzard:unit-test-scoped`).
 - The cache keeps its bounds, does not hold a failure, and serves a last good copy for at most 24 hours more

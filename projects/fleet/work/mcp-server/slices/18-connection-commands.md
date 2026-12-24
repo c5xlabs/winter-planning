@@ -3,13 +3,14 @@ name: connection-commands
 depends-on:
   - connection-oversight
 code:
-  - blizzard/projects/hub-cli/src/main.rs::main
+  - blizzard/projects/hub-cli/src/main.rs::dispatch
+  - blizzard/tests/fleet-cli/inventory.py
 ---
 
 # Connections from the CLI
 
-Adds `winter hub connection list [--all]` and `winter hub connection end ID` ([Oversight](../spec.md#oversight)), with
-the twin in `blizzard hub` that the parity suite requires. Serves `product:standing-connection`.
+Adds `winter hub connection list [--all]` and `winter hub connection end ID` ([Oversight](../spec.md#oversight)), to the
+native client alone (`decision:access-model/new-commands`). Serves `product:standing-connection`.
 
 ## Change
 
@@ -20,6 +21,7 @@ the twin in `blizzard hub` that the parity suite requires. Serves `product:stand
 
 ## Acceptance
 
-- Both clients give the same output and exit codes for a person's list, an admin's `--all`, a refusal, and a hub with
-  sign-in off (`fleet-cli:slice`).
-- The Click twin is in the committed surface (`blizzard:cli-contract`).
+- Output and exit codes are pinned for a person's list, an admin's `--all`, a refusal, and a hub with sign-in off
+  (`fleet-cli:slice`).
+- Both commands are on the parity suite's list of those only the native client has (`fleet-cli:slice`), and the Python
+  client's surface is unchanged (`blizzard:cli-contract`).

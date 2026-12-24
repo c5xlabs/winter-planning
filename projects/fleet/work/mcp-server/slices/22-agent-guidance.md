@@ -23,4 +23,4 @@ States the new concept and the new rules where agents look for them: the domain 
 
 - In `blizzard-context`, the statements pass `blizzard-context:markdown-format`, `blizzard-context:markdown-lint`,
   `blizzard-context:markdown-prose-lint`, and `blizzard-context:reference-lint`.
-- In `blizzard-usage`, `dprint check` and `rumdl check .` pass, and each command shown is in the exported CLI contract.
+- In `blizzard-usage`, `dprint check` and `rumdl check .` pass, and each command shown is one `winter hub` has.

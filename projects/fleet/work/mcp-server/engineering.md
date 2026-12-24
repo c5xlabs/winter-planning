@@ -6,9 +6,10 @@ Engineering for `epic:mcp-server`.
 
 - **The hub already signs people in for its own clients.** Its authorize endpoint redirects through the configured
   provider and, for the CLI, exchanges a one-time code under PKCE for a session. It accepts only the built-in CLI and
-  registered runners and hosts, and has no approval page. (Blizzard `src/blizzard/hub/api/idp.py`)
+  registered runners and hosts, and has no approval page. (Winter Fleet `src/winter_fleet/hub/api/idp.py`)
 - **A runner's sign-in token is not a hub credential.** It tells the runner who a person is and expires after 60
-  seconds. It must not become the token an outside app calls the hub with. (Blizzard `src/blizzard/hub/api/idp.py`)
+  seconds. It must not become the token an outside app calls the hub with. (Winter Fleet
+  `src/winter_fleet/hub/api/idp.py`)
 
 ## Brief requirements
 

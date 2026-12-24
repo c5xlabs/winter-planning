@@ -4,6 +4,7 @@ depends-on:
   - approval-decision
 code:
   - blizzard/web/projects/hub/src/app/shell/app.routes.ts::routes
+  - blizzard/src/winter_fleet/foundation/web.py::Frontend
 ---
 
 # The approval page

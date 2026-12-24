@@ -6,7 +6,7 @@ depends-on:
   - connection-record
   - client-metadata-documents
 code:
-  - blizzard/src/blizzard/hub/auth/throttle.py::IpThrottle
+  - blizzard/src/winter_fleet/hub/auth/throttle.py::IpThrottle
 ---
 
 # Registering an app dynamically

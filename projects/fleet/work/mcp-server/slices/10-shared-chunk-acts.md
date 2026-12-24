@@ -3,13 +3,13 @@ name: shared-chunk-acts
 depends-on:
   - epic:access-model
 code:
-  - blizzard/src/blizzard/hub/api/chunks.py::promote_chunk
-  - blizzard/src/blizzard/hub/api/chunks.py::paused
-  - blizzard/src/blizzard/hub/api/chunks.py::resumed
-  - blizzard/src/blizzard/hub/api/chunks.py::stop_chunk
-  - blizzard/src/blizzard/hub/api/chunks.py::complete_chunk
-  - blizzard/src/blizzard/hub/api/chunks.py::requeue_chunk
-  - blizzard/src/blizzard/hub/api/chunks.py::restart_chunk
+  - blizzard/src/winter_fleet/hub/api/chunks.py::promote_chunk
+  - blizzard/src/winter_fleet/hub/api/chunks.py::paused
+  - blizzard/src/winter_fleet/hub/api/chunks.py::resumed
+  - blizzard/src/winter_fleet/hub/api/chunks.py::stop_chunk
+  - blizzard/src/winter_fleet/hub/api/chunks.py::complete_chunk
+  - blizzard/src/winter_fleet/hub/api/chunks.py::requeue_chunk
+  - blizzard/src/winter_fleet/hub/api/chunks.py::restart_chunk
 ---
 
 # One function per act on a chunk

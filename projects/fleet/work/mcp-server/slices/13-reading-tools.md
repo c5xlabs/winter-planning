@@ -3,9 +3,9 @@ name: reading-tools
 depends-on:
   - mcp-endpoint
 code:
-  - blizzard/src/blizzard/hub/api/chunk_detail.py::ChunkDetailLoader
-  - blizzard/src/blizzard/hub/api/queue.py::QueueViewAssembler
-  - blizzard/src/blizzard/hub/api/questions.py::list_open_questions
+  - blizzard/src/winter_fleet/hub/api/chunk_detail.py::ChunkDetailLoader
+  - blizzard/src/winter_fleet/hub/api/queue.py::QueueViewAssembler
+  - blizzard/src/winter_fleet/hub/api/questions.py::list_open_questions
 ---
 
 # Tools that read the fleet
