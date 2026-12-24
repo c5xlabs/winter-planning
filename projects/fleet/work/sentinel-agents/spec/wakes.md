@@ -143,10 +143,10 @@ seat. It then takes the lease, closes what an expired holder left, writes the co
 the event's grant. `closed` asks 1 and 5 again before it answers with `next`, and settles that event's grant afresh.
 
 ```python
-# engineering:sentinel-lease. Resolving the conversation's token, "bzw_" as a step's:
+# engineering:sentinel-lease. Resolving the conversation's token, "wfw_" as a step's:
 #   token -> conversation -> leases.holds(lease_name, version), a wake Started and not closed, now < limit_at + 60 s
 #   otherwise 401 step-ended
-Principal(user_id=<the sentinel's person>, via=Sentinel(sentinel_id, wake_id), identity=<acts_as>,
+Principal(user_id=<the sentinel's person>, via=<the wake in hand, with its Sentinel>, identity=<acts_as>,
           reach=<person's reach met with the identity's, as both stood when the event was offered>, hub_permissions=∅)
 ```
 

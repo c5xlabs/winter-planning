@@ -53,14 +53,16 @@ that holds the summary, and `/turns` carries it as an optional field. Chunk tran
 
 A sentinel reads its own conversations and notes whatever its role holds. Every turn of a conversation is served with
 the call ids it made, and an act with a `call_id` links to the turn that holds it. An act has `via: "sentinel"`, the
-wake's id, and the sentinel's name; `GET /api/events` gains `actor=sentinel:sen_…`.
+wake's id, and the sentinel's name; `GET /api/events` gains `actor=sentinel:sen_…`, its `agents` includes these acts,
+and its actors list the sentinels.
 
 A chunk's detail and a proposal's gain `reports`, those the reader may see.
 
 ```text
 SSE   sentinel-changed {sentinel_id, project_id?}              standing, queue, wake, conversation, or report
       sentinel-turns   {conversation_id, from_seq, next_seq}   the page then reads the turns
-      Frame.touches becomes AllOf(the identity's area): sent only to a subscriber who sees all of it
+      Frame.touches gains the form AllOf(area), beside a set of projects, which reaches whoever sees any one: sent only to a
+      subscriber who sees all of it. sentinel-changed: the identity's area. sentinel-turns: the conversation's
 ```
 
 ## CLI
@@ -113,6 +115,9 @@ two partial indexes, one where `project_id` is null.
 | `named_leases`            | `name`, `holder` null, `version`, `expires_at` null                                                                                                                                                                                                                                          | PK `(tenant_id, name)`                                                                                                                       |
 | `wake_trace_cursor`       | As `trace_cursor`                                                                                                                                                                                                                                                                            | Global                                                                                                                                       |
 | `acts`                    | gains `call_id` null                                                                                                                                                                                                                                                                         | `(tenant_id, call_id)`                                                                                                                       |
+
+The hub's revisions form one line, so no two of these are built at once. They land in the order of the slices that add
+them.
 
 These are `reach: tenant` to the store; the routes apply the identity's area themselves. `sentinel_turns` takes the
 per-record and per-runner caps of `transcript_segments`.
