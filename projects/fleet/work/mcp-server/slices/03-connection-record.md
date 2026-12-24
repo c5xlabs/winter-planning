@@ -4,10 +4,10 @@ depends-on:
   - epic:access-model
   - epic:access-keys
 code:
-  - blizzard/src/blizzard/hub/store/schema.py::GLOBAL_TABLES
-  - blizzard/src/blizzard/hub/store/internal/hub_scoped_reads.py::HubScopedReads
-  - blizzard/src/blizzard/foundation/platform_tracing/redaction.py::RedactingExporter
-  - blizzard/src/blizzard/foundation/logging.py::LogFormat
+  - blizzard/src/winter_fleet/hub/store/schema.py::GLOBAL_TABLES
+  - blizzard/src/winter_fleet/hub/store/internal/hub_scoped_reads.py::HubScopedReads
+  - blizzard/src/winter_fleet/foundation/platform_tracing/redaction.py::RedactingExporter
+  - blizzard/src/winter_fleet/foundation/logging.py::LogFormat
 ---
 
 # Connections and their tokens

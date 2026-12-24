@@ -1,9 +1,9 @@
 ---
 name: server-switch
 code:
-  - blizzard/src/blizzard/hub/config.py::HubConfig
-  - blizzard/src/blizzard/hub/config_keys.py::HUB_REGISTRY
-  - blizzard/src/blizzard/hub/app.py::build_hosted_app
+  - blizzard/src/winter_fleet/hub/config.py::HubConfig
+  - blizzard/src/winter_fleet/hub/config_keys.py::HUB_REGISTRY
+  - blizzard/src/winter_fleet/hub/app.py::build_hosted_app
 ---
 
 # The `[mcp]` table and the rollout flag
@@ -15,14 +15,12 @@ whole (`decision:mcp-server/rollout-flag`). Nothing reads the settings yet but t
 
 - The flag registry gains `mcp-server`, scope `hub`, default off.
 - The hub reads `mcp.enabled`, `mcp.public_url`, and `mcp.listen`, each guarded by the flag, with the spec's defaults.
-- With `enabled`, the hub refuses to start on each configuration the spec lists, naming the key at fault, and logs the
-  warning about a loopback `listen` with no `trusted_proxies`.
-- The configuration contract and `docs/deployment/hub-settings.md` gain the three keys.
+- With `enabled`, the hub refuses to start on each configuration the spec lists, naming the key at fault.
+- The configuration contract gains the three keys, read at start. `operator-guide` documents them.
 
 ## Acceptance
 
 - Each refused configuration stops the hub with the key named, whether sign-in is on or off, and each address defaults
   to the other when `listen` is unset (`blizzard:unit-test-scoped`).
 - With the flag off, an `[mcp]` table is validated, read as absent, and warned about (`blizzard:unit-test-scoped`).
-- The flag, the keys, and their entries are declared (`blizzard:flag-lifecycle`, `blizzard:config-contract`,
-  `blizzard:docs-references`).
+- The flag, the keys, and their entries are declared (`blizzard:flag-lifecycle`, `blizzard:config-contract`).

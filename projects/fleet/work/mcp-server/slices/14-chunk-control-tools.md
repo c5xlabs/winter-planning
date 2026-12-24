@@ -13,7 +13,7 @@ Delivers the moving-along part of `product:work-tools` and the record of `produc
 ## Change
 
 - `promote_chunk`, `pause_chunk`, `resume_chunk`, `stop_chunk`, `complete_chunk`, `requeue_chunk`, and `restart_chunk`
-  act and publish as the board does. `stop_chunk` and `restart_chunk` are hinted as destructive.
+  act and publish as the board does. `stop_chunk` and `restart_chunk` are hinted as destructive, and the others as not.
 - Every act is recorded with the connection, the app's name, the identity, and the person. The board's detail of a chunk
   shows them.
 

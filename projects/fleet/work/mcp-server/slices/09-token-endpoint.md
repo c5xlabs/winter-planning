@@ -4,7 +4,7 @@ depends-on:
   - public-listener
   - approval-decision
 code:
-  - blizzard/src/blizzard/hub/auth/pkce.py::Pkce
+  - blizzard/src/winter_fleet/hub/auth/pkce.py::Pkce
 ---
 
 # Exchanging a code and renewing

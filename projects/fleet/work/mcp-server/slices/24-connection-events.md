@@ -5,7 +5,8 @@ depends-on:
   - chunk-control-tools
   - epic:agent-access
 code:
-  - blizzard/src/blizzard/hub/api/events.py::list_events
+  - blizzard/src/winter_fleet/hub/api/events.py::list_events
+  - blizzard/projects/hub-cli/src/diagnostics.rs::feed
 ---
 
 # Events narrowed to one connection
@@ -24,4 +25,4 @@ Adds `actor=connection:con_…` to `GET /api/events` ([Data](../spec.md#data)), 
   (`blizzard:component-test-scoped`).
 - A member granted only `winter` sees only its acts there, and a connection with none there is not in the picker
   (`blizzard:component-test-scoped`).
-- Both clients accept the actor (`fleet-cli:slice`), and the contract matches (`blizzard:openapi-drift`).
+- `winter hub events --actor` accepts it (`fleet-cli:slice`), and the contract matches (`blizzard:openapi-drift`).

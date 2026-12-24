@@ -3,9 +3,9 @@ name: public-listener
 depends-on:
   - server-switch
 code:
-  - blizzard/src/blizzard/hub/cli/runtime.py::_serve
-  - blizzard/src/blizzard/cli/runtime.py::build_early_shutdown_server
-  - blizzard/src/blizzard/hub/app.py::create_app
+  - blizzard/src/winter_fleet/hub/cli/runtime.py::_serve
+  - blizzard/src/winter_fleet/cli/runtime.py::build_early_shutdown_server
+  - blizzard/src/winter_fleet/hub/app.py::create_app
 ---
 
 # The second listener

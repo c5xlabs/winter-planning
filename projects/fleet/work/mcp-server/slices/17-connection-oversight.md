@@ -3,10 +3,11 @@ name: connection-oversight
 depends-on:
   - server-switch
   - connection-record
+  - token-endpoint
   - epic:access-model
   - epic:access-keys
 code:
-  - blizzard/src/blizzard/hub/auth/memberships.py::TenantMembers
+  - blizzard/src/winter_fleet/hub/auth/memberships.py::TenantMembers
 ---
 
 # Seeing and ending connections

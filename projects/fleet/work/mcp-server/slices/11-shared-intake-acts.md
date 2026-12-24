@@ -3,12 +3,12 @@ name: shared-intake-acts
 depends-on:
   - epic:access-model
 code:
-  - blizzard/src/blizzard/hub/api/chunks.py::ingest_chunk
-  - blizzard/src/blizzard/hub/api/work_sources.py::create_work_item
-  - blizzard/src/blizzard/hub/api/questions.py::answer_question
-  - blizzard/src/blizzard/hub/api/queue.py::place_in_queue
-  - blizzard/src/blizzard/hub/api/queue.py::place_in_backlog
-  - blizzard/src/blizzard/wire/queue.py::PlacementRequest
+  - blizzard/src/winter_fleet/hub/api/chunks.py::ingest_chunk
+  - blizzard/src/winter_fleet/hub/api/work_sources.py::create_work_item
+  - blizzard/src/winter_fleet/hub/api/questions.py::answer_question
+  - blizzard/src/winter_fleet/hub/api/queue.py::place_in_queue
+  - blizzard/src/winter_fleet/hub/api/queue.py::place_in_backlog
+  - blizzard/src/winter_fleet/wire/queue.py::PlacementRequest
 ---
 
 # One function per act on intake, questions, and order
