@@ -5,8 +5,8 @@ depends-on:
   - record-turns
   - sentinel-reports
 code:
-  - blizzard/src/blizzard/foundation/hub_event_types.py::HubEventType
-  - blizzard/src/blizzard/hub/events/broker.py::EventBroker
+  - blizzard/src/winter_fleet/foundation/hub_event_types.py::HubEventType
+  - blizzard/src/winter_fleet/hub/events/broker.py::EventBroker
 ---
 
 # Live frames for sentinels

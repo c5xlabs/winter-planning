@@ -6,8 +6,8 @@ depends-on:
   - queue-timed-wakes
   - serve-sentinels
 code:
-  - blizzard/src/blizzard/hub/domain/execution/eligibility.py::EligibilityCheck
-  - blizzard/src/blizzard/runner/hub/client.py::IHubClient
+  - blizzard/src/winter_fleet/hub/domain/execution/eligibility.py::EligibilityCheck
+  - blizzard/src/winter_fleet/runner/hub/client.py::IHubClient
 ---
 
 # Hand a sentinel to one runner

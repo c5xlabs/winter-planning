@@ -46,7 +46,7 @@ Engineering for `epic:sentinel-agents`.
   `product:wake-react-stop`.
 - engineering:wake-recorded — A wake is written in the same transaction as the fact that causes it, never read off the
   live event stream, which keeps only recent frames in memory. Serves `product:wake-react-stop`.
-- engineering:sentinel-tools — The harness refuses a sentinel every tool but the blizzard CLI and web lookup, under
+- engineering:sentinel-tools — The harness refuses a sentinel every tool but the Winter Fleet CLI and web lookup, under
   every value of the runner's `autonomy`. Serves `product:sentinel-tools`.
 - engineering:sentinel-cli — Inside a sentinel's session the CLI offers only the hub's commands, for the one hub and
   credential it was given, and takes text from the command or standard input, never from a path. Otherwise an option

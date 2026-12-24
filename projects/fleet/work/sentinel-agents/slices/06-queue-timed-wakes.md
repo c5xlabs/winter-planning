@@ -3,8 +3,8 @@ name: queue-timed-wakes
 depends-on:
   - queue-event-wakes
 code:
-  - blizzard/src/blizzard/hub/domain/sweeps/names.py::SweepName
-  - blizzard/src/blizzard/hub/domain/cadence/model.py::Spacing
+  - blizzard/src/winter_fleet/hub/domain/sweeps/names.py::SweepName
+  - blizzard/src/winter_fleet/hub/domain/cadence/model.py::Spacing
 ---
 
 # Wakes on an interval and by hand

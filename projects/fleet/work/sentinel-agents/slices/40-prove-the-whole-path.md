@@ -19,8 +19,8 @@ Runs a sentinel through a real hub and runners with the mock harnesses, with the
 
 ## Change
 
-- `blizzard-mock`'s harnesses can be scripted to run blizzard commands, save notes, report, stall, and fail to start as
-  a sentinel.
+- `blizzard-mock`'s harnesses can be scripted to run `winter hub` commands, save notes, report, stall, and fail to start
+  as a sentinel.
 - Adds a service suite that starts its hub with the `sentinels` override on. The default suites stay as they are.
 
 ## Acceptance

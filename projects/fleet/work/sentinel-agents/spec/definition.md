@@ -2,7 +2,7 @@
 
 What a sentinel is, and the one form it is written in. `Principal`, `Reach`, `Access`, `StartCheck`, and `Act` are
 [`epic:access-model`'s](../../access-model/spec/reach.md); `run_grant` and `covers` are
-[`epic:agent-access`'s](../../agent-access/spec.md). Paths are relative to Blizzard's `src/blizzard/`.
+[`epic:agent-access`'s](../../agent-access/spec.md). Paths are relative to Winter Fleet's `src/winter_fleet/`.
 
 ## The file
 

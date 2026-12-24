@@ -33,7 +33,7 @@ per factory but one per scope, and within its scope it is alone: a single activa
 - An outside overseer. An assistant such as Grok Bot that watches the whole factory connects through `epic:mcp-server`;
   a sentinel is the fleet's own, and holds one role.
 - A builder. A sentinel has no workspace and no code, and turns what it finds into work for the fleet to do.
-- A general-purpose agent. It has the blizzard CLI and the web, and no other tool.
+- A general-purpose agent. It has the Winter Fleet CLI and the web, and no other tool.
 - A hub with a model. The hub never holds model access; the agent runs on a runner like every other session.
 
 ## Depends on
@@ -46,12 +46,12 @@ per factory but one per scope, and within its scope it is alone: a single activa
 
 Each tenant configures its own sentinel agents: the role each plays, what it is told to do, and what wakes it. Beyond
 the factory's own oversight, a role may be whatever the tenant wants held by one agent, such as deciding which waiting
-chunks are worth promoting. Blizzard supplies none, so a new tenant has no sentinel until someone there defines one
+chunks are worth promoting. Winter Fleet supplies none, so a new tenant has no sentinel until someone there defines one
 (`decision:sentinel-agents/none-supplied`).
 
 Acceptance:
 
-- A tenant defines a sentinel agent, and it runs without any change to blizzard.
+- A tenant defines a sentinel agent, and it runs without any change to Winter Fleet.
 - A new tenant lists no sentinel agents, and nothing runs on its behalf.
 
 ### It does what its access allows (product:acts-within-access)
@@ -82,17 +82,17 @@ Acceptance:
 - A sentinel woken by an escalated chunk reads the chunk's conversations and artifacts in the hub, and creates a chunk
   for the fix it thinks is needed.
 
-### Only the blizzard CLI and the web (product:sentinel-tools)
+### Only the Winter Fleet CLI and the web (product:sentinel-tools)
 
-A sentinel has two tools: the blizzard CLI, through which it reads and acts on the hub, and web lookup, searching and
-reading pages. It cannot run any other command, or read or write a file on the machine it runs on, whatever the runner
-lets its workers do (`decision:sentinel-agents/tools`).
+A sentinel has two tools: the Winter Fleet CLI, through which it reads and acts on the hub, and web lookup, searching
+and reading pages. It cannot run any other command, or read or write a file on the machine it runs on, whatever the
+runner lets its workers do (`decision:sentinel-agents/tools`).
 
 Acceptance:
 
 - A sentinel looks up a library's release notes on the web, and creates a chunk that cites them.
-- A sentinel told to read a file on the runner's machine, or to run a command other than blizzard's, is refused. So is
-  one told to have the blizzard CLI read the file for it.
+- A sentinel told to read a file on the runner's machine, or to run a command other than the Winter Fleet CLI's, is
+  refused. So is one told to have the Winter Fleet CLI read the file for it.
 
 ### Session settings stated inline (product:inline-settings)
 

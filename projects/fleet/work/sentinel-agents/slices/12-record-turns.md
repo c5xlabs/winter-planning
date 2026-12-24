@@ -3,7 +3,7 @@ name: record-turns
 depends-on:
   - hand-over-wakes
 code:
-  - blizzard/src/blizzard/hub/store/schema.py::transcript_segments
+  - blizzard/src/winter_fleet/hub/store/schema.py::transcript_segments
 ---
 
 # Keep every turn on the hub

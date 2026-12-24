@@ -5,8 +5,8 @@ depends-on:
   - sentinel-launch-seam
   - runner-conversation-store
 code:
-  - blizzard/src/blizzard/runner/hub/client.py::IHubClient
-  - blizzard/src/blizzard/runner/hub/internal/http_hub.py::HttpHubClient
+  - blizzard/src/winter_fleet/runner/hub/client.py::IHubClient
+  - blizzard/src/winter_fleet/runner/hub/internal/http_hub.py::HttpHubClient
 ---
 
 # Run one event
@@ -38,7 +38,7 @@ yet.
   409 stops it at once (`blizzard:component-test-scoped`).
 - An expired sign-in and a refused model each end as a failed start with the wake still queued; a limit reached
   mid-event closes it as `usage-limit` (`blizzard:component-test-scoped`).
-- Tools that do not match end the conversation before `started`, with no blizzard call answered
+- Tools that do not match end the conversation before `started`, with no `winter` call answered
   (`blizzard:component-test-scoped`).
 - A conflict is merged by the same conversation, and a second one keeps the operator's text
   (`blizzard:component-test-scoped`).

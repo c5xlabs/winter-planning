@@ -6,8 +6,8 @@ depends-on:
 
 # Guidance for agents that use a fleet
 
-Adds sentinels to what agents read when they use Blizzard from another workspace. Serves `product:manage-sentinels` and
-`product:acts-within-access`. Sources [surfaces.md](../spec/surfaces.md#cli) and
+Adds sentinels to what agents read when they use Winter Fleet from another workspace. Serves `product:manage-sentinels`
+and `product:acts-within-access`. Sources [surfaces.md](../spec/surfaces.md#cli) and
 [definition.md](../spec/definition.md#the-file).
 
 ## Change
@@ -19,5 +19,5 @@ Adds sentinels to what agents read when they use Blizzard from another workspace
 
 ## Acceptance
 
-- The pages pass the repository's own `dprint check` and `rumdl check .`, and every command named is in the CLI contract
-  (`blizzard-usage/CONTRIBUTING.md`, `blizzard:cli-contract`).
+- The pages pass the repository's own `dprint check` and `rumdl check .`, and every command named is in the hub client's
+  inventory (`blizzard-usage/CONTRIBUTING.md`, `fleet-cli:slice`).

@@ -4,8 +4,8 @@ depends-on:
   - hand-over-wakes
   - spend-limit
 code:
-  - blizzard/src/blizzard/foundation/trace_ids.py::chunk_trace_id
-  - blizzard/src/blizzard/hub/domain/observability/tracing/sweep.py::TraceExportSweep
+  - blizzard/src/winter_fleet/foundation/trace_ids.py::chunk_trace_id
+  - blizzard/src/winter_fleet/hub/domain/observability/tracing/sweep.py::TraceExportSweep
 ---
 
 # Trace each wake from the hub
