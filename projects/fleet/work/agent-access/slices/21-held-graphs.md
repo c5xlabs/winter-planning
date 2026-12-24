@@ -4,9 +4,9 @@ depends-on:
   - run-as-cadences
   - held-chunks
 code:
-  - blizzard/src/blizzard/hub/domain/graph/authoring.py::GraphMintService
-  - blizzard/src/blizzard/hub/domain/graph/lifecycle.py::GraphLifecycleService
-  - blizzard/src/blizzard/hub/api/graphs.py::patch_graph
+  - blizzard/src/winter_fleet/hub/domain/graph/authoring.py::GraphMintService
+  - blizzard/src/winter_fleet/hub/domain/graph/lifecycle.py::GraphLifecycleService
+  - blizzard/src/winter_fleet/hub/api/graphs.py::patch_graph
 ---
 
 # Hold changes to a graph to the reach of its work

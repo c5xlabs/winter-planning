@@ -1,12 +1,29 @@
 # Agents that act on the hub decisions
 
+## Which client gains the new options (decision:agent-access/new-options)
+
+**Open.** Whether `--run-as`, `--actor`, the new lines of a detail, and the runner notice go to `winter hub` alone, as
+`decision:access-model/new-commands` settled for that epic, or to the Python client too, which leaves in 0.9. The spec
+and slices are written for `winter hub` alone, which is recommended for the same reason: a second copy would be written
+to be deleted. It blocks [run-as-cli](./slices/17-run-as-cli.md), [events-by-actor](./slices/23-events-by-actor.md), and
+[runner-trust-notice](./slices/25-runner-trust-notice.md). **Decider:** product owner.
+
+## A subagent's first moments on OpenCode 2 (decision:agent-access/subagent-window)
+
+**Open.** Whether to accept a short gap on OpenCode 2. It starts a subagent without its parent's environment, so the
+driver applies it when it next looks, about a second later. A hub command the subagent runs before that uses the
+machine's sign-in if there is one, which `product:work-identity` rules out. The choices are to accept the gap, which the
+session's permission rules have today, and tell operators to keep no sign-in on a machine that runs OpenCode 2, or to
+offer it no subagents while the flag is on. Accepting it is recommended: the gap is short, and losing subagents would
+cost every builder there. It blocks [turn-on](./slices/31-turn-on.md). **Decider:** product owner.
+
 ## What an agent acts through (decision:agent-access/agent-surface)
 
 **Decider:** engineering
 
-An agent-operator uses the blizzard CLI with the credential issued to its step. It already covers everything a person
-can do on the hub, and the hub, not the surface, limits the agent; a narrower one would need a command added for each
-new kind of work, and would limit nothing the check does not.
+An agent-operator uses `winter hub` with the credential issued to its step. It already covers everything a person can do
+on the hub, and the hub, not the surface, limits the agent; a narrower one would need a command added for each new kind
+of work, and would limit nothing the check does not.
 
 ## Instructions can change after approval (decision:agent-access/changed-instructions)
 
@@ -48,7 +65,7 @@ holds, or after their membership ends.
 **Decider:** engineering
 
 The epic lands behind one flag, `agent-access`, of scope `fleet`, since the hub grants the access and the runner hands
-it over. While it is off, every chunk and cadence is a builder, and a runner neither sets `BLIZZARD_FLEET`, declares
+it over. While it is off, every chunk and cadence is a builder, and a runner neither sets `WR_FLEET`, declares
 `hub-access`, nor asks for a token, so a session is exactly what it is today. A graph that declares `acts_on_hub` mints,
 with a warning that names the flag, and the node is served as one that does not. What is complete without an
 agent-operator is not behind it: the tables, the removal of tokens from what a runner stores, the CLI's own rule for a

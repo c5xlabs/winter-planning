@@ -3,9 +3,9 @@ name: session-separation
 depends-on:
   - acts-on-hub-nodes
 code:
-  - blizzard/src/blizzard/runner/store/schema.py::leases
-  - blizzard/src/blizzard/runner/lifecycle/session.py::SessionResolver
-  - blizzard/src/blizzard/runner/lifecycle/spawn.py::Spawner
+  - blizzard/src/winter_fleet/runner/store/schema.py::leases
+  - blizzard/src/winter_fleet/runner/lifecycle/session.py::SessionResolver
+  - blizzard/src/winter_fleet/runner/lifecycle/spawn.py::Spawner
 ---
 
 # Never resume across a change of access

@@ -1,34 +1,41 @@
 ---
 name: fleet-session-cli
 code:
-  - blizzard/src/blizzard/hub/cli/context.py::CliContext
+  - blizzard/projects/hub-cli/src/main.rs::dispatch
+  - blizzard/projects/hub-cli/src/main.rs::refuse
   - blizzard/projects/hub-cli/src/sessions.rs::Sessions
   - blizzard/projects/hub-cli/src/access.rs::run
+  - blizzard/src/winter_fleet/foundation/operator_sessions/internal/session_file.py::SessionFile
 ---
 
 # Use only the credential a fleet session was given
 
-Makes both hub CLIs take their credential from the session a runner launched, and from nowhere else there. Delivers
-`engineering:fleet-session-credential` for `product:work-identity`. It acts only where `BLIZZARD_FLEET` is set, so it
-needs no flag (`decision:agent-access/one-flag`). Spec [Environment of a session](../spec.md#environment-of-a-session).
+Makes `winter hub` take its credential from the session a runner launched, and from nowhere else there, and keeps every
+other program from the machine's sign-in. Delivers `engineering:fleet-session-credential` for `product:work-identity`.
+It acts only where `WR_FLEET` is set, so it needs no flag (`decision:agent-access/one-flag`). Spec
+[Environment of a session](../spec.md#environment-of-a-session).
 
 ## Change
 
-- With `BLIZZARD_FLEET` and `BLIZZARD_HUB_TOKEN`, a command sends that token to `BZ_HUB_URL` in `BZ_HUB_TENANT`, and
-  exits 2 when `--hub-url` or `--tenant` names anything else.
-- With `BLIZZARD_FLEET` alone, a command opens no credential file and sends no credential. On a 401 it exits 1 with
+- With `WR_FLEET` and `WH_TOKEN`, a `winter hub` command sends that token to `WH_URL` in `WH_TENANT`, and exits 2 when
+  `--hub-url` or `--tenant` names anything else.
+- With `WR_FLEET` alone, a command opens no credential file and sends no credential. On a 401 it exits 1 with
   `this step has no access to the hub`.
 - `login` and `logout` exit 1 in either case.
-- With `BLIZZARD_FLEET` unset, nothing changes.
+- With `WR_FLEET` set, `SessionFile` answers no sign-in and refuses to store one, so `winter-fleet runner init` and
+  `blizzard hub` use none either. Neither reads `WH_TOKEN`.
+- With `WR_FLEET` unset, nothing changes.
 
 ## Acceptance
 
 - On a machine with a stored sign-in, a fleet session without a token sends no credential and never opens the store;
-  with one it sends the token alone, in both CLIs (`blizzard:component-test-scoped`, `fleet-cli:slice`).
+  with one it sends the token alone (`fleet-cli:slice`).
 - A builder's requeue against a hub with sign-in on exits 1 with the message, and the same command against a hub with
-  sign-in off answers as today (`blizzard:component-test-scoped`, `fleet-cli:slice`).
-- A conflicting option exits 2, and the two CLIs answer alike (`fleet-cli:slice`).
-- The commands' contract file is unchanged (`blizzard:cli-contract`).
+  sign-in off answers as today (`fleet-cli:slice`).
+- A conflicting option exits 2 (`fleet-cli:slice`).
+- On the same machine, `winter-fleet runner init` and a `blizzard hub` command in a fleet session send no credential
+  (`blizzard:component-test-scoped`).
+- The Python commands' contract file is unchanged (`blizzard:cli-contract`).
 
 ## Out of scope
 

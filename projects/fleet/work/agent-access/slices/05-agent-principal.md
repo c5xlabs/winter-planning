@@ -3,9 +3,9 @@ name: agent-principal
 depends-on:
   - step-tokens
 code:
-  - blizzard/src/blizzard/hub/api/auth_session.py::PresentedSession
-  - blizzard/src/blizzard/hub/api/auth_session.py::resolve_identity
-  - blizzard/src/blizzard/hub/api/auth_session.py::TenantBoundAdmitting
+  - blizzard/src/winter_fleet/hub/api/auth_session.py::PresentedSession
+  - blizzard/src/winter_fleet/hub/api/auth_session.py::resolve_identity
+  - blizzard/src/winter_fleet/hub/api/auth_session.py::TenantBoundAdmitting
 ---
 
 # Let a step token act on the hub

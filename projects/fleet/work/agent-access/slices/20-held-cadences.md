@@ -4,9 +4,9 @@ depends-on:
   - run-as-cadences
   - held-chunks
 code:
-  - blizzard/src/blizzard/hub/domain/cadence/services.py::CadenceAuthoring
-  - blizzard/src/blizzard/hub/domain/garden/routines.py::RoutineAuthoring
-  - blizzard/src/blizzard/hub/api/scopes.py::edit_scope
+  - blizzard/src/winter_fleet/hub/domain/cadence/services.py::CadenceAuthoring
+  - blizzard/src/winter_fleet/hub/domain/garden/routines.py::RoutineAuthoring
+  - blizzard/src/winter_fleet/hub/api/scopes.py::edit_scope
 ---
 
 # Hold changes to a cadence to its reach

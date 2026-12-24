@@ -3,13 +3,13 @@ name: run-as-cadences
 depends-on:
   - run-as-chunks
 code:
-  - blizzard/src/blizzard/hub/domain/cadence/services.py::CadenceAuthoring
-  - blizzard/src/blizzard/hub/domain/cadence/mint.py::CadenceMint
-  - blizzard/src/blizzard/hub/api/cadences.py::edit_cadence
-  - blizzard/src/blizzard/hub/api/cadences.py::create_project_cadence
-  - blizzard/src/blizzard/hub/domain/config/authoring.py::ConfigAuthoring
-  - blizzard/src/blizzard/wire/cadence.py::CadenceDocument
-  - blizzard/src/blizzard/wire/cadence.py::CadenceView
+  - blizzard/src/winter_fleet/hub/domain/cadence/services.py::CadenceAuthoring
+  - blizzard/src/winter_fleet/hub/domain/cadence/mint.py::CadenceMint
+  - blizzard/src/winter_fleet/hub/api/cadences.py::edit_cadence
+  - blizzard/src/winter_fleet/hub/api/cadences.py::create_project_cadence
+  - blizzard/src/winter_fleet/hub/domain/config/authoring.py::ConfigAuthoring
+  - blizzard/src/winter_fleet/wire/cadence.py::CadenceDocument
+  - blizzard/src/winter_fleet/wire/cadence.py::CadenceView
 ---
 
 # Choose what a cadence runs as

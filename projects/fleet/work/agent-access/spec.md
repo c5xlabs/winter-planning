@@ -1,7 +1,7 @@
 # Agents that act on the hub spec
 
 For `epic:agent-access`. `Principal`, `Reach`, `Access`, `StartCheck`, and `Act` are
-[`epic:access-model`'s](../access-model/spec/reach.md). Paths are relative to the Blizzard repository.
+[`epic:access-model`'s](../access-model/spec/reach.md). Paths are relative to the Winter Fleet repository.
 
 ## System
 
@@ -9,7 +9,7 @@ For `epic:agent-access`. `Principal`, `Reach`, `Access`, `StartCheck`, and `Act`
 flowchart LR
     hub["Hub"] -->|"1: claim or next step, as today"| runner["Runner"]
     runner -->|"2: hub-access, under the runner's credential"| hub
-    runner -->|"3: launches with BLIZZARD_HUB_TOKEN"| agent["Agent-operator<br/>blizzard CLI"]
+    runner -->|"3: launches with WH_TOKEN"| agent["Agent-operator<br/>winter hub"]
     agent -->|"4: Bearer bzw_…"| hub
     agent -->|spans, lease token| runner
 ```
@@ -20,7 +20,7 @@ changed (`engineering:runner-token-unchanged`).
 ## Domain
 
 ```python
-# src/blizzard/hub/domain/agent_access/
+# src/winter_fleet/hub/domain/agent_access/
 type RunAs = Builder | AsPerson | AsIdentity      # AsIdentity(identity_id). Builder is the default everywhere
 
 @dataclass(frozen=True)
@@ -151,30 +151,43 @@ it. Every runner in the tenant that declares it is eligible, whoever owns its ma
 
 ### Environment of a session
 
-| Variable                                             | Builder, judge, check, shell step | Agent-operator |
-| ---------------------------------------------------- | --------------------------------- | -------------- |
-| `BLIZZARD_FLEET=1`, which `ChildEnv.for_check` keeps | Set                               | Set            |
-| Everything set today                                 | As today                          | As today       |
-| `BLIZZARD_HUB_TOKEN`, `BZ_HUB_URL`, `BZ_HUB_TENANT`  | Removed if inherited              | Set            |
+| Variable                                                 | Builder, judge, check, shell step | Agent-operator       |
+| -------------------------------------------------------- | --------------------------------- | -------------------- |
+| `WR_FLEET=1`, which `ChildEnv.for_check` keeps           | Set                               | Set                  |
+| Everything set today                                     | As today                          | As today             |
+| `WH_TOKEN`, `WH_URL`, `WH_TENANT`                        | Removed if inherited              | Set                  |
+| `BZ_HUB_URL`, `BZ_HUB_TENANT`, while a client reads them | Removed if inherited              | Removed if inherited |
 
 ```text
-engineering:fleet-session-credential. In both CLIs, before any stored session or key is read:
-  BLIZZARD_FLEET unset                   an ordinary machine; access-keys' order applies
-  set, with BLIZZARD_HUB_TOKEN           that token, for BZ_HUB_URL and BZ_HUB_TENANT alone. --hub-url, --tenant, or --as-key naming anything else exits 2
-  set, without it                        no credential is sent and no file is opened, so a hub with sign-in off, such as a
-                                         builder's own test hub, answers as today. On a 401, exit 1: "this step has no
-                                         access to the hub"
+engineering:fleet-session-credential. In `winter hub`, before any stored session or key is read:
+  WR_FLEET unset               an ordinary machine; access-keys' order applies
+  set, with WH_TOKEN           that token, for WH_URL and WH_TENANT alone. --hub-url, --tenant, or --as-key naming anything else exits 2
+  set, without it              no credential is sent and no file is opened, so a hub with sign-in off, such as a
+                               builder's own test hub, answers as today. On a 401, exit 1: "this step has no
+                               access to the hub"
 login, logout, and every key command exit 1 in either case.
 ```
 
-The last row is applied after the `[worker]` `env` and `env_file` overlay, so a host that sets `BZ_HUB_URL` for its
-workers does not redirect the token.
+The Python programs that read a stored sign-in, `winter-fleet runner init` and, until it leaves in 0.9, `blizzard hub`,
+open none in a fleet session either. They take no `WH_TOKEN`: an agent-operator acts through `winter hub`.
 
-A takeover's shell gets neither `BLIZZARD_FLEET` nor any of the last row: the person in it acts with their own sign-in.
+The last two rows are applied after the `[runner.worker]` `env` and `env_file` overlay, so a host that sets `WH_URL` for
+its workers does not redirect the token. The old names go because a client refuses to run when both spellings are set
+and differ. `WR_FLEET` and `WH_TOKEN` join the names the overlay may not state. The mark is not one of the identity
+variables, which a takeover forwards and a check loses.
 
-The runner replaces `bzw_`, `bzk_`, `bza_`, and `bzr_` tokens in the shared transcript normalizer, so its own page, what
-it ships, and what its judge reads are all clean, and in artifacts, questions, failure tails, and logs before they are
-stored.
+A takeover's shell gets neither `WR_FLEET` nor any of the last two rows: the person in it acts with their own sign-in.
+
+OpenCode 2 runs sessions on a service of the machine's own, and starts a subagent's session without its parent's
+environment. While `agent-access` is on, the driver applies the step's environment to each such session where it applies
+the permission rules, and to those a resumed session already has before it prompts, so a subagent has its step's access
+and no more. Until the driver's next look a new one has neither the mark nor the token
+(`decision:agent-access/subagent-window`). Taking a session over replaces its environment, and its subagents', with that
+of the shell it is opened from.
+
+`bzw_` joins the token pattern `epic:access-keys` keeps in `foundation/`, which spans and logs are already cleaned by.
+The runner replaces whatever the pattern matches in each binding's transcript normalizer, so its own page, what it
+ships, and what its judge reads are all clean, and in artifacts, questions, and failure tails before they are stored.
 
 ### Choosing and showing
 
@@ -186,6 +199,9 @@ stored.
 | `ChunkDetail`, `CadenceView`                                                                           | `run_as: RunAsView {kind, identity?}`, `run_as_editable: bool`                                          |
 | `winter hub chunk ingest`, `chunk set`, `item create`, `routine run`, `cadence create`, `cadence edit` | `--run-as builder \| person \| NAME`; an identity called `builder` or `person` is named by its id       |
 | `winter hub runner add`, `winter hub runner-host add`, and the board's Enroll dialog for a host        | Say that the machine will be trusted with the access of any work it runs, whoever's it is               |
+
+The options, the notice, and the shown lines are `winter hub`'s alone (`decision:agent-access/new-options`), and the
+parity suite lists the options as the native client's own.
 
 The board has no dialog that adds a host or a runner today. Enroll, which hands a host its token, is where it brings a
 machine in, so the notice goes there, and on any add dialog a later change brings.
@@ -268,9 +284,10 @@ resumed the same way: token first.
 ### Tracing
 
 `TraceGatedFastAPI`'s principal check accepts a step token, and continues its `traceparent` only when the trace id is
-`chunk_trace_id` of that token's chunk. Inside a fleet session the hub CLI opens its span under `BLIZZARD_TRACEPARENT`
-and posts it to the runner's receiver with the lease token, as the worker CLI does
-(`engineering:hub-acts-in-step-trace`). Requests carry `blizzard.caller = "agent"` and `blizzard.chunk.id`.
+`chunk_trace_id` of that token's chunk. Inside a fleet session `winter hub` opens its span under `WR_TRACEPARENT` and
+posts it to the runner's receiver with the lease token, as `winter runner` does for a worker
+(`engineering:hub-acts-in-step-trace`). Requests carry `blizzard.caller = "agent"` and `blizzard.chunk.id`, under the
+prefix the trace dictionary uses when they land, as `access-model`'s do.
 
 ## Data
 

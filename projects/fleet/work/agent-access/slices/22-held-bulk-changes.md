@@ -4,7 +4,7 @@ depends-on:
   - held-cadences
   - held-graphs
 code:
-  - blizzard/src/blizzard/hub/domain/config/authoring.py::ConfigAuthoring
+  - blizzard/src/winter_fleet/hub/domain/config/authoring.py::ConfigAuthoring
 ---
 
 # Hold files and handovers to the same condition

@@ -7,7 +7,7 @@ depends-on:
 
 # State the new rules in blizzard-context
 
-Brings Blizzard's domain model and architecture rules up to what the epic built, so later changes are planned and
+Brings Winter Fleet's domain model and architecture rules up to what the epic built, so later changes are planned and
 reviewed against it. Covers `product:work-identity`, `engineering:runner-token-unchanged`,
 `engineering:checked-at-the-hub`, and `engineering:hub-steps-apart` in `blizzard-context`. Spec
 [Domain](../spec.md#domain).
