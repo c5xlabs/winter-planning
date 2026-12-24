@@ -21,7 +21,8 @@ new requirements, spec, or slice file; `chore` moves a status or archives delive
 
 ## Checks
 
-A change passes the two checks CI runs before it lands, from the repository root:
+A change passes the two checks CI runs before it lands, from the repository root. `./scripts/check-build.sh` runs both
+and prints the command that fixes each failure.
 
 ```sh
 npx --yes dprint@0.55.2 check   # dprint fmt applies the format
