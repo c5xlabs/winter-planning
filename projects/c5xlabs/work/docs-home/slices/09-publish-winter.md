@@ -1,5 +1,6 @@
 ---
 name: publish-winter
+external: github:c5xlabs/sites#19
 depends-on:
   - epic:studio-page
   - docs-checks

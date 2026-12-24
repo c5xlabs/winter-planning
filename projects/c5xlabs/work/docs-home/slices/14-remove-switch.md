@@ -1,5 +1,6 @@
 ---
 name: remove-switch
+external: github:c5xlabs/sites#24
 depends-on:
   - forward-old-docs
 ---

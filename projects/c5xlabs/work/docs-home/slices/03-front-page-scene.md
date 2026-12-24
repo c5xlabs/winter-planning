@@ -1,5 +1,6 @@
 ---
 name: front-page-scene
+external: github:c5xlabs/sites#13
 depends-on:
   - front-page
 code:

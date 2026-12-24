@@ -1,5 +1,6 @@
 ---
 name: old-addresses
+external: github:c5xlabs/sites#18
 ---
 
 # Prove every old documentation address has a new page, and make the pages that forward

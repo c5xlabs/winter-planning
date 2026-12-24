@@ -1,5 +1,6 @@
 ---
 name: demo-pictures
+external: github:c5xlabs/sites#16
 code:
   - sites/sites/winter/scripts/sync.mjs::workspace
 ---

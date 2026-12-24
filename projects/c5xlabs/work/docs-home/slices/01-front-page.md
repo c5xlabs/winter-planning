@@ -1,5 +1,6 @@
 ---
 name: front-page
+external: github:c5xlabs/sites#11
 depends-on:
   - epic:studio-page
 code:

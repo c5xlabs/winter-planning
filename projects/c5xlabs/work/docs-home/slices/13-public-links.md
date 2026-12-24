@@ -1,5 +1,6 @@
 ---
 name: public-links
+external: github:c5xlabs/sites#23
 depends-on:
   - forward-old-docs
 ---

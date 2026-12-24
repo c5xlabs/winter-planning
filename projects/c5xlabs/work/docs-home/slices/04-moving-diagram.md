@@ -1,5 +1,6 @@
 ---
 name: moving-diagram
+external: github:c5xlabs/sites#14
 depends-on:
   - front-page-scene
 code:
