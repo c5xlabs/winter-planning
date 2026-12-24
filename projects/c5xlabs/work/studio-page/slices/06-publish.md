@@ -1,5 +1,6 @@
 ---
 name: publish
+external: github:c5xlabs/sites#6
 depends-on:
   - studio-page
 ---

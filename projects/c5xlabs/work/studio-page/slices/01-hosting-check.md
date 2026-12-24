@@ -1,5 +1,6 @@
 ---
 name: hosting-check
+external: github:c5xlabs/sites-infra#1
 code:
   - sites-infra/functions/site.js::handler
   - sites-infra/functions/preview.js::handler

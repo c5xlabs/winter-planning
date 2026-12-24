@@ -1,5 +1,6 @@
 ---
 name: rollback
+external: github:c5xlabs/sites#8
 depends-on:
   - publish
 ---

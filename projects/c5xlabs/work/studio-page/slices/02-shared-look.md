@@ -1,5 +1,6 @@
 ---
 name: shared-look
+external: github:c5xlabs/sites#2
 code:
   - sites/sites/studio/src/pages/index.astro
   - sites/sites/winter/src/pages/index.astro
