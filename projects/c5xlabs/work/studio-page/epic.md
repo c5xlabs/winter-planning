@@ -63,7 +63,7 @@ Acceptance:
 
 - The first screen on a phone shows the C5X Labs name and mark, one sentence on what the studio is, and a way to Winter.
 - The page names Paul Gross as the person behind it, using only what the owner's public profiles already say.
-- The page matches the design the owner has approved, in light and in dark.
+- The page matches the design the owner has approved, and is dark on every device: `decision:c5xlabs/dark-only`.
 
 ### A way onward (product:studio-links)
 
@@ -121,9 +121,3 @@ When a published change turns out to be wrong, the owner puts the earlier versio
 Acceptance:
 
 - One action restores a chosen earlier version within ten minutes, without a code change.
-
-## Open questions
-
-- **Product owner:** Whether the page stays dark for a visitor whose device asks for a light appearance, as the approved
-  design does. The recommendation is yes, because the scene is a night. Until the owner says otherwise it is built as
-  approved, and `product:studio-introduction` is checked with the device set to light and to dark.

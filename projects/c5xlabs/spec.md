@@ -26,12 +26,13 @@ c5xlabs/sites-infra               private repository; the Terraform for:
   AWS Budgets                     an email to the owner when a month passes $5
 ```
 
-| Name                             | DNS record                                                             |
-| -------------------------------- | ---------------------------------------------------------------------- |
-| `c5xlabs.com`, `www.c5xlabs.com` | Alias A and AAAA to the studio distribution                            |
-| `winter.c5xlabs.com`             | Alias A and AAAA to the Winter distribution, added when its site opens |
-| `*.preview.c5xlabs.com`          | Alias A and AAAA to the preview distribution                           |
-| Certificate validation           | CNAME records that ACM supplies, written by Terraform                  |
+| Name                             | DNS record                                                                         |
+| -------------------------------- | ---------------------------------------------------------------------------------- |
+| `c5xlabs.com`, `www.c5xlabs.com` | Alias A and AAAA to the studio distribution                                        |
+| `winter.c5xlabs.com`             | Alias A and AAAA to the Winter distribution, added when its site opens             |
+| `*.preview.c5xlabs.com`          | Alias A and AAAA to the preview distribution                                       |
+| Mail for `c5xlabs.com`           | MX and TXT records of the provider that forwards it; the domain is in use for mail |
+| Certificate validation           | CNAME records that ACM supplies, written by Terraform                              |
 
 ## Interfaces
 
@@ -111,7 +112,7 @@ Preview    https://pr-12-studio.preview.c5xlabs.com and https://pr-12-winter.pre
            A pull request from a fork gets the checks but no preview, because it is given no AWS access.
 Caching    hashed files: one year, immutable. Pages: revalidated by the browser on every visit.
 Checks     every page a change would publish, at 390 and 1440 px wide:
-             accessibility  axe finds no WCAG 2.2 A or AA violation, with the device set to light and to dark
+             accessibility  axe finds no WCAG 2.2 A or AA violation; pages have one, dark appearance
              speed          the front page's main content within 2.5 s, on Lighthouse's simulated mid-range phone
              link preview   its own title and description, and a picture that loads from the site
              requests       none to another host; words and links all present with scripts blocked

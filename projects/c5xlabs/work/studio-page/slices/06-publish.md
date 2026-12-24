@@ -18,6 +18,8 @@ Repository: `c5xlabs/sites`. Nothing publishes from this repository. Add the pub
 - Publishing follows the spec's [data layout](../../../spec.md#data): the release copy and its record first, then
   `live/` in the stated order with the stated headers, then an invalidation of every path, then the cleanup.
 - It then fetches the front page until its `release` tag names the new commit, and fails after five minutes.
+- A first version may already be in `live/`, copied there by hand before this workflow existed. The first publish
+  replaces it whole, and needs no release record of it.
 - Two publishes never overlap, and a running one is never cancelled.
 - Without the `HOSTING` variable it ends with a notice and changes nothing, so this can land before the owner has
   applied the hosting. The owner's first publish is then a run started by hand.

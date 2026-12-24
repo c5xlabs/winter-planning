@@ -17,7 +17,8 @@ acceptance of `product:studio-publishing`, and the proof of `product:accessible-
 ## Change
 
 - `sites:pages` opens every page of a built site in a real browser and checks accessibility, link previews, requests,
-  and that words and links survive without scripts.
+  and that words and links survive without scripts. The sites are dark only, so each page is checked in that one
+  appearance.
 - `sites:speed` measures the front page as the spec states. It takes the median of three runs.
 - Both take the site to check. CI runs them for the studio site only, because Winter's is not published yet.
 - CI runs both on every push and pull request, and names in its output the page and the rule that failed. The matrix

@@ -1,5 +1,19 @@
 # C5X Labs decisions
 
+## One dark appearance (decision:c5xlabs/dark-only)
+
+**Decider:** product owner
+
+Both sites are dark for every visitor, documentation included, and have no light version, because the approved scenes
+are a night. A device that asks for a light appearance gets the same page.
+
+## Licence of the sites (decision:c5xlabs/sites-licence)
+
+**Decider:** product owner
+
+The code in `c5xlabs/sites` keeps the FSL-1.1-ALv2 licence of the sister Winter repositories. All rights are reserved on
+the words, the designs, and the logo.
+
 ## The approved designs (decision:c5xlabs/site-designs)
 
 **Decider:** product owner
@@ -7,6 +21,9 @@
 `c5xlabs.com` is built from the design named Gate and Winter's front page from the one named Headlight, both with their
 words as written, because together they are one walk: through the C5X Labs mark and into Winter. The designs are kept in
 the public sites repository, and so are the logo files the sites use.
+
+Winter's front page is built whole, its features section included, rather than opening without the features and gaining
+them later.
 
 ## DNS service (decision:c5xlabs/dns-service)
 
