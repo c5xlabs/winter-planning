@@ -20,7 +20,7 @@ documentation on the same site that matches the release they install.
 
 | Epic                        | Status  |
 | --------------------------- | ------- |
-| `epic:docs-home`            | planned |
+| `epic:docs-home`            | ready   |
 | `epic:winter-features`      | planned |
 | `epic:docs-follow-releases` | planned |
 

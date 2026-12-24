@@ -23,9 +23,9 @@ sites, their shared look, and the owner's own hosting.
 
 ## Left for later
 
-- Winter's own site and the documentation's move belong to `epic:docs-home`. Until then the Winter link goes to its
-  GitHub repository and the documentation link to the address in use today. The copied documentation is not published
-  from the new repository before that epic's switch.
+- Winter's own site and the documentation's move belong to `epic:docs-home`, which also turns this page's Winter link
+  from its GitHub repository to `winter.c5xlabs.com`. The copied documentation is not published from the new repository
+  before that epic's switch.
 - Shared images and videos belong to `epic:shared-assets`.
 
 ## What this epic is not
