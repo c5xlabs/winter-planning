@@ -3,8 +3,8 @@ name: end-key-streams
 depends-on:
   - key-routes
 code:
-  - blizzard/src/blizzard/hub/api/events.py::events_stream
-  - blizzard/src/blizzard/foundation/events/broker.py::EventBroker.end_session
+  - blizzard/src/winter_fleet/hub/api/events.py::events_stream
+  - blizzard/src/winter_fleet/foundation/events/broker.py::EventBroker.end_session
 ---
 
 # Event streams end with their key
