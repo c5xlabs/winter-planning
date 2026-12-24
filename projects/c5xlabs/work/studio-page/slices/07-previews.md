@@ -1,5 +1,6 @@
 ---
 name: previews
+external: github:c5xlabs/sites#7
 depends-on:
   - publish
 ---

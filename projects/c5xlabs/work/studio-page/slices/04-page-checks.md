@@ -1,5 +1,6 @@
 ---
 name: page-checks
+external: github:c5xlabs/sites#4
 depends-on:
   - studio-page
 code:

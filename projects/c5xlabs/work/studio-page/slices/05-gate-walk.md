@@ -1,5 +1,6 @@
 ---
 name: gate-walk
+external: github:c5xlabs/sites#5
 depends-on:
   - studio-page
 code:

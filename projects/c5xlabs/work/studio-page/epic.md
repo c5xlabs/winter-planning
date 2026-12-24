@@ -2,6 +2,7 @@
 epic: studio-page
 refinement: outline
 status: ready
+external: github:c5xlabs/sites#1
 ---
 
 # Studio page

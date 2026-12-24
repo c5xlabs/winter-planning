@@ -1,5 +1,6 @@
 ---
 name: studio-page
+external: github:c5xlabs/sites#3
 depends-on:
   - shared-look
 code:
