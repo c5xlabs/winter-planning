@@ -14,3 +14,19 @@ Each scope of settings has its own group, named for who controls it, and all thr
 tenant's, controlled by its admins, and `blizzard runner settings` a runner host's, with no tenant layer. The hub-wide
 settings sit under `hub admin`, beside the hub administrator's other verbs and their `/api/admin` routes, rather than
 inside the tenant's group, so a tenant's group never reaches past its tenant.
+
+## Which client gains new commands (decision:new-client-commands)
+
+**Decider:** product owner
+
+New commands and options go to the Rust clients alone, `winter hub` and `winter runner`. The Python client leaves in
+0.9, so a second copy would be written to be deleted. Maintenance of the host itself that exists only in `winter-fleet`
+stays there.
+
+## What a credential's value opens with (decision:credential-prefixes)
+
+**Decider:** product owner
+
+An access key opens with `wfk_`, an MCP connection's access and refresh tokens with `wfa_` and `wfr_`, and the token
+issued to an agent's work with `wfw_`. Secret scanners are given the prefix, so none of them can change once a
+credential has been issued, and one taken from the product's former name would have stayed for good.
