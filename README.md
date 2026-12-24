@@ -17,6 +17,7 @@ inside each, one folder per initiative or standalone epic, with an initiative's 
 | `projects/platform/`                                  | The platform: the `winter` launcher, distribution, and the extension contract                                                                |
 | `projects/workspace/`                                 | Winter Workspace: repositories, feature environments, and services for agents                                                                |
 | `projects/fleet/`                                     | Winter Fleet: a hub and its runners, running coding agents unattended                                                                        |
+| `projects/sites/`                                     | The public sites: C5X Labs' own page, and Winter's site with the documentation beneath it                                                    |
 | `projects/<project>/charter/`                         | The project's mission, and the personas only that project serves                                                                             |
 | `projects/<project>/milestones.md`                    | The project's unreached milestones, in the order they are meant to be reached, then any evergreen one, then the ideas no milestone needs yet |
 | `projects/<project>/delivered.md`                     | The project's reached milestones, newest first                                                                                               |
