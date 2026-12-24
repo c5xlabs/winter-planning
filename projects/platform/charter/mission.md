@@ -28,8 +28,8 @@ These outcomes serve `persona:senior-se`, `persona:harness-engineer`, and `perso
    releases because the contract it speaks is versioned.
 4. **One command shape.** Whichever product they use, commands are found, named, and answered the same way, so learning
    one product teaches the shape of the others.
-5. **Tools they can carry.** `persona:harness-engineer` can adapt the open-source platform and reuse their extensions
-   across projects without rebuilding them around each project's choice of Winter products.
+5. **Tools they can carry.** `persona:harness-engineer` can adapt the source-available platform and reuse their
+   extensions across projects without rebuilding them around each project's choice of Winter products.
 6. **Shared tools, governed use.** `persona:application-architect` can make selected versions and extensions part of a
    team's development setup, while `persona:harness-engineer` can use those same tools independently on another project.
 
