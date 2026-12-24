@@ -17,7 +17,8 @@ Tells open pages when a sentinel changes or speaks. Delivers the live half of `p
 ## Change
 
 - Adds `sentinel-changed` and `sentinel-turns` to the hub's event stream, published after the write they tell of.
-- Each goes only to a subscriber who sees the whole of the area concerned. `sentinel-turns` carries no text.
+- `touches` gains `AllOf(area)`. Each frame goes only to a subscriber who sees the whole area: the identity's for
+  `sentinel-changed`, the conversation's for `sentinel-turns`. `sentinel-turns` carries no text.
 
 ## Acceptance
 

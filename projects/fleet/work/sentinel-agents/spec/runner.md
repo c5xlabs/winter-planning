@@ -120,7 +120,7 @@ get around (`engineering:sentinel-tools`).
     "required": ["args"],
     "additionalProperties": false,
     "properties": {
-      "args": { "type": "array", "items": { "type": "string" } }, // ["chunk", "show", "ch_01J…"]
+      "args": { "type": "array", "items": { "type": "string" } }, // ["chunk", "get", "ch_01J…"]
       "stdin": { "type": "string" }
     }
   }
@@ -133,9 +133,8 @@ each call
      A call made before `started` is answered waits for it, within the call's own time limit. Refused if `started` fails,
      and after the wake closes.
   2. run the hub client the conversation started with (below), argv as given, never through a shell, in the conversation's
-     directory, with a cleared environment and: the variables agent-access gives an agent that may act on the hub, holding
-     the wake's token, the hub's URL, and the tenant; WR_LEASE_TOKEN (the secret), WR_WORKER_URL, and WR_TRACEPARENT, as a
-     worker has them; WH_SENTINEL=1; and WH_CALL_ID, a new call_<ulid>
+     directory, with a cleared environment and: WR_FLEET=1, WH_TOKEN (the wake's token), WH_URL, and WH_TENANT, as agent-access gives
+     an agent-operator; WR_LEASE_TOKEN (the secret), WR_WORKER_URL, and WR_TRACEPARENT, as a worker has them; WH_SENTINEL=1; and WH_CALL_ID, a new call_<ulid>
   3. answer with its exit code, stdout, and stderr, 64 KiB in all, and the call id. Time limit: 120 s
 ```
 

@@ -13,8 +13,9 @@ released before they do anything, and only additions to them are free from then 
 A sentinel runs the Winter Fleet CLI through one tool the runner supplies, which takes a command's arguments and runs it
 with no shell. Allowing a shell and only the CLI's commands in it was tried: Claude Code still ran `ls` and `id` under
 such a rule, and its documentation says these rules are no security boundary. The CLI it runs is the native
-`winter hub`, since the Python client is leaving, so a host whose runners serve sentinels has the hub client installed
-beside the runner's. **Decider:** engineering.
+`winter hub`, which alone gains new commands (`decision:new-client-commands`), so a host whose runners serve sentinels
+has the hub client installed beside the runner's. The tool's own server, `winter-fleet runner sentinel-tool`, is a part
+of the runner that a harness starts, not a command for a person. **Decider:** engineering.
 
 ## Interval wakes keep their own time (decision:sentinel-agents/interval-wakes)
 
