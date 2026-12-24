@@ -80,7 +80,7 @@ These checks leave Workspace promotion and replacement pending verification rath
 builds ([0.6.0 source](https://github.com/paul-gross/blizzard/tree/5600658a521023586d1defabc669367852bb230c),
 [worker cutover](https://github.com/paul-gross/blizzard/commit/1a4e834acd01882314d85d0365002dc95bc9bd19),
 [Rust source](https://github.com/paul-gross/winter/tree/85098ce718135dd0a330711dda74b3b706945856),
-[promotion slice](../../../workspace/work/rust-adoption/workspace-release/slices/17-official-promotion.md),
+[promotion slice](../../../workspace/delivered/rust-adoption/workspace-release/slices/17-official-promotion.md),
 [current Workspace releases](https://api.github.com/repos/c5xlabs/winter-workspace/releases?per_page=5),
 [old repository releases](https://api.github.com/repos/paul-gross/winter/releases?per_page=5)).
 
