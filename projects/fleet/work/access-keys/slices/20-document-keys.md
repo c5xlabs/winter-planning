@@ -17,7 +17,7 @@ have to be published, and `product:manage-keys`.
 - `docs/deployment/human-auth.md` covers creating, installing, replacing, and revoking a key, approving a code, adding a
   runner host with a key, the credential order, and the scanner pattern. `docs/deployment/config-documents.md` and
   `docs/deployment/config-changes.md` cover the tenant's lifetime limit.
-- The CLI's own `connection` context topic says how a machine without a browser gets access and how to name a key.
+- The `connection` topic of `winter hub context` says how a machine without a browser gets access and how to name a key.
 - Each says that the feature waits on its flag, until `turn-on-keys` removes that.
 
 ## Acceptance

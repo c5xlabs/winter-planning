@@ -3,8 +3,8 @@ name: attribute-key-acts
 depends-on:
   - present-key
 code:
-  - blizzard/src/blizzard/foundation/platform_tracing/attributes.py::Caller
-  - blizzard/src/blizzard/hub/api/auth_session.py::granted
+  - blizzard/src/winter_fleet/foundation/platform_tracing/attributes.py::Caller
+  - blizzard/src/winter_fleet/hub/api/auth_session.py::granted
 ---
 
 # Acts and spans that name the key
@@ -16,14 +16,15 @@ Records what a key does under its name, its identity, and its person. Delivers `
 
 - An act done with a key has `via: "key"`, the key's id, and its name at the time.
 - Its spans carry `blizzard.caller = "key"` and `blizzard.access_key.id`, which join the trace dictionary as additions.
-- The chunk's detail on the board and `hub chunk acts` in both CLIs show the key, the identity if any, and the person.
+- The chunk's detail on the board and `winter hub chunk acts` show the key, the identity if any, and the person.
 
 ## Acceptance
 
 - A chunk requeued through `grok-bot`'s key has an act naming the identity, the key, and the person. The same person's
   requeue by session names only the person (`blizzard:component-test-scoped`).
 - The act keeps the key's name after the key ends (`blizzard:component-test-scoped`).
-- The chunk's detail renders both acts (`web:unit-test-scoped`), and both clients print them alike (`fleet-cli:slice`).
+- The chunk's detail renders both acts (`web:unit-test-scoped`), and `winter hub chunk acts` prints them
+  (`fleet-cli:slice`).
 - The trace dictionary and its goldens match (`blizzard:trace-contract`), and no span carries the key's value
   (`blizzard:component-test-scoped`).
 

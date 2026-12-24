@@ -17,6 +17,6 @@ assistant on a signed-in person's machine has to name its key.
 
 ## Acceptance
 
-- Each command it shows is in the exported CLI contract, checked by reading it against `contracts/cli/hub.json`
-  (`blizzard:cli-contract` keeps that document true).
-- The Markdown passes the repository's declared checks, `dprint check` and `rumdl check .`.
+- Each command it shows is in the client's grammar, checked by reading it against `projects/hub-cli/commands.json` in
+  Winter Fleet (`fleet-cli:slice` keeps that document true).
+- The Markdown is in order (`blizzard-usage:markdown-format`, `blizzard-usage:markdown-lint`).

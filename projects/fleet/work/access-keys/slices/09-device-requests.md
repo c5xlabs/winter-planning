@@ -3,8 +3,9 @@ name: device-requests
 depends-on:
   - tenant-key-lifetime
 code:
-  - blizzard/src/blizzard/hub/store/schema.py::GLOBAL_TABLES
-  - blizzard/src/blizzard/hub/auth/throttle.py::IpThrottle
+  - blizzard/src/winter_fleet/hub/store/schema.py::GLOBAL_TABLES
+  - blizzard/src/winter_fleet/hub/auth/throttle.py::IpThrottle
+  - blizzard/src/winter_fleet/foundation/origin.py::Origin
 ---
 
 # A machine's request for a code
@@ -29,5 +30,6 @@ answer. Delivers `engineering:standard-device-grant`'s request, interval, and er
 - The eleventh request in a moment from one address answers 429 (`blizzard:component-test-scoped`).
 - `verification_uri` follows `public_url`, or the request's base URL when that is unset, and no answer carries a link
   with the code filled in (`blizzard:component-test-scoped`).
-- The revision walks up and down (`blizzard:unit-test-scoped`), and the store and OpenAPI documents match
-  (`blizzard:store-contract`, `blizzard:openapi-drift`, `web:client-drift`).
+- The revision walks up and down (`blizzard:component-test-scoped`). The store and OpenAPI documents match, and the
+  change note names the flag (`blizzard:store-contract`, `blizzard:openapi-drift`, `web:client-drift`,
+  `fleet-cli:slice`, `blizzard:change-notes`).

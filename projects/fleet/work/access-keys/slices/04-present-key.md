@@ -4,11 +4,11 @@ depends-on:
   - key-record
   - tenant-key-lifetime
 code:
-  - blizzard/src/blizzard/hub/api/auth_session.py::tenant_for_request
-  - blizzard/src/blizzard/hub/api/auth_session.py::resolve_identity
-  - blizzard/src/blizzard/hub/api/me.py::me
-  - blizzard/src/blizzard/hub/api/idp.py::authorize
-  - blizzard/src/blizzard/hub/api/trace_continuation.py::TraceGatedFastAPI
+  - blizzard/src/winter_fleet/hub/api/auth_session.py::tenant_for_request
+  - blizzard/src/winter_fleet/hub/api/auth_session.py::resolve_identity
+  - blizzard/src/winter_fleet/hub/api/me.py::me
+  - blizzard/src/winter_fleet/hub/api/idp.py::authorize
+  - blizzard/src/winter_fleet/hub/api/trace_continuation.py::principal_check
 ---
 
 # A key admitted as a caller
@@ -46,7 +46,8 @@ through [the one check](../../access-model/spec/reach.md#the-check).
   (`blizzard:component-test-scoped`).
 - With sign-in off, and with the flag off, a `bzk_` bearer gets the answer the spec and the flag's decision give it
   (`blizzard:component-test-scoped`).
-- The OpenAPI document and the board's client match (`blizzard:openapi-drift`, `web:client-drift`).
+- The OpenAPI document, the board's client, and the clients' bound contract match, and the change note names the flag
+  (`blizzard:openapi-drift`, `web:client-drift`, `fleet-cli:slice`, `blizzard:change-notes`).
 
 ## Out of scope
 

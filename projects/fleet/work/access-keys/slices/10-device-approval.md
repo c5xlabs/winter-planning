@@ -4,8 +4,8 @@ depends-on:
   - device-requests
   - key-routes
 code:
-  - blizzard/src/blizzard/hub/auth/service.py::AuthService.mint_session
-  - blizzard/src/blizzard/hub/auth/memberships.py::TenantMembers.change
+  - blizzard/src/winter_fleet/hub/auth/service.py::AuthService.mint_session
+  - blizzard/src/winter_fleet/hub/auth/memberships.py::TenantMembers.change
 ---
 
 # A person decides a code
@@ -18,7 +18,7 @@ machine's next poll ([the flow](../spec.md#a-code-from-request-to-credential)). 
 
 - Lookup, approval, and denial answer a session cookie whose `Origin` is the hub's own, and nothing else.
 - Approval stores a sign-in or a key's settings, judged by `creation_refusal`. The redeeming poll judges again, creates
-  the session or key, and marks the request used, in one unit.
+  the session or key, and marks the request used, in one unit. A key's act names the approver.
 - Failed entries are counted per person and per client address.
 - Ending a membership also denies the codes its person approved for a key in that tenant and nobody has redeemed, in the
   same transaction.
@@ -37,4 +37,6 @@ machine's next poll ([the flow](../spec.md#a-code-from-request-to-credential)). 
   (`blizzard:component-test-scoped`).
 - A key, a bearer session, and a foreign `Origin` are each refused all three routes (`blizzard:component-test-scoped`).
 - Two polls that redeem one request at once issue one credential (`blizzard:postgres-uow-concurrency`).
-- The documents match (`blizzard:openapi-drift`, `web:client-drift`).
+- The act that creates the key names the approver, `via` their session (`blizzard:component-test-scoped`).
+- The documents match, and the change note names the flag (`blizzard:openapi-drift`, `web:client-drift`,
+  `fleet-cli:slice`, `blizzard:change-notes`).

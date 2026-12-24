@@ -1,5 +1,25 @@
 # Access keys decisions
 
+## Which client gains the new commands (decision:access-keys/new-commands)
+
+**Decider:** product owner
+
+**Open.** Whether the commands and options this epic adds go to `winter hub` alone, as
+`decision:access-model/new-commands` settled for that epic, or to the Python client too, which leaves in 0.9. The spec
+and slices are written for `winter hub` alone, which is recommended for the same reason: a second copy would be written
+to be deleted. Until it leaves, the Python client then knows sign-ins only. It blocks
+[tenant-key-lifetime](./slices/03-tenant-key-lifetime.md) and [cli-manage-keys](./slices/11-cli-manage-keys.md).
+
+## What a key's value opens with (decision:access-keys/token-prefix)
+
+**Decider:** product owner
+
+**Open.** Whether a key opens with `bzk_`, from the product's former name, or with a Winter Fleet prefix such as `wfk_`.
+Secret scanners are given the prefix, so it cannot change once a key has been issued. The recommendation is `wfk_`, and
+`wfa_`, `wfr_`, and `wfw_` for the tokens of `epic:mcp-server` and `epic:agent-access`, chosen together before the first
+one ships. All three specs say `bz` until then. It blocks [key-record](./slices/01-key-record.md) and
+`engineering:key-recognizable`.
+
 ## Only people create keys and connections (decision:access-keys/people-create-keys)
 
 **Decider:** product owner

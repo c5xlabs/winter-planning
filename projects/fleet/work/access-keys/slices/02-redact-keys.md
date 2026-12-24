@@ -3,8 +3,8 @@ name: redact-keys
 depends-on:
   - key-record
 code:
-  - blizzard/src/blizzard/foundation/platform_tracing/redaction.py::RedactingExporter
-  - blizzard/src/blizzard/foundation/logging.py::LogFormat.apply
+  - blizzard/src/winter_fleet/foundation/platform_tracing/redaction.py::RedactingExporter
+  - blizzard/src/winter_fleet/foundation/logging.py::LogFormat.apply
 ---
 
 # Keys redacted from spans and logs
