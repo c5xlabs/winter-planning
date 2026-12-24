@@ -1,4 +1,4 @@
-# The first-time visitor (persona:sites/first-time-visitor)
+# The first-time visitor (persona:c5xlabs/first-time-visitor)
 
 A person who followed a link and has a minute to spare.
 

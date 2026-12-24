@@ -33,8 +33,8 @@ It has no blog, news, contact form, mailing list, or page per product.
 
 ## Depends on
 
-- `decision:sites/dns-service`, which is still open.
-- The owner's confirmation of the hosting repository's name, under `decision:sites/infrastructure-repository`.
+- `decision:c5xlabs/dns-service`, which is still open.
+- The owner's confirmation of the hosting repository's name, under `decision:c5xlabs/infrastructure-repository`.
 - The approved design for the page.
 
 ## Requirements
@@ -45,7 +45,7 @@ The owner can hand the sites' tickets to the fleet, because the work has its rep
 
 Acceptance:
 
-- `c5xlabs/sites` exists as `decision:sites/repository-origin` describes, with the documentation, the studio page, and
+- `c5xlabs/sites` exists as `decision:c5xlabs/repository-origin` describes, with the documentation, the studio page, and
   Winter's front page each in a part of its own.
 - The publishing workflow that came with the copy is removed before it can run, so the documentation still has one
   public address.

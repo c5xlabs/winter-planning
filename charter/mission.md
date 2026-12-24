@@ -20,8 +20,8 @@ own, adapt, and carry their automation between projects, and be useful without r
 Adjacent infrastructure belongs behind an integration with a dedicated tool or provider rather than being rebuilt
 without a software-development need.
 
-The public sites that present the suite and its maker are planned beside the products in `projects/sites/`. They are not
-products of the suite, so their own charter, not this filter, decides what belongs on them.
+C5X Labs itself, meaning its public presence, brand, and shared assets, is planned beside the products in
+`projects/c5xlabs/`. It is not a product of the suite, so its own charter, not this filter, decides what belongs there.
 
 ## Success criteria
 

@@ -1,9 +1,11 @@
 # Mission
 
-The sites are where a person who has heard of C5X Labs or Winter finds out what it is, who makes it, and how to start.
-C5X Labs is one person's studio: Paul Gross builds Winter there and publishes it for other people to use. There are two
-sites. `c5xlabs.com` is the studio's own page, small and striking. `winter.c5xlabs.com` is Winter's site, with its
-features on the front pages and its documentation beneath them.
+This is the project for C5X Labs itself: its public presence, its brand, and the assets its sites and products share.
+C5X Labs is one person's studio, where Paul Gross builds Winter and publishes it for other people to use. The project
+serves the person who has heard of C5X Labs or Winter and wants to know what it is, who makes it, and how to start.
+
+Its first work is two websites. `c5xlabs.com` is the studio's own page, small and striking. `winter.c5xlabs.com` is
+Winter's site, with its features on the front pages and its documentation beneath them.
 
 | Site                 | Who arrives                                                                                                     | Pages                                                    | What they do next                                                                  | Where the content comes from                                                                            | How it stays current                                                                          |
 | -------------------- | --------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
@@ -12,11 +14,20 @@ features on the front pages and its documentation beneath them.
 
 The message, and what each page should convince a visitor of, are in the [vision](./vision.md).
 
+## What belongs to the products
+
+What a product does, and what its documentation has to explain, is planned in that product's own project: `platform`,
+`workspace`, or `fleet`. This project owns the sites that publish it: their look, structure, hosting, and publishing. A
+gap in Winter Fleet's documentation is therefore Fleet's work, and a page that is hard to find or read on a phone is
+work here.
+
 ## Scope filter
 
-Something belongs on a site when it helps a visitor understand what C5X Labs makes, judge whether a product suits them,
-or start using it, and when one person can keep it true. It does not belong if it needs regular upkeep nobody has agreed
-to do, or repeats what a product's repository, its documentation, or the owner's blog already says better.
+Work belongs in this project when it concerns how C5X Labs presents itself, or how its sites publish what the products
+supply. Something belongs on a site when it helps a visitor understand what C5X Labs makes, judge whether a product
+suits them, or start using it, and when one person can keep it true. It does not belong if it needs regular upkeep
+nobody has agreed to do, or repeats what a product's repository, its documentation, or the owner's blog already says
+better.
 
 ## Success criteria
 

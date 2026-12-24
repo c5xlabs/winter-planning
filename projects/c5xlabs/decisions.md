@@ -1,6 +1,6 @@
-# Site decisions
+# C5X Labs decisions
 
-## DNS service (decision:sites/dns-service)
+## DNS service (decision:c5xlabs/dns-service)
 
 **Decider:** product owner
 
@@ -8,15 +8,15 @@
 recommendation is to move it, while the registration stays where it is: a Route 53 alias points the bare domain straight
 at CloudFront, and Terraform then manages every record and certificate check, for about $0.50 a month.
 
-## The planned Fleet documentation site (decision:sites/fleet-documentation-site)
+## Who plans the documentation (decision:c5xlabs/product-boundary)
 
 **Decider:** product owner
 
-**Open.** Whether `epic:fleet/documentation`, which plans a separate documentation site for Winter Fleet, is rewritten
-to target Winter's one site or dropped; it blocks no epic here. The recommendation is to keep only the parts today's
-Fleet section lacks and point them at Winter's site.
+What a product's documentation and features need is planned in that product's own project, and `c5xlabs` plans the sites
+that publish them: the look, structure, hosting, and publishing. `epic:fleet/documentation` is therefore Fleet's plan
+for its own documentation, published through Winter's site rather than a separate one.
 
-## Where the infrastructure code lives (decision:sites/infrastructure-repository)
+## Where the infrastructure code lives (decision:c5xlabs/infrastructure-repository)
 
 **Decider:** product owner
 
@@ -25,7 +25,7 @@ pull request to a public repository can propose a change to DNS or permissions; 
 public in the project's [spec](./spec.md). Its working name is `c5xlabs/sites-infra`, which the owner confirms before it
 is created.
 
-## How the sites repository starts (decision:sites/repository-origin)
+## How the sites repository starts (decision:c5xlabs/repository-origin)
 
 **Decider:** product owner
 
@@ -34,7 +34,7 @@ documentation is one part beside the studio page and Winter's front page. It is 
 transfer, because the documentation's current address works only while a repository named `winter-docs` exists under the
 owner's account.
 
-## When the documentation switches (decision:sites/documentation-switch)
+## When the documentation switches (decision:c5xlabs/documentation-switch)
 
 **Decider:** product owner
 
@@ -43,14 +43,14 @@ is live; then `winter-docs` changes in one step to nothing but forwarding pages,
 checked. Until the switch the copy in `c5xlabs/sites` is seen only in previews, so readers and search engines never have
 two versions to choose between.
 
-## Hosting (decision:sites/hosting)
+## Hosting (decision:c5xlabs/hosting)
 
 **Decider:** product owner
 
 The sites are static files in S3 served by CloudFront, on the owner's own AWS infrastructure and defined in Terraform.
 The owner wants to run it themselves, and it reuses a pattern they already run for another static host.
 
-## Repositories (decision:sites/repositories)
+## Repositories (decision:c5xlabs/repositories)
 
 **Decider:** product owner
 
@@ -58,7 +58,7 @@ Every public C5X Labs site lives in one repository, `c5xlabs/sites`, so they sha
 stays apart from the application repositories, and from any repository that later combines them, because the
 documentation spans several products.
 
-## Site framework (decision:sites/framework)
+## Site framework (decision:c5xlabs/framework)
 
 **Decider:** product owner
 

@@ -17,21 +17,21 @@ reading the repository.
 
 ## The outcome
 
-They have somewhere to be sent instead: a documentation site at `paul-gross.github.io/blizzard-docs/`, structured the
-way [winter's](https://paul-gross.github.io/winter-docs/) is. Winter's site is the working pattern to copy rather than
-re-derive.
+They have somewhere to be sent instead: a Fleet section in Winter's documentation, on the site that the other Winter
+products share. This epic plans what that section says. `epic:c5xlabs/docs-home` plans the site itself: its address,
+look, hosting, and publishing.
 
 ## Requirements
 
-### A site of its own (product:docs-site)
+### A home on Winter's site (product:docs-site)
 
-The documentation is published at `paul-gross.github.io/blizzard-docs/` and releases on its own cadence rather than
-blizzard's.
+Fleet's documentation is published as a section of Winter's documentation site, and a correction to it does not wait for
+a Fleet release.
 
 Acceptance:
 
-- The site is reachable at its address.
-- A documentation change publishes without waiting for a blizzard release.
+- The Fleet section is reachable from the front of Winter's documentation.
+- A documentation change publishes without waiting for a Fleet release.
 
 ### Getting started (product:getting-started)
 

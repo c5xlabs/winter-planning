@@ -1,6 +1,6 @@
-# Site requirements
+# C5X Labs requirements
 
-These bind every epic of the sites project.
+These bind every epic of the `c5xlabs` project.
 
 ## Honest about its size (product:honest-studio)
 
