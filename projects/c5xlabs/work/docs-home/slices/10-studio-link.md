@@ -1,5 +1,6 @@
 ---
 name: studio-link
+external: github:c5xlabs/sites#20
 depends-on:
   - epic:studio-page
 code:

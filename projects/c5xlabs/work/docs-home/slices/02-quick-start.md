@@ -1,5 +1,6 @@
 ---
 name: quick-start
+external: github:c5xlabs/sites#12
 depends-on:
   - front-page
 ---

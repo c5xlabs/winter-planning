@@ -1,5 +1,6 @@
 ---
 name: docs-checks
+external: github:c5xlabs/sites#17
 depends-on:
   - front-page
   - docs-look

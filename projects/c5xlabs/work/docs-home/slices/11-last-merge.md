@@ -1,5 +1,6 @@
 ---
 name: last-merge
+external: github:c5xlabs/sites#21
 depends-on:
   - demo-pictures
   - old-addresses

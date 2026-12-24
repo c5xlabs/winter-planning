@@ -1,6 +1,9 @@
 ---
 name: forward-old-docs
+external: github:c5xlabs/sites#22
 depends-on:
+  - quick-start
+  - moving-diagram
   - last-merge
 ---
 
