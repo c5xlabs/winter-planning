@@ -3,6 +3,15 @@
 The record of the destinations Winter Workspace has reached, newest first, each with the epics that carried it there. It
 is a record of what people can now do, not a status board.
 
+## Replace the Python Workspace tool (milestone:rust-workspace-parity)
+
+An engineer can install Winter Workspace with `winter install` and use it in place of the Python tool, knowing what
+works as before and which commands, options, and platforms differ.
+
+| Epic                                   | Notes                                                                                       |
+| -------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `epic:rust-adoption/workspace-release` | Workspace 0.1.0 published from its own repository and run through `winter workspace` (#841) |
+
 ## Use my tools from the dashboard (milestone:dashboard-plugins)
 
 An engineer can open the selected worktree in their editor, compare a whole environment, and see which merge request

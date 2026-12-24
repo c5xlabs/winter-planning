@@ -2,12 +2,41 @@
 
 ## Provider platform support (decision:supported-systems)
 
-**Decider:** product owner and engineering
+**Decider:** product owner
 
-**Open.** Choose supported service-provider combinations and external runtime prerequisites within the shared CLI
-baseline governed by `engineering:cli-runtime-baseline`; this blocks provider coverage acceptance for
-`milestone:rust-workspace-parity`. Minimum OS/libc versions are settled once by
-`decision:platform/release-automation/release-build-baseline`, not separately for Workspace.
+The docker, process-compose, and tmux providers are supported on Linux. On macOS docker is the provider to use, though
+no test runs it there yet; stopping and restarting tmux services is wanted there and tracked by
+[winter-workspace#922](https://github.com/c5xlabs/winter-workspace/issues/922), while cleaning up after a crashed
+process-compose daemon stays unsupported. For tmux this amends the Linux-only clause of
+`decision:running-environments/provider-tmux/recovery-identity`: signalling on macOS is allowed once Workspace can prove
+that a process is its own, and an unproven session is still never touched. Minimum OS and libc versions are settled by
+`decision:platform/release-automation/release-build-baseline`.
+
+## Command vocabulary (decision:command-vocabulary)
+
+**Decider:** product owner
+
+The command names are the released component's, not the reference tool's, so that each group names what it acts on:
+
+- `ws init` is `setup`, and `ws init NAME` is `env create NAME`; `ws list`, `ws destroy`, `ws clean`, and `ws index` are
+  in the `env` group, and `winter env SCOPE` is `env export SCOPE`.
+- The other `ws` Git commands are at the root, such as `status`, `fetch`, and `push`, and `merge` takes its targets
+  first: `merge TARGET... REF`.
+- `winter clean` is `provision clean`, which cleans only with `--confirm-clean`, and `ws update` is `standalone update`,
+  with `standalone freeze` for its `--freeze`.
+- `ws worktrees`, `ws fingerprint`, `graph`, `agents`, and `space` are `inspect worktrees`, `inspect fingerprint`,
+  `inspect dependencies`, `inspect agents`, and `inspect path`.
+
+Other option names, the `--json` shapes, and the exit codes `0`, `1`, `2`, `126`, `130`, and provider passthrough still
+follow the reference tool. This overtakes the command names in the delivered epics' specs.
+
+## Slash commands and the tmux agent left out (decision:agent-helpers-left-out)
+
+**Decider:** product owner
+
+The reference tool's slash commands (`/ws`, `/ws-init`, `/ws-fetch`, `/ws-pull`, `/ws-push`) and the tmux extension's
+`app-runner` agent are not carried over, because agents run the commands directly and read their guidance from
+`winter workspace context`.
 
 ## Parity review at the replacement milestone (decision:parity-review)
 
@@ -82,14 +111,6 @@ The binary reproduces the reference tool's observable function by default, defec
 observe, such as atomic writes and locks, is allowed. Each change of function — what a command does, accepts, refuses,
 writes, or reports as data — is put to the product owner individually and, when accepted, recorded as a decision of the
 epic that owns the behaviour; a difference of text or format alone falls under `decision:functional-parity`.
-
-## Command vocabulary (decision:command-vocabulary)
-
-**Decider:** product owner and engineering
-
-The binary mirrors the reference tool's command tree, option names, and per-command `--json` shapes, with exit codes
-`0`, `1`, `2`, `126`, `130`, and provider passthrough. The contract is the component runtime's command surface, output
-formats, and results specs.
 
 ## Configuration transition (decision:configuration-transition)
 
