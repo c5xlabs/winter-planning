@@ -4,7 +4,7 @@ depends-on:
   - send-turns-and-usage
   - work-through-the-queue
 code:
-  - blizzard/src/blizzard/runner/lifecycle/restart_resume.py::RestartResume
+  - blizzard/src/winter_fleet/runner/lifecycle/restart_resume.py::RestartResume
 ---
 
 # Stop and restart cleanly

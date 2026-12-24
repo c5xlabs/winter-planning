@@ -1,5 +1,6 @@
 ---
 name: access-spans
+external: github:c5xlabs/winter-fleet#3015
 depends-on:
   - one-gate
 code:

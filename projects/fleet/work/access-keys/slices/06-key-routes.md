@@ -1,10 +1,10 @@
 ---
 name: key-routes
 depends-on:
-  - present-key
+  - attribute-key-acts
 code:
-  - blizzard/src/blizzard/hub/app.py::create_app
-  - blizzard/src/blizzard/hub/api/problems.py::permission_required_problem
+  - blizzard/src/winter_fleet/hub/app.py::create_app
+  - blizzard/src/winter_fleet/hub/api/problems.py::permission_required_problem
 ---
 
 # Create, list, and revoke a key
@@ -30,6 +30,8 @@ Adds the five routes of [Managing keys](../spec.md#managing-keys). Delivers the 
   (`blizzard:component-test-scoped`).
 - A key holding `admin` makes a member a contributor, and is refused `people-only` when it creates a key. One holding
   `contributor` is refused the member change (`blizzard:component-test-scoped`).
+- A member granted `winter` alone, with no tenant-wide role, creates, lists, and revokes a key of their own
+  (`blizzard:component-test-scoped`).
 - No answer but the 201 holds the value (`blizzard:component-test-scoped`).
 - A replacement takes the name while the old key still works; without `replaces` the name is refused
   (`blizzard:component-test-scoped`).
@@ -37,4 +39,5 @@ Adds the five routes of [Managing keys](../spec.md#managing-keys). Delivers the 
   session go on working. A contributor gets 404 for another's key and 403 for the tenant's list
   (`blizzard:component-test-scoped`).
 - A key 14 days from expiry shows as expiring soon, and one 15 days away does not (`blizzard:unit-test-scoped`).
-- The documents match (`blizzard:openapi-drift`, `web:client-drift`).
+- The documents match, and the change note names the flag (`blizzard:openapi-drift`, `web:client-drift`,
+  `fleet-cli:slice`, `blizzard:change-notes`).

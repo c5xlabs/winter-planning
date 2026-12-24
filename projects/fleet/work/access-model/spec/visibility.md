@@ -124,8 +124,12 @@ def deliver(sub: Subscriber, frame: Frame) -> bool:          # replay and live a
 | ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
 | `chunk-changed`, `question-*`, `decision-*`, `flow-changed` | The chunk's project, read before the chunk is deleted. A change that meets or unmeets a dependency sends `chunk-changed` for each dependent too |
 | `queue-changed`                                             | The project of every chunk whose place or list changed. Every publisher names them                                                              |
+| `garden-changed`                                            | The project of the cadence, scope, routine, or proposal it names                                                                                |
 | `event-logged`                                              | The chunk's project; `TenantOnly` for a row with no chunk                                                                                       |
 | `runner-changed`, `host-changed`                            | `TenantOnly`                                                                                                                                    |
+
+A frame that touches several projects reaches whoever sees any one of them. Where only someone who sees the whole of an
+area may have a frame, as with a sentinel's, `epic:sentinel-agents` adds `AllOf(area)` as a further form of `touches`.
 
 A narrowed subscriber's SSE `id` is the frame's `cursor`, so gaps in a count reveal nothing; a tenant-wide one keeps the
 numeric id. `Last-Event-ID` accepts either from a tenant-wide subscriber. From a narrowed one a number is an id the ring

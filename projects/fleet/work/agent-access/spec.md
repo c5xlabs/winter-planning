@@ -1,7 +1,7 @@
 # Agents that act on the hub spec
 
 For `epic:agent-access`. `Principal`, `Reach`, `Access`, `StartCheck`, and `Act` are
-[`epic:access-model`'s](../access-model/spec/reach.md). Paths are relative to the Blizzard repository.
+[`epic:access-model`'s](../access-model/spec/reach.md). Paths are relative to the Winter Fleet repository.
 
 ## System
 
@@ -9,8 +9,8 @@ For `epic:agent-access`. `Principal`, `Reach`, `Access`, `StartCheck`, and `Act`
 flowchart LR
     hub["Hub"] -->|"1: claim or next step, as today"| runner["Runner"]
     runner -->|"2: hub-access, under the runner's credential"| hub
-    runner -->|"3: launches with BLIZZARD_HUB_TOKEN"| agent["Agent-operator<br/>blizzard CLI"]
-    agent -->|"4: Bearer bzw_…"| hub
+    runner -->|"3: launches with WH_TOKEN"| agent["Agent-operator<br/>winter hub"]
+    agent -->|"4: Bearer wfw_…"| hub
     agent -->|spans, lease token| runner
 ```
 
@@ -20,7 +20,7 @@ changed (`engineering:runner-token-unchanged`).
 ## Domain
 
 ```python
-# src/blizzard/hub/domain/agent_access/
+# src/winter_fleet/hub/domain/agent_access/
 type RunAs = Builder | AsPerson | AsIdentity      # AsIdentity(identity_id). Builder is the default everywhere
 
 @dataclass(frozen=True)
@@ -103,7 +103,7 @@ writes one.
 POST /api/fleet/chunks/{chunk_id}/hub-access            # runner credential
 {"route_token": "…"}                                     # proves it holds the chunk; no epoch is minted yet
 
-200 {"token": "bzw_…", "tenant_id": "ten_…", "hub_url": "https://hub.example.com", "expires_at": "…"}
+200 {"token": "wfw_…", "tenant_id": "ten_…", "hub_url": "https://hub.example.com", "expires_at": "…"}
 404 no-hub-access          # the visit has started and was given none: launch it as a builder
 409 person-left            # the visit has no live start: launch nothing, and ask for the envelope again next tick
 409 route-lost             # the chunk is no longer this runner's: the held-chunk pass lets it go, as today
@@ -115,7 +115,7 @@ POST /api/fleet/chunks/{chunk_id}/hub-access/renewals
 
 | Rule        | Value                                                                                                                                                                                 |
 | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Token       | `bzw_` and 49 base62 characters, as a key's; only its hash is stored                                                                                                                  |
+| Token       | `wfw_` and 49 base62 characters, as a key's; only its hash is stored                                                                                                                  |
 | Life        | 15 minutes from issue or renewal. The runner renews every 5 minutes while the session runs; a renewal after a lapse is accepted while the visit is open and the route is the runner's |
 | Asked again | The earlier token of the same grant ends and a new one is issued. The runner keeps none on disk and asks at each launch or resume                                                     |
 | Presented   | Accepted while the visit is open, the route it was issued under stands, and it has not expired. Otherwise `401 step-ended`                                                            |
@@ -127,7 +127,7 @@ Principal(user_id=grant.user_id, via=Agent(chunk_id, node_name, run_as), identit
           hub_permissions=grant.hub_permissions)
 ```
 
-`bzw_` is resolved before `auth.mode` and the cookie are looked at, so an agent is never taken for the operator. With
+`wfw_` is resolved before `auth.mode` and the cookie are looked at, so an agent is never taken for the operator. With
 sign-in off, its person is `operator`, whose reach is every verb and whose hub permissions are all of them, and an
 identity narrows that as it does anyone's.
 
@@ -151,30 +151,43 @@ it. Every runner in the tenant that declares it is eligible, whoever owns its ma
 
 ### Environment of a session
 
-| Variable                                             | Builder, judge, check, shell step | Agent-operator |
-| ---------------------------------------------------- | --------------------------------- | -------------- |
-| `BLIZZARD_FLEET=1`, which `ChildEnv.for_check` keeps | Set                               | Set            |
-| Everything set today                                 | As today                          | As today       |
-| `BLIZZARD_HUB_TOKEN`, `BZ_HUB_URL`, `BZ_HUB_TENANT`  | Removed if inherited              | Set            |
+| Variable                                                                | Builder, judge, check, shell step | Agent-operator       |
+| ----------------------------------------------------------------------- | --------------------------------- | -------------------- |
+| `WR_FLEET=1`, which `ChildEnv.for_check` keeps                          | Set                               | Set                  |
+| Everything set today                                                    | As today                          | As today             |
+| `WH_TOKEN`, `WH_URL`, `WH_TENANT`                                       | Removed if inherited              | Set                  |
+| The former names of `WH_URL` and `WH_TENANT`, while a client reads them | Removed if inherited              | Removed if inherited |
 
 ```text
-engineering:fleet-session-credential. In both CLIs, before any stored session or key is read:
-  BLIZZARD_FLEET unset                   an ordinary machine; access-keys' order applies
-  set, with BLIZZARD_HUB_TOKEN           that token, for BZ_HUB_URL and BZ_HUB_TENANT alone. --hub-url, --tenant, or --as-key naming anything else exits 2
-  set, without it                        no credential is sent and no file is opened, so a hub with sign-in off, such as a
-                                         builder's own test hub, answers as today. On a 401, exit 1: "this step has no
-                                         access to the hub"
+engineering:fleet-session-credential. In `winter hub`, before any stored session or key is read:
+  WR_FLEET unset               an ordinary machine; access-keys' order applies
+  set, with WH_TOKEN           that token, for WH_URL and WH_TENANT alone. --hub-url, --tenant, or --as-key naming anything else exits 2
+  set, without it              no credential is sent and no file is opened, so a hub with sign-in off, such as a
+                               builder's own test hub, answers as today. On a 401, exit 1: "this step has no
+                               access to the hub"
 login, logout, and every key command exit 1 in either case.
 ```
 
-The last row is applied after the `[worker]` `env` and `env_file` overlay, so a host that sets `BZ_HUB_URL` for its
-workers does not redirect the token.
+The Python programs that read a stored sign-in, `winter-fleet runner init` and, until it leaves in 0.9, `blizzard hub`,
+open none in a fleet session either. They take no `WH_TOKEN`: an agent-operator acts through `winter hub`.
 
-A takeover's shell gets neither `BLIZZARD_FLEET` nor any of the last row: the person in it acts with their own sign-in.
+The last two rows are applied after the `[runner.worker]` `env` and `env_file` overlay, so a host that sets `WH_URL` for
+its workers does not redirect the token. The former names, which `foundation/setting_names.py` holds, go because a
+client refuses to run when both spellings are set and differ. `WR_FLEET` and `WH_TOKEN` join the names the overlay may
+not state. The mark is not one of the identity variables, which a takeover forwards and a check loses.
 
-The runner replaces `bzw_`, `bzk_`, `bza_`, and `bzr_` tokens in the shared transcript normalizer, so its own page, what
-it ships, and what its judge reads are all clean, and in artifacts, questions, failure tails, and logs before they are
-stored.
+A takeover's shell gets neither `WR_FLEET` nor any of the last two rows: the person in it acts with their own sign-in.
+
+OpenCode 2 runs sessions on a service of the machine's own, and starts a subagent's session without its parent's
+environment. While `agent-access` is on, the driver applies the step's environment to each such session where it applies
+the permission rules, and to those a resumed session already has before it prompts, so a subagent has its step's access
+and no more. Until the driver's next look a new one has neither the mark nor the token
+(`decision:agent-access/subagent-window`). Taking a session over replaces its environment, and its subagents', with that
+of the shell it is opened from.
+
+`wfw_` joins the token pattern `epic:access-keys` keeps in `foundation/`, which spans and logs are already cleaned by.
+The runner replaces whatever the pattern matches in each binding's transcript normalizer, so its own page, what it
+ships, and what its judge reads are all clean, and in artifacts, questions, and failure tails before they are stored.
 
 ### Choosing and showing
 
@@ -186,6 +199,9 @@ stored.
 | `ChunkDetail`, `CadenceView`                                                                           | `run_as: RunAsView {kind, identity?}`, `run_as_editable: bool`                                          |
 | `winter hub chunk ingest`, `chunk set`, `item create`, `routine run`, `cadence create`, `cadence edit` | `--run-as builder \| person \| NAME`; an identity called `builder` or `person` is named by its id       |
 | `winter hub runner add`, `winter hub runner-host add`, and the board's Enroll dialog for a host        | Say that the machine will be trusted with the access of any work it runs, whoever's it is               |
+
+The options, the notice, and the shown lines are `winter hub`'s alone (`decision:new-client-commands`), and the parity
+suite lists the options as the native client's own.
 
 The board has no dialog that adds a host or a runner today. Enroll, which hands a host its token, is where it brings a
 machine in, so the notice goes there, and on any add dialog a later change brings.
@@ -248,7 +264,7 @@ sequenceDiagram
     H->>H: the step starts: start check, StepGrant
     H-->>R: envelope, node.acts_on_hub
         R->>H: hub-access, before a lease is minted
-    H-->>R: bzw_ token
+    H-->>R: wfw_ token
     R->>A: mint the lease and launch with it
     A->>H: winter hub cadence create …
     H->>H: token → grant → Access → change and act, one unit
@@ -268,9 +284,10 @@ resumed the same way: token first.
 ### Tracing
 
 `TraceGatedFastAPI`'s principal check accepts a step token, and continues its `traceparent` only when the trace id is
-`chunk_trace_id` of that token's chunk. Inside a fleet session the hub CLI opens its span under `BLIZZARD_TRACEPARENT`
-and posts it to the runner's receiver with the lease token, as the worker CLI does
-(`engineering:hub-acts-in-step-trace`). Requests carry `blizzard.caller = "agent"` and `blizzard.chunk.id`.
+`chunk_trace_id` of that token's chunk. Inside a fleet session `winter hub` opens its span under `WR_TRACEPARENT` and
+posts it to the runner's receiver with the lease token, as `winter runner` does for a worker
+(`engineering:hub-acts-in-step-trace`). Requests carry `blizzard.caller = "agent"` and `blizzard.chunk.id`, under the
+prefix the trace dictionary uses when they land, as `access-model`'s do.
 
 ## Data
 
@@ -280,6 +297,9 @@ and posts it to the runner's receiver with the lease token, as the worker CLI do
 | `chunks`, `cadences` | `run_as` `builder`, `person`, or `identity`, not null, default `builder`; `run_as_identity_id` null, set exactly when `identity`                                                            |
 | `step_grants`        | New, `reach: chunk`: the fields of `StepGrant`, `reach` as JSON. PK `start_id`                                                                                                              |
 | `step_tokens`        | New, `reach: chunk`: `token_hash` unique hub-wide, `start_id`, `route_id`, `runner_id`, `issued_at`, `expires_at`, `ended_at` null. Resolved through `HubScopedReads`, as a runner token is |
+
+The hub's revisions form one line, so no two of these are built at once. They land in the order of their slices:
+`graph_nodes`, `chunks` and `cadences`, `step_grants`, `step_tokens`.
 
 An identity that live work or a cadence runs as is in use, and its removal is refused naming them. An act has
 `via: "agent"`, `via_id` the chunk's id, and `via_name` the node's name.

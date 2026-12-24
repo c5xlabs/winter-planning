@@ -24,6 +24,9 @@ surfaces as they landed, and says the capability is not yet on. Covers `product:
 - `graph-node-keys.md` gains `acts_on_hub`; `cadences.md` and `config-documents.md` gain `run_as`; `worker-spawn.md` the
   session's environment; `runner-auth.md` and `remote-runner.md` the trust an added machine is given; `tracing.md` and
   `observability.md` the agent's spans and the events filter.
+- `opencode-compatibility.md` says what a subagent on OpenCode 2 is given and when, and tells operators to keep no
+  personal sign-in or installed key on a machine that runs it (`decision:agent-access/subagent-window`), and
+  `chunk-operations/takeover.md` that a person who takes a session over acts with their own sign-in.
 - `human-auth.md` says that a command in a fleet session never uses the machine's sign-in.
 
 ## Acceptance

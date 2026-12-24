@@ -1,6 +1,7 @@
 # Wakes
 
-What wakes a sentinel, who holds it, and how events are handed over. Paths are relative to Blizzard's `src/blizzard/`.
+What wakes a sentinel, who holds it, and how events are handed over. Paths are relative to Winter Fleet's
+`src/winter_fleet/`.
 
 ## Queueing a wake
 
@@ -21,7 +22,7 @@ class IWriteWakeRepository(Protocol):
 
 | Kind                       | Written in the unit of                                                                                                                                                              | Subject      |
 | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
-| `garden.proposal.raised`   | `IWriteGardenProposalRepository.insert_delivered` and `.create`                                                                                                                     | Proposal     |
+| `garden.proposal.raised`   | `IWriteGardenProposalRepository.insert_delivered` and `.create`, which joins a unit instead of opening its own                                                                      | Proposal     |
 | `chunk.awaiting-promotion` | `insert_chunk_rows` when the same unit does not promote the chunk, and `record_demote_with_position`                                                                                | Chunk        |
 | `chunk.escalated`          | `record_escalation`, and `record_bounce_escalation` when it answers `RECORDED`                                                                                                      | Chunk        |
 | `question.asked`           | `record_question`                                                                                                                                                                   | Question     |
@@ -81,7 +82,7 @@ stateDiagram-v2
 engineering:wake-queue
 - A wake leaves the queue at Started and is never offered again.
 - Until the hub has acknowledged Started, the conversation's credential is refused and the runner answers none of the
-  session's blizzard calls. A wake offered twice can therefore have been read twice, and never acted on twice.
+  session's `winter` calls. A wake offered twice can therefore have been read twice, and never acted on twice.
 - Order within a seat is queued_at, then id. A wake back from Offered keeps its place.
 ```
 
@@ -142,10 +143,10 @@ seat. It then takes the lease, closes what an expired holder left, writes the co
 the event's grant. `closed` asks 1 and 5 again before it answers with `next`, and settles that event's grant afresh.
 
 ```python
-# engineering:sentinel-lease. Resolving the conversation's token, "bzw_" as a step's:
+# engineering:sentinel-lease. Resolving the conversation's token, "wfw_" as a step's:
 #   token -> conversation -> leases.holds(lease_name, version), a wake Started and not closed, now < limit_at + 60 s
 #   otherwise 401 step-ended
-Principal(user_id=<the sentinel's person>, via=Sentinel(sentinel_id, wake_id), identity=<acts_as>,
+Principal(user_id=<the sentinel's person>, via=<the wake in hand, with its Sentinel>, identity=<acts_as>,
           reach=<person's reach met with the identity's, as both stood when the event was offered>, hub_permissions=∅)
 ```
 

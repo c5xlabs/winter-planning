@@ -4,16 +4,16 @@ depends-on:
   - key-record
   - tenant-key-lifetime
 code:
-  - blizzard/src/blizzard/hub/api/auth_session.py::tenant_for_request
-  - blizzard/src/blizzard/hub/api/auth_session.py::resolve_identity
-  - blizzard/src/blizzard/hub/api/me.py::me
-  - blizzard/src/blizzard/hub/api/idp.py::authorize
-  - blizzard/src/blizzard/hub/api/trace_continuation.py::TraceGatedFastAPI
+  - blizzard/src/winter_fleet/hub/api/auth_session.py::tenant_for_request
+  - blizzard/src/winter_fleet/hub/api/auth_session.py::resolve_identity
+  - blizzard/src/winter_fleet/hub/api/me.py::me
+  - blizzard/src/winter_fleet/hub/api/idp.py::authorize
+  - blizzard/src/winter_fleet/hub/api/trace_continuation.py::principal_check
 ---
 
 # A key admitted as a caller
 
-Resolves a `bzk_` bearer to a `Principal` on every request ([Presenting a key](../spec.md#presenting-a-key)). Delivers
+Resolves a `wfk_` bearer to a `Principal` on every request ([Presenting a key](../spec.md#presenting-a-key)). Delivers
 `engineering:key-checked-every-call`, `product:key-acts-as`, and the per-call half of `product:key-bounded-by-person`,
 through [the one check](../../access-model/spec/reach.md#the-check).
 
@@ -25,9 +25,9 @@ through [the one check](../../access-model/spec/reach.md#the-check).
   refuses one.
 - `GET /api/keys/self` is added with its gate, `key_itself()`, which joins the gate census.
 - A traceparent sent with a live key is continued, as a session's is.
-- With sign-in off a `bzk_` bearer answers `409 sign-in-disabled`. `last_used_at` is written at most once a minute per
+- With sign-in off a `wfk_` bearer answers `409 sign-in-disabled`. `last_used_at` is written at most once a minute per
   key.
-- While the flag is off a `bzk_` bearer is an unknown bearer, as today.
+- While the flag is off a `wfk_` bearer is an unknown bearer, as today.
 
 ## Acceptance
 
@@ -44,9 +44,10 @@ through [the one check](../../access-model/spec/reach.md#the-check).
 - Two calls within a minute write `last_used_at` once (`blizzard:component-test-scoped`).
 - A request with a traceparent joins that trace under a live key, and starts its own under an expired one
   (`blizzard:component-test-scoped`).
-- With sign-in off, and with the flag off, a `bzk_` bearer gets the answer the spec and the flag's decision give it
+- With sign-in off, and with the flag off, a `wfk_` bearer gets the answer the spec and the flag's decision give it
   (`blizzard:component-test-scoped`).
-- The OpenAPI document and the board's client match (`blizzard:openapi-drift`, `web:client-drift`).
+- The OpenAPI document, the board's client, and the clients' bound contract match, and the change note names the flag
+  (`blizzard:openapi-drift`, `web:client-drift`, `fleet-cli:slice`, `blizzard:change-notes`).
 
 ## Out of scope
 

@@ -3,13 +3,13 @@ name: hold-opencode-two
 depends-on:
   - sentinel-launch-seam
 code:
-  - blizzard/src/blizzard/runner/harness/opencode_v2/declaration.py::OpenCodeTwoDeclaration
-  - blizzard/src/blizzard/runner/harness/opencode_v2/request.py::DriveRequest
+  - blizzard/src/winter_fleet/runner/harness/opencode_v2/declaration.py::OpenCodeTwoDeclaration
+  - blizzard/src/winter_fleet/runner/harness/opencode_v2/request.py::DriveRequest
 ---
 
 # OpenCode 2 held to the tools
 
-Gives OpenCode 2 a sentinel launch that reaches web lookup and the `blizzard` tool and nothing else. Delivers
+Gives OpenCode 2 a sentinel launch that reaches web lookup and the `winter` tool and nothing else. Delivers
 `engineering:sentinel-tools` for this harness. Spec [runner.md](../spec/runner.md#held-to-two-tools). Nothing calls the
 launch yet.
 
@@ -24,7 +24,7 @@ launch yet.
 
 - Another session on the same service keeps its own rules, and cannot reach this one's server
   (`blizzard:service-test-scoped`).
-- Against the mock, a shell, a file read, a subagent, and an unknown tool are denied, and the `blizzard` tool works on
-  the first message and after a resume (`blizzard:component-test-scoped`, `blizzard-mock:unit-test-scoped`).
+- Against the mock, a shell, a file read, a subagent, and an unknown tool are denied, and the `winter` tool works on the
+  first message and after a resume (`blizzard:component-test-scoped`, `blizzard-mock:unit-test-scoped`).
 - Against the live harness, neither a command nor a file read succeeds, and web search and web fetch both answer
   (`blizzard:manual-sentinel-lockdown`).

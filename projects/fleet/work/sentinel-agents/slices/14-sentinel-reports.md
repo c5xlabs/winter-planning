@@ -3,8 +3,8 @@ name: sentinel-reports
 depends-on:
   - sentinel-credential
 code:
-  - blizzard/src/blizzard/wire/chunk.py::ChunkDetail
-  - blizzard/src/blizzard/wire/garden_proposal.py::GardenProposalView
+  - blizzard/src/winter_fleet/wire/chunk.py::ChunkDetail
+  - blizzard/src/winter_fleet/wire/garden_proposal.py::GardenProposalView
 ---
 
 # Reports for the operator

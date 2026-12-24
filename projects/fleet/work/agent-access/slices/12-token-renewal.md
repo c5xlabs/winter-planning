@@ -4,8 +4,8 @@ depends-on:
   - agent-launch
   - runner-features
 code:
-  - blizzard/src/blizzard/runner/lifecycle/registration.py::Registration
-  - blizzard/src/blizzard/runner/lifecycle/advance.py::AdvanceSweep
+  - blizzard/src/winter_fleet/runner/lifecycle/registration.py::Registration
+  - blizzard/src/winter_fleet/runner/lifecycle/advance.py::AdvanceSweep
 ---
 
 # Keep the token alive while the step runs

@@ -1,5 +1,6 @@
 ---
 name: narrowed-reads
+external: github:c5xlabs/winter-fleet#3016
 depends-on:
   - one-gate
 code:
@@ -17,6 +18,8 @@ links, and work ([visibility.md](../spec/visibility.md) §The narrowed store, [v
 
 ## Change
 
+- `NarrowedReads` holds chunk records and projects today, and opens only over a set of projects. It gains a read type of
+  its own for each other read these routes use, and opens over every project for a tenant-wide caller.
 - What a route returns is read, and its views assembled, through `NarrowedReads`, the read services of `hub/domain`
   included. Domain services, sweeps, and runner routes keep the tenant's and never hand theirs to a view.
 - Projects, work items, work sources, repositories, and urgency counts show the rows

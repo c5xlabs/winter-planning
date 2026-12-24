@@ -1,5 +1,6 @@
 ---
 name: narrowed-stream
+external: github:c5xlabs/winter-fleet#3017
 depends-on:
   - one-gate
 code:

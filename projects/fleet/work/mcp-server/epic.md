@@ -12,8 +12,8 @@ A standalone epic; its requirements are inline below.
 
 `persona:application-architect` already talks to an assistant that lives outside the fleet, such as Grok Bot, Claude, or
 ChatGPT. They would like to ask it what the fleet did overnight, or have it watch for a chunk that has stalled. These
-assistants reach other products through MCP, the common protocol for giving an agent tools, and blizzard does not speak
-it. Connecting one today means installing the CLI wherever the assistant runs and leaving a credential there, on a
+assistants reach other products through MCP, the common protocol for giving an agent tools, and Winter Fleet does not
+speak it. Connecting one today means installing the CLI wherever the assistant runs and leaving a credential there, on a
 computer another company hosts.
 
 The assistant also reads mail, web pages, and messages written by strangers, any of which may try to steer it. Connected
@@ -21,9 +21,9 @@ as its owner, it could be talked into anything its owner may do.
 
 ## The outcome
 
-The operator adds blizzard to the assistant the way they add any other product, by giving it the hub's address and
-approving the connection in their browser. On the approval page they choose who the assistant will be in blizzard. The
-page offers an automation identity such as `grok-bot` ahead of the operator's own access
+The operator adds Winter Fleet to the assistant the way they add any other product, by giving it the hub's address and
+approving the connection in their browser. On the approval page they choose who the assistant will be in Winter Fleet.
+The page offers an automation identity such as `grok-bot` ahead of the operator's own access
 (`decision:mcp-server/connection-identity`), and the operator gives it any role they hold themselves: `guest` in one
 project to keep an eye on it, or `contributor` across the tenant to keep the whole factory moving. From then on the
 assistant sees and does what that identity may, and nothing else.
@@ -38,8 +38,10 @@ on the record as `grok-bot`, answering to the operator who connected it.
   connected assistant runs elsewhere and works beside them.
 - A way to run fleet work. Workers and agent-operators keep the credentials the fleet gives them (`epic:agent-access`).
 - A second permission model. A connection is limited by the verbs, roles, and areas of `epic:access-model`.
-- A guard on the assistant's judgment. Blizzard limits what a misled assistant can do, and does not detect that it was
-  misled.
+- A way to a hub on a private network. An assistant connects only to a hub on the internet at its public URL
+  (`decision:mcp-server/hub-on-the-internet`).
+- A guard on the assistant's judgment. Winter Fleet limits what a misled assistant can do, and does not detect that it
+  was misled.
 
 ## Left for later
 

@@ -17,9 +17,8 @@ Implement the [owner procedure](../spec.md#system), [conditional edits](../spec.
 ## Change
 
 - Prepare direct references and the owner-run transfer procedure. Finish affected deliveries, turn off the schedules,
-  stop Blizzard under `decision:winter-rebrand/down-for-moves`, refresh the baseline and postpone on unresolved old
-  coordinates or pending promotions. Verify the transferred project at the new address before applying conditional
-  edits.
+  stop Blizzard, refresh the baseline and postpone on unresolved old coordinates or pending promotions. Verify the
+  transferred project at the new address before applying conditional edits.
 - Rebind existing source and repository ids, credentials and links. Reconcile extensions, workflows, permissions,
   remotes and worktrees. Stop on partial or conflicting edits and re-read before continuing. Keep the runners paused and
   the schedules off through binding and access verification; restore them only after reconciling all writes.

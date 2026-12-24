@@ -3,16 +3,16 @@ name: events-by-actor
 depends-on:
   - agent-principal
 code:
-  - blizzard/src/blizzard/hub/api/events.py::list_events
-  - blizzard/src/blizzard/hub/api/events.py::_event_view
-  - blizzard/src/blizzard/wire/events.py::EventView
-  - blizzard/src/blizzard/hub/cli/events.py::events
+  - blizzard/src/winter_fleet/hub/api/events.py::list_events
+  - blizzard/src/winter_fleet/hub/api/events.py::_event_view
+  - blizzard/src/winter_fleet/wire/events.py::EventView
   - blizzard/projects/hub-cli/src/diagnostics.rs::feed
+  - blizzard/tests/fleet-cli/inventory.py
 ---
 
 # Filter events to what agents did
 
-Reads `acts` through the events feed, narrowed to agents or one identity, from the API and both CLIs. Delivers
+Reads `acts` through the events feed, narrowed to agents or one identity, from the API and `winter hub`. Delivers
 `product:attributed-acts` short of the board. The filter is complete without an agent-operator, so it is not behind the
 flag (`decision:agent-access/one-flag`). Spec [What agents did](../spec.md#what-agents-did).
 
@@ -21,7 +21,7 @@ flag (`decision:agent-access/one-flag`). Spec [What agents did](../spec.md#what-
 - `GET /api/events` takes `actor=agents` or `actor=identity:…`, and answers acts as rows of kind `act` with an
   `ActView`, newest first. The other filters and the cursor apply.
 - `GET /api/events/actors` lists the actors with an act the caller can see.
-- `winter hub events` takes `--actor`.
+- `winter hub events` takes `--actor`, the native client's alone (`decision:new-client-commands`).
 - An actor's kind is looked up in one table, which a later epic adds its own to.
 - Without `actor` the feed is unchanged.
 
@@ -32,10 +32,9 @@ flag (`decision:agent-access/one-flag`). Spec [What agents did](../spec.md#what-
 - A member granted only `winter` sees only acts in `winter`, in the feed and among the actors
   (`blizzard:component-test-scoped`).
 - An unknown kind of actor is refused, naming the kinds there are (`blizzard:component-test-scoped`).
-- `--actor` answers the same rows from both CLIs, each showing the agent, the identity, the work, and the person
-  (`blizzard:component-test-scoped`, `fleet-cli:slice`).
-- The contract documents are regenerated and additive (`blizzard:openapi-drift`, `blizzard:cli-contract`,
-  `web:client-drift`, `blizzard:compat`).
+- `--actor` answers the same rows, each showing the agent, the identity, the work, and the person (`fleet-cli:slice`).
+- The contract documents are regenerated and additive, and the Python client's is unchanged (`blizzard:openapi-drift`,
+  `web:client-drift`, `blizzard:compat`, `blizzard:cli-contract`).
 
 ## Out of scope
 

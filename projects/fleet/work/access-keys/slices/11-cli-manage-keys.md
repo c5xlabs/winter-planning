@@ -3,14 +3,15 @@ name: cli-manage-keys
 depends-on:
   - key-routes
 code:
-  - blizzard/src/blizzard/hub/cli/__init__.py::hub
+  - blizzard/tests/fleet-cli/inventory.py::live
   - blizzard/projects/hub-cli/src/main.rs::dispatch
 ---
 
 # Create, list, and revoke keys from the CLI
 
-Adds `hub key create`, `list`, and `revoke` to both CLIs ([CLI](../spec.md#cli)). Delivers the CLI's part of
-`product:manage-keys`, `product:key-expiry`, and `product:key-oversight`.
+Adds `winter hub key create`, `list`, and `revoke` ([CLI](../spec.md#cli)). Delivers the CLI's part of
+`product:manage-keys`, `product:key-expiry`, and `product:key-oversight`. The commands are the native client's alone
+(`decision:new-client-commands`).
 
 ## Change
 
@@ -22,12 +23,13 @@ Adds `hub key create`, `list`, and `revoke` to both CLIs ([CLI](../spec.md#cli))
 
 ## Acceptance
 
-- Both clients send the same calls and print the same output for each command, option, and refusal, the lifetime refusal
-  naming the longest allowed (`fleet-cli:slice`).
+- Each command and option makes the call the spec names and prints each refusal, the lifetime refusal naming the longest
+  allowed (`fleet-cli:slice`).
 - A key ten days from expiry prints as expiring soon (`fleet-cli:slice`).
 - On a hub with sign-in off each command says that keys need sign-in (`fleet-cli:slice`).
-- With the flag off each exits 1 naming it (`blizzard:component-test-scoped`, `fleet-cli:slice`).
-- The command surface matches its document (`blizzard:cli-contract`, `blizzard:contract-drift`).
+- With the flag off each exits 1 naming it (`fleet-cli:slice`).
+- The Python client's contract is unchanged, and the change note names the flag (`blizzard:cli-contract`,
+  `blizzard:change-notes`).
 
 ## Out of scope
 

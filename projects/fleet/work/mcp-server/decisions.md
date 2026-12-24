@@ -15,13 +15,13 @@ The hub accepts both client ID metadata documents and dynamic registration. The 
 deprecates the second, but the Grok consumer app does not document which it uses, and an assistant the hub turns away at
 this step cannot be connected at all.
 
-## Reaching a hub on a private network (decision:mcp-server/public-listener)
+## Only a hub on the internet (decision:mcp-server/hub-on-the-internet)
 
-**Decider:** engineering
+**Decider:** product owner
 
-A hosted assistant calls from its own company's servers, so some part of the hub has to be on the internet. A second,
-optional listener serves only what the assistant calls, so a hub on a Tailscale network publishes that one port, with
-Tailscale Funnel or a proxy of its own, and its board, its sign-in, and the approval page stay private.
+A hosted assistant calls from its own company's servers, so the hub has to be reachable from the internet at its public
+URL. MCP and its OAuth routes are served by the hub's one listener, beside the board. A hub on a private network is not
+supported.
 
 ## Unfinished work stays behind a flag (decision:mcp-server/rollout-flag)
 

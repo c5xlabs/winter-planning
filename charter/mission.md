@@ -1,7 +1,7 @@
 # Mission
 
-Winter is an open-source, developer-owned platform and suite of tools for people working in software to automate every
-aspect of software development and make agents more capable and efficient.
+Winter is a source-available, developer-owned platform and suite of tools for people working in software to automate
+every aspect of software development and make agents more capable and efficient.
 
 An individual can bring their tools and automation to any project they work on. A team or organization can use the same
 platform to govern how software is developed, setting shared expectations and verifying that the work meets them.
@@ -20,10 +20,13 @@ own, adapt, and carry their automation between projects, and be useful without r
 Adjacent infrastructure belongs behind an integration with a dedicated tool or provider rather than being rebuilt
 without a software-development need.
 
+C5X Labs itself, meaning its public presence, brand, and shared assets, is planned beside the products in
+`projects/c5xlabs/`. It is not a product of the suite, so its own charter, not this filter, decides what belongs there.
+
 ## Success criteria
 
-1. **Developer-owned and portable.** `persona:harness-engineer` can inspect, modify, and extend the open-source tools,
-   keep their automation under their control, and bring it to another project without depending on one employer,
+1. **Developer-owned and portable.** `persona:harness-engineer` can inspect, modify, and extend the source-available
+   tools, keep their automation under their control, and bring it to another project without depending on one employer,
    proprietary service, or tool provider.
 2. **Each product stands alone.** `persona:harness-engineer` can adopt Workspace without Fleet, or Fleet without
    Workspace, and get full value from either; taking both adds to each rather than unlocking it.

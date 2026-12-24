@@ -16,11 +16,10 @@ and repository id identify three distinct records. None derives from the new Git
 Before transfer, pause every runner, turn off the schedules, stop new submissions and finish outstanding deliveries at
 the old address. Wait for in-flight worker effects and external jobs to settle, then inspect every nonterminal or
 resumable delivery for `git_commit` origins, open turns, pending submissions and partial `merged/<owner/repo>` markers.
-Any dependency on the old coordinates or unresolved write postpones transfer. Then stop the runner hosts and the hub
-under `decision:winter-rebrand/down-for-moves`. Do not edit historical evidence or replay landed branches. Independent
-open PRs remain in the transfer inventory. After transfer start the hub with the runners still paused and the schedules
-off, since the stored records are edited through it. Rebind and verify access, then start the hosts and restore the
-schedules and only the temporary pauses.
+Any dependency on the old coordinates or unresolved write postpones transfer. Then stop the runner hosts and the hub. Do
+not edit historical evidence or replay landed branches. Independent open PRs remain in the transfer inventory. After
+transfer start the hub with the runners still paused and the schedules off, since the stored records are edited through
+it. Rebind and verify access, then start the hosts and restore the schedules and only the temporary pauses.
 
 ## Domain
 
@@ -133,10 +132,10 @@ The infrastructure updater checks the signing workflow as well as the digest. Bi
 workflow and tag, or the corresponding commit for a development build. Keep the prior digest paired with its original
 verified signer for recovery. A redirect, a matching tag on another owner or a failed signature check never authorizes
 deployment. Prepare each pin as a reviewed, unmerged change to the deployment repository's `deploy/release.env`; a
-merged pin ships with any later `scripts/deploy.sh`, so only the cutover window merges and deploys it. Before transfer,
-pull the recorded prior digest through the recovery access path and verify its real cosign signature against the
-original workflow and issuer. Retain the digest, verification result and recovery inputs; an unavailable registry or
-verifier postpones transfer.
+merged pin ships with any later `scripts/deploy.sh`, so merge it only when it is to be deployed. Before transfer, pull
+the recorded prior digest through the recovery access path and verify its real cosign signature against the original
+workflow and issuer. Retain the digest, verification result and recovery inputs; an unavailable registry or verifier
+postpones transfer.
 
 ## Data
 

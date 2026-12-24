@@ -20,9 +20,9 @@ under `decision:platform/component-install/release-source`.
 - Publish a maintainer-tagged candidate from the verified repository under `decision:release-policy-baseline`. Verify
   each official role from an empty cache without fork overrides. Compare the published set to a rehearsal of the tagged
   source; refresh the rehearsal if transfer edits changed it.
-- Prepare each deployment pin as a reviewed, unmerged change to the deployment repository's `deploy/release.env`; the
-  cutover window merges and deploys it. Record the previous recovery build and resolve any `BLIZZARD_HUB_IMAGE` hold
-  before accepting the pin.
+- Prepare each deployment pin as a reviewed, unmerged change to the deployment repository's `deploy/release.env`; merge
+  it only when it is to be deployed. Record the previous recovery build and resolve any `BLIZZARD_HUB_IMAGE` hold before
+  accepting the pin.
 
 ## Acceptance
 

@@ -10,7 +10,7 @@ depends-on:
   - state-the-domain
   - teach-fleet-users
 code:
-  - blizzard/src/blizzard/foundation/flags/registry.toml::retired
+  - blizzard/src/winter_fleet/foundation/flags/registry.toml::retired
 ---
 
 # Turn sentinels on

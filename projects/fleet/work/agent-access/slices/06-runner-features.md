@@ -4,11 +4,11 @@ depends-on:
   - acts-on-hub-nodes
   - run-as-record
 code:
-  - blizzard/src/blizzard/wire/runner.py::RunnerRegistrationRequest
-  - blizzard/src/blizzard/hub/domain/runners/registration.py::RunnerRegistration
-  - blizzard/src/blizzard/hub/domain/execution/eligibility.py::EligibilityCheck
-  - blizzard/src/blizzard/hub/domain/execution/claim.py::ClaimAdmission
-  - blizzard/src/blizzard/hub/api/fleet.py::peek_matched_queue
+  - blizzard/src/winter_fleet/wire/runner.py::RunnerRegistrationRequest
+  - blizzard/src/winter_fleet/hub/domain/runners/registration.py::RunnerRegistration
+  - blizzard/src/winter_fleet/hub/domain/execution/eligibility.py::EligibilityCheck
+  - blizzard/src/winter_fleet/hub/domain/execution/claim.py::ClaimAdmission
+  - blizzard/src/winter_fleet/hub/api/fleet.py::peek_matched_queue
 ---
 
 # Offer the work only to runners that can serve it

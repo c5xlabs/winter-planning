@@ -4,10 +4,10 @@ depends-on:
   - runner-features
   - epic:access-model
 code:
-  - blizzard/src/blizzard/hub/domain/execution/apply.py::ApplyService
-  - blizzard/src/blizzard/hub/domain/chunk/model.py::RouteReleaseCause
-  - blizzard/src/blizzard/hub/api/fleet.py::get_envelope
-  - blizzard/src/blizzard/wire/chunk.py::ChunkDetail
+  - blizzard/src/winter_fleet/hub/domain/execution/apply.py::ApplyService
+  - blizzard/src/winter_fleet/hub/domain/chunk/model.py::RouteReleaseCause
+  - blizzard/src/winter_fleet/hub/api/fleet.py::get_envelope
+  - blizzard/src/winter_fleet/wire/chunk.py::ChunkDetail
 ---
 
 # Let go of a chunk its runner can no longer serve
@@ -21,8 +21,8 @@ rule for a step that may not start. Serves `product:run-as-chosen`. Spec
 - At the next step, the chunk is let go, or held beside a shell step, with cause `runner-cannot-serve` in the route's
   release and in the envelope's `409`.
 - A held chunk goes on once its runner declares the feature or someone detaches it.
-- `ChunkDetail` and `ChunkSummary` carry `awaiting_runner`, and the board and both CLIs show it as waiting for a runner
-  that can give agents access.
+- `ChunkDetail` and `ChunkSummary` carry `awaiting_runner`, and the board and `winter hub` show it as waiting for a
+  runner that can give agents access.
 - The mock hub can answer the envelope with the new cause (`bzh:wire-change-extends-mock`).
 - Waiting for a person keeps its own marker and cause.
 

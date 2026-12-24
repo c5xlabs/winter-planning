@@ -12,8 +12,9 @@ depends-on:
 
 # Turn keys on
 
-Turns the `access-keys` flag on once the epic is whole (`decision:access-keys/flag`), and states keys in blizzard's
-domain model. Completes every `product:` requirement of the epic for an operator.
+Turns the `access-keys` flag on once the epic is whole (`decision:access-keys/flag`), and states keys in Winter Fleet's
+domain model. Completes every `product:` requirement of the epic for an operator. It merges only once a tagged release
+carries the flag off, since a flag may not first ship turned on.
 
 ## Change
 

@@ -1,18 +1,16 @@
 # Outside agents through MCP spec
 
 For `epic:mcp-server`. `Principal`, `Reach`, `Access`, and `Act` are
-[`epic:access-model`'s](../access-model/spec/reach.md). Paths are relative to the Blizzard repository.
+[`epic:access-model`'s](../access-model/spec/reach.md). Paths are relative to the Winter Fleet repository.
 
 ## System
 
 ```mermaid
 flowchart LR
-    assistant["Assistant's servers<br/>Grok, Claude, ChatGPT"] -->|"discovery, token, /mcp"| public
-    browser["Person's browser"] -->|"authorize, approval page"| board["Hub, board listener"]
-    subgraph hub["Hub process"]
-        public["Public listener, optional"] --> mcp["MCP and OAuth routes"]
-        board --> mcp
-        mcp --> access["Access: the one check"] --> services["The services the board's routes call"]
+    assistant["Assistant's servers<br/>Grok, Claude, ChatGPT"] -->|"discovery, token, /mcp"| mcp
+    browser["Person's browser"] -->|"authorize, approval page"| mcp
+    subgraph hub["Hub process, one listener"]
+        mcp["MCP and OAuth routes"] --> access["Access: the one check"] --> services["The services the board's routes call"]
     end
 ```
 
@@ -23,48 +21,38 @@ The hub serves MCP itself (`decision:mcp-server/served-by-the-hub`) and is its o
 | MCP                   | Revision [2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28), and the older revisions the SDK serves on the same endpoint, since some clients still open with `initialize` |
 | `mcp` Python SDK 2.4+ | Streamable HTTP in its stateless, plain-JSON mode, revision negotiation, and bearer challenges. Not its authorization server, which has no client metadata documents and no approval page     |
 | Assistants            | A public HTTPS address; Claude requires port 443, and waits 10 s for a token and 30 s for a renewal                                                                                           |
-| Tailscale Funnel      | One way to publish a hub on a tailnet: HTTPS on 443, 8443, or 10000 under a `*.ts.net` name                                                                                                   |
 
 ```toml
 [mcp]
 enabled = true                           # default: false
-public_url = "https://mcp.example.com"   # an https origin with no path; default, without `listen`: the hub's public_url
-listen = "127.0.0.1:8422"                # optional second listener, serving only the routes marked public below
 ```
 
-With `listen` unset every route is served beside the board. With it set, `/mcp` and the OAuth routes are the only part
-of the hub anyone outside can reach, and an operator funnels or proxies that port alone
-(`decision:mcp-server/public-listener`). A person gives the assistant `{public_url}/mcp`, which the board's connections
-page shows for copying.
+The routes are served beside the board, so the hub has to be on the internet at its own `public_url`
+(`decision:mcp-server/hub-on-the-internet`). A person gives the assistant `{public_url}/mcp`, which the board's
+connections page shows for copying.
 
-The hub refuses to start with `enabled`, whether sign-in is on or off, when:
-
-- either address is missing. Without `listen`, each defaults to the other; with it, both must be set, since the approval
-  page is at the hub's own;
-- either is not `https`, or this one has a path;
-- `listen` names the board listener's port.
+The hub refuses to start with `enabled`, whether sign-in is on or off, when `public_url` is unset, is not `https`, or
+has a path.
 
 Off, by `enabled` or by the flag `mcp-server` (`decision:mcp-server/rollout-flag`), nothing can connect or call:
 
 | State                              | `/mcp`, discovery, `/oauth/…`, connection requests                                          | Connections, listed or ended                      |
 | ---------------------------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------- |
-| The flag is off                    | `404` with `FlagOff`; the `[mcp]` keys read as absent                                       | The same                                          |
+| The flag is off                    | `404` with `FlagOff`; `[mcp]` reads as absent                                               | The same                                          |
 | `enabled = false`                  | `404 mcp-disabled`. Live connections are kept, and work again once it is true               | As usual, so one can be ended while the rest wait |
 | `enabled = true`, with sign-in off | `/mcp` answers 401, `/oauth/authorize` its page; connection requests `409 sign-in-disabled` | `409 sign-in-disabled`, which the board shows     |
 
-Both listeners are sockets of one server over one app, so its lifespan, and the sweeps in it, run once. That lifespan
-enters the SDK's `session_manager.run()`. The app's outermost middleware answers 404 to any route not marked public when
-the port in the request's `scope["server"]` is the second listener's; the host there is the address the connection
-arrived at, which a wildcard `listen` does not name. The SDK's host and origin checks allow the host and origin of
-`public_url` alone.
+The app's lifespan enters the SDK's `session_manager.run()`. The SDK's host and origin checks allow the host and origin
+of `public_url` alone.
 
-It logs a warning at start when `listen` is a loopback address and `trusted_proxies` is empty, since every caller then
-shares one client address and one throttle.
+A caller's address is the one the login throttle uses. The server already believes `X-Forwarded-For` from a proxy on
+`127.0.0.1`; one at any other address has to be in `trusted_proxies`, or every caller shares its address and one
+throttle.
 
 ## Domain
 
 ```python
-# src/blizzard/hub/domain/connections/
+# src/winter_fleet/hub/domain/connections/
 @dataclass(frozen=True)
 class Connection:
     connection_id: str                # con_<ulid>
@@ -90,8 +78,8 @@ class OAuthClient:
 | Token         | Form                    | Life                                                                 |
 | ------------- | ----------------------- | -------------------------------------------------------------------- |
 | Code          | 32 random bytes         | 60 s, used once. A second use ends the connection the first one made |
-| Access token  | `bza_`, as a key's form | 1 hour                                                               |
-| Refresh token | `bzr_`, as a key's form | Until it is replaced or the connection ends; disuse never ends it    |
+| Access token  | `wfa_`, as a key's form | 1 hour                                                               |
+| Refresh token | `wfr_`, as a key's form | Until it is replaced or the connection ends; disuse never ends it    |
 
 Every one is stored as a hash and names one connection. They are opaque to the client and resolved in this hub's own
 store, so no other hub accepts them (`engineering:connection-token-bound`).
@@ -100,17 +88,17 @@ store, so no other hub accepts them (`engineering:connection-token-bound`).
 
 ### Routes
 
-| Method and path                                                                       | Public | Purpose                                            |
-| ------------------------------------------------------------------------------------- | :----: | -------------------------------------------------- |
-| `POST /mcp`                                                                           |   ✓    | Every MCP request. `GET` and `DELETE`: 405         |
-| `GET /.well-known/oauth-protected-resource`, and the same with `/mcp` appended        |   ✓    | RFC 9728                                           |
-| `GET /.well-known/oauth-authorization-server`                                         |   ✓    | RFC 8414                                           |
-| `POST /oauth/token`                                                                   |   ✓    | Code exchange and renewal                          |
-| `POST /oauth/register`                                                                |   ✓    | RFC 7591                                           |
-| `GET /oauth/authorize`                                                                |        | Starts an approval; opened in the person's browser |
-| `GET /connect/{request_id}`                                                           |        | The approval page, on the board                    |
-| `GET`, `POST /api/connection-requests/{request_id}…`                                  |        | What that page reads and sends                     |
-| `GET /api/connections`, `GET /api/tenant/connections`, `DELETE /api/connections/{id}` |        | Oversight                                          |
+| Method and path                                                                       | Purpose                                            |
+| ------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| `POST /mcp`                                                                           | Every MCP request. `GET` and `DELETE`: 405         |
+| `GET /.well-known/oauth-protected-resource`, and the same with `/mcp` appended        | RFC 9728                                           |
+| `GET /.well-known/oauth-authorization-server`                                         | RFC 8414                                           |
+| `POST /oauth/token`                                                                   | Code exchange and renewal                          |
+| `POST /oauth/register`                                                                | RFC 7591                                           |
+| `GET /oauth/authorize`                                                                | Starts an approval; opened in the person's browser |
+| `GET /connect/{request_id}`                                                           | The approval page, on the board                    |
+| `GET`, `POST /api/connection-requests/{request_id}…`                                  | What that page reads and sends                     |
+| `GET /api/connections`, `GET /api/tenant/connections`, `DELETE /api/connections/{id}` | Oversight                                          |
 
 ### Discovery
 
@@ -119,14 +107,14 @@ store, so no other hub accepts them (`engineering:connection-token-bound`).
 {
   "resource": "{public_url}/mcp",
   "authorization_servers": ["{public_url}"],
-  "scopes_supported": ["blizzard"],
+  "scopes_supported": ["winter-fleet"],
   "bearer_methods_supported": ["header"],
-  "resource_name": "blizzard"
+  "resource_name": "Winter Fleet"
 }
 // GET {public_url}/.well-known/oauth-authorization-server
 {
   "issuer": "{public_url}",
-  "authorization_endpoint": "{the hub's public_url}/oauth/authorize", // a browser opens it, so it may stay on the tailnet
+  "authorization_endpoint": "{public_url}/oauth/authorize",
   "token_endpoint": "{public_url}/oauth/token",
   "registration_endpoint": "{public_url}/oauth/register",
   "response_types_supported": ["code"],
@@ -135,17 +123,18 @@ store, so no other hub accepts them (`engineering:connection-token-bound`).
   "token_endpoint_auth_methods_supported": ["none"], // Claude reads metadata documents only when "none" is listed
   "client_id_metadata_document_supported": true,
   "authorization_response_iss_parameter_supported": true,
-  "scopes_supported": ["blizzard", "offline_access"]
+  "scopes_supported": ["winter-fleet", "offline_access"]
 }
 ```
 
 ```http
-401   WWW-Authenticate: Bearer resource_metadata="{public_url}/.well-known/oauth-protected-resource/mcp", scope="blizzard"
+401   WWW-Authenticate: Bearer resource_metadata="{public_url}/.well-known/oauth-protected-resource/mcp", scope="winter-fleet"
       no token, an unknown or expired one, or an ended connection (with error="invalid_token")
 403   Origin present and not the public URL's own
 ```
 
-`blizzard` is the one scope and limits nothing: the approval page decides reach.
+`winter-fleet` is the one scope and limits nothing: the approval page decides reach. Any other scope an app asks for is
+ignored, never a fault, since some ask for scopes no document lists; the token answer names the one granted.
 
 ### Registering an app
 
@@ -156,8 +145,9 @@ async def client_of(client_id: str) -> OAuthClient:
     # https URL with a path, no fragment, credentials, or dot segments -> a client ID metadata document:
     #   resolve the host once; refuse if any address is not global unicast; connect to the address checked
     #   GET, 5 s in all, no redirects, 200 only, application/json, at most 5 KiB
-    #   client_id equals the URL exactly; client_name and redirect_uris present; "none" among its auth methods, in either the single
-    #   field or token_endpoint_auth_methods_supported
+    #   client_id equals the URL exactly; client_name and redirect_uris present
+    #   "none" is among its auth methods, in token_endpoint_auth_method or token_endpoint_auth_methods_supported. A
+    #   document that gives neither field counts as "none": MCP does not require one, and a shared secret is forbidden
     #   cached by its own headers, held between 5 minutes and 24 hours. Failures are not cached; if a re-fetch fails,
     #   the last good copy serves for at most 24 hours more
     # "dcr_…" -> the stored registration
@@ -191,7 +181,7 @@ GET /oauth/authorize ? response_type=code & client_id & redirect_uri & code_chal
 ```
 
 ```python
-# GET /api/connection-requests/{id}: session only, and only the one it is bound to; otherwise 404
+# GET /api/connection-requests/{id}: a session only; one it is not bound to gets 404
 class ConnectionRequestView(WireModel):
     client_name: str
     client_host: str | None             # the metadata document's host; null for a registered app, shown as unverified
@@ -210,10 +200,10 @@ class ConnectionRequestView(WireModel):
 ```
 
 `identities` holds only what `may_act_as` allows. `new-identity` passes `identity_refusal`, and is created in the
-approval's transaction. A session is the only `via` any of these accept (`product:people-approve-connections`). Both
-`POST`s require the hub's own `Origin`, and the page is served with `frame-ancestors 'none'`. Identities are listed
-first and "as myself" last, nothing is selected, and the role and area show beside the choice before the button is
-enabled.
+approval's transaction. A session is the only `via` any of these accept (`product:people-approve-connections`); a key, a
+connection, or an agent gets `403 people-only`, as `epic:access-keys` answers it. Both `POST`s require the hub's own
+`Origin`, and the page is served with `frame-ancestors 'none'`. Identities are listed first and "as myself" last,
+nothing is selected, and the role and area show beside the choice before the button is enabled.
 
 ### Tokens
 
@@ -221,7 +211,8 @@ enabled.
 POST /oauth/token
 grant_type=authorization_code & code & redirect_uri & code_verifier & client_id & resource
 grant_type=refresh_token      & refresh_token & client_id & resource
-200 {"access_token": "bza_…", "token_type": "Bearer", "expires_in": 3600, "refresh_token": "bzr_…", "scope": "blizzard"}
+200 {"access_token": "wfa_…", "token_type": "Bearer", "expires_in": 3600, "refresh_token": "wfr_…", "scope": "winter-fleet"}
+     every answer carries Cache-Control: no-store
 400 {"error": "invalid_grant" | "invalid_request" | "invalid_client" | "invalid_target" | "unsupported_grant_type"}
 ```
 
@@ -256,7 +247,8 @@ class Tool:
     name: str
     verb: Permission          # offered when the reach holds it anywhere; the call's own gate then names the area
     at: Locator               # as a route's gate names its area: of_chunk, of_question, in_body, anywhere
-    reads_only: bool          # MCP's readOnlyHint; destructiveHint on stop_chunk and restart_chunk
+    reads_only: bool          # MCP's readOnlyHint. A tool that changes something also sends destructiveHint: true for
+                              # stop_chunk and restart_chunk, false for the rest, since a client reads its absence as true
     run: Callable[[Principal, Input], Output]
 ```
 
@@ -275,6 +267,7 @@ class Tool:
 | `place_chunk`                                                                  | `queue:reorder`   | `chunk`, `place`: `first`, `last`, or `{before}` or `{after}` a chunk. `last` is a new `back` form of `PlacementRequest`, read under the list's lock                                                                                                       |
 
 ```text
+server/discover   answered by the SDK, under the same token as every call
 tools/list   the tools above whose verb the reach holds, in this order, cacheScope "private", ttlMs 60000
 tools/call   token → connection → Principal → gate(tool.verb, at=tool.at), with stores narrowed per call as a route's are
              (engineering:connection-one-check). A tool not offered is judged like any other call, and refused by the gate.
@@ -290,12 +283,13 @@ A chunk is named by its id and its answer says which project it is in. `ingest_c
 no `run_as`.
 
 ```python
-Principal(user_id, via=Connection(connection_id, client_name), identity, reach_of(…), hub_permissions=frozenset())
+Principal(user_id, via=<the Connection itself>, identity, reach_of(…), hub_permissions=frozenset())
 ```
 
 A connection's token is accepted at `/mcp` alone; every other route answers it 401. Under `auth.mode = "none"` `/mcp`
-answers every call 401, a live connection's included, and never acts as the operator. `RedactingExporter` and the log
-processors replace `bza_` and `bzr_` tokens as they do a key's.
+answers every call 401, a live connection's included, and never acts as the operator. `wfa_` and `wfr_`
+(`decision:credential-prefixes`) join the token pattern `epic:access-keys` keeps in `foundation/`, which spans and logs
+are already cleaned by.
 
 ### Oversight
 
@@ -306,8 +300,8 @@ processors replace `bza_` and `bzr_` tokens as they do a key's.
 | `DELETE /api/connections/{id}` | `member(else_=gate(user:manage))`           | 204; its tokens are refused from the next call. Anyone else gets 404                           |
 
 They show on the board beside keys, in account settings and in the tenant's, and in the CLI as
-`winter hub connection list [--all]` and `winter hub connection end ID`. An identity a live connection acts as is in
-use.
+`winter hub connection list [--all]` and `winter hub connection end ID`, which the Python client does not gain
+(`decision:new-client-commands`). An identity a live connection acts as is in use.
 
 ## Flows
 
@@ -346,16 +340,21 @@ sampling  the root sampler keeps a span of this name and passes every other to t
           OTEL_TRACES_SAMPLER is set, the hub builds the sampler it names and wraps that, rather than leaving it to the SDK
 attributes  blizzard.mcp.tool, blizzard.connection.id, blizzard.outcome: ok | refused | error, and access-model's caller
           attributes with blizzard.caller = "connection". Never an argument, a result, or the message of an error
+names     the attributes and the scope take the prefix the trace dictionary uses when they land
+            (epic:winter-rebrand/trace-names)
 ```
 
 ## Data
 
-| Table                 | Columns                                                                                                                                                                                                                                        | Scope                                                                                                                                                                                         |
-| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `connections`         | The fields of `Connection`, with `client_id` and the client's name and host as they were at approval                                                                                                                                           | The tenant's, `reach: tenant`; `(tenant_id, user_id)`, `(tenant_id, identity_id)`                                                                                                             |
-| `connection_tokens`   | `token_hash` unique, `connection_id`, `kind` `access` or `refresh`, `pair_id`, `issued_at`, `expires_at` null, `used_at` null, `replaced_at` null, `replaced_by` null, `ended_at` null                                                         | The tenant's; resolved through `HubScopedReads`. Access tokens go 30 days after they expire. Refresh tokens stay until the connection ends, so a replaced one is known whenever it comes back |
-| `oauth_clients`       | `client_id`, `kind`, `document` JSON, `created_at`, `fetched_at` null, `fresh_until` null                                                                                                                                                      | Global                                                                                                                                                                                        |
-| `connection_requests` | `request_id`, `session_hash`, `client_id`, `redirect_uri`, `state`, `code_challenge`, `expires_at`, `code_hash` null, `code_expires_at` null, `user_id`, `tenant_id` null, `approval` JSON null (the `acts_as` approved), `connection_id` null | Global: no tenant is chosen yet. Rows a day past expiry go when a new one is written                                                                                                          |
+| Table                 | Columns                                                                                                                                                                                                                                        | Scope                                                                                                                                                                                                                          |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `connections`         | The fields of `Connection`, with `client_id` and the client's name and host as they were at approval                                                                                                                                           | The tenant's, `reach: tenant`; `(tenant_id, user_id)`, `(tenant_id, identity_id)`                                                                                                                                              |
+| `connection_tokens`   | `token_hash` unique, `connection_id`, `kind` `access` or `refresh`, `pair_id`, `issued_at`, `expires_at` null, `used_at` null, `replaced_at` null, `replaced_by` null, `ended_at` null                                                         | The tenant's; resolved through `HubScopedReads`. Access tokens go 30 days after they expire, when the connection next renews. Refresh tokens stay until the connection ends, so a replaced one is known whenever it comes back |
+| `oauth_clients`       | `client_id`, `kind`, `document` JSON, `created_at`, `fetched_at` null, `fresh_until` null                                                                                                                                                      | Global                                                                                                                                                                                                                         |
+| `connection_requests` | `request_id`, `session_hash`, `client_id`, `redirect_uri`, `state`, `code_challenge`, `expires_at`, `code_hash` null, `code_expires_at` null, `user_id`, `tenant_id` null, `approval` JSON null (the `acts_as` approved), `connection_id` null | Global: no tenant is chosen yet. Rows a day past expiry go when a new one is written                                                                                                                                           |
+
+The hub's revisions form one line, so no two of these are built at once. They land in the order of their slices:
+`connections` with `connection_tokens`, `oauth_clients`, `connection_requests`.
 
 An act has `via: "connection"`, the connection's id, and the app's name (`product:connection-acts`). `GET /api/events`
 gains `actor=connection:con_…`.
@@ -363,4 +362,6 @@ gains `actor=connection:con_…`.
 ## Open questions
 
 - **Engineering:** Which registration, callback, and protocol revision the Grok consumer app uses, which its
-  documentation does not say. Connecting it to a test hub settles whether `POST /oauth/register` can be dropped later.
+  documentation does not say. One public account of connecting Grok Bot, not from its maker, says it registers
+  dynamically and returns to `https://www.cursor.com/agents/mcp/oauth/callback`, so `POST /oauth/register` stays, and
+  the approval page would name `www.cursor.com` as the site. Connecting it to a test hub settles it.

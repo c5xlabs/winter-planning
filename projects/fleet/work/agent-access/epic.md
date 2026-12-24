@@ -28,7 +28,7 @@ again. With that, the factory can set up a new project on its own, and begin to 
 
 ## What this epic is not
 
-- A loosening of the builder. A worker's confinement stays exactly as it is, and blizzard never gives a builder an
+- A loosening of the builder. A worker's confinement stays exactly as it is, and Winter Fleet never gives a builder an
   agent-operator's credential.
 - A way across the tenant wall. No agent acts in a tenant other than the one its work was queued in.
 - A second permission model. What an agent may do is stated in the verbs, roles, and areas `epic:access-model` defines
@@ -48,16 +48,17 @@ again. With that, the factory can set up a new project on its own, and begin to 
 ### An identity per kind of work (product:work-identity)
 
 A graph marks which of its steps act on the hub. Those run as an agent-operator, with the access chosen for the work
-(`product:run-as-chosen`), and every other step runs as a builder. In a session the fleet runs, blizzard's CLI uses only
-the credential issued to that step, and none in a builder's. It never uses a sign-in or an access key stored on the
-machine, so work never acts as whoever owns the machine it landed on.
+(`product:run-as-chosen`), and every other step runs as a builder. In a session the fleet runs, Winter Fleet's CLI uses
+only the credential issued to that step, and none in a builder's. It never uses a sign-in or an access key stored on the
+machine, so work never acts as whoever owns the machine it landed on. One gap is accepted, in a subagent's first second
+on OpenCode 2 (`decision:agent-access/subagent-window`).
 
 Acceptance:
 
 - A graph builds a change and then sets up a cadence. Only the step marked as acting on the hub is given access to it.
 - A step that is not marked is given no access to the hub, whatever the work was set to run as.
-- An admin is signed in on the machine their runner is on. A builder's attempt there to requeue a chunk with blizzard's
-  CLI is refused, and an agent-operator's acts are its own, never the admin's.
+- An admin is signed in on the machine their runner is on. A builder's attempt there to requeue a chunk with Winter
+  Fleet's CLI is refused, and an agent-operator's acts are its own, never the admin's.
 
 ### On behalf of a person, or as an identity (product:run-modes)
 
@@ -132,7 +133,7 @@ Any runner in the tenant may be handed an agent-operator's work, and with it the
 whoever set the runner up or owns the machine it is on, and even when that person holds none of that access themselves.
 Whoever controls the machine could use that access while the work runs, and so could another agent working there at the
 same time. This is an accepted risk (`decision:agent-access/runners-trusted`), so an operator adds only machines they
-trust, and blizzard says so where a runner is added.
+trust, and Winter Fleet says so where a runner is added.
 
 Acceptance:
 

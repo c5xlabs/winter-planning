@@ -4,14 +4,14 @@ depends-on:
   - acts-on-hub-nodes
   - run-as-record
 code:
-  - blizzard/src/blizzard/hub/api/chunks.py::ingest_chunk
-  - blizzard/src/blizzard/hub/api/chunks.py::patch_chunk
-  - blizzard/src/blizzard/hub/api/chunks.py::promote_chunk
-  - blizzard/src/blizzard/hub/api/work_sources.py::create_work_item
-  - blizzard/src/blizzard/hub/api/routines.py::run_routine
-  - blizzard/src/blizzard/hub/domain/chunk/ingest.py::IngestService
-  - blizzard/src/blizzard/hub/domain/operations/edit.py::EditService
-  - blizzard/src/blizzard/wire/chunk.py::ChunkDetail
+  - blizzard/src/winter_fleet/hub/api/chunks.py::ingest_chunk
+  - blizzard/src/winter_fleet/hub/api/chunks.py::patch_chunk
+  - blizzard/src/winter_fleet/hub/api/chunks.py::promote_chunk
+  - blizzard/src/winter_fleet/hub/api/work_sources.py::create_work_item
+  - blizzard/src/winter_fleet/hub/api/routines.py::run_routine
+  - blizzard/src/winter_fleet/hub/domain/chunk/ingest.py::IngestService
+  - blizzard/src/winter_fleet/hub/domain/operations/edit.py::EditService
+  - blizzard/src/winter_fleet/wire/chunk.py::ChunkDetail
 ---
 
 # Choose what a chunk runs as

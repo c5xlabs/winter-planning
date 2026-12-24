@@ -10,9 +10,12 @@ released before they do anything, and only additions to them are free from then 
 
 ## How a sentinel is held to the CLI (decision:sentinel-agents/tool-channel)
 
-A sentinel runs the blizzard CLI through one tool the runner supplies, which takes a command's arguments and runs it
+A sentinel runs the Winter Fleet CLI through one tool the runner supplies, which takes a command's arguments and runs it
 with no shell. Allowing a shell and only the CLI's commands in it was tried: Claude Code still ran `ls` and `id` under
-such a rule, and its documentation says these rules are no security boundary. **Decider:** engineering.
+such a rule, and its documentation says these rules are no security boundary. The CLI it runs is the native
+`winter hub`, which alone gains new commands (`decision:new-client-commands`), so a host whose runners serve sentinels
+has the hub client installed beside the runner's. The tool's own server, `winter-fleet runner sentinel-tool`, is a part
+of the runner that a harness starts, not a command for a person. **Decider:** engineering.
 
 ## Interval wakes keep their own time (decision:sentinel-agents/interval-wakes)
 
@@ -34,7 +37,7 @@ behind it. The cost is that an event cut short stays unfinished unless a person,
 
 ## A sentinel's tools (decision:sentinel-agents/tools)
 
-A sentinel has the blizzard CLI and web lookup, and nothing else. It reads text that others wrote while holding real
+A sentinel has the Winter Fleet CLI and web lookup, and nothing else. It reads text that others wrote while holding real
 access, so it is kept off the machine it runs on, and an empty folder alone would not keep a shell from reading the rest
 of the disk. The web stays because judging a proposal or an escalation often means looking something up. **Decider:**
 product owner.
@@ -81,5 +84,5 @@ owner.
 
 ## No sentinels supplied (decision:sentinel-agents/none-supplied)
 
-A tenant starts with no sentinels, and blizzard ships none, built in or ready to switch on. Which standing jobs are
+A tenant starts with no sentinels, and Winter Fleet ships none, built in or ready to switch on. Which standing jobs are
 worth an agent, and how far to trust it, is for each tenant to choose. **Decider:** product owner.

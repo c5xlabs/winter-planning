@@ -18,7 +18,7 @@ after the services change names, and operators keep their runners and work histo
 | `epic:winter-rebrand/python-package`       | delivered   |
 | `epic:winter-rebrand/service-runtime`      | delivered   |
 | `epic:winter-rebrand/repository-migration` | in-progress |
-| `epic:winter-rebrand/fleet-cutover`        | ready       |
+| `epic:winter-rebrand/fleet-cutover`        | in-progress |
 | `epic:winter-rebrand/trace-names`          | ready       |
 
 ## Autonomy (milestone:autonomy)

@@ -3,7 +3,7 @@ name: keys-follow-grants
 depends-on:
   - key-routes
 code:
-  - blizzard/src/blizzard/hub/auth/memberships.py::TenantMembers.change
+  - blizzard/src/winter_fleet/hub/auth/memberships.py::TenantMembers.change
 ---
 
 # Keys follow roles, identities, and memberships

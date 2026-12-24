@@ -5,8 +5,8 @@ depends-on:
   - record-turns
   - sentinel-reports
 code:
-  - blizzard/src/blizzard/foundation/hub_event_types.py::HubEventType
-  - blizzard/src/blizzard/hub/events/broker.py::EventBroker
+  - blizzard/src/winter_fleet/foundation/hub_event_types.py::HubEventType
+  - blizzard/src/winter_fleet/hub/events/broker.py::EventBroker
 ---
 
 # Live frames for sentinels
@@ -17,7 +17,8 @@ Tells open pages when a sentinel changes or speaks. Delivers the live half of `p
 ## Change
 
 - Adds `sentinel-changed` and `sentinel-turns` to the hub's event stream, published after the write they tell of.
-- Each goes only to a subscriber who sees the whole of the area concerned. `sentinel-turns` carries no text.
+- `touches` gains `AllOf(area)`. Each frame goes only to a subscriber who sees the whole area: the identity's for
+  `sentinel-changed`, the conversation's for `sentinel-turns`. `sentinel-turns` carries no text.
 
 ## Acceptance
 

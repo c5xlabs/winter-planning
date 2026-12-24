@@ -1,12 +1,21 @@
 # Agents that act on the hub decisions
 
+## A subagent's first moments on OpenCode 2 (decision:agent-access/subagent-window)
+
+**Decider:** product owner
+
+OpenCode 2 starts a subagent without its parent's environment, so the driver applies it when it next looks, about a
+second later. The gap is accepted: a hub command the subagent runs in that second uses the machine's sign-in if there is
+one, so operators are told to keep no personal sign-in on a machine that runs OpenCode 2. The session's permission rules
+have the same gap today, and offering no subagents would cost every builder there.
+
 ## What an agent acts through (decision:agent-access/agent-surface)
 
 **Decider:** engineering
 
-An agent-operator uses the blizzard CLI with the credential issued to its step. It already covers everything a person
-can do on the hub, and the hub, not the surface, limits the agent; a narrower one would need a command added for each
-new kind of work, and would limit nothing the check does not.
+An agent-operator uses `winter hub` with the credential issued to its step. It already covers everything a person can do
+on the hub, and the hub, not the surface, limits the agent; a narrower one would need a command added for each new kind
+of work, and would limit nothing the check does not.
 
 ## Instructions can change after approval (decision:agent-access/changed-instructions)
 
@@ -48,7 +57,7 @@ holds, or after their membership ends.
 **Decider:** engineering
 
 The epic lands behind one flag, `agent-access`, of scope `fleet`, since the hub grants the access and the runner hands
-it over. While it is off, every chunk and cadence is a builder, and a runner neither sets `BLIZZARD_FLEET`, declares
+it over. While it is off, every chunk and cadence is a builder, and a runner neither sets `WR_FLEET`, declares
 `hub-access`, nor asks for a token, so a session is exactly what it is today. A graph that declares `acts_on_hub` mints,
 with a warning that names the flag, and the node is served as one that does not. What is complete without an
 agent-operator is not behind it: the tables, the removal of tokens from what a runner stores, the CLI's own rule for a
