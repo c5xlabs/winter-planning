@@ -3,12 +3,12 @@ name: held-chunks
 depends-on:
   - run-as-chunks
 code:
-  - blizzard/src/blizzard/hub/domain/operations/restart.py::RestartService
-  - blizzard/src/blizzard/hub/domain/operations/edit.py::EditService
-  - blizzard/src/blizzard/hub/domain/operations/queue.py::GroupService
-  - blizzard/src/blizzard/hub/domain/execution/decisions.py::DecisionService
-  - blizzard/src/blizzard/hub/domain/execution/decisions.py::RequeueService
-  - blizzard/src/blizzard/hub/domain/execution/questions.py::QuestionService
+  - blizzard/src/winter_fleet/hub/domain/operations/restart.py::RestartService
+  - blizzard/src/winter_fleet/hub/domain/operations/edit.py::EditService
+  - blizzard/src/winter_fleet/hub/domain/operations/queue.py::GroupService
+  - blizzard/src/winter_fleet/hub/domain/execution/decisions.py::DecisionService
+  - blizzard/src/winter_fleet/hub/domain/execution/decisions.py::RequeueService
+  - blizzard/src/winter_fleet/hub/domain/execution/questions.py::QuestionService
 ---
 
 # Hold changes to a promoted chunk to its reach

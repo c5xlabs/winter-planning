@@ -5,8 +5,8 @@ depends-on:
   - run-as-record
   - epic:access-model
 code:
-  - blizzard/src/blizzard/hub/domain/execution/claim.py::ClaimAdmission
-  - blizzard/src/blizzard/hub/domain/execution/apply.py::ApplyService
+  - blizzard/src/winter_fleet/hub/domain/execution/claim.py::ClaimAdmission
+  - blizzard/src/winter_fleet/hub/domain/execution/apply.py::ApplyService
 ---
 
 # Settle a step's access when it starts

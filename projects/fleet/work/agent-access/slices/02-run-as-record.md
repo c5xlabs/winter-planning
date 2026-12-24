@@ -3,10 +3,10 @@ name: run-as-record
 depends-on:
   - epic:access-model
 code:
-  - blizzard/src/blizzard/hub/store/schema.py::chunks
-  - blizzard/src/blizzard/hub/store/schema.py::cadences
-  - blizzard/src/blizzard/hub/domain/chunk/model.py::Chunk
-  - blizzard/src/blizzard/hub/domain/cadence/model.py::Cadence
+  - blizzard/src/winter_fleet/hub/store/schema.py::chunks
+  - blizzard/src/winter_fleet/hub/store/schema.py::cadences
+  - blizzard/src/winter_fleet/hub/domain/chunk/model.py::Chunk
+  - blizzard/src/winter_fleet/hub/domain/cadence/model.py::Cadence
 ---
 
 # Record what work runs as

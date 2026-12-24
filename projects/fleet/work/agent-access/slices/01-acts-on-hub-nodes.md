@@ -1,13 +1,13 @@
 ---
 name: acts-on-hub-nodes
 code:
-  - blizzard/src/blizzard/hub/domain/graph/validation.py::NodeCheck
-  - blizzard/src/blizzard/hub/domain/graph/model.py::NodeDoc
-  - blizzard/src/blizzard/hub/domain/graph/authoring.py::GraphMintService
-  - blizzard/src/blizzard/hub/api/graphs.py::_node_view
-  - blizzard/src/blizzard/hub/store/schema.py::graph_nodes
-  - blizzard/src/blizzard/wire/envelope.py::NodeConfig
-  - blizzard/src/blizzard/wire/graph.py::GraphNodeView
+  - blizzard/src/winter_fleet/hub/domain/graph/validation.py::NodeCheck
+  - blizzard/src/winter_fleet/hub/domain/graph/model.py::NodeDoc
+  - blizzard/src/winter_fleet/hub/domain/graph/authoring.py::GraphMintService
+  - blizzard/src/winter_fleet/hub/api/graphs.py::_node_view
+  - blizzard/src/winter_fleet/hub/store/schema.py::graph_nodes
+  - blizzard/src/winter_fleet/wire/envelope.py::NodeConfig
+  - blizzard/src/winter_fleet/wire/graph.py::GraphNodeView
 ---
 
 # Mark the steps that act on the hub

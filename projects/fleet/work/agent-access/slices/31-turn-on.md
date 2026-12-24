@@ -4,6 +4,8 @@ depends-on:
   - operator-docs
   - harness-rules
   - agent-usage
+  - key-boundary
+  - token-redaction
 ---
 
 # Turn agent access on
@@ -14,8 +16,8 @@ that called the capability off. From here the epic's outcome reaches operators (
 ## Change
 
 - `agent-access` defaults to on. Work that names no choice still runs as a builder (`product:run-as-chosen`).
-- Builders' sessions begin to carry `BLIZZARD_FLEET`, so a hub command in one no longer uses the machine's sign-in
-  (`product:work-identity`). The note says so, since some operators' workers may rely on it.
+- Builders' sessions begin to carry `WR_FLEET`, so a hub command in one no longer uses the machine's sign-in, nor a hub
+  address set for workers (`product:work-identity`). The note says so, since some operators' workers may rely on it.
 - The note also says that runners should be upgraded before such work is queued, and the operator pages drop the
   sentence that it is not yet on.
 - Every off-path test stays until the flag retires.

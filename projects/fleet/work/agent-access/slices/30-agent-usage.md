@@ -26,5 +26,5 @@ queue such work. Covers `decision:agent-access/agent-surface` in `blizzard-usage
 
 - The shipped topics load and every command they show exists (`fleet-cli:slice`).
 - In `blizzard-usage`, `dprint check` and `rumdl check .`, the checks its `CONTRIBUTING.md` names, pass, and reading
-  each link and command against the CLIs' contract files finds none that is missing. That repository declares no method
-  ids.
+  each link and command against the native client's contract finds none that is missing. That repository declares no
+  method ids.

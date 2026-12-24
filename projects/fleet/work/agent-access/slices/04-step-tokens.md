@@ -3,7 +3,7 @@ name: step-tokens
 depends-on:
   - step-grants
 code:
-  - blizzard/src/blizzard/hub/store/internal/hub_scoped_reads.py::HubScopedReads
+  - blizzard/src/winter_fleet/hub/store/internal/hub_scoped_reads.py::HubScopedReads
 ---
 
 # Issue a token for one step
