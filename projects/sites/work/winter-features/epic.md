@@ -1,0 +1,27 @@
+---
+epic: winter-features
+refinement: outline
+status: planned
+---
+
+# Winter's features page
+
+A standalone epic.
+
+## The problem
+
+A person deciding whether Winter suits them has to read several repositories' READMEs and work out how the parts fit.
+
+## The outcome
+
+Winter's front page and `/features/` show what a person can do with the launcher, Winter Workspace, and Winter Fleet,
+using the short demonstrations the products already publish. Each feature links to the documentation that explains it,
+and the way to install Winter or read its source on GitHub is always in reach. Every feature shown exists in a release
+and carries the limits its README states, such as supported systems.
+
+The page follows the message and the order of claims in the [vision](../../charter/vision.md).
+
+## Depends on
+
+- `epic:docs-home`, for the site and the documentation each feature links to.
+- The approved design for Winter's site.
