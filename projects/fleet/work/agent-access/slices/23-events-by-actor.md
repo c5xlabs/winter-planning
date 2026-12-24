@@ -21,7 +21,7 @@ flag (`decision:agent-access/one-flag`). Spec [What agents did](../spec.md#what-
 - `GET /api/events` takes `actor=agents` or `actor=identity:…`, and answers acts as rows of kind `act` with an
   `ActView`, newest first. The other filters and the cursor apply.
 - `GET /api/events/actors` lists the actors with an act the caller can see.
-- `winter hub events` takes `--actor`, the native client's alone (`decision:agent-access/new-options`).
+- `winter hub events` takes `--actor`, the native client's alone (`decision:new-client-commands`).
 - An actor's kind is looked up in one table, which a later epic adds its own to.
 - Without `actor` the feed is unchanged.
 

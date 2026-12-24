@@ -10,14 +10,14 @@ code:
 
 # Let a step token act on the hub
 
-Resolves a `bzw_` token to an agent's `Principal`, so each act it makes passes the one check a member's does
+Resolves a `wfw_` token to an agent's `Principal`, so each act it makes passes the one check a member's does
 (`engineering:checked-at-the-hub`). Delivers `product:run-modes`, `product:no-reserved-acts`, and the record in
 `product:attributed-acts`; shaped by `decision:agent-access/no-reserved-acts`. Spec
 [Runner and hub](../spec.md#runner-and-hub) and [Data](../spec.md#data).
 
 ## Change
 
-- A `bzw_` bearer is resolved before `auth.mode` and the cookie are read. It is accepted while its visit is open, its
+- A `wfw_` bearer is resolved before `auth.mode` and the cookie are read. It is accepted while its visit is open, its
   route stands, and it has not expired; otherwise the answer is `401 step-ended`.
 - `Agent` joins the kinds of `via`. The principal carries the grant's person, identity, reach, and hub permissions, and
   acts in its own tenant only.
