@@ -10,7 +10,7 @@ code:
 # Connections from the CLI
 
 Adds `winter hub connection list [--all]` and `winter hub connection end ID` ([Oversight](../spec.md#oversight)), to the
-native client alone (`decision:access-model/new-commands`). Serves `product:standing-connection`.
+native client alone (`decision:new-client-commands`). Serves `product:standing-connection`.
 
 ## Change
 

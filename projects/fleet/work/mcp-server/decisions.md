@@ -1,19 +1,5 @@
 # Outside agents through MCP decisions
 
-## What a connection's tokens begin with (decision:mcp-server/token-prefix)
-
-**Open.** Access and refresh tokens open with `bza_` and `bzr_`, after the product's former name, as a key's `bzk_` and
-an agent's `bzw_` do. Secret scanners are told the prefix, so changing it after a release leaves old tokens unfound. The
-recommendation is one change for all four before any is issued: `wfa_`, `wfr_`, `wfk_`, and `wfw_`. It blocks
-[connection-record](./slices/03-connection-record.md). **Decider:** product owner.
-
-## Whether the second listener is in the first version (decision:mcp-server/first-listener)
-
-**Open.** The second listener serves a hub kept on a private network. A hub already on the internet needs none, and the
-approval page and sign-in are there anyway. The recommendation is to leave it for later: that drops
-[public-listener](./slices/02-public-listener.md), the `listen` key, and the marking of public routes, and leaves a hub
-on a private network without hosted assistants until it lands. **Decider:** product owner.
-
 ## The hub serves MCP (decision:mcp-server/served-by-the-hub)
 
 **Decider:** engineering
@@ -29,13 +15,13 @@ The hub accepts both client ID metadata documents and dynamic registration. The 
 deprecates the second, but the Grok consumer app does not document which it uses, and an assistant the hub turns away at
 this step cannot be connected at all.
 
-## Reaching a hub on a private network (decision:mcp-server/public-listener)
+## Only a hub on the internet (decision:mcp-server/hub-on-the-internet)
 
-**Decider:** engineering
+**Decider:** product owner
 
-A hosted assistant calls from its own company's servers, so some part of the hub has to be on the internet. A second,
-optional listener serves only what the assistant calls, so a hub on a Tailscale network publishes that one port, with
-Tailscale Funnel or a proxy of its own, and its board, its sign-in, and the approval page stay private.
+A hosted assistant calls from its own company's servers, so the hub has to be reachable from the internet at its public
+URL. MCP and its OAuth routes are served by the hub's one listener, beside the board. A hub on a private network is not
+supported.
 
 ## Unfinished work stays behind a flag (decision:mcp-server/rollout-flag)
 

@@ -19,11 +19,12 @@ Adds the connection, its tokens, and the caller a token resolves to, with nothin
 ## Change
 
 - One store revision adds both tables, each with its `reach` and its resolution across tenants by token hash.
-- Access and refresh tokens are minted in an access key's form under their own prefixes, and stored as hashes.
+- Access and refresh tokens are minted in an access key's form under their own prefixes
+  (`decision:credential-prefixes`), and stored as hashes.
 - A live access token resolves, on every call and with no cache, to a `Principal` whose reach is the approver's, met
   with the identity's when it has one.
 - `last_used_at` is written at most once a minute and ends nothing.
-- Spans and logs replace both kinds of token, as they do a key.
+- Both prefixes join the pattern `epic:access-keys` keeps in `foundation/`, which cleans spans and logs.
 
 ## Acceptance
 

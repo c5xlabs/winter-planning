@@ -19,5 +19,5 @@ serving no MCP until its operator sets `enabled`.
 ## Acceptance
 
 - The flip and its note agree (`blizzard:flag-lifecycle`, `blizzard:change-notes`).
-- A hub with no `[mcp]` table behaves as it did: one listener, `404 mcp-disabled` at `/mcp`
+- A hub with no `[mcp]` table behaves as it did, and answers `404 mcp-disabled` at `/mcp`
   (`blizzard:component-test-scoped`).
