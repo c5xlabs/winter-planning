@@ -28,7 +28,7 @@ It does not write or correct what the pages say about a product. That is planned
 ## Depends on
 
 - `epic:studio-page`, for the repository, the shared look, the hosting, and the way a change is published.
-- The approved design for Winter's site.
+- The design the owner approved for Winter's front page, under `decision:c5xlabs/site-designs`.
 
 ## Requirements
 

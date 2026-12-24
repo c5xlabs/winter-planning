@@ -25,4 +25,4 @@ The page follows the message and the order of claims in the [vision](../../chart
 ## Depends on
 
 - `epic:docs-home`, for the site and the documentation each feature links to.
-- The approved design for Winter's site.
+- The design the owner approved for Winter's front page, under `decision:c5xlabs/site-designs`.

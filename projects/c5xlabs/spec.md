@@ -7,12 +7,13 @@ What the epics that publish to the sites share: the repository, the hosting, and
 ```text
 c5xlabs/sites                     public repository
   packages/look/                  shared components, styles, fonts, and marks
+  design/studio/, design/winter/  the approved designs (decision:c5xlabs/site-designs); no site imports from them
   sites/studio/                   c5xlabs.com
   sites/winter/                   winter.c5xlabs.com: designed pages at /, Starlight documentation at /docs/
                                   built and previewed from the start, published only from decision:c5xlabs/documentation-switch
 
-c5xlabs/sites-infra               private repository, working name; the Terraform for:
-  Route 53 hosted zone            c5xlabs.com; choice: decision:c5xlabs/dns-service
+c5xlabs/sites-infra               private repository; the Terraform for:
+  Route 53 hosted zone            c5xlabs.com; applied on its own, before the rest
   ACM certificate                 us-east-1, the only region CloudFront reads; validated by DNS, renewed by ACM
                                   names: c5xlabs.com, *.c5xlabs.com, *.preview.c5xlabs.com
   per site: S3 bucket             private, versioned; readable only by its distribution (origin access control)
@@ -25,12 +26,12 @@ c5xlabs/sites-infra               private repository, working name; the Terrafor
   AWS Budgets                     an email to the owner when a month passes $5
 ```
 
-| Name                             | DNS record                                            |
-| -------------------------------- | ----------------------------------------------------- |
-| `c5xlabs.com`, `www.c5xlabs.com` | Alias A and AAAA to the studio distribution           |
-| `winter.c5xlabs.com`             | Alias A and AAAA to the Winter distribution           |
-| `*.preview.c5xlabs.com`          | Alias A and AAAA to the preview distribution          |
-| Certificate validation           | CNAME records that ACM supplies, written by Terraform |
+| Name                             | DNS record                                                             |
+| -------------------------------- | ---------------------------------------------------------------------- |
+| `c5xlabs.com`, `www.c5xlabs.com` | Alias A and AAAA to the studio distribution                            |
+| `winter.c5xlabs.com`             | Alias A and AAAA to the Winter distribution, added when its site opens |
+| `*.preview.c5xlabs.com`          | Alias A and AAAA to the preview distribution                           |
+| Certificate validation           | CNAME records that ACM supplies, written by Terraform                  |
 
 ## Interfaces
 
@@ -44,8 +45,44 @@ c5xlabs/sites-infra               private repository, working name; the Terrafor
 permissions:
   contents: read
   id-token: write # exchanged for credentials that expire within the hour
+# The preview workflow's comment is written by a job of its own, with pull-requests: write and no AWS access.
 # The role's trust policy matches the token's audience (sts.amazonaws.com) and its exact subject, never a wildcard.
 # A repository created now gets subjects that carry the owner and repository ids; the policy uses that form.
+```
+
+```yaml
+# Names in the sites repository's GitHub environments, written by the hosting repository after an apply. They are
+# secrets, although none is a key, because workflow logs are public and the values contain the AWS account id.
+production: [AWS_ROLE_ARN, STUDIO_BUCKET, STUDIO_DISTRIBUTION_ID, WINTER_BUCKET, WINTER_DISTRIBUTION_ID]
+preview: [AWS_ROLE_ARN, PREVIEW_BUCKET, PREVIEW_DISTRIBUTION_ID]
+region: us-east-2
+# A repository variable, set by the same step. While it is missing, both workflows end with a notice and publish nothing.
+HOSTING: ready
+```
+
+```html
+<!-- On every page of both sites, so a published page says which commit it is. "development" in a local build. -->
+<meta name="release" content="COMMIT">
+```
+
+### Where the two front pages meet
+
+```css
+/* product:studio-to-winter. The last screen of the studio page's walk and the first of Winter's front page. */
+.scene {
+  /* The picture is 1800 x 1000, centred in the first screen. The studio page reaches this size by moving its camera. */
+  width: min(calc(100vw / 0.66), max(calc(100vw / 0.97), calc(100svh * 1.8 / 0.97)));
+  aspect-ratio: 9 / 5;
+}
+.heading { /* "Winter runs many coding agents at once, each on its own piece of the work." */
+  font: 600 clamp(28px, 3.1vw, 50px) / 1.14 Sora;
+  max-width: 17em;
+}
+.screen { /* the heading at the top; a line of text and one gold link at the bottom */
+  min-height: 100svh;
+  padding-inline: clamp(20px, 4.4vw, 72px);
+  padding-block: clamp(80px, 13vh, 130px) clamp(28px, 6vh, 64px);
+}
 ```
 
 ## Flows
@@ -73,7 +110,32 @@ sequenceDiagram
 Preview    https://pr-12-studio.preview.c5xlabs.com and https://pr-12-winter.preview.c5xlabs.com
            A pull request from a fork gets the checks but no preview, because it is given no AWS access.
 Caching    hashed files: one year, immutable. Pages: revalidated by the browser on every visit.
+Checks     every page a change would publish, at 390 and 1440 px wide:
+             accessibility  axe finds no WCAG 2.2 A or AA violation, with the device set to light and to dark
+             speed          the front page's main content within 2.5 s, on Lighthouse's simulated mid-range phone
+             link preview   its own title and description, and a picture that loads from the site
+             requests       none to another host; words and links all present with scripts blocked
 Rollback   run the publish workflow with an earlier commit: it copies releases/COMMIT/ to live/ without building.
            Terraform is not involved. The last 20 releases are kept; bucket versioning covers a bad copy.
 Terraform  planned and applied by the owner, not by the sites' workflows.
+```
+
+## Data
+
+```text
+site bucket
+  live/                      what visitors see
+  releases/COMMIT/           a whole copy of one release
+  releases/COMMIT.json       {"commit", "published_at"}, written after the copy is complete
+                             only a release that has this file can be put back or counted
+
+cleanup                      after a publish, keep the 20 newest by published_at and always the live one
+
+live/ upload order           _astro/, then other files, then pages, then delete what the release lacks
+Cache-Control                _astro/: public, max-age=31536000, immutable
+                             everything else: public, max-age=0, must-revalidate
+Content-Type                 stated by the uploader for .avif, .webp, .woff2, .mjs, .txt and .xml, never guessed
+
+preview bucket
+  pr-N-studio/, pr-N-winter/ replaced by each push to the pull request; expire after 30 days
 ```

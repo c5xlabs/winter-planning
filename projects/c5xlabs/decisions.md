@@ -1,12 +1,19 @@
 # C5X Labs decisions
 
+## The approved designs (decision:c5xlabs/site-designs)
+
+**Decider:** product owner
+
+`c5xlabs.com` is built from the design named Gate and Winter's front page from the one named Headlight, both with their
+words as written, because together they are one walk: through the C5X Labs mark and into Winter. The designs are kept in
+the public sites repository, and so are the logo files the sites use.
+
 ## DNS service (decision:c5xlabs/dns-service)
 
 **Decider:** product owner
 
-**Open.** Whether the domain's DNS moves to Route 53 or stays with the registrar; it blocks `epic:studio-page`. The
-recommendation is to move it, while the registration stays where it is: a Route 53 alias points the bare domain straight
-at CloudFront, and Terraform then manages every record and certificate check, for about $0.50 a month.
+The domain's DNS moves to Route 53, while the registration stays where it is: an alias there points the bare domain
+straight at CloudFront, and Terraform then manages every record and certificate check, for about $0.50 a month.
 
 ## Who plans the documentation (decision:c5xlabs/product-boundary)
 
@@ -22,8 +29,7 @@ for its own documentation, published through Winter's site rather than a separat
 
 The Terraform for the sites goes in a separate private repository, so it can reuse the owner's existing modules and no
 pull request to a public repository can propose a change to DNS or permissions; the contract between the two stays
-public in the project's [spec](./spec.md). Its working name is `c5xlabs/sites-infra`, which the owner confirms before it
-is created.
+public in the project's [spec](./spec.md). It is `c5xlabs/sites-infra`.
 
 ## How the sites repository starts (decision:c5xlabs/repository-origin)
 
