@@ -9,7 +9,7 @@ For `epic:access-keys`. `Principal`, `Reach`, `Access`, and `Act` are
 flowchart LR
     person["Signed-in person<br/>board or CLI"] -->|create, approve a code| hub
     machine["Machine with no browser"] -->|"device grant, RFC 8628"| hub
-    machine -->|"Authorization: Bearer bzk_…"| hub
+    machine -->|"Authorization: Bearer wfk_…"| hub
     hub["Hub"] --> check["Access: the one check"]
 ```
 
@@ -29,8 +29,8 @@ flowchart LR
 # src/winter_fleet/hub/auth/keys.py
 @dataclass(frozen=True)
 class KeyToken:
-    # engineering:key-recognizable, decision:access-keys/token-prefix. "bzk_" + 43 base62 characters of 32 random bytes + 6 base62 characters of their CRC32.
-    # The documented pattern for scanners: \bbzk_[0-9A-Za-z]{49}\b
+    # engineering:key-recognizable, decision:credential-prefixes. "wfk_" + 43 base62 characters of 32 random bytes + 6 base62 characters of their CRC32.
+    # The documented pattern for scanners: \bwfk_[0-9A-Za-z]{49}\b
     plaintext: str
     hash: str                         # sha256 hex: all the hub stores (engineering:key-hashed-at-rest)
 
@@ -75,9 +75,9 @@ Nothing leaves `Expired` or `Ended`. A person who rejoins gets neither back.
 
 ```text
 Order in src/winter_fleet/hub/api/auth_session.py, after runner and host tokens:
-  auth.mode = "none"               the operator, as today; but a bzk_ bearer is answered 409 sign-in-disabled
-  the bz_session cookie            a session, as today
-  Authorization: Bearer bzk_…      a key; anything else is a session id, as today
+  auth.mode = "none"               the operator, as today; but a wfk_ bearer is answered 409 sign-in-disabled
+  the session cookie               a session, as today
+  Authorization: Bearer wfk_…      a key; anything else is a session id, as today
 
 A key resolves in tenant admission, on every request, with no cache (engineering:key-checked-every-call):
   hash → key, through HubScopedReads.credentials, the tenant not being known yet
@@ -100,7 +100,7 @@ registered and before its first frame, so a revocation in between still ends it 
 | Method and path             | Who                               | Body → answer                                                                                                       |
 | --------------------------- | --------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
 | `GET /api/keys/choices`     | `member()`                        | `{roles: [{role, areas}], identities, longest_days, default_days}`: what `creation_refusal` would allow this person |
-| `POST /api/keys`            | `member()`                        | `NewKey` → 201 `{key: KeyView, value: "bzk_…"}`, the one answer that holds the value                                |
+| `POST /api/keys`            | `member()`                        | `NewKey` → 201 `{key: KeyView, value: "wfk_…"}`, the one answer that holds the value                                |
 | `GET /api/keys`             | `member()`                        | `[KeyView]`: their own in this tenant, live first; expired and ended ones for 90 days                               |
 | `GET /api/tenant/keys`      | `user:manage`, tenant             | `[KeyView]`: everyone's                                                                                             |
 | `DELETE /api/keys/{key_id}` | `member(else_=gate(user:manage))` | 204, also when already ended. Anyone else gets 404. A key cannot end its person's keys by being theirs              |
@@ -155,7 +155,7 @@ grant_type=urn:ietf:params:oauth:grant-type:device_code&device_code=…&client_i
 400 {"error": "invalid_client" | "invalid_request" | "unsupported_grant_type"}
      every answer of both routes carries Cache-Control: no-store
 200 {"access_token": "…", "token_type": "Bearer", "kind": "session"}
-200 {"access_token": "bzk_…", "token_type": "Bearer", "kind": "key", "key": KeyView, "tenant_id": "ten_…"}
+200 {"access_token": "wfk_…", "token_type": "Bearer", "kind": "key", "key": KeyView, "tenant_id": "ten_…"}
 ```
 
 `verification_uri` is built on `public_url`, or on the request's own base URL when that is unset. The response leaves
@@ -181,8 +181,8 @@ that `product:approve-by-code` asks for.
 
 ### CLI
 
-Added to `winter hub` alone (`decision:access-keys/new-commands`). The parity suite lists these commands, `--as-key`,
-and the setting `max_key_lifetime_days` as the native client's own.
+Added to `winter hub` alone (`decision:new-client-commands`). The parity suite lists these commands, `--as-key`, and the
+setting `max_key_lifetime_days` as the native client's own.
 
 ```text
 winter hub key create NAME (--role ROLE [--project P] | --identity IDENTITY) [--expires-days N] [--replace] [--install]
@@ -206,7 +206,7 @@ its role, and nothing else.
 // replaced whole as the native client does that file
 {
   "https://hub.example.com": {
-    "ten_01J…": { "key_id": "key_01J…", "name": "build-box", "value": "bzk_…", "expires_at": "2027-03-19T00:00:00Z" }
+    "ten_01J…": { "key_id": "key_01J…", "name": "build-box", "value": "wfk_…", "expires_at": "2027-03-19T00:00:00Z" }
   }
 }
 ```
@@ -231,7 +231,7 @@ engineering:session-before-key
 
 `winter-fleet runner init` chooses the credential it adds a host with by the same order, with `WH_KEY` and its own
 `--tenant`; it gains no `--as-key`. It reads `keys.json` and never writes it. The key needs `runner:add` at the tenant.
-The host's runners are added with the host's own token, as today. `WH_KEY` is a new setting, so it has no `BZ_` name.
+The host's runners are added with the host's own token, as today. `WH_KEY` is a new setting, so it has no former name.
 
 Installing a key while a session is stored prints that commands go on using the sign-in unless the key is named. A
 command refused for an expired key prints `Error: key build-box expired on 2026-12-01`, for a revoked one

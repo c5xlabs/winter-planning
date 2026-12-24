@@ -10,8 +10,8 @@ code:
 # Create, list, and revoke keys from the CLI
 
 Adds `winter hub key create`, `list`, and `revoke` ([CLI](../spec.md#cli)). Delivers the CLI's part of
-`product:manage-keys`, `product:key-expiry`, and `product:key-oversight`. The commands are the native client's alone,
-which `decision:access-keys/new-commands` has yet to settle.
+`product:manage-keys`, `product:key-expiry`, and `product:key-oversight`. The commands are the native client's alone
+(`decision:new-client-commands`).
 
 ## Change
 

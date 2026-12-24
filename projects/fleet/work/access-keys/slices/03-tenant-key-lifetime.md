@@ -13,8 +13,8 @@ code:
 # A tenant's limit on key lifetime
 
 Adds the tenant setting `max_key_lifetime_days` on every surface that edits a tenant setting ([Data](../spec.md#data)),
-and declares the epic's flag (`decision:access-keys/flag`). Delivers the tenant half of `product:key-expiry`. The
-command-line part waits on `decision:access-keys/new-commands`.
+and declares the epic's flag (`decision:access-keys/flag`). Delivers the tenant half of `product:key-expiry`. Its
+command-line part is `winter hub`'s alone (`decision:new-client-commands`).
 
 ## Change
 

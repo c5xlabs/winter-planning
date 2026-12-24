@@ -1,7 +1,7 @@
 ---
 epic: access-keys
 refinement: final
-status: planned
+status: ready
 ---
 
 # Access keys
