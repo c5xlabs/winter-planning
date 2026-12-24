@@ -21,7 +21,7 @@ Sets `WR_FLEET` in everything a runner launches for a step, and removes a hub cr
 ## Change
 
 - While `agent-access` is on, workers, judges, checks, and shell steps get `WR_FLEET=1` and lose `WH_TOKEN`, `WH_URL`,
-  `WH_TENANT`, and the last two's `BZ_` names, after the `[runner.worker]` overlay is applied.
+  `WH_TENANT`, and the last two's former names, after the `[runner.worker]` overlay is applied.
 - The overlay may not state `WR_FLEET` or `WH_TOKEN`. The mark does not join `IDENTITY_VARIABLES`.
 - A takeover's shell gets none of them, so the person in it acts with their own sign-in.
 - The OpenCode 2 driver applies the step's environment to each subagent's session with the rules, and again to those a

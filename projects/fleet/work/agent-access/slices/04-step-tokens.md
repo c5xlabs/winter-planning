@@ -14,7 +14,7 @@ already has. Spec [Runner and hub](../spec.md#runner-and-hub) and [Data](../spec
 
 ## Change
 
-- `POST /api/fleet/chunks/{chunk_id}/hub-access` answers a `bzw_` token, its tenant, the hub's URL, and its expiry.
+- `POST /api/fleet/chunks/{chunk_id}/hub-access` answers a `wfw_` token, its tenant, the hub's URL, and its expiry.
   `POST …/renewals` extends it.
 - Adds `step_tokens`, which stores the token's hash only. A second request for the same grant ends the earlier token.
 - Answers `404 no-hub-access`, `409 person-left`, and `409 route-lost` as the spec gives them, and the flag's own `404`

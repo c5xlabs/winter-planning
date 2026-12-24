@@ -1,21 +1,13 @@
 # Agents that act on the hub decisions
 
-## Which client gains the new options (decision:agent-access/new-options)
-
-**Open.** Whether `--run-as`, `--actor`, the new lines of a detail, and the runner notice go to `winter hub` alone, as
-`decision:access-model/new-commands` settled for that epic, or to the Python client too, which leaves in 0.9. The spec
-and slices are written for `winter hub` alone, which is recommended for the same reason: a second copy would be written
-to be deleted. It blocks [run-as-cli](./slices/17-run-as-cli.md), [events-by-actor](./slices/23-events-by-actor.md), and
-[runner-trust-notice](./slices/25-runner-trust-notice.md). **Decider:** product owner.
-
 ## A subagent's first moments on OpenCode 2 (decision:agent-access/subagent-window)
 
-**Open.** Whether to accept a short gap on OpenCode 2. It starts a subagent without its parent's environment, so the
-driver applies it when it next looks, about a second later. A hub command the subagent runs before that uses the
-machine's sign-in if there is one, which `product:work-identity` rules out. The choices are to accept the gap, which the
-session's permission rules have today, and tell operators to keep no sign-in on a machine that runs OpenCode 2, or to
-offer it no subagents while the flag is on. Accepting it is recommended: the gap is short, and losing subagents would
-cost every builder there. It blocks [turn-on](./slices/31-turn-on.md). **Decider:** product owner.
+**Decider:** product owner
+
+OpenCode 2 starts a subagent without its parent's environment, so the driver applies it when it next looks, about a
+second later. The gap is accepted: a hub command the subagent runs in that second uses the machine's sign-in if there is
+one, so operators are told to keep no personal sign-in on a machine that runs OpenCode 2. The session's permission rules
+have the same gap today, and offering no subagents would cost every builder there.
 
 ## What an agent acts through (decision:agent-access/agent-surface)
 

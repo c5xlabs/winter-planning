@@ -17,7 +17,7 @@ Tells whoever brings a machine in that it will hold the access of the work it ru
 ## Change
 
 - `winter hub runner add` and `winter hub runner-host add` print the notice to standard error
-  (`decision:agent-access/new-options`).
+  (`decision:new-client-commands`).
 - The board's Enroll dialog for a host shows it beside the token.
 - While `agent-access` is off none of them say it. The commands ask the hub as `run-as-cli`'s option does.
 

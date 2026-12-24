@@ -29,8 +29,8 @@ part of `product:work-identity` and `product:scoped-credential`. Spec [Flows](..
 ## Acceptance
 
 - Each answer leads to its stated outcome, and an unreachable hub spends no attempt (`blizzard:component-test-scoped`).
-- The agent's environment holds the token and the hub's address even when the overlay sets `WH_URL` or `BZ_HUB_URL`; its
-  judge's and checks' do not (`blizzard:component-test-scoped`).
+- The agent's environment holds the token and the hub's address even when the overlay sets `WH_URL` or its former name;
+  its judge's and checks' do not (`blizzard:component-test-scoped`).
 - A dormant session resumes with a new token (`blizzard:component-test-scoped`).
 - A crash between the request and the spawn leaves no token on disk, and the restarted runner asks again
   (`blizzard:crash-sweep-ci`).

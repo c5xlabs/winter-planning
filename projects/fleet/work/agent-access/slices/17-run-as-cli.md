@@ -14,7 +14,7 @@ code:
 # `--run-as` on the command line
 
 Adds the choice to the commands that queue work or write a cadence, and shows it in their detail. Delivers the CLI's
-part of `product:run-as-chosen`, in `winter hub` alone (`decision:agent-access/new-options`). Spec
+part of `product:run-as-chosen`, in `winter hub` alone (`decision:new-client-commands`). Spec
 [Choosing and showing](../spec.md#choosing-and-showing).
 
 ## Change

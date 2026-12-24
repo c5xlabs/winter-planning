@@ -17,7 +17,7 @@ cannot be picked up later (`product:scoped-credential`). It protects an access k
 
 ## Change
 
-- `bzw_` joins the pattern `epic:access-keys` keeps in `foundation/`, which cleans spans and logs.
+- `wfw_` joins the pattern `epic:access-keys` keeps in `foundation/`, which cleans spans and logs.
 - Each harness binding's normalizer replaces what the pattern matches before the length cap, so the runner's page, what
   it ships, and what its judge reads are clean.
 - Artifacts, questions, and failure tails are cleaned before they are stored.

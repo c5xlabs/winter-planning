@@ -50,7 +50,8 @@ again. With that, the factory can set up a new project on its own, and begin to 
 A graph marks which of its steps act on the hub. Those run as an agent-operator, with the access chosen for the work
 (`product:run-as-chosen`), and every other step runs as a builder. In a session the fleet runs, Winter Fleet's CLI uses
 only the credential issued to that step, and none in a builder's. It never uses a sign-in or an access key stored on the
-machine, so work never acts as whoever owns the machine it landed on.
+machine, so work never acts as whoever owns the machine it landed on. One gap is accepted, in a subagent's first second
+on OpenCode 2 (`decision:agent-access/subagent-window`).
 
 Acceptance:
 
