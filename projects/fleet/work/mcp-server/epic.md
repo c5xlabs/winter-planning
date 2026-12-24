@@ -38,6 +38,8 @@ on the record as `grok-bot`, answering to the operator who connected it.
   connected assistant runs elsewhere and works beside them.
 - A way to run fleet work. Workers and agent-operators keep the credentials the fleet gives them (`epic:agent-access`).
 - A second permission model. A connection is limited by the verbs, roles, and areas of `epic:access-model`.
+- A way to a hub on a private network. An assistant connects only to a hub on the internet at its public URL
+  (`decision:mcp-server/hub-on-the-internet`).
 - A guard on the assistant's judgment. Winter Fleet limits what a misled assistant can do, and does not detect that it
   was misled.
 

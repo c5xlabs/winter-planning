@@ -2,7 +2,6 @@
 name: mcp-endpoint
 depends-on:
   - server-switch
-  - public-listener
   - connection-record
 code:
   - blizzard/src/winter_fleet/hub/app.py::lifespan

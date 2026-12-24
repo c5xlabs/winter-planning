@@ -12,16 +12,14 @@ depends-on:
 
 # The whole path, with a standard client
 
-Proves the flow of spec [Flows](../spec.md#flows) end to end with an MCP client that knows nothing of blizzard, on a hub
-with a second listener. Covers `product:connect-by-approval`, `product:connection-reach`, and
-`engineering:standard-mcp-authorization` as a whole.
+Proves the flow of spec [Flows](../spec.md#flows) end to end with an MCP client that knows nothing of blizzard. Covers
+`product:connect-by-approval`, `product:connection-reach`, and `engineering:standard-mcp-authorization` as a whole.
 
 ## Change
 
-- The service tier gains a hub profile with sign-in, the flag, `[mcp]`, and both listeners, and an assistant that a spec
-  drives: discovery, dynamic registration, the approval through the board's routes, the exchange, and calls.
-- The assistant reaches the second listener alone; the person's side reaches the first. The test's client sends the
-  public name and connects to loopback.
+- The service tier gains a hub profile with sign-in, the flag, and `[mcp]`, and an assistant that a spec drives:
+  discovery, dynamic registration, the approval through the board's routes, the exchange, and calls.
+- The test's client sends the hub's public name and connects to loopback.
 
 ## Acceptance
 

@@ -2,7 +2,6 @@
 name: client-registration
 depends-on:
   - server-switch
-  - public-listener
   - connection-record
   - client-metadata-documents
 code:
@@ -17,7 +16,7 @@ Adds `POST /oauth/register` ([Registering an app](../spec.md#registering-an-app)
 
 ## Change
 
-- The route, marked public and behind the flag, stores a registration and answers it as RFC 7591 says.
+- The route, behind the flag, stores a registration and answers it as RFC 7591 says.
 - `client_of` resolves a registered id beside a document's URL.
 - Registrations are throttled per client address. One that has never had a connection is deleted after 24 hours, when
   the next arrives.

@@ -1,7 +1,6 @@
 ---
 name: token-endpoint
 depends-on:
-  - public-listener
   - approval-decision
 code:
   - blizzard/src/winter_fleet/hub/auth/pkce.py::Pkce
