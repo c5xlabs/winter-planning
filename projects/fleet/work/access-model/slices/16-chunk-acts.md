@@ -1,5 +1,6 @@
 ---
 name: chunk-acts
+external: github:c5xlabs/winter-fleet#3018
 depends-on:
   - one-gate
   - actors-by-id
@@ -25,7 +26,8 @@ Records each person's act on a chunk in the transaction that makes it, and lists
   `Principal` and record one act. A request that changes nothing records none, so a repeated pause or resume no longer
   writes a fact either.
 - A runner's own pause or resume, which names nobody yet, records the runner and no person.
-- `GET /chunks/{id}/acts` answers a chunk's acts, newest first, in pages.
+- `GET /chunks/{id}/acts` answers a chunk's acts, newest first, in pages. It names each person by their current username
+  through `hub/api/usernames.py`, as the other views do.
 
 ## Acceptance
 

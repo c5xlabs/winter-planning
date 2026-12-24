@@ -1,5 +1,6 @@
 ---
 name: runner-sign-in
+external: github:c5xlabs/winter-fleet#3019
 depends-on:
   - reach-resolution
 code:

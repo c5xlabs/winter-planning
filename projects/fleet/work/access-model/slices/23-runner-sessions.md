@@ -1,5 +1,6 @@
 ---
 name: runner-sessions
+external: github:c5xlabs/winter-fleet#3020
 depends-on:
   - runner-sign-in
 code:
@@ -28,11 +29,12 @@ without anyone signing in more often. It delivers `decision:access-model/runner-
 - A registered host reads sessions while the hub is unreachable, and before its first answer after a restart, once its
   identity is recorded. Today it reads none unless its latest report was answered. A new sign-in still waits for the
   hub, and a host that the hub refuses still reads none.
-- An ask without an answer is not repeated for 30 seconds, and later ones in the same outage hold up no request.
+- An ask without an answer is not repeated for 30 seconds, and later ones in the same outage hold up no request. The
+  runner's ask whether its hub has sign-in at all stays as it is, and until that is answered sign-in counts as on.
 - `auth.session_seconds` keeps its meaning and its default. The settings page, `human-auth.md` (§A host as a sign-in
-  client says that no session is read while the hub is unreachable), and a change note say how soon a lost grant is
-  felt: within 15 minutes while the hub answers, up to an hour while it cannot be reached, and at its expiry for a
-  session from before the upgrade.
+  client says that no session is read while the hub is unreachable, and §While the hub cannot answer that any session
+  that still verifies is served), and a change note say how soon a lost grant is felt: within 15 minutes while the hub
+  answers, up to an hour while it cannot be reached, and at its expiry for a session from before the upgrade.
 
 ## Acceptance
 
@@ -50,8 +52,8 @@ without anyone signing in more often. It delivers `decision:access-model/runner-
   `blizzard:component-test-scoped`.
 - A retired runner's or host's sessions end at the next ask, with no grace. Verify with
   `blizzard:component-test-scoped`.
-- A burst of requests asks the hub once. Against a hub that never answers, one ask's timeout is waited for and every
-  later request in the outage is answered at once. Verify with `blizzard:component-test-scoped`.
+- A burst of requests asks the hub once. Against a hub that stops answering while the runner runs, one ask's timeout is
+  waited for and every later request in the outage is answered at once. Verify with `blizzard:component-test-scoped`.
 - Against a hub without the route, with a token without `verbs`, and with a session minted before this, a sign-in lasts
   as before. Verify with `blizzard:component-test-scoped` and `blizzard:compat`.
 - A superuser, a user's role, and a default role that the runner's `[auth]` names each still win over the token and over
