@@ -1,8 +1,8 @@
 # Milestones
 
-Where the sites are headed, as destinations for the people who visit them, in the order they are meant to be reached.
-Each milestone names the epics needed to reach it; each epic's own status is the truth, so this is a plan, not a status
-board. Once a milestone is reached, it moves to the [delivered ledger](./delivered.md).
+Where C5X Labs' public presence is headed, as destinations for the people who meet it, in the order they are meant to be
+reached. Each milestone names the epics needed to reach it; each epic's own status is the truth, so this is a plan, not
+a status board. Once a milestone is reached, it moves to the [delivered ledger](./delivered.md).
 
 ## Somewhere to land (milestone:somewhere-to-land)
 
@@ -26,7 +26,7 @@ documentation on the same site that matches the release they install.
 
 ## Future state
 
-Ideas for where the sites go next, not yet needed by any milestone and deliberately not being built now.
+Ideas for where this project goes next, not yet needed by any milestone and deliberately not being built now.
 
 | Epic                 | Status  |
 | -------------------- | ------- |

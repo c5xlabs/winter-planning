@@ -20,6 +20,11 @@ product's documentation to it and lists the hand-written pages that name the old
 it. A release candidate updates the documentation only while a product has no stable release. A documentation fix still
 publishes without waiting for a release.
 
+## What this epic is not
+
+It brings each release's documentation to the site and points out pages that may be out of date. What those pages should
+say is planned in the product's own project.
+
 ## Depends on
 
 - `epic:docs-home`, for the documentation's final address.

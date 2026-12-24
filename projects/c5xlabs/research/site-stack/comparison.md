@@ -48,7 +48,7 @@ Starlight [supports custom pages](https://starlight.astro.build/guides/pages/) i
 
 ## Hosting
 
-The sites use S3 and CloudFront under `decision:sites/hosting`. The other hosts considered were GitHub Pages, which
+The sites use S3 and CloudFront under `decision:c5xlabs/hosting`. The other hosts considered were GitHub Pages, which
 publishes one site per repository, and Cloudflare Pages, which needs the domain's DNS moved to Cloudflare before it can
 serve the bare domain. Both would leave less to look after; neither is the owner's own infrastructure.
 

@@ -16,9 +16,14 @@ belong to. Addresses people have already saved must survive the move.
 ## The outcome
 
 `winter.c5xlabs.com` opens with a simple front page that says what Winter is and leads to installing it, and the
-documentation for all of Winter is beneath it at `/docs/`, with the same look as the studio page. It arrives describing
-the current releases under the current product names. Every old address leads to the same page in its new place, and the
-READMEs and the studio page link to the new one.
+documentation for all of Winter is beneath it at `/docs/`, with the same look as the studio page. It opens at the
+current release of each product. Every old address leads to the same page in its new place, and the READMEs and the
+studio page link to the new one.
+
+## What this epic is not
+
+It does not write or correct what the pages say about a product. That is planned in the product's own project, such as
+`epic:fleet/documentation` for Winter Fleet, and published here.
 
 ## Depends on
 
@@ -30,7 +35,7 @@ READMEs and the studio page link to the new one.
 ### One place to read, all the way through (product:one-docs-address)
 
 A reader finds the documentation at one address at any time: the old one until the new site is ready, and the new one
-from then on, under `decision:sites/documentation-switch`.
+from then on, under `decision:c5xlabs/documentation-switch`.
 
 Acceptance:
 
