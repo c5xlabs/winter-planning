@@ -12,6 +12,17 @@ Acceptance:
 - No page shows an invented team, customer, testimonial, logo wall, or usage number.
 - Winter's licence is described as its repositories describe it: source-available, with the licence linked.
 
+## One walk from the studio to Winter (product:studio-to-winter)
+
+A visitor who follows the studio page's link to Winter's site arrives in the scene they were just looking at, so the two
+sites feel like one place.
+
+Acceptance:
+
+- The end of the studio page and the top of Winter's front page show the same picture, in the same place and size, under
+  the same heading, on a phone and on a computer.
+- Each page keeps its words and its way onward without the movement that joins them.
+
 ## Works for everyone (product:accessible-pages)
 
 A visitor can use every page with a keyboard, a screen reader, or enlarged text, in the light or dark appearance their
