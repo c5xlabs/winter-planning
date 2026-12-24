@@ -24,7 +24,7 @@ type Area = Tenant | Project          # Project(project_id); always inside the r
 
 @dataclass(frozen=True)
 class Role:
-    role_id: str                      # rol_<ulid>
+    role_id: str                      # rol_<ulid>; rol_<builtin>_<tenant_id> for one the upgrade seeded
     name: str                         # unique among the tenant's live roles
     builtin: Literal["guest", "contributor", "admin"] | None   # how the three were seeded; survives a rename
     verbs: frozenset[Permission]      # for admin: every tenant verb, computed, never stored
