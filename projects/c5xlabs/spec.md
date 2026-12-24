@@ -10,7 +10,7 @@ c5xlabs/sites                     public repository
   design/studio/, design/winter/  the approved designs (decision:c5xlabs/site-designs); no site imports from them
   sites/studio/                   c5xlabs.com
   sites/winter/                   winter.c5xlabs.com: designed pages at /, Starlight documentation at /docs/
-                                  built and previewed from the start, published only from decision:c5xlabs/documentation-switch
+                                  built and previewed from the start, published once WINTER_SITE is open
 
 c5xlabs/sites-infra               private repository; the Terraform for:
   Route 53 hosted zone            c5xlabs.com; applied on its own, before the rest
@@ -29,7 +29,7 @@ c5xlabs/sites-infra               private repository; the Terraform for:
 | Name                             | DNS record                                                                         |
 | -------------------------------- | ---------------------------------------------------------------------------------- |
 | `c5xlabs.com`, `www.c5xlabs.com` | Alias A and AAAA to the studio distribution                                        |
-| `winter.c5xlabs.com`             | Alias A and AAAA to the Winter distribution, added when its site opens             |
+| `winter.c5xlabs.com`             | Alias A and AAAA to the Winter distribution                                        |
 | `*.preview.c5xlabs.com`          | Alias A and AAAA to the preview distribution                                       |
 | Mail for `c5xlabs.com`           | MX and TXT records of the provider that forwards it; the domain is in use for mail |
 | Certificate validation           | CNAME records that ACM supplies, written by Terraform                              |
@@ -59,6 +59,9 @@ preview: [AWS_ROLE_ARN, PREVIEW_BUCKET, PREVIEW_DISTRIBUTION_ID]
 region: us-east-2
 # A repository variable, set by the same step. While it is missing, both workflows end with a notice and publish nothing.
 HOSTING: ready
+# A repository variable the owner sets when the documentation switches (decision:docs-home/opening). While it is
+# missing, Winter's site is built, checked, and previewed, and the publish workflow says it was not published.
+WINTER_SITE: open
 ```
 
 ```html
@@ -84,6 +87,22 @@ HOSTING: ready
   padding-inline: clamp(20px, 4.4vw, 72px);
   padding-block: clamp(80px, 13vh, 130px) clamp(28px, 6vh, 64px);
 }
+```
+
+### Old documentation addresses
+
+```text
+old      https://paul-gross.github.io/winter-docs/PATH/#SECTION
+new      https://winter.c5xlabs.com/docs/PATH/#SECTION
+         when the old page was itself a forwarding page, the page it led to, in one step
+list     sites/winter/old-addresses.txt: one PATH a line, sorted, for every page in a build of winter-docs,
+         its forwarding pages included and its not-found page left out
+page     one static HTML file for each PATH:
+           a script replaces the address with the new one and keeps the query and the section
+           without scripts, a refresh after 0 seconds leads to the new page
+           a canonical link, and a visible link, to the new page
+others   an unknown address: a not-found page that links to https://winter.c5xlabs.com/docs/
+         llms.txt, llms-small.txt, llms-full.txt: one line that gives the file's new address
 ```
 
 ## Flows
@@ -135,7 +154,8 @@ cleanup                      after a publish, keep the 20 newest by published_at
 live/ upload order           _astro/, then other files, then pages, then delete what the release lacks
 Cache-Control                _astro/: public, max-age=31536000, immutable
                              everything else: public, max-age=0, must-revalidate
-Content-Type                 stated by the uploader for .avif, .webp, .woff2, .mjs, .txt and .xml, never guessed
+Content-Type                 stated by the uploader for .avif, .webp, .woff2, .mjs, .txt and .xml, never guessed;
+                             application/octet-stream for the search index's own file types
 
 preview bucket
   pr-N-studio/, pr-N-winter/ replaced by each push to the pull request; expire after 30 days
