@@ -18,7 +18,7 @@ choices are in the project's [decisions](../../decisions.md).
 
 ## What a move breaks
 
-The documentation moves into `c5xlabs/sites` and is served at `winter.c5xlabs.com/docs/`.
+The documentation continues in `c5xlabs/sites` and is served at `winter.c5xlabs.com/docs/`.
 
 - **Old addresses:** `paul-gross.github.io` belongs to GitHub, so only GitHub Pages can answer there. The old repository
   stays, unmoved and publishing, with its pages replaced by forwarding ones, each leading to the same page and section
@@ -26,7 +26,13 @@ The documentation moves into `c5xlabs/sites` and is served at `winter.c5xlabs.co
   [does not redirect Pages](https://docs.github.com/en/repositories/creating-and-managing-repositories/transferring-a-repository).
 - **Files that agents read:** a text file such as `llms.txt` cannot forward, so each old one is replaced by a short text
   giving its new address.
-- **History:** about a hundred commits and 1 MB, so `git subtree` can bring them along in one step.
+- **History:** about a hundred commits and 1 MB, so the new repository can start as a full copy. Because the two then
+  share their history, later changes to the old one can be merged across, and Git follows the files to their new
+  folders.
+- **Making the old repository read-only:** GitHub's
+  [archiving page](https://docs.github.com/en/repositories/archiving-a-github-repository/archiving-repositories) does
+  not say what happens to a published site. Others report that it stays up, so check the forwarding pages again
+  afterwards; archiving can be undone.
 - **Links elsewhere:** READMEs point at the old address in at least `winter`, `winter-fleet`, `winter-fleet-usage`,
   `winter-nvim`, and `winter-workflow`.
 

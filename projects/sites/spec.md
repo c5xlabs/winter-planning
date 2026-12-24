@@ -9,8 +9,9 @@ c5xlabs/sites                     public repository
   packages/look/                  shared components, styles, fonts, and marks
   sites/studio/                   c5xlabs.com
   sites/winter/                   winter.c5xlabs.com: designed pages at /, Starlight documentation at /docs/
+                                  built and previewed from the start, published only from decision:sites/documentation-switch
 
-Terraform                         home: decision:sites/infrastructure-repository
+c5xlabs/sites-infra               private repository, working name; the Terraform for:
   Route 53 hosted zone            c5xlabs.com; choice: decision:sites/dns-service
   ACM certificate                 us-east-1, the only region CloudFront reads; validated by DNS, renewed by ACM
                                   names: c5xlabs.com, *.c5xlabs.com, *.preview.c5xlabs.com

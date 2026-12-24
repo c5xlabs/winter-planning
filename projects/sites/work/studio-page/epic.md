@@ -23,7 +23,8 @@ sites, their shared look, and the owner's own hosting.
 ## Left for later
 
 - Winter's own site and the documentation's move belong to `epic:docs-home`. Until then the Winter link goes to its
-  GitHub repository and the documentation link to the address in use today.
+  GitHub repository and the documentation link to the address in use today. The copied documentation is not published
+  from the new repository before that epic's switch.
 - Shared images and videos belong to `epic:shared-assets`.
 
 ## What this epic is not
@@ -32,10 +33,26 @@ It has no blog, news, contact form, mailing list, or page per product.
 
 ## Depends on
 
-- `decision:sites/infrastructure-repository` and `decision:sites/dns-service`, which are still open.
+- `decision:sites/dns-service`, which is still open.
+- The owner's confirmation of the hosting repository's name, under `decision:sites/infrastructure-repository`.
 - The approved design for the page.
 
 ## Requirements
+
+### Ready for the fleet to build (product:sites-workspace-setup)
+
+The owner can hand the sites' tickets to the fleet, because the work has its repositories and a workspace to be done in.
+
+Acceptance:
+
+- `c5xlabs/sites` exists as `decision:sites/repository-origin` describes, with the documentation, the studio page, and
+  Winter's front page each in a part of its own.
+- The publishing workflow that came with the copy is removed before it can run, so the documentation still has one
+  public address.
+- The private hosting repository exists.
+- Both repositories are projects in the `winter-dev` workspace and are connected to the fleet's hub, and the fleet has
+  built and landed one small ticket in each.
+- `winter-docs` stays in the workspace until the documentation has switched.
 
 ### One page that says it all (product:studio-introduction)
 
