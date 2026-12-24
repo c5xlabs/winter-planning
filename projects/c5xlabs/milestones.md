@@ -9,9 +9,9 @@ a status board. Once a milestone is reached, it moves to the [delivered ledger](
 A person who follows a link to `c5xlabs.com` finds a page that says who C5X Labs is and what it makes, and leaves it for
 Winter with one tap.
 
-| Epic               | Status  |
-| ------------------ | ------- |
-| `epic:studio-page` | planned |
+| Epic               | Status |
+| ------------------ | ------ |
+| `epic:studio-page` | ready  |
 
 ## Winter at one address (milestone:winter-at-one-address)
 

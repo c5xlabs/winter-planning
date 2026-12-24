@@ -1,7 +1,7 @@
 ---
 epic: studio-page
 refinement: outline
-status: planned
+status: ready
 ---
 
 # Studio page
@@ -33,9 +33,9 @@ It has no blog, news, contact form, mailing list, or page per product.
 
 ## Depends on
 
-- `decision:c5xlabs/dns-service`, which is still open.
-- The owner's confirmation of the hosting repository's name, under `decision:c5xlabs/infrastructure-repository`.
-- The approved design for the page.
+- The owner applying the hosting, which the first publish needs: `decision:c5xlabs/dns-service` and
+  `decision:c5xlabs/hosting`.
+- The design the owner approved, under `decision:c5xlabs/site-designs`.
 
 ## Requirements
 
@@ -123,6 +123,6 @@ Acceptance:
 
 ## Open questions
 
-- **Product owner:** Which of the C5X Labs logo files may be published in the public repository.
-- **Product owner:** Whether to show a contact address. The recommendation is none at first, since GitHub and
-  `grosscode.net` already lead to the owner.
+- **Product owner:** Whether the page stays dark for a visitor whose device asks for a light appearance, as the approved
+  design does. The recommendation is yes, because the scene is a night. Until the owner says otherwise it is built as
+  approved, and `product:studio-introduction` is checked with the device set to light and to dark.
