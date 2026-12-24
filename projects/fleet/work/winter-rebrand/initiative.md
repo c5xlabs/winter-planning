@@ -34,8 +34,8 @@ services still run. `epic:winter-rebrand/product-identity` makes the board and g
 renames the traces later, in the release that removes the old names.
 
 Contributors and operators find the project and its releases at one new address through
-`epic:winter-rebrand/repository-migration`. With `epic:winter-rebrand/fleet-cutover` the operator can move an
-installation in one maintenance window, verify it before admitting work and recover if a check fails. The
+`epic:winter-rebrand/repository-migration`. Our own installation already runs as Winter Fleet, and
+`epic:winter-rebrand/fleet-cutover` renames what is left of its settings before the old names go. The
 [sequence](./sequence.md) explains which changes can land independently.
 
 ## Left for later

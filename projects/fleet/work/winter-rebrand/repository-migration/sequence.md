@@ -37,7 +37,7 @@ Verify a new acquisition and the original issue's work before resuming automatio
 **5. official-install** (3)
 
 Switch the hub image to its new name, then publish a candidate at the verified destination. Install each role
-independently and prepare, without merging, the deployment pin the maintenance window applies.
+independently and prepare, without merging, the deployment pin for the new release.
 
 - Depends on: transfer-bindings for the verified destination, updater-signer for pins the updater accepts and
   `epic:platform/component-install` for official downloads.

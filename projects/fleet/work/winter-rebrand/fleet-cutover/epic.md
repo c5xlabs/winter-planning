@@ -1,27 +1,25 @@
 ---
 epic: winter-rebrand/fleet-cutover
 refinement: final
-status: ready
+status: in-progress
 ---
 
-# Move the existing fleet in one maintenance window
+# Run our own installation under its Winter names
 
 Part of `initiative:winter-rebrand`. Product requirements live in [requirements.md](./requirements.md).
 
 ## The problem
 
-A renamed service can start successfully against an empty directory. A green health check alone cannot tell the operator
-whether the original work and credentials are present or whether a second host is about to claim work.
+Our own installation runs Winter Fleet, but its configuration files and settings still carry the Blizzard names. 0.9
+stops reading them, so an installation that reached it unchanged could start without its settings or credentials.
 
 ## The outcome
 
-The operator rehearses the upgrade and recovery, drains the fleet, moves the existing installation and verifies its
-identity before admitting work. The operator restores each runner's previous availability and follows the first queued
-job through to its evidence. If a check fails, the operator can tell whether restoring the previous snapshot is still
-safe or whether new work must be reconciled first.
+The switch itself is done: the hub and runners run as `winter-fleet`, moved by ordinary deploys under
+`decision:winter-rebrand/down-for-moves`, with their jobs, history and sign-ins kept. What remains is to rename the
+configuration files and settings before the installation runs 0.9. The operator then upgrades to it like any other
+release.
 
 ## Depends on
 
-- `epic:winter-rebrand/client-adoption` for the known working agent workflow.
-- `epic:winter-rebrand/service-runtime` for the service and settings map.
-- `epic:winter-rebrand/repository-migration` for the verified release and reconciled work sources.
+- `epic:winter-rebrand/service-runtime` for the Winter names and the releases that read both.

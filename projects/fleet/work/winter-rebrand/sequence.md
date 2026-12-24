@@ -2,8 +2,8 @@
 
 A queued assignment can outlive the command it tells a worker to run. Switch callers while the old services are
 available, then change what people see and what maintainers build. Move the release source before relying on it for the
-upgrade. Finish by showing that the same fleet can do new work. The seven epics total **80 relative points** on a 1, 2,
-3, 5, 8, 13, 20 scale.
+upgrade. Rename our own installation's settings before the old names go. The seven epics total **74 relative points** on
+a 1, 2, 3, 5, 8, 13, 20 scale.
 
 ## Epics
 
@@ -55,20 +55,18 @@ client installs and verify the prior build is still available before changing th
   `epic:platform/component-install`. Resolve all pending promotions before transfer. The first official install without
   overrides follows publication at the new address.
 
-**6. fleet-cutover** (8)
+**6. fleet-cutover** (2)
 
-[Rehearse recovery](./fleet-cutover/sequence.md), drain the fleet and move the hub and hosts together. Verify their
-identities while work is still paused. Restore availability one runner at a time and follow the first queued job to its
-evidence. Once new work can start, account for its effects before restoring an earlier snapshot.
+Our own hub and runners already run as `winter-fleet`.
+[Rename their configuration files and settings](./fleet-cutover/spec.md), with a backup first, before the installation
+runs the release that removes the old names.
 
-- Depends on: client-adoption, for the working agent flow; service-runtime, for the host settings map;
-  repository-migration, for the verified release and work sources.
-- Check first: every host is accounted for, and the prior build and its data can be restored together.
+- Depends on: service-runtime, for the settings map.
 
 **7. trace-names** (3)
 
 Rename every trace name in one schema raise, in the release that removes the old command names. Neither the repository
-move nor the cutover waits for it.
+move nor our own installation's rename waits for it.
 
 - Depends on: service-runtime, for the account of every emitter.
 
@@ -81,7 +79,7 @@ flowchart TD
   E3["3. Python package (8)"]
   E4["4. Service runtime (20)"]
   E5["5. Repository migration (13)"]
-  E6["6. Fleet cutover (8)"]
+  E6["6. Fleet cutover (2)"]
   E7["7. Trace names (3)"]
   E1 --> E2
   E1 --> E3
@@ -91,9 +89,7 @@ flowchart TD
   E2 --> E5
   E3 --> E5
   E4 --> E5
-  E1 --> E6
   E4 --> E6
-  E5 --> E6
   E4 --> E7
 ```
 
