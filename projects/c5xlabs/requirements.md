@@ -25,12 +25,12 @@ Acceptance:
 
 ## Works for everyone (product:accessible-pages)
 
-A visitor can use every page with a keyboard, a screen reader, or enlarged text, in the light or dark appearance their
-device asks for.
+A visitor can use every page with a keyboard, a screen reader, or enlarged text.
 
 Acceptance:
 
-- Pages meet WCAG 2.2 level AA in both light and dark, checked before each change is published.
+- Pages meet WCAG 2.2 level AA in their one dark appearance (`decision:c5xlabs/dark-only`), checked before each change
+  is published.
 - Every image and video has a text equivalent, and no video plays with sound on its own.
 - Movement stops for a visitor whose device asks for reduced motion.
 

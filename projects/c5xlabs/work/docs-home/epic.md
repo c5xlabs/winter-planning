@@ -15,8 +15,9 @@ belong to. Addresses people have already saved must survive the move.
 
 ## The outcome
 
-`winter.c5xlabs.com` opens with a simple front page that says what Winter is and leads to installing it, and the
-documentation for all of Winter is beneath it at `/docs/`, with the same look as the studio page. It opens at the
+`winter.c5xlabs.com` opens with the whole front page of the approved Headlight design, its features section included,
+which says what Winter is and does and leads to installing it. The documentation for all of Winter is beneath it at
+`/docs/`, with the same look as the studio page, and dark only like it (`decision:c5xlabs/dark-only`). It opens at the
 current release of each product. Every old address leads to the same page in its new place, and the READMEs and the
 studio page link to the new one.
 

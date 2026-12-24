@@ -17,7 +17,7 @@ repository for `product:sites-workspace-setup`.
 
 - `packages/look/` gains the parts that `design/studio/index.html` and `design/winter/index.html` both have: the Sora
   typeface, the colour names and their values, the page margin, heading and link styles, the gold link, and the focus
-  outline.
+  outline. There is one set of colours, the dark one: neither site has a light version.
 - It gains a page shell with the title, description, canonical address, icons, link-preview tags, and the `release` tag
   of the [spec](../../../spec.md#interfaces), and a header that takes a mark and a list of links.
 - Both stand-in pages use the shell and the header. They stay stand-ins, and stay marked `noindex`.

@@ -23,6 +23,7 @@ under `decision:c5xlabs/site-designs`.
 - `/404.html` says the address does not exist, in the same look, and leads back to the front page.
 - The link preview shows `packages/look/marks/social-preview.png`. The page is no longer marked `noindex`.
 - The page has no script.
+- It is dark on every device, with no light version (`decision:c5xlabs/dark-only`).
 
 ## Acceptance
 
