@@ -89,7 +89,7 @@ local release metadata, without publishing. Preserve the
 [tagged inventory](../../../delivered/fleet-cli-release/spec.md#data) and both client archives for each target. When the
 distribution changes, advance the root `fleet-cli-release.toml` to schema 2 with the explicit publisher
 `paul-gross/blizzard` and retain the launcher pins. Keep older tags verifiable. The
-[transfer rehearsal](../../../work/winter-rebrand/repository-migration/spec.md#flows) switches the publisher later.
+[transfer rehearsal](../../../delivered/winter-rebrand/repository-migration/spec.md#flows) switches the publisher later.
 
 ## Data
 
