@@ -28,6 +28,8 @@ Replaces today's permission dependencies with the one check of verb against area
 - The cadence, urgency, and dependency rows that need a second verb ask for it in that area. A route whose body names
   several records asks for every one, and a deprecated route takes its replacement's gate.
 - `require` and `require_either` are gone from tenant routes. Runner, host, and hub gates are untouched.
+- A call that names no project means the only one its caller sees, and a project the caller does not see answers in
+  `?project=`, in an ingest's body, and in an ingest's project refusals as one the tenant does not hold.
 
 ## Acceptance
 
@@ -46,6 +48,9 @@ Replaces today's permission dependencies with the one check of verb against area
 - A batch that names one finding of a project the caller cannot see changes none and answers as for an unknown one.
   Verify with `blizzard:component-test-scoped`.
 - Holders of the built-in roles get the same status on every route as before, for a record or project that does not
-  exist too: a guest acting on one still gets 403. Verify with `blizzard:component-test-scoped`.
+  exist too: a guest acting on one still gets 403. A route that read its project before its verb — editing a project,
+  its landing order, or a work source's link — now refuses a verb held nowhere first, as §The check orders it. A
+  malformed request on a record that does not exist answers its 404, as a hidden one does. Verify with
+  `blizzard:component-test-scoped`.
 - The schema, the web client, the clients' bound contract, and the change note are current. Verify with
   `blizzard:openapi-drift`, `web:client-drift`, `fleet-cli:full`, and `blizzard:change-notes`.

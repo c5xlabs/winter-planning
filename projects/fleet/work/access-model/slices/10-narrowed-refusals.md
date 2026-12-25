@@ -17,8 +17,8 @@ Keeps a refusal from telling of a hidden project. It delivers `product:no-projec
 
 - A domain refusal carries the ids it names as fields, and one the caller cannot see is written "a chunk in another
   project". A list of projects or work sources holds the visible ones.
-- A call that names no project means the only one its caller can see. This replaces the rule the one gate landed with,
-  the tenant's only one, and the tests that hold it.
+- A call that names no project means the only one its caller can see, as the one gate landed it; every refusal this
+  slice narrows keeps that rule.
 
 ## Acceptance
 
