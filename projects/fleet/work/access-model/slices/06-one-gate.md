@@ -48,6 +48,8 @@ Replaces today's permission dependencies with the one check of verb against area
 - A batch that names one finding of a project the caller cannot see changes none and answers as for an unknown one.
   Verify with `blizzard:component-test-scoped`.
 - Holders of the built-in roles get the same status on every route as before, for a record or project that does not
-  exist too: a guest acting on one still gets 403. Verify with `blizzard:component-test-scoped`.
+  exist too: a guest acting on one still gets 403. A route that read its project before its verb — editing a project,
+  its landing order, or a work source's link — now refuses a verb held nowhere first, as §The check orders it. Verify
+  with `blizzard:component-test-scoped`.
 - The schema, the web client, the clients' bound contract, and the change note are current. Verify with
   `blizzard:openapi-drift`, `web:client-drift`, `fleet-cli:full`, and `blizzard:change-notes`.
