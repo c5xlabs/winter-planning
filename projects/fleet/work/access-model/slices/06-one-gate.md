@@ -49,7 +49,8 @@ Replaces today's permission dependencies with the one check of verb against area
   Verify with `blizzard:component-test-scoped`.
 - Holders of the built-in roles get the same status on every route as before, for a record or project that does not
   exist too: a guest acting on one still gets 403. A route that read its project before its verb — editing a project,
-  its landing order, or a work source's link — now refuses a verb held nowhere first, as §The check orders it. Verify
-  with `blizzard:component-test-scoped`.
+  its landing order, or a work source's link — now refuses a verb held nowhere first, as §The check orders it. A
+  malformed request on a record that does not exist answers its 404, as a hidden one does. Verify with
+  `blizzard:component-test-scoped`.
 - The schema, the web client, the clients' bound contract, and the change note are current. Verify with
   `blizzard:openapi-drift`, `web:client-drift`, `fleet-cli:full`, and `blizzard:change-notes`.
