@@ -45,7 +45,8 @@ upgrade without waiting for a breaking release to remove old spellings.
 
 **5. repository-migration** (13)
 
-Rehearse the release from staged artifacts. [Transfer the existing repository](./repository-migration/sequence.md) to
+Rehearse the release from staged artifacts.
+[Transfer the existing repository](../../delivered/winter-rebrand/repository-migration/sequence.md) to
 `c5xlabs/winter-fleet`, reconcile its work sources and publish a candidate from the new address. Check both official
 client installs and verify the prior build is still available before changing the deployment.
 

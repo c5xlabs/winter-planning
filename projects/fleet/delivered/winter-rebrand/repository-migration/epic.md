@@ -1,7 +1,7 @@
 ---
 epic: winter-rebrand/repository-migration
 refinement: final
-status: in-progress
+status: delivered
 ---
 
 # Move the repository and distribution to Winter Fleet
