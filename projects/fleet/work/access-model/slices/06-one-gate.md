@@ -28,6 +28,8 @@ Replaces today's permission dependencies with the one check of verb against area
 - The cadence, urgency, and dependency rows that need a second verb ask for it in that area. A route whose body names
   several records asks for every one, and a deprecated route takes its replacement's gate.
 - `require` and `require_either` are gone from tenant routes. Runner, host, and hub gates are untouched.
+- A call that names no project means the only one its caller sees, and a project the caller does not see answers in
+  `?project=`, in an ingest's body, and in an ingest's project refusals as one the tenant does not hold.
 
 ## Acceptance
 
