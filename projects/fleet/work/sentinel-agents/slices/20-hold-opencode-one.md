@@ -1,7 +1,7 @@
 ---
 name: hold-opencode-one
 depends-on:
-  - sentinel-launch-seam
+  - hold-a-session
 code:
   - blizzard/src/winter_fleet/runner/harness/opencode/declaration.py::OpenCodeDeclaration
   - blizzard/src/winter_fleet/runner/harness/opencode/adapter.py::OpenCodeAdapter

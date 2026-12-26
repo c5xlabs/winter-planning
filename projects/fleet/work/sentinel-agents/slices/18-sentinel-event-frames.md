@@ -2,7 +2,7 @@
 name: sentinel-event-frames
 depends-on:
   - seat-states
-  - record-turns
+  - sentinel-credential
   - sentinel-reports
 code:
   - blizzard/src/winter_fleet/foundation/hub_event_types.py::HubEventType

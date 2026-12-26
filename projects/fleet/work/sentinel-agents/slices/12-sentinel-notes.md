@@ -2,12 +2,13 @@
 name: sentinel-notes
 depends-on:
   - sentinel-credential
+  - run-one-event
 ---
 
 # Notes carried between wakes
 
 Adds a seat's notes, which each conversation opens with and the sentinel rewrites. Delivers
-`product:notes-between-wakes` on the hub and the correction in `product:manage-sentinels`; shaped by
+`product:notes-between-wakes` and the correction in `product:manage-sentinels`; shaped by
 `decision:sentinel-agents/fresh-each-wake`. Spec [wakes.md](../spec/wakes.md#notes). Behind the flag.
 
 ## Change
@@ -17,6 +18,8 @@ Adds a seat's notes, which each conversation opens with and the sentinel rewrite
 - `take` hands over the notes and their revision. A close that would overwrite an operator's correction answers
   `notes_conflict` and commits nothing.
 - The notes have an area of their own, as the spec says.
+- The first message gains the notes, between the instructions and the wake. On `notes_conflict` the driver gives the
+  model both texts once, then keeps the operator's.
 
 ## Acceptance
 
@@ -28,3 +31,5 @@ Adds a seat's notes, which each conversation opens with and the sentinel rewrite
 - Narrowing the identity to `winter` does not show older tenant-wide notes to a member granted only `winter`
   (`blizzard:component-test-scoped`).
 - The mock hub answers the conflict (`blizzard-mock:unit-test-scoped`).
+- A conflict is merged by the same conversation, and a second one keeps the operator's text
+  (`blizzard:component-test-scoped`).

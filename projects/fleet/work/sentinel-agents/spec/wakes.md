@@ -122,7 +122,7 @@ class SentinelConversation(WireModel):
     notes: {"text": str, "revision": int}
     wake: Wake                                 # {wake_id, kind, project?, subject?, summary, queued_at, queued_behind}
     event_time_limit_seconds: int
-    hub_access: {"token": str, "tenant_id": str, "hub_url": str}
+    hub_access: {"token": str, "tenant_id": str, "hub_url": str} | None
 
 EndCause = "queue-empty" | "rotated" | "held-back" | "paused" | "person-left" | "time-limit" | "usage-limit"
          | "start-failed" | "runner-stopped" | "runner-lost" | "scope-changed" | "removed"
@@ -142,13 +142,22 @@ It picks a seat by reading, locks that seat's name, asks all six again under the
 seat. It then takes the lease, closes what an expired holder left, writes the conversation, offers the wake, and settles
 the event's grant. `closed` asks 1 and 5 again before it answers with `next`, and settles that event's grant afresh.
 
+### The credential
+
 ```python
-# engineering:sentinel-lease. Resolving the conversation's token, "wfw_" as a step's:
+# engineering:sentinel-lease. Resolving the conversation's token: "wfw_" and 49 base62 characters, only its hash stored:
 #   token -> conversation -> leases.holds(lease_name, version), a wake Started and not closed, now < limit_at + 60 s
 #   otherwise 401 step-ended
 Principal(user_id=<the sentinel's person>, via=<the wake in hand, with its Sentinel>, identity=<acts_as>,
           reach=<person's reach met with the identity's, as both stood when the event was offered>, hub_permissions=∅)
 ```
+
+A `wfw_` token is resolved before `auth.mode` and the cookie are looked at, so a sentinel is never taken for the
+operator. With no hub permission it passes no hub-level route, and it is admitted in its own tenant alone. `OwnGrant`
+covers its identity, and a definition it changes is held to its own reach. It is the form `epic:agent-access` gives a
+step's token, and whichever lands first builds what the two share.
+
+A conversation carries `hub_access` as null until the hub issues tokens, and a runner launches nothing without one.
 
 The hub judges `limit_at` and the lease itself, so a runner that fails to stop a session cannot keep its reach.
 

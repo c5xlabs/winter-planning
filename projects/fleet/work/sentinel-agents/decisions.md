@@ -1,12 +1,29 @@
 # Sentinel agents decisions
 
+## A small first part (decision:sentinel-agents/first-part)
+
+**Decider:** product owner
+
+The epic first builds the least that lets one operator run a real sentinel: it wakes on a raised proposal or by hand,
+handles one event in each conversation, and is defined, stopped, and read from the CLI. It has no notes, no reports, no
+page, and no daily limit of its own, and what it spends counts as the runner's. Claude Code runs it first, and OpenCode
+follows. The parts that keep a sentinel within its access and alone in its role are all in this first part, since a
+sentinel without one of them would be unsafe rather than incomplete. A definition that asks for something not yet served
+is refused, so nobody relies on a limit that is not kept. The cost is that each event pays for a new conversation, and
+that a sentinel forgets what it left for the operator until notes land.
+
+It is tried first under a role of its own in one project, which sees work, reads transcripts, and answers proposals, and
+on a test hub, since a flag covers every tenant on a hub. Before that, a person checks on the live harness that a
+session can run no other command and read no file.
+
 ## Landed behind one flag (decision:sentinel-agents/behind-a-flag)
 
 The epic lands behind one `fleet` flag, `sentinels`, off until the whole path works, then on, then retired. A sentinel
-half built would hold real access with no time limit, no tool lockdown, or no page to stop it from. The hub queues the
-events and the runner runs them, so one answer has to cover both. The flag guards what `bzh:flag-hides-behavior` says it
-does; the named lease and other parts nothing calls need no guard. The cost is that the routes, keys, and commands are
-released before they do anything, and only additions to them are free from then on. **Decider:** engineering.
+half built would hold real access with no time limit, no tool lockdown, or no way to stop it. An operator may turn it on
+for their own hub once the first part has landed (`decision:sentinel-agents/first-part`). The hub queues the events and
+the runner runs them, so one answer has to cover both. The flag guards what `bzh:flag-hides-behavior` says it does; the
+named lease and other parts nothing calls need no guard. The cost is that the routes, keys, and commands are released
+before they do anything, and only additions to them are free from then on. **Decider:** engineering.
 
 ## How a sentinel is held to the CLI (decision:sentinel-agents/tool-channel)
 

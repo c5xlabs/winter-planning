@@ -1,7 +1,8 @@
 ---
 name: state-the-domain
 depends-on:
-  - sentinel-driver
+  - take-up-sentinels
+  - sentinel-notes
   - change-lifetime-scope
 ---
 

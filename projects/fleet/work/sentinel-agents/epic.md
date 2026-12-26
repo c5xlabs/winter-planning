@@ -39,7 +39,10 @@ per factory but one per scope, and within its scope it is alone: a single activa
 
 ## Depends on
 
-- `epic:agent-access`, for the credential and the bounded grant a sentinel acts on the hub with.
+- `epic:access-model`, for the identity a sentinel acts as, the person it answers to, the check that they still belong,
+  and the record of its acts. It does not wait for the whole epic (`decision:epics-build-on-parts`).
+- `epic:agent-access`, for the CLI that uses only the credential a session was given, and later for narrowing the events
+  to what a sentinel did.
 
 ## Requirements
 
