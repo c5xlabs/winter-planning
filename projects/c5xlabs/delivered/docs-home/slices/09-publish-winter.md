@@ -12,6 +12,9 @@ Repository: `c5xlabs/sites`. The publish workflow, `publish.yml`, publishes the 
 publish and put back Winter's site too, and keep that off until the owner opens it. Delivers the publishing part of
 `product:one-docs-address`, under `decision:docs-home/opening`.
 
+**Changed since.** Putting back an earlier release was removed for both sites by github:c5xlabs/sites#47
+(`decision:c5xlabs/undo-by-revert`).
+
 ## Change
 
 - The workflow and its script take the site as a parameter. For Winter they use the `WINTER_BUCKET` and
