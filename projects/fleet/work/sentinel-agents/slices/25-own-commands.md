@@ -2,7 +2,6 @@
 name: own-commands
 depends-on:
   - sentinel-commands
-  - sentinel-tool-server
 ---
 
 # The sentinel's own commands

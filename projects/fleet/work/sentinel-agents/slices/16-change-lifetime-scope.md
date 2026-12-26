@@ -1,7 +1,7 @@
 ---
 name: change-lifetime-scope
 depends-on:
-  - hand-over-wakes
+  - take-a-sentinel
 ---
 
 # Change a lifetime scope safely
@@ -15,6 +15,7 @@ Moves a sentinel's queue when its lifetime scope changes, without two conversati
 - A change of `lifetime_scope` moves queued wakes to the new seats in order, with the spec's rules for interval and
   by-hand wakes.
 - Old conversations finish their event and stop with `scope-changed`. No new seat is offered until all have ended.
+- A definition that changes it is no longer refused.
 
 ## Acceptance
 

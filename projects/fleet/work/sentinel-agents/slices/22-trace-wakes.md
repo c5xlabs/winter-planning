@@ -1,7 +1,7 @@
 ---
 name: trace-wakes
 depends-on:
-  - hand-over-wakes
+  - take-a-sentinel
   - spend-limit
 code:
   - blizzard/src/winter_fleet/foundation/trace_ids.py::chunk_trace_id
