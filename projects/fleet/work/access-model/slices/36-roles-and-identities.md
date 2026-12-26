@@ -1,5 +1,6 @@
 ---
 name: roles-and-identities
+external: github:c5xlabs/winter-fleet#3098
 depends-on:
   - config-apply-verbs
   - grant-rules

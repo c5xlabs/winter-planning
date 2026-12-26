@@ -1,5 +1,6 @@
 ---
 name: run-one-event
+external: github:c5xlabs/winter-fleet#3103
 depends-on:
   - hold-a-session
   - take-a-sentinel

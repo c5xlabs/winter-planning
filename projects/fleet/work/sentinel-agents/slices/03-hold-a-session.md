@@ -1,5 +1,6 @@
 ---
 name: hold-a-session
+external: github:c5xlabs/winter-fleet#3099
 code:
   - blizzard/projects/hub-cli/src/main.rs::dispatch
   - blizzard/projects/hub-cli/commands.json

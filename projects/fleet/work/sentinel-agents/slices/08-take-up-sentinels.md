@@ -1,5 +1,6 @@
 ---
 name: take-up-sentinels
+external: github:c5xlabs/winter-fleet#3104
 depends-on:
   - sentinel-credential
   - run-one-event
