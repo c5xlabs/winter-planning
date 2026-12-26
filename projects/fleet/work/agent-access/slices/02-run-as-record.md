@@ -1,7 +1,5 @@
 ---
 name: run-as-record
-depends-on:
-  - epic:access-model
 code:
   - blizzard/src/winter_fleet/hub/store/schema.py::chunks
   - blizzard/src/winter_fleet/hub/store/schema.py::cadences
@@ -13,7 +11,8 @@ code:
 
 Adds `RunAs` to chunks and cadences, and the three rules every later slice asks: what work runs with, whether a person
 covers that, and whether they may choose it. Serves `product:run-as-chosen` and `product:bounded-by-queuer`. Spec
-[Domain](../spec.md#domain) and [Data](../spec.md#data).
+[Domain](../spec.md#domain) and [Data](../spec.md#data). It builds on access-model's identities and accountable person
+(`decision:epics-build-on-parts`).
 
 ## Change
 

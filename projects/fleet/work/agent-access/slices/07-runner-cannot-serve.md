@@ -2,7 +2,6 @@
 name: runner-cannot-serve
 depends-on:
   - runner-features
-  - epic:access-model
 code:
   - blizzard/src/winter_fleet/hub/domain/execution/apply.py::ApplyService
   - blizzard/src/winter_fleet/hub/domain/chunk/model.py::RouteReleaseCause
@@ -13,8 +12,8 @@ code:
 # Let go of a chunk its runner can no longer serve
 
 Covers a chunk whose graph or run-as changes while a runner without `hub-access` holds it. It reuses `access-model`'s
-rule for a step that may not start. Serves `product:run-as-chosen`. Spec
-[Which runners may take it](../spec.md#which-runners-may-take-it).
+rule for a step that may not start, with its marker for a waiting chunk (`decision:epics-build-on-parts`). Serves
+`product:run-as-chosen`. Spec [Which runners may take it](../spec.md#which-runners-may-take-it).
 
 ## Change
 

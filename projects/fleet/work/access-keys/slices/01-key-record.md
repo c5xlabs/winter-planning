@@ -1,7 +1,5 @@
 ---
 name: key-record
-depends-on:
-  - epic:access-model
 code:
   - blizzard/src/winter_fleet/hub/store/internal/hub_scoped_credentials.py::CredentialReads
   - blizzard/src/winter_fleet/hub/auth/hashing.py::SessionId
@@ -12,7 +10,8 @@ code:
 Adds the token, the key, the pure rules over them, and the `access_keys` table ([Domain](../spec.md#domain),
 [Data](../spec.md#data)), with nothing calling them yet. Delivers `engineering:key-recognizable` and the stored half of
 `engineering:key-hashed-at-rest`, and holds the rule of `product:key-bounded-by-person`. Its prefix is
-`decision:credential-prefixes`. `Reach`, `Role`, and `Principal` are [access-model's](../../access-model/spec/reach.md).
+`decision:credential-prefixes`. `Reach`, `Role`, and `Principal` are [access-model's](../../access-model/spec/reach.md),
+as are its roles and identities, the parts it builds on (`decision:epics-build-on-parts`).
 
 ## Change
 

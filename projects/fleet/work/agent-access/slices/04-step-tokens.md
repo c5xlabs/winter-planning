@@ -16,7 +16,8 @@ already has. Spec [Runner and hub](../spec.md#runner-and-hub) and [Data](../spec
 
 - `POST /api/fleet/chunks/{chunk_id}/hub-access` answers a `wfw_` token, its tenant, the hub's URL, and its expiry.
   `POST …/renewals` extends it.
-- Adds `step_tokens`, which stores the token's hash only. A second request for the same grant ends the earlier token.
+- Adds `step_tokens`, which stores the token's hash only, in the form a sentinel's token has, shared with it if that has
+  landed. A second request for the same grant ends the earlier token.
 - Answers `404 no-hub-access`, `409 person-left`, and `409 route-lost` as the spec gives them, and the flag's own `404`
   while `agent-access` is off.
 - The mock hub serves both routes with each answer selectable (`bzh:wire-change-extends-mock`).
