@@ -1,5 +1,6 @@
 ---
 name: take-a-sentinel
+external: github:c5xlabs/winter-fleet#3101
 depends-on:
   - named-lease
   - define-sentinels

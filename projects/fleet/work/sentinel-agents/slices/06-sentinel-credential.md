@@ -1,5 +1,6 @@
 ---
 name: sentinel-credential
+external: github:c5xlabs/winter-fleet#3102
 depends-on:
   - take-a-sentinel
 code:

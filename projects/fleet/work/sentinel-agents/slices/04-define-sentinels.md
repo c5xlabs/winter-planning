@@ -1,5 +1,6 @@
 ---
 name: define-sentinels
+external: github:c5xlabs/winter-fleet#3100
 depends-on:
   - definition-parser
 code:
