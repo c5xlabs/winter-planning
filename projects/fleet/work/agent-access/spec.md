@@ -73,7 +73,8 @@ nodes:
 A node's judge, checks, and shell commands are launched as a builder's, with no hub credential, even on a node that acts
 on the hub.
 
-The graph check cannot see a chunk that changes graph. So the runner records `acts_on_hub` on each lease, and opens a
+The graph check cannot see a chunk that changes graph, or one an operator restarts onto a node that runs no agent, from
+which a plain resume takes whatever session came last. So the runner records `acts_on_hub` on each lease, and opens a
 fresh session where the one it would resume was opened under the other value.
 
 ### A step's access
