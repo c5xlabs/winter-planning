@@ -59,9 +59,6 @@ preview: [AWS_ROLE_ARN, PREVIEW_BUCKET, PREVIEW_DISTRIBUTION_ID]
 region: us-east-2
 # A repository variable, set by the same step. While it is missing, both workflows end with a notice and publish nothing.
 HOSTING: ready
-# A repository variable the owner sets when the documentation switches (decision:docs-home/opening). While it is
-# missing, Winter's site is built, checked, and previewed, and the publish workflow says it was not published.
-WINTER_SITE: open
 ```
 
 ```html
@@ -120,7 +117,6 @@ sequenceDiagram
   G-->>O: preview addresses on the pull request
   O->>G: merge
   G->>G: build the merged commit, run the checks
-  G->>S: keep a copy under releases/COMMIT/
   G->>S: copy to live/: hashed files first, then pages, then delete what is gone
   G->>C: invalidate every path
   G->>C: fetch each front page; fail loudly if it is not the new one
@@ -135,8 +131,8 @@ Checks     every page a change would publish, at 390 and 1440 px wide:
              speed          the front page's main content within 2.5 s, on Lighthouse's simulated mid-range phone
              link preview   its own title and description, and a picture that loads from the site
              requests       none to another host; words and links all present with scripts blocked
-Rollback   run the publish workflow with an earlier commit: it copies releases/COMMIT/ to live/ without building.
-           Terraform is not involved. The last 20 releases are kept; bucket versioning covers a bad copy.
+Undo       revert the change in a pull request; the merge publishes the site again (decision:c5xlabs/undo-by-revert).
+           An older run never replaces a newer release. Bucket versioning covers a bad copy.
 Terraform  planned and applied by the owner, not by the sites' workflows.
 ```
 
@@ -145,11 +141,7 @@ Terraform  planned and applied by the owner, not by the sites' workflows.
 ```text
 site bucket
   live/                      what visitors see
-  releases/COMMIT/           a whole copy of one release
-  releases/COMMIT.json       {"commit", "published_at"}, written after the copy is complete
-                             only a release that has this file can be put back or counted
-
-cleanup                      after a publish, keep the 20 newest by published_at and always the live one
+  SITE-deployment-run        the number of the newest publishing run, so an older one changes nothing
 
 live/ upload order           _astro/, then other files, then pages, then delete what the release lacks
 Cache-Control                _astro/: public, max-age=31536000, immutable

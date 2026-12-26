@@ -1,7 +1,7 @@
 ---
 epic: studio-page
 refinement: outline
-status: ready
+status: delivered
 external: github:c5xlabs/sites#1
 ---
 
@@ -116,8 +116,10 @@ Acceptance:
 
 ### Undone quickly (product:quick-rollback)
 
-When a published change turns out to be wrong, the owner puts the earlier version back first and fixes it afterwards.
+When a published change turns out to be wrong, the owner reverts it with a pull request, and the merge publishes the
+site again (`decision:c5xlabs/undo-by-revert`).
 
 Acceptance:
 
-- One action restores a chosen earlier version within ten minutes, without a code change.
+- The merged revert is live within ten minutes, like any other change.
+- Publishing has no separate way to restore an earlier version.
