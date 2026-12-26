@@ -6,7 +6,7 @@ depends-on:
   - project-reorder
   - runner-sessions
   - area-grants
-  - identity-routes
+  - roles-and-identities
   - role-moves
   - invitation-grants
   - config-apply-verbs

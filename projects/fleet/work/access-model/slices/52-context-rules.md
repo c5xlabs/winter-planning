@@ -5,7 +5,7 @@ depends-on:
   - prove-project-wall
   - offer-start-enforcement
   - role-moves
-  - identity-routes
+  - roles-and-identities
   - invitation-grants
   - config-apply-verbs
 ---
