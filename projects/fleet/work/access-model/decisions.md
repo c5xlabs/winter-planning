@@ -159,8 +159,8 @@ is hidden, and a boundary still being built leaks nothing. The check, the narrow
 therefore land unflagged. The flag hides ways to grant and never relaxes the check: turning it off again leaves grants
 already made in force. An operator may turn it on in any release that carries it, so the two surfaces that can give a
 person less than the tenant, granting in an area and inviting into one, land only after every read, the live stream,
-reordering, and the runner's sign-in keep to a project. The flag is declared off in one tagged release before a later
-one turns it on.
+reordering, and the runner's sign-in keep to a project. An identity may be granted in a project before that, and nothing
+acts as one until those have landed. The flag is declared off in one tagged release before a later one turns it on.
 
 The person work answers to, the acts recorded, and handover are complete in themselves and land unflagged. The start
 check only logs until every place that starts work asks it, work can be handed over, and an operator can see what waits.

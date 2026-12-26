@@ -1,7 +1,7 @@
 ---
 name: board-identities
 depends-on:
-  - identity-routes
+  - roles-and-identities
   - board-reach
 ---
 

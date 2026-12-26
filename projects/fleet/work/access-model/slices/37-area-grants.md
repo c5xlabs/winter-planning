@@ -3,7 +3,7 @@ name: area-grants
 depends-on:
   - narrowed-refusals
   - narrowed-garden-reads
-  - role-routes
+  - roles-and-identities
   - narrowed-chunk-views
   - narrowed-export
   - project-reorder
