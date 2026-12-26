@@ -19,12 +19,15 @@ activity, analytics, spend, and transcripts. It delivers `product:no-project-lea
 
 ## Change
 
-- Both configuration exports hold the visible projects and what they link, each routine's graph by name, and urgencies.
-  For a caller without the tenant-wide view, and nobody else, `omitted` names the sections left empty. Applying refuses
-  a document that carries it.
+- Every configuration export, whichever route serves it, holds the visible projects and what they link, each routine's
+  graph by name, and urgencies. For a caller without the tenant-wide view, and nobody else, `omitted` names the sections
+  left empty. Applying refuses a document that carries it.
 - Configuration changes, events, activity, analytics, spend, and transcripts show rows of visible projects. A row with
   no project or chunk, and a filter by runner, need the tenant-wide view.
+- The exports and the record of changes ask for `fleet:view` at the tenant today. They ask for it in any area, so a
+  member of some projects reads them.
 - An answer that streams keeps its narrowed scope until its last row is sent.
+- The census no longer lists these routes as owed.
 
 ## Acceptance
 

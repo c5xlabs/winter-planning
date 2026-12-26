@@ -18,10 +18,11 @@ invitation routes onto them.
 
 ## Change
 
-- `grants.py` judges a grant, an invitation, a removal, a role's edit, and an identity, inside the identity transaction
-  on rows it read, and says whether a caller may have something act as an identity.
-- Changing a member's tenant-wide role, removing a member, and inviting ask these rules. With the built-in roles the
-  answers are as today's.
+- `hub/auth/grants.py`, which holds the grant facts, also judges a grant, an invitation, a removal, a role's edit, and
+  an identity, inside the identity transaction on rows it read, and says whether a caller may have something act as an
+  identity. The `AutomationIdentity` type arrives with these rules; no table or route holds one yet.
+- Changing a member's tenant-wide role, removing a member, and inviting ask these rules, by the deprecated user routes
+  too, and so do the choices a member's view offers. With the built-in roles the answers are as today's.
 - A hub administrator keeps the exceptions they have now.
 
 ## Acceptance
