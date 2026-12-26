@@ -1,5 +1,6 @@
 ---
 name: fleet-session-cli
+external: github:c5xlabs/winter-fleet#3082
 code:
   - blizzard/projects/hub-cli/src/main.rs::dispatch
   - blizzard/projects/hub-cli/src/main.rs::refuse

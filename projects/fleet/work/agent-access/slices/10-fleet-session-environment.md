@@ -1,5 +1,6 @@
 ---
 name: fleet-session-environment
+external: github:c5xlabs/winter-fleet#3084
 depends-on:
   - acts-on-hub-nodes
 code:

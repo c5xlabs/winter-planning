@@ -1,5 +1,6 @@
 ---
 name: narrowed-export
+external: github:c5xlabs/winter-fleet#3069
 depends-on:
   - narrowed-reads
 code:

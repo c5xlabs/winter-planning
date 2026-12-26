@@ -1,5 +1,6 @@
 ---
 name: runner-acts-person
+external: github:c5xlabs/winter-fleet#3074
 depends-on:
   - chunk-acts
 code:

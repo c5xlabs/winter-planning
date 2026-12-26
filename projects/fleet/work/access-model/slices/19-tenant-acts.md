@@ -1,5 +1,6 @@
 ---
 name: tenant-acts
+external: github:c5xlabs/winter-fleet#3073
 depends-on:
   - config-acts
   - garden-acts

@@ -1,5 +1,6 @@
 ---
 name: config-acts
+external: github:c5xlabs/winter-fleet#3071
 depends-on:
   - chunk-acts
 code:

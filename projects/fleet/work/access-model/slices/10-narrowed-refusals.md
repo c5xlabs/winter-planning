@@ -1,5 +1,6 @@
 ---
 name: narrowed-refusals
+external: github:c5xlabs/winter-fleet#3067
 depends-on:
   - narrowed-reads
 code:
