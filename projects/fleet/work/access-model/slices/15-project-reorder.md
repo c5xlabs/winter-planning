@@ -1,5 +1,6 @@
 ---
 name: project-reorder
+external: github:c5xlabs/winter-fleet#3070
 depends-on:
   - narrowed-chunk-views
 code:

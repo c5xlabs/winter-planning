@@ -1,5 +1,6 @@
 ---
 name: definition-parser
+external: github:c5xlabs/winter-fleet#3086
 code:
   - blizzard/src/winter_fleet/hub/domain/graph/model.py::SessionDecl
   - blizzard/src/winter_fleet/hub/domain/graph/model.py::SESSION_KNOWN_KEYS

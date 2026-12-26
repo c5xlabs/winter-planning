@@ -1,5 +1,6 @@
 ---
 name: accountable-views
+external: github:c5xlabs/winter-fleet#3077
 depends-on:
   - accountable-record
 code:

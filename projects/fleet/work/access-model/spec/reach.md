@@ -249,14 +249,15 @@ cannot be reached, and at its expiry for a session minted before this, which kee
 
 ## Spans
 
-| Attribute                      | On                        | Value                                                                              |
-| ------------------------------ | ------------------------- | ---------------------------------------------------------------------------------- |
-| `blizzard.caller`              | Every gated request       | As today: `board`, `operator`, `runner`, `worker`. Later epics add their own value |
-| `blizzard.automation_identity` | A caller with an identity | The identity's name                                                                |
-| `blizzard.verb`                | Every gated request       | The verb the gate names                                                            |
-| `blizzard.allowed`             | Every gated request       | Boolean; false for a 403 and for a record hidden from the caller                   |
+| Attribute                      | On                        | Value                                                                                |
+| ------------------------------ | ------------------------- | ------------------------------------------------------------------------------------ |
+| `blizzard.caller`              | Every gated request       | As today: `board`, `operator`, `runner`, `worker`. Later epics add their own value   |
+| `blizzard.automation_identity` | A caller with an identity | The identity's name                                                                  |
+| `blizzard.verb`                | Every gated request       | The verb the gate names, or the one refused; absent for `member()`, which names none |
+| `blizzard.allowed`             | Every gated request       | Boolean; false when `Access` refuses a verb and for a record hidden from the caller  |
 
 `Access` stamps all four (`engineering:caller-on-spans`); a runner's or host's own request never passes it and keeps
-today's caller stamp. They take the prefix the trace dictionary uses when they land, which
+today's caller stamp. A record that does not exist leaves the gate's allowance standing, and so does a refusal by
+[granting's](#granting) own rules. They take the prefix the trace dictionary uses when they land, which
 `epic:winter-rebrand/trace-names` changes for every attribute at once. They join `contracts/traces/dictionary.json` as
 additions, so the trace schema version stays.

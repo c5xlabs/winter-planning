@@ -1,5 +1,6 @@
 ---
 name: narrowed-garden-reads
+external: github:c5xlabs/winter-fleet#3066
 depends-on:
   - narrowed-reads
 code:

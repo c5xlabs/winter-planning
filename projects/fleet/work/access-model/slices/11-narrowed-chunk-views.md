@@ -1,5 +1,6 @@
 ---
 name: narrowed-chunk-views
+external: github:c5xlabs/winter-fleet#3068
 depends-on:
   - narrowed-reads
 code:
@@ -26,6 +27,7 @@ the numbering of `product:reorder-within-project` from the chunk rows of [visibi
   summary, detail, questions, decisions, usage, and requeue notes alike. `delete_refusal` and a work item's link name no
   hidden chunk.
 - A caller with the tenant-wide view gets today's answers, with `blocked_elsewhere` false.
+- The census no longer lists these routes as owed.
 
 ## Acceptance
 

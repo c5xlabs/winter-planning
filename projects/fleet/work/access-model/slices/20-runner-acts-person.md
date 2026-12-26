@@ -1,5 +1,6 @@
 ---
 name: runner-acts-person
+external: github:c5xlabs/winter-fleet#3074
 depends-on:
   - chunk-acts
 code:
@@ -20,13 +21,14 @@ Carries the signed-in person from a runner's own pages to the hub's record. It d
 
 ## Change
 
-- The runner keeps the signed-in user's id in its session and sends it with a chunk's pause and resume, its requeue
-  note, its own pause, and a floor clear. For a signed-in person `by` is their username, whatever the client sent. A
-  caller with no session, as `winter runner pause --by` is, keeps `by` as it sent it.
+- The runner sends the signed-in user's id, which its session holds, with a chunk's pause and resume, its requeue note,
+  its own pause, and a floor clear. For a signed-in person `by` is their username, whatever the client sent. A caller
+  with no session, as `winter runner pause --by` is, keeps `by` as it sent it.
 - For a pause or a resume of a chunk the hub judges the named person's `chunk:control` in the chunk's project now,
   answers 403 when they lack it, and records the act with the runner's id. The other three are reported facts, and none
   is refused.
-- Without an id, as from an older runner or with sign-in off, the act records the runner and no person.
+- Without an id, as from an older runner, with sign-in off, or in a session from before sessions held one, the act
+  records the runner and no person.
 - `blizzard-mock`'s hub accepts the same optional body and fact field.
 
 ## Acceptance

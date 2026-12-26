@@ -1,5 +1,6 @@
 ---
 name: check-claims
+external: github:c5xlabs/winter-fleet#3078
 depends-on:
   - accountable-record
   - step-starts
