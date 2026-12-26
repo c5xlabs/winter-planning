@@ -3,7 +3,6 @@ name: step-grants
 depends-on:
   - acts-on-hub-nodes
   - run-as-record
-  - epic:access-model
 code:
   - blizzard/src/winter_fleet/hub/domain/execution/claim.py::ClaimAdmission
   - blizzard/src/winter_fleet/hub/domain/execution/apply.py::ApplyService
@@ -13,7 +12,9 @@ code:
 
 Writes a `StepGrant` in the unit that starts a visit, and ends it with the visit. Delivers the hub's record for
 `product:scoped-credential` and the start-time bound of `product:bounded-by-queuer`, under
-`engineering:access-model/start-time-grant`. Spec [A step's access](../spec.md#a-steps-access).
+`engineering:access-model/start-time-grant`. Spec [A step's access](../spec.md#a-steps-access). It builds on
+access-model's record of a started step and its start check at every place a step starts
+(`decision:epics-build-on-parts`).
 
 ## Change
 
