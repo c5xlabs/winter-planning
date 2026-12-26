@@ -1,5 +1,6 @@
 ---
 name: session-separation
+external: github:c5xlabs/winter-fleet#3083
 depends-on:
   - acts-on-hub-nodes
 code:

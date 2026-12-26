@@ -1,5 +1,6 @@
 ---
 name: adopt-operator-work
+external: github:c5xlabs/winter-fleet#3076
 depends-on:
   - accountable-record
 code:

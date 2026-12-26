@@ -1,5 +1,6 @@
 ---
 name: grant-rules
+external: github:c5xlabs/winter-fleet#3079
 depends-on:
   - one-gate
 code:

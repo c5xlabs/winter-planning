@@ -1,5 +1,6 @@
 ---
 name: acts-on-hub-nodes
+external: github:c5xlabs/winter-fleet#3081
 code:
   - blizzard/src/winter_fleet/hub/domain/graph/validation.py::NodeCheck
   - blizzard/src/winter_fleet/hub/domain/graph/model.py::NodeDoc

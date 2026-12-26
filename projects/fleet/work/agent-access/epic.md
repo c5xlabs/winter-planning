@@ -1,7 +1,8 @@
 ---
 epic: agent-access
+external: github:c5xlabs/winter-fleet#3064
 refinement: final
-status: ready
+status: in-progress
 ---
 
 # Agents that act on the hub

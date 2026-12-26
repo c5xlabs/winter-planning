@@ -1,5 +1,6 @@
 ---
 name: config-apply-verbs
+external: github:c5xlabs/winter-fleet#3080
 depends-on:
   - narrowed-reads
 code:

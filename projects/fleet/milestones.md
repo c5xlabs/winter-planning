@@ -35,8 +35,8 @@ waits on the operator.
 | `epic:access-model`    | in-progress |
 | `epic:access-keys`     | ready       |
 | `epic:mcp-server`      | ready       |
-| `epic:agent-access`    | ready       |
-| `epic:sentinel-agents` | ready       |
+| `epic:agent-access`    | in-progress |
+| `epic:sentinel-agents` | in-progress |
 
 ## Work streams (milestone:work-streams)
 

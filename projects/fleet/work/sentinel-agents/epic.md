@@ -1,7 +1,8 @@
 ---
 epic: sentinel-agents
+external: github:c5xlabs/winter-fleet#3065
 refinement: final
-status: ready
+status: in-progress
 ---
 
 # Sentinel agents

@@ -1,5 +1,6 @@
 ---
 name: named-lease
+external: github:c5xlabs/winter-fleet#3085
 code:
   - blizzard/src/winter_fleet/hub/domain/kernel/locks.py::LockNamespace
 ---

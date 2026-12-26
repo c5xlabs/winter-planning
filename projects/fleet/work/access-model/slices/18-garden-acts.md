@@ -1,5 +1,6 @@
 ---
 name: garden-acts
+external: github:c5xlabs/winter-fleet#3072
 depends-on:
   - chunk-acts
 code:

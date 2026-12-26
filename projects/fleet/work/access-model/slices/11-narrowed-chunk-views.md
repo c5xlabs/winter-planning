@@ -1,5 +1,6 @@
 ---
 name: narrowed-chunk-views
+external: github:c5xlabs/winter-fleet#3068
 depends-on:
   - narrowed-reads
 code:
