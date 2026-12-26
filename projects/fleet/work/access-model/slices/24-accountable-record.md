@@ -26,7 +26,8 @@ and [store.md](../spec/store.md) §Migration steps 3 and 4.
 - Ingest, a work item, a routine run, an accepted proposal, promotion, grouping into a promoted chunk, a cadence's
   creation, and a cadence's mint each write the person in their own transaction. Every other act leaves it.
 - With sign-in off, the person is always `operator`.
-- `Subject` names what a fact is about by kind, so a later epic's automation joins without a new table.
+- The `Subject` that acts already use names what a fact is about by kind, so a later epic's automation joins without a
+  new table.
 
 ## Acceptance
 

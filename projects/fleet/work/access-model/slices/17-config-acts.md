@@ -15,8 +15,9 @@ configuration ([work.md](../spec/work.md) §Acts).
 
 ## Change
 
-- The services behind projects, links, forges, credentials, secrets, work sources, repositories, urgencies, and graphs
-  take the `Principal` and record their act.
+- The services behind projects and their landing order, links, checks, forges, credentials, secrets, work sources,
+  repositories, urgencies and their order, and graphs take the `Principal` and record their act. The settings are
+  `tenant-acts`'s, except in a file.
 - A configuration file records one act for each record it changes.
 
 ## Acceptance
