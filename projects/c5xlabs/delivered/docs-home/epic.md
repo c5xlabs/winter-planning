@@ -1,7 +1,7 @@
 ---
 epic: docs-home
 refinement: outline
-status: ready
+status: delivered
 external: github:c5xlabs/sites#10
 ---
 
@@ -39,7 +39,7 @@ is planned in the product's own project, such as `epic:fleet/documentation` for 
 ## Depends on
 
 - `epic:studio-page`, for the repository, the shared look, the page checks, the hosting, and the way a change is
-  published, previewed, and put back.
+  published and previewed.
 - The design the owner approved for Winter's front page, under `decision:c5xlabs/site-designs`.
 
 ## Requirements
@@ -89,7 +89,7 @@ Acceptance:
 - The old site stays up and current while the new one is built, and the new one can be seen only in previews.
 - Publishing `winter.c5xlabs.com/docs/` and replacing the old pages with forwarding ones happen together, one right
   after the other, on the day the owner chooses.
-- From that day a merged change to Winter's site is live within ten minutes, and an earlier version can be put back, as
+- From that day a merged change to Winter's site is live within ten minutes, and a bad one is undone by reverting it, as
   on the studio site.
 
 ### Every old link still works (product:old-docs-links)

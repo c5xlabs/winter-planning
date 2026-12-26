@@ -7,8 +7,12 @@ depends-on:
 
 # Put back an earlier release
 
+**Built, then removed.** The owner decided that a bad change is undone by reverting it
+(`decision:c5xlabs/undo-by-revert`), and github:c5xlabs/sites#47 took this out for both sites. The rest of this page is
+what was built at first.
+
 Repository: `c5xlabs/sites`. Let the owner restore an earlier release from GitHub, on a phone if need be, without a
-build or a code change. Delivers `product:quick-rollback`, by the rollback of the [spec](../../../spec.md#flows).
+build or a code change. Delivered the first form of `product:quick-rollback`.
 
 ## Change
 

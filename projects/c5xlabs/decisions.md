@@ -14,6 +14,13 @@ are a night. A device that asks for a light appearance gets the same page.
 The code in `c5xlabs/sites` keeps the FSL-1.1-ALv2 licence of the sister Winter repositories. All rights are reserved on
 the words, the designs, and the logo.
 
+## Undoing a bad change (decision:c5xlabs/undo-by-revert)
+
+**Decider:** product owner
+
+A bad change to a site is reverted with a pull request, and the merge publishes the site again. The publish workflow
+first had a way to restore an earlier release by hand; it was removed, so there is less to run and look after.
+
 ## The approved designs (decision:c5xlabs/site-designs)
 
 **Decider:** product owner
