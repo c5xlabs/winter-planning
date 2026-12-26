@@ -30,3 +30,13 @@ stays there.
 An access key opens with `wfk_`, an MCP connection's access and refresh tokens with `wfa_` and `wfr_`, and the token
 issued to an agent's work with `wfw_`. Secret scanners are given the prefix, so none of them can change once a
 credential has been issued, and one taken from the product's former name would have stayed for good.
+
+## Epics build on parts of one another (decision:epics-build-on-parts)
+
+**Decider:** product owner
+
+`epic:access-keys`, `epic:agent-access`, and `epic:sentinel-agents` build on parts of the access epics before those are
+whole. A slice names the parts it needs in its opening, the tracker orders the work, and only what truly needs a whole
+epic waits for one. Waiting for whole epics put more than a hundred changes, and flags that may only be retired several
+releases later, ahead of the first sentinel. The rule against leaking a project still orders the work: nothing acts with
+a reach narrower than the tenant until every read and reordering keeps to a project (`decision:access-model/landing`).

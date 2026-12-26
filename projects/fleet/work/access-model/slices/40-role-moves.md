@@ -2,7 +2,7 @@
 name: role-moves
 depends-on:
   - area-grants
-  - identity-routes
+  - roles-and-identities
   - invitation-grants
 ---
 

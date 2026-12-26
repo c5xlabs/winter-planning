@@ -115,7 +115,7 @@ POST /api/fleet/chunks/{chunk_id}/hub-access/renewals
 
 | Rule        | Value                                                                                                                                                                                 |
 | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Token       | `wfw_` and 49 base62 characters, as a key's; only its hash is stored                                                                                                                  |
+| Token       | `wfw_` and 49 base62 characters, as a key's and a sentinel's; only its hash is stored                                                                                                 |
 | Life        | 15 minutes from issue or renewal. The runner renews every 5 minutes while the session runs; a renewal after a lapse is accepted while the visit is open and the route is the runner's |
 | Asked again | The earlier token of the same grant ends and a new one is issued. The runner keeps none on disk and asks at each launch or resume                                                     |
 | Presented   | Accepted while the visit is open, the route it was issued under stands, and it has not expired. Otherwise `401 step-ended`                                                            |

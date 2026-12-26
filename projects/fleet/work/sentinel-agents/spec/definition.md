@@ -1,8 +1,8 @@
 # Definition
 
-What a sentinel is, and the one form it is written in. `Principal`, `Reach`, `Access`, `StartCheck`, and `Act` are
-[`epic:access-model`'s](../../access-model/spec/reach.md); `run_grant` and `covers` are
-[`epic:agent-access`'s](../../agent-access/spec.md). Paths are relative to Winter Fleet's `src/winter_fleet/`.
+What a sentinel is, and the one form it is written in. `Principal`, `Reach`, `Access`, `StartCheck`, `Act`, and
+`may_act_as` are [`epic:access-model`'s](../../access-model/spec/reach.md). Paths are relative to Winter Fleet's
+`src/winter_fleet/`.
 
 ## The file
 
@@ -67,14 +67,14 @@ class Seat:                                 # where one conversation may run at 
     def lease_name(self) -> str: ...        # "sentinel/<sentinel_id>" or "sentinel/<sentinel_id>/<project_id>"
 ```
 
-| Act                                                                                                         | Gate                | Also needs                                                                                          |
-| ----------------------------------------------------------------------------------------------------------- | ------------------- | --------------------------------------------------------------------------------------------------- |
-| Define                                                                                                      | `sentinel:edit`     | `may_act_as` the identity                                                                           |
-| Change the definition; correct the notes                                                                    | `sentinel:edit`     | `covers` the identity's grant, the old one and the new (`product:agent-access/edits-held-to-reach`) |
-| A sentinel's own credential: write its seat's notes, send a report, read its seat's notes and conversations | `sentinel_itself()` | No verb, whatever its role. A gate this epic adds, for a conversation's token alone                 |
-| Pause, resume, wake, remove                                                                                 | `sentinel:edit`     |                                                                                                     |
-| See a sentinel, its queue, and its reports                                                                  | `fleet:view`        | Held in the identity's whole area; else 404                                                         |
-| Read its notes and conversations                                                                            | `transcript:read`   | The same                                                                                            |
+| Act                                                                                                         | Gate                | Also needs                                                                                      |
+| ----------------------------------------------------------------------------------------------------------- | ------------------- | ----------------------------------------------------------------------------------------------- |
+| Define                                                                                                      | `sentinel:edit`     | `may_act_as` the identity                                                                       |
+| Change the definition; correct the notes                                                                    | `sentinel:edit`     | `may_act_as` the identity, the old one and the new (`product:agent-access/edits-held-to-reach`) |
+| A sentinel's own credential: write its seat's notes, send a report, read its seat's notes and conversations | `sentinel_itself()` | No verb, whatever its role. A gate this epic adds, for a conversation's token alone             |
+| Pause, resume, wake, remove                                                                                 | `sentinel:edit`     |                                                                                                 |
+| See a sentinel, its queue, and its reports                                                                  | `fleet:view`        | Held in the identity's whole area; else 404                                                     |
+| Read its notes and conversations                                                                            | `transcript:read`   | The same                                                                                        |
 
 `sentinel:edit` joins `Permission` and `TENANT_ONLY`; `admin` holds it as it holds every verb. A conversation, a report,
 and the notes are each judged by an area of their own, so narrowing an identity never opens its past to more people. A
@@ -92,3 +92,21 @@ Their notes stay readable and are not merged.
 
 Removing a sentinel ends its running conversation at once, drops its queue, and keeps its conversations and reports. A
 sentinel counts as using its identity. It is handed over with the rest of its person's work.
+
+## The first part
+
+What `decision:sentinel-agents/first-part` serves, until the slices after it add the rest. Everything else in this spec
+holds from the start.
+
+| Part                      | Until it lands                                                                                                                          |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| Wakes                     | `garden.proposal.raised`, and by hand. Another kind, or `every`, is a fault at its place in `wake`                                      |
+| `spend_limit_usd_per_day` | A fault, so that nobody relies on a limit nothing keeps                                                                                 |
+| `lifetime_scope`          | Set when the sentinel is defined. A change is a fault that says to remove the sentinel and define it again                              |
+| `session`                 | Taken whole. `rotate` has nothing to do, since the runner ends a conversation as `rotated` after each event and the next wake goes back |
+| Harnesses                 | Claude Code alone has a sentinel launch, so a runner without it takes none                                                              |
+| Notes                     | The conversation carries none and its first message has two parts, the instructions and the wake. A close names no revision             |
+| Reports, the board's page | None. The operator reads conversations with the CLI, and stops a sentinel by pausing or removing it                                     |
+
+A fault is one of the `definition-faults` that `PUT` answers. It comes from the hub and not from the parser, which reads
+the whole form from the start.
