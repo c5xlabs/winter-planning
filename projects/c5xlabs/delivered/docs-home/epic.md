@@ -27,8 +27,8 @@ studio page link to the new one.
 
 - A page that goes deeper than the front page's features section belongs to `epic:winter-features`. The front page needs
   nothing from it.
-- Updating the documentation by itself after each release belongs to `epic:docs-follow-releases`. This epic opens the
-  site at the releases current that day.
+- Updating the documentation after each release is part of making the release (`decision:c5xlabs/docs-with-releases`).
+  This epic opens the site at the releases current that day.
 - Shared images and videos belong to `epic:shared-assets`. Until then this site follows `product:media-until-assets`.
 
 ## What this epic is not
