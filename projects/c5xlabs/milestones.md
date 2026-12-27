@@ -9,11 +9,10 @@ a status board. Once a milestone is reached, it moves to the [delivered ledger](
 A person sent to `winter.c5xlabs.com` sees what Winter does, decides whether it suits them, and starts using it from
 documentation on the same site that matches the release they install.
 
-| Epic                        | Status    |
-| --------------------------- | --------- |
-| `epic:docs-home`            | delivered |
-| `epic:winter-features`      | planned   |
-| `epic:docs-follow-releases` | planned   |
+| Epic                   | Status    |
+| ---------------------- | --------- |
+| `epic:docs-home`       | delivered |
+| `epic:winter-features` | planned   |
 
 ## Future state
 

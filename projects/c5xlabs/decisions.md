@@ -21,6 +21,14 @@ the words, the designs, and the logo.
 A bad change to a site is reverted with a pull request, and the merge publishes the site again. The publish workflow
 first had a way to restore an earlier release by hand; it was removed, so there is less to run and look after.
 
+## Documentation comes with the release (decision:c5xlabs/docs-with-releases)
+
+**Decider:** product owner
+
+Whoever makes a stable release of Winter, Winter Workspace, or Winter Fleet publishes its documentation the same day, as
+the last step of the release. There is no workflow that looks for releases and opens pull requests: it would leave the
+owner with checks to approve and pages to correct.
+
 ## The approved designs (decision:c5xlabs/site-designs)
 
 **Decider:** product owner
