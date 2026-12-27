@@ -15,14 +15,14 @@ class Cause:
     step: StepKey | None               # the step that caused it, for the trace's link
 
 class IWriteWakeRepository(Protocol):
-    def queue(self, cause: Cause, *, transaction: LockedTransaction) -> int: ...
+    def queue(self, cause: Cause, *, at: datetime, transaction: LockedTransaction) -> int: ...    # at: the caller's instant
     # One insert-select: a wake for each live sentinel whose newest definition lists the kind and whose identity holds
     # fleet:view in the project (assume:wakes-within-reach), at the seat its lifetime scope names. Paused ones included.
 ```
 
 | Kind                       | Written in the unit of                                                                                                                                                              | Subject      |
 | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
-| `garden.proposal.raised`   | `IWriteGardenProposalRepository.insert_delivered` and `.create`, which joins a unit instead of opening its own                                                                      | Proposal     |
+| `garden.proposal.raised`   | `write_delivery_plan` after `insert_delivered`, and `create_operator` after `.create`, which joins its unit                                                                         | Proposal     |
 | `chunk.awaiting-promotion` | `insert_chunk_rows` when the same unit does not promote the chunk, and `record_demote_with_position`                                                                                | Chunk        |
 | `chunk.escalated`          | `record_escalation`, and `record_bounce_escalation` when it answers `RECORDED`                                                                                                      | Chunk        |
 | `question.asked`           | `record_question`                                                                                                                                                                   | Question     |
