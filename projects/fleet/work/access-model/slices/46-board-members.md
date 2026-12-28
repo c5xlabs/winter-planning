@@ -1,5 +1,6 @@
 ---
 name: board-members
+external: github:c5xlabs/winter-fleet#3130
 depends-on:
   - member-handover
   - area-grants

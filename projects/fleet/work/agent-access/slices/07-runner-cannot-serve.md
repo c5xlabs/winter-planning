@@ -1,5 +1,6 @@
 ---
 name: runner-cannot-serve
+external: github:c5xlabs/winter-fleet#3128
 depends-on:
   - runner-features
 code:

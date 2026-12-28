@@ -1,5 +1,6 @@
 ---
 name: cli-people-work
+external: github:c5xlabs/winter-fleet#3124
 depends-on:
   - chunk-acts
   - adopt-operator-work
