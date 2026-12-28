@@ -1,5 +1,6 @@
 ---
 name: step-grants
+external: github:c5xlabs/winter-fleet#3122
 depends-on:
   - acts-on-hub-nodes
   - run-as-record

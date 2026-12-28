@@ -1,5 +1,6 @@
 ---
 name: board-reach
+external: github:c5xlabs/winter-fleet#3121
 depends-on:
   - project-reorder
   - narrowed-chunk-views

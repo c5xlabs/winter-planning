@@ -1,5 +1,6 @@
 ---
 name: run-as-record
+external: github:c5xlabs/winter-fleet#3122
 code:
   - blizzard/src/winter_fleet/hub/store/schema.py::chunks
   - blizzard/src/winter_fleet/hub/store/schema.py::cadences
