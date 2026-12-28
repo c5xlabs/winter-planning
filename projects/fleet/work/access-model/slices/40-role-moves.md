@@ -1,5 +1,6 @@
 ---
 name: role-moves
+external: github:c5xlabs/winter-fleet#3129
 depends-on:
   - area-grants
   - roles-and-identities

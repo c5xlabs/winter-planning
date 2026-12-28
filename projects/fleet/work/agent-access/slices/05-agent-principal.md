@@ -1,5 +1,6 @@
 ---
 name: agent-principal
+external: github:c5xlabs/winter-fleet#3127
 depends-on:
   - step-tokens
 code:

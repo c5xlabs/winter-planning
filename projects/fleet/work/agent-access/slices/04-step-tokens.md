@@ -1,5 +1,6 @@
 ---
 name: step-tokens
+external: github:c5xlabs/winter-fleet#3127
 depends-on:
   - step-grants
 code:

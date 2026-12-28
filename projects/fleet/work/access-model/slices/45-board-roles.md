@@ -1,5 +1,6 @@
 ---
 name: board-roles
+external: github:c5xlabs/winter-fleet#3130
 depends-on:
   - role-moves
   - board-reach

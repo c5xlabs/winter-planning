@@ -1,5 +1,6 @@
 ---
 name: board-work-person
+external: github:c5xlabs/winter-fleet#3126
 depends-on:
   - chunk-acts
   - accountable-views

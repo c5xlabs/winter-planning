@@ -1,5 +1,6 @@
 ---
 name: board-identities
+external: github:c5xlabs/winter-fleet#3130
 depends-on:
   - roles-and-identities
   - board-reach

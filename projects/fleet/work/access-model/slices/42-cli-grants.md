@@ -1,5 +1,6 @@
 ---
 name: cli-grants
+external: github:c5xlabs/winter-fleet#3129
 depends-on:
   - cli-people-work
   - area-grants

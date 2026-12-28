@@ -1,5 +1,6 @@
 ---
 name: run-as-cadences
+external: github:c5xlabs/winter-fleet#3128
 depends-on:
   - run-as-chunks
 code:

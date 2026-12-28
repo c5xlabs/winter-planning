@@ -1,5 +1,6 @@
 ---
 name: run-as-chunks
+external: github:c5xlabs/winter-fleet#3128
 depends-on:
   - acts-on-hub-nodes
   - run-as-record
