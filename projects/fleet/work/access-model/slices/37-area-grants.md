@@ -1,5 +1,6 @@
 ---
 name: area-grants
+external: github:c5xlabs/winter-fleet#3120
 depends-on:
   - narrowed-refusals
   - narrowed-garden-reads

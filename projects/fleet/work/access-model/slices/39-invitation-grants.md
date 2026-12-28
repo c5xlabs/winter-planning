@@ -1,5 +1,6 @@
 ---
 name: invitation-grants
+external: github:c5xlabs/winter-fleet#3120
 depends-on:
   - area-grants
 code:

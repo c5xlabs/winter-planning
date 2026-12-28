@@ -1,5 +1,6 @@
 ---
 name: check-hub-steps
+external: github:c5xlabs/winter-fleet#3119
 depends-on:
   - check-next-step
 code:

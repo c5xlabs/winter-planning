@@ -1,5 +1,6 @@
 ---
 name: member-handover
+external: github:c5xlabs/winter-fleet#3119
 depends-on:
   - tenant-acts
   - accountable-record

@@ -1,5 +1,6 @@
 ---
 name: awaiting-person
+external: github:c5xlabs/winter-fleet#3119
 depends-on:
   - check-claims
   - narrowed-chunk-views

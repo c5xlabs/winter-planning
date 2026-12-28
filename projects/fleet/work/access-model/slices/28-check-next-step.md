@@ -1,5 +1,6 @@
 ---
 name: check-next-step
+external: github:c5xlabs/winter-fleet#3119
 depends-on:
   - check-claims
 code:
