@@ -46,8 +46,8 @@ def render(d: SentinelDefinition) -> str:   # parse(render(d)) == d. Absent keys
 ```
 
 The CLI and the board read a referenced file and send its text in place of the path, as a graph's prompts are sent when
-it is minted. A path outside the definition's folder is refused. A block is always the text itself. Text no block can
-hold is served quoted and tagged `!!str`, which means the same.
+it is minted. A path outside the definition's folder is refused. A value that starts as a block on the line of a plain
+`instructions:` key is the text itself. Text no block can hold is served quoted and tagged `!!str`, which means the same.
 
 ## Domain
 
