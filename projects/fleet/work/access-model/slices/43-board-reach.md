@@ -6,7 +6,7 @@ depends-on:
   - narrowed-chunk-views
   - narrowed-stream
 code:
-  - blizzard/web/projects/hub/src/app/core/auth/session.domain.ts::hasPermission
+  - blizzard/web/projects/hub/src/app/core/auth/session.domain.ts::can
   - blizzard/web/projects/hub/src/app/core/auth/nav-access.model.ts::navAccess
   - blizzard/web/projects/hub/src/app/board/chunk-dock/chunk-detail.ts::ChunkDetail
 ---
