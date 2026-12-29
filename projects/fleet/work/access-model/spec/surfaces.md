@@ -9,6 +9,8 @@ All under `/api`, in the request's tenant. Mutations are judged by [reach.md](./
 | --------------------------------------- | ----------------------------- | --------------------------------------------------------------------------- |
 | `GET /verbs`                            | `fleet:view`, anywhere        | `[{verb, help, held_in: "project" \| "tenant"}]`                            |
 | `GET /roles`                            | `user:manage`, anywhere       | `[RoleView]`; holders only to a tenant-wide `user:manage`                   |
+| `GET /roles/verbs`                      | `user:manage`, anywhere       | Same catalogue as `GET /verbs`, for the role grid                           |
+| `GET /roles/projects`                   | `user:manage`, anywhere       | `[{project_id, slug, name}]`, only projects the caller manages              |
 | `POST /roles`                           | `user:manage`, tenant         | `{name, verbs}` → 201 `RoleView`                                            |
 | `PATCH /roles/{role_id}`, `If-Match`    | `user:manage`, tenant         | `{name?, add?, remove?}` → `RoleView`; 409 `revision-conflict`              |
 | `DELETE /roles/{role_id}`               | `user:manage`, tenant         | 204; 409 `role-in-use {holders}`                                            |
@@ -35,6 +37,8 @@ All under `/api`, in the request's tenant. Mutations are judged by [reach.md](./
 and always means the tenant when it reads `tenant`: a project with that slug is named by its id. The CLI turns
 `--project` into the id before it calls. A project the caller cannot reach is a 404 in either place.
 
+`GET /roles/verbs` and `GET /roles/projects` require `project-access`. A manager needs no `fleet:view` grant for either.
+
 With `project-access` off, a request to `POST /invitations` or `PUT /members/{user}` that carries `role_id`,
 `project_id`, or a role's id is refused with the flag's own answer rather than read without the field: an invitation to
 one project must never become one to the whole tenant. This is an exception to `bzh:flag-hides-behavior`, which reads
@@ -59,6 +63,7 @@ class GrantView(WireModel):
 class MemberView(WireModel):            # additions
     grants: list[GrantView]
     removable: bool
+    can_hand_to: bool = False          # eligible to take another member’s work, independent of project-access
     # `role` stays, never null, here and in `InvitationView`, `MeTenant`, and `MeResponse` once a tenant is resolved: the
     # tenant-wide role's built-in name, else `pending`, the released word for a role that allows nothing
 
