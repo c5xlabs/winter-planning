@@ -1,5 +1,6 @@
 ---
 name: present-key
+external: github:c5xlabs/winter-fleet#3141
 depends-on:
   - key-record
   - tenant-key-lifetime

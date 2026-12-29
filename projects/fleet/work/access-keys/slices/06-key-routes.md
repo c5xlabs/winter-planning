@@ -1,5 +1,6 @@
 ---
 name: key-routes
+external: github:c5xlabs/winter-fleet#3141
 depends-on:
   - attribute-key-acts
 code:

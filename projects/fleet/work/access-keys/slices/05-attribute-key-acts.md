@@ -1,5 +1,6 @@
 ---
 name: attribute-key-acts
+external: github:c5xlabs/winter-fleet#3141
 depends-on:
   - present-key
 code:

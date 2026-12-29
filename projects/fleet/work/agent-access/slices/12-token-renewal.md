@@ -1,5 +1,6 @@
 ---
 name: token-renewal
+external: github:c5xlabs/winter-fleet#3143
 depends-on:
   - agent-launch
   - runner-features

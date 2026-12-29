@@ -1,5 +1,6 @@
 ---
 name: agent-launch
+external: github:c5xlabs/winter-fleet#3143
 depends-on:
   - step-tokens
   - session-separation

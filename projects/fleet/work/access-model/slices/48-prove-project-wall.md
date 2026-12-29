@@ -1,5 +1,6 @@
 ---
 name: prove-project-wall
+external: github:c5xlabs/winter-fleet#3146
 depends-on:
   - narrowed-chunk-views
   - narrowed-export

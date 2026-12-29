@@ -1,5 +1,6 @@
 ---
 name: device-approval
+external: github:c5xlabs/winter-fleet#3142
 depends-on:
   - device-requests
   - key-routes
