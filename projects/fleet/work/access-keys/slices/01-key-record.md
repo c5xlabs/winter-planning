@@ -1,5 +1,6 @@
 ---
 name: key-record
+external: github:c5xlabs/winter-fleet#3136
 code:
   - blizzard/src/winter_fleet/hub/store/internal/hub_scoped_credentials.py::CredentialReads
   - blizzard/src/winter_fleet/hub/auth/hashing.py::SessionId

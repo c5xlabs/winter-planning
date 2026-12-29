@@ -1,5 +1,6 @@
 ---
 name: hold-opencode-two
+external: github:c5xlabs/winter-fleet#3137
 depends-on:
   - hold-a-session
 code:

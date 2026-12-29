@@ -1,5 +1,6 @@
 ---
 name: redact-keys
+external: github:c5xlabs/winter-fleet#3136
 depends-on:
   - key-record
 code:
