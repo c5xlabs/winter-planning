@@ -155,8 +155,9 @@ never handed a conversation, and a harness added later serves no sentinel until 
 | Harness     | Launch                                                                                                                                                                                                                                                                                                         |
 | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Claude Code | `--tools "WebSearch,WebFetch" --strict-mcp-config --mcp-config <file> --setting-sources "" --disable-slash-commands --permission-mode dontAsk --allowedTools WebSearch WebFetch mcp__winter__winter`, on the first message and every resume. None of the runner's hooks, plugins, agents, or operator settings |
-| OpenCode 1  | No launch. Neither the tool listing nor agent debug output includes the session's MCP tools before the first provider request.                                                                                                                                                                                 |
 | OpenCode 2  | From 2.4.4, a private conversation directory with `opencode.json` naming the local `winter` server (`codemode: false`) and `websearch: {"provider": "random"}`. `DriveRequest.rules` denies `*`, then allows `webfetch`, `websearch`, and `winter_winter`. Reject every ask.                                   |
+
+OpenCode 1 has no launch and runs no sentinel (`decision:sentinel-agents/no-opencode-one`).
 
 On OpenCode 2, install a runner plugin in `.opencode/plugins/` before creating or reopening the session. Before each
 prompt, issue `POST /api/session/{id}/generate` with a fixed probe. In `session.http.request` for `kind: generate`,

@@ -87,4 +87,4 @@ seam a harness launches through, and Claude Code's launch. Delivers `engineering
 - The live check of Claude Code: `turn-sentinels-on`, and before anyone's own use
   (`decision:sentinel-agents/first-part`).
 - The `sentinel_env` and `sentinels` settings: `take-a-sentinel`.
-- OpenCode's launches: `hold-opencode-one` and `hold-opencode-two`.
+- OpenCode's launch: `hold-opencode-two`.

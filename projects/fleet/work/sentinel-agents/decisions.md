@@ -7,7 +7,7 @@
 The epic first builds the least that lets one operator run a real sentinel: it wakes on a raised proposal or by hand,
 handles one event in each conversation, and is defined, stopped, and read from the CLI. It has no notes, no reports, no
 page, and no daily limit of its own, and what it spends counts as the runner's. Claude Code runs it first, and OpenCode
-follows. The parts that keep a sentinel within its access and alone in its role are all in this first part, since a
+2 follows. The parts that keep a sentinel within its access and alone in its role are all in this first part, since a
 sentinel without one of them would be unsafe rather than incomplete. A definition that asks for something not yet served
 is refused, so nobody relies on a limit that is not kept. The cost is that each event pays for a new conversation, and
 that a sentinel forgets what it left for the operator until notes land.
@@ -15,6 +15,15 @@ that a sentinel forgets what it left for the operator until notes land.
 It is tried first under a role of its own in one project, which sees work, reads transcripts, and answers proposals, and
 on a test hub, since a flag covers every tenant on a hub. Before that, a person checks on the live harness that a
 session can run no other command and read no file.
+
+## No sentinels on OpenCode 1 (decision:sentinel-agents/no-opencode-one)
+
+**Decider:** product owner
+
+A sentinel runs under Claude Code or OpenCode 2, never OpenCode 1. A session is trusted only after its harness has
+reported exactly the tools it may use, and OpenCode 1 cannot report the ones from a tool server before the first request
+to the model. A weaker check would let a sentinel start on a guess. OpenCode 1 runs workers as before. The cost is that
+an operator on OpenCode 1 moves to OpenCode 2 or Claude Code to run a sentinel.
 
 ## Landed behind one flag (decision:sentinel-agents/behind-a-flag)
 
