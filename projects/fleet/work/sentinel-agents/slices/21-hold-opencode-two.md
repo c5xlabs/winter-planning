@@ -25,7 +25,6 @@ calls the launch yet.
 
 - Earlier versions cannot serve a sentinel. A missing, empty, late or wrong-session probe, any other inventory or
   unexpected rules prevent the prompt. A changed context stops the session (`blizzard:component-test-scoped`).
-
 - Another session on the same service keeps its own rules, and cannot reach this one's server
   (`blizzard:service-test-scoped`).
 - Against the mock, a shell, a file read, a subagent, and an unknown tool are denied, and the `winter` tool works on the
