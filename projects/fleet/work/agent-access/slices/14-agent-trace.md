@@ -1,5 +1,6 @@
 ---
 name: agent-trace
+external: github:c5xlabs/winter-fleet#3153
 depends-on:
   - agent-principal
   - fleet-session-cli

@@ -1,5 +1,6 @@
 ---
 name: keys-follow-grants
+external: github:c5xlabs/winter-fleet#3154
 depends-on:
   - key-routes
 code:
