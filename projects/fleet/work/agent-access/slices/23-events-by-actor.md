@@ -1,5 +1,6 @@
 ---
 name: events-by-actor
+external: github:c5xlabs/winter-fleet#3153
 depends-on:
   - agent-principal
 code:

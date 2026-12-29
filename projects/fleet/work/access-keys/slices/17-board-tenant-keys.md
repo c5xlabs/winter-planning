@@ -1,5 +1,6 @@
 ---
 name: board-tenant-keys
+external: github:c5xlabs/winter-fleet#3156
 depends-on:
   - board-own-keys
 code:

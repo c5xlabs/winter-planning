@@ -1,5 +1,6 @@
 ---
 name: cli-manage-keys
+external: github:c5xlabs/winter-fleet#3155
 depends-on:
   - key-routes
 code:

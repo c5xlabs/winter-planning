@@ -1,5 +1,6 @@
 ---
 name: board-own-keys
+external: github:c5xlabs/winter-fleet#3156
 depends-on:
   - key-routes
 code:

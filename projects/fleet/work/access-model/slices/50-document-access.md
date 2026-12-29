@@ -1,5 +1,6 @@
 ---
 name: document-access
+external: github:c5xlabs/winter-fleet#3157
 depends-on:
   - cli-grants
   - board-roles
