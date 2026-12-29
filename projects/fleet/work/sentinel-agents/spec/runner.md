@@ -152,16 +152,21 @@ def hub_client() -> Path | None:
 A declaration gains `sentinel_launch`, `None` by default. A harness without one is never sent with `take`, so it is
 never handed a conversation, and a harness added later serves no sentinel until it is held to the tools.
 
-| Harness     | Launch                                                                                                                                                                                                                                                                                                                                                           |
-| ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Claude Code | `--tools "WebSearch,WebFetch" --strict-mcp-config --mcp-config <file> --setting-sources "" --disable-slash-commands --permission-mode dontAsk --allowedTools WebSearch WebFetch mcp__winter__winter`, on the first message and every resume. None of the runner's hooks, plugins, agents, or operator settings                                                   |
-| OpenCode 1  | `OPENCODE_CONFIG_CONTENT` with the server under `mcp` and `permission: {"*": "deny", "webfetch": "allow", "websearch": "allow", "winter_winter": "allow"}`; never `--auto`. `XDG_CONFIG_HOME` is a folder in the conversation's directory holding only the operator's `provider` section, so no rule or agent of theirs outranks these. The prompt goes on stdin |
-| OpenCode 2  | The same server from a config beside the conversation's directory, with `codemode: false`; `DriveRequest.rules` denying `*`, then allowing `webfetch`, `websearch`, and `winter_winter`; every ask rejected                                                                                                                                                      |
+| Harness     | Launch                                                                                                                                                                                                                                                                                                         |
+| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Claude Code | `--tools "WebSearch,WebFetch" --strict-mcp-config --mcp-config <file> --setting-sources "" --disable-slash-commands --permission-mode dontAsk --allowedTools WebSearch WebFetch mcp__winter__winter`, on the first message and every resume. None of the runner's hooks, plugins, agents, or operator settings |
+| OpenCode 1  | No launch. Neither the tool listing nor agent debug output includes the session's MCP tools before the first provider request.                                                                                                                                                                                 |
+| OpenCode 2  | From 2.4.4, a private conversation directory with `opencode.json` naming the local `winter` server (`codemode: false`) and `websearch: {"provider": "random"}`. `DriveRequest.rules` denies `*`, then allows `webfetch`, `websearch`, and `winter_winter`. Reject every ask.                                   |
 
-Web search needs turning on in OpenCode. Version 1 offers it to every provider only with `OPENCODE_ENABLE_EXA=1`, which
-the launch sets. Version 2 asks which search provider to use until its configuration names one, and an ask is rejected
-here, so the same config has `websearch: {"provider": "random"}`. Each is proved against the live harness, and a harness
-that does not report the tool fails `confirm_lockdown`.
+On OpenCode 2, install a runner plugin in `.opencode/plugins/` before creating or reopening the session. Before each
+prompt, issue `POST /api/session/{id}/generate` with a fixed probe. In `session.http.request` for `kind: generate`,
+answer locally through `event.response` and report `sessionID` and the names from the outgoing body's `tools` array.
+Read `permissions` from `GET /api/session/{id}`. Require this session, exactly the three names and the ordered rules
+above. A missing, empty, stale, mismatched or late report fails closed. Earlier versions cannot answer the probe. Check
+`session.context` on every real turn, including WebSocket turns, and interrupt on an unexpected tool.
+
+Use only trusted operator plugins. On 2.4.5 a later hook can replace even the probe response after the runner hook has
+seen the request. The inventory describes what the runner hook saw, not what a later plugin might substitute.
 
 The tool server is written on the official `mcp` Python package, 2.4 or later, the one `epic:mcp-server` uses. Whichever
 epic lands first adds the dependency.
