@@ -1,5 +1,6 @@
 ---
 name: cli-install-key
+external: github:c5xlabs/winter-fleet#3155
 depends-on:
   - present-key
   - cli-manage-keys

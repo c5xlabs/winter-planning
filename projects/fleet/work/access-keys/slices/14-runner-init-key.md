@@ -1,5 +1,6 @@
 ---
 name: runner-init-key
+external: github:c5xlabs/winter-fleet#3155
 depends-on:
   - cli-install-key
 code:
