@@ -1,5 +1,6 @@
 ---
 name: held-cadences
+external: github:c5xlabs/winter-fleet#3145
 depends-on:
   - run-as-cadences
   - held-chunks

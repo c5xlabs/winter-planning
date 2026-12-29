@@ -1,5 +1,6 @@
 ---
 name: held-chunks
+external: github:c5xlabs/winter-fleet#3145
 depends-on:
   - run-as-chunks
 code:

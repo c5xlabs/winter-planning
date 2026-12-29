@@ -1,5 +1,6 @@
 ---
 name: device-requests
+external: github:c5xlabs/winter-fleet#3142
 depends-on:
   - tenant-key-lifetime
 code:

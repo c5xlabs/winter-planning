@@ -1,5 +1,6 @@
 ---
 name: run-as-cli
+external: github:c5xlabs/winter-fleet#3144
 depends-on:
   - run-as-chunks
   - run-as-cadences
