@@ -9,9 +9,9 @@ code:
 
 # OpenCode 1 held to the tools
 
-Gives OpenCode 1 a sentinel launch that reaches web lookup and the `winter` tool and nothing else. Delivers
-`engineering:sentinel-tools` for this harness. Spec [runner.md](../spec/runner.md#held-to-two-tools). Nothing calls the
-launch yet.
+Blocked. On 1.18.25 and 1.19.6, neither the tool listing nor `debug agent` reports the session's MCP tools before the
+first model request. Telemetry arrives after the step. Keep `sentinel_launch` absent until the harness can prove the
+complete inventory before that request. See [runner.md](../spec/runner.md#held-to-two-tools).
 
 ## Change
 
