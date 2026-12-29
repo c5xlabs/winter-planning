@@ -33,7 +33,7 @@ waits on the operator.
 | `epic:cadence`         | delivered   |
 | `epic:urgency`         | delivered   |
 | `epic:access-model`    | in-progress |
-| `epic:access-keys`     | ready       |
+| `epic:access-keys`     | in-progress |
 | `epic:mcp-server`      | ready       |
 | `epic:agent-access`    | in-progress |
 | `epic:sentinel-agents` | in-progress |
