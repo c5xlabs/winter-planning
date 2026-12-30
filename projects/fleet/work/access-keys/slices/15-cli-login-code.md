@@ -1,5 +1,6 @@
 ---
 name: cli-login-code
+external: github:c5xlabs/winter-fleet#3163
 depends-on:
   - device-approval
   - cli-credential-order

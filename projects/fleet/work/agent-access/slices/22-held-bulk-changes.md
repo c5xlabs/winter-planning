@@ -1,5 +1,6 @@
 ---
 name: held-bulk-changes
+external: github:c5xlabs/winter-fleet#3164
 depends-on:
   - held-cadences
   - held-graphs
