@@ -1,5 +1,6 @@
 ---
 name: prove-key-journey
+external: github:c5xlabs/winter-fleet#3170
 depends-on:
   - redact-keys
   - cli-login-code

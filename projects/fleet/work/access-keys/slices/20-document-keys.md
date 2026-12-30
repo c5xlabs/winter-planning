@@ -1,5 +1,6 @@
 ---
 name: document-keys
+external: github:c5xlabs/winter-fleet#3170
 depends-on:
   - cli-login-code
   - runner-init-key
