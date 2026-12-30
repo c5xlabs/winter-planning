@@ -1,5 +1,6 @@
 ---
 name: agent-proof
+external: github:c5xlabs/winter-fleet#3166
 depends-on:
   - runner-cannot-serve
   - token-renewal

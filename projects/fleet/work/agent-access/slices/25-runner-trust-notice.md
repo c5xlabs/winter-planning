@@ -1,5 +1,6 @@
 ---
 name: runner-trust-notice
+external: github:c5xlabs/winter-fleet#3165
 depends-on:
   - acts-on-hub-nodes
   - run-as-cli

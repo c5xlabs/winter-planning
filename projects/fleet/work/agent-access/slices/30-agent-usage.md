@@ -1,5 +1,6 @@
 ---
 name: agent-usage
+external: github:c5xlabs/winter-fleet#3165
 depends-on:
   - run-as-cli
   - held-chunks
