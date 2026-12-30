@@ -1,5 +1,6 @@
 ---
 name: operator-docs
+external: github:c5xlabs/winter-fleet#3171
 depends-on:
   - run-as-cli
   - run-as-board

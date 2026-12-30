@@ -1,5 +1,6 @@
 ---
 name: harness-rules
+external: github:c5xlabs/winter-fleet#3171
 depends-on:
   - agent-proof
   - held-bulk-changes
