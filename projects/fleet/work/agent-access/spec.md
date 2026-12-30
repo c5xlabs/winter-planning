@@ -201,6 +201,10 @@ ships, and what its judge reads are all clean, and in artifacts, questions, and 
 | `winter hub chunk ingest`, `chunk set`, `item create`, `routine run`, `cadence create`, `cadence edit` | `--run-as builder \| person \| NAME`; an identity called `builder` or `person` is named by its id       |
 | `winter hub runner add`, `winter hub runner-host add`, and the board's Enroll dialog for a host        | Say that the machine will be trusted with the access of any work it runs, whoever's it is               |
 
+Without `--project`, native `chunk ingest` and `item create` resolve named choices through
+`GET /api/ingest-run-as-choices`. It requires `chunk:ingest` in at least one project and returns the same caller-limited
+choices. The write resolves the destination separately and checks `chunk:ingest` in that project.
+
 The options, the notice, and the shown lines are `winter hub`'s alone (`decision:new-client-commands`), and the parity
 suite lists the options as the native client's own.
 
