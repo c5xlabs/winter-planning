@@ -1,5 +1,6 @@
 ---
 name: offer-start-enforcement
+external: github:c5xlabs/winter-fleet#3194
 depends-on:
   - check-next-step
   - check-hub-steps
