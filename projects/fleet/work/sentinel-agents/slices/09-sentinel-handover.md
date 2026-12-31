@@ -1,5 +1,6 @@
 ---
 name: sentinel-handover
+external: github:c5xlabs/winter-fleet#3190
 depends-on:
   - define-sentinels
 ---

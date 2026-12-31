@@ -1,5 +1,6 @@
 ---
 name: token-redaction
+external: github:c5xlabs/winter-fleet#3188
 depends-on:
   - epic:access-keys
 code:
