@@ -1,5 +1,6 @@
 ---
 name: key-boundary
+external: github:c5xlabs/winter-fleet#3189
 depends-on:
   - fleet-session-cli
   - agent-principal

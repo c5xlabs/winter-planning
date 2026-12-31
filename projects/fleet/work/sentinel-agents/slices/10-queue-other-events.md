@@ -1,5 +1,6 @@
 ---
 name: queue-other-events
+external: github:c5xlabs/winter-fleet#3190
 depends-on:
   - define-sentinels
 code:
