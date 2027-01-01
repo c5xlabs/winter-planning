@@ -89,11 +89,12 @@ engineering:wake-queue
 ## Runner and hub
 
 All under `/api/fleet/sentinels`, with the runner's credential. Every call but the first carries the lease version; a
-stale one answers `409 lease-lost`, and the runner stops the session. `started`, `closed`, and `end` sent again for the
-same wake and version get the answer recorded the first time; a `notes_conflict` commits nothing, so it is not recorded
-and the close is judged afresh. `invocations` and `turns` are the exceptions to the version: the hub takes them by
-invocation id and by sequence number, from the runner that held the conversation, for a day after it ends. So spending
-on an event cut short still counts, and no turn is lost to a slow hub.
+stale one answers `409 lease-lost`, and the runner stops the session. A conversation the runner never held answers
+`404 conversation-not-found`, and a wake the conversation does not have in hand `409 wake-not-in-hand`. `started`,
+`closed`, and `end` sent again for the same wake and version get the answer recorded the first time; a `notes_conflict`
+commits nothing, so it is not recorded and the close is judged afresh. `invocations` and `turns` are the exceptions to
+the version: the hub takes them by invocation id and by sequence number, from the runner that held the conversation, for
+a day after it ends. So spending on an event cut short still counts, and no turn is lost to a slow hub.
 
 ```http
 POST /take                       asked at each tick while the runner's gate admits a start
@@ -102,6 +103,8 @@ POST /take                       asked at each tick while the runner's gate admi
 200 {"conversation": SentinelConversation | null, "waiting": [{"sentinel", "project", "serves", "reason"}]}
                                  waiting: every seat with a wake queued that this answer did not offer, for the
                                  runner's page
+                                 reason, the first that holds: paused, person-left, held, not-served, cannot-run,
+                                 start-failed, agents-busy, runner-barred, or next: free, and the runner may ask again
 
 POST /conversations/{id}/renewals                 {"version": 12}            -> {"expires_at": …}
 POST /conversations/{id}/wakes/{wake}/started     {"version": 12, "session_id": …, "at": …} -> {"limit_at": …}

@@ -18,7 +18,8 @@ sentinels = [                                   # engineering:sentinel-binding. 
 
 `runner[].sentinels` is a `PASS` key in `HOST_REGISTRY`, seeded, edited, and reported like `projects`. `counts` defaults
 to false. A project named by its own entry follows that entry over `all-projects`. Two entries for the same thing, or a
-project the tenant does not have, are refused as a binding is. `agents` is required once any entry counts. No entry
+project the tenant does not have, are refused as a binding is: two entries the hub resolves to one project leave the
+runner registered but serving no sentinels until one is removed. `agents` is required once any entry counts. No entry
 needs a workspace, and a runner may have `projects = []`. `runner[].sentinel_env` is a list of variable names, described
 under [The session](#the-session).
 
