@@ -1,5 +1,6 @@
 ---
 name: document-work-person
+external: github:c5xlabs/winter-fleet#3207
 depends-on:
   - cli-people-work
   - board-work-person

@@ -1,5 +1,6 @@
 ---
 name: runner-sentinels-page
+external: github:c5xlabs/winter-fleet#3202
 depends-on:
   - take-up-sentinels
 code:

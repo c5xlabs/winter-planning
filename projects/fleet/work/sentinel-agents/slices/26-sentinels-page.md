@@ -1,5 +1,6 @@
 ---
 name: sentinels-page
+external: github:c5xlabs/winter-fleet#3202
 depends-on:
   - sentinel-event-frames
   - link-acts-to-turns

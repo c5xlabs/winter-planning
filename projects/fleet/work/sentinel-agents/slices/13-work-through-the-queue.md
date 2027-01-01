@@ -1,5 +1,6 @@
 ---
 name: work-through-the-queue
+external: github:c5xlabs/winter-fleet#3198
 depends-on:
   - take-up-sentinels
 code:

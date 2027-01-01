@@ -1,5 +1,6 @@
 ---
 name: state-the-domain
+external: github:c5xlabs/winter-fleet#3205
 depends-on:
   - take-up-sentinels
   - sentinel-notes

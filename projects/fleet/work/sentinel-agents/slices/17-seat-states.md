@@ -1,5 +1,6 @@
 ---
 name: seat-states
+external: github:c5xlabs/winter-fleet#3199
 depends-on:
   - spend-limit
   - change-lifetime-scope
