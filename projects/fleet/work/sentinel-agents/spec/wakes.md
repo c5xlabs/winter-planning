@@ -166,7 +166,10 @@ with, the conversation is read as the whole tenant's from then on.
 
 Each turn in `/turns` also carries its `wake_id` and `call_ids`. Places count from 0, and `next_seq` is the first with
 no turn. The first turn sent for a place is kept, one over a cap keeps its place without its content, and a day after
-the conversation ends the call answers 409 `turns-too-late`. The hub replaces any access key or token in a turn.
+the conversation ends the call answers 409 `turns-too-late`. Turns of a wake the conversation does not have answer 409
+`wake-not-in-hand` and nothing sent with them is kept: a wake given back before it started is no longer the
+conversation's, so the runner leaves its turns out. The hub replaces access keys (`wfk_`) and agent tokens (`wfw_`) in a
+turn, and no other secret.
 
 The hub judges `limit_at` and the lease itself, so a runner that fails to stop a session cannot keep its reach.
 
