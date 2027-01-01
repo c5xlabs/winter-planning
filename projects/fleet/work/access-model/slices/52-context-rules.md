@@ -1,5 +1,6 @@
 ---
 name: context-rules
+external: github:c5xlabs/winter-fleet#3207
 depends-on:
   - prove-departed-person
   - prove-project-wall

@@ -1,5 +1,6 @@
 ---
 name: link-acts-to-turns
+external: github:c5xlabs/winter-fleet#3197
 depends-on:
   - sentinel-credential
 ---

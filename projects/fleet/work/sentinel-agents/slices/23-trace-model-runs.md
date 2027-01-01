@@ -1,5 +1,6 @@
 ---
 name: trace-model-runs
+external: github:c5xlabs/winter-fleet#3200
 depends-on:
   - trace-wakes
   - take-up-sentinels

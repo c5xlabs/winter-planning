@@ -1,5 +1,6 @@
 ---
 name: teach-fleet-users
+external: github:c5xlabs/winter-fleet#3205
 depends-on:
   - own-commands
 ---

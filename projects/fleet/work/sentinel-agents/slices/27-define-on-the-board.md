@@ -1,5 +1,6 @@
 ---
 name: define-on-the-board
+external: github:c5xlabs/winter-fleet#3203
 depends-on:
   - sentinels-page
 ---

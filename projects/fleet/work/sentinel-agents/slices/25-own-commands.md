@@ -1,5 +1,6 @@
 ---
 name: own-commands
+external: github:c5xlabs/winter-fleet#3201
 depends-on:
   - sentinel-commands
 ---

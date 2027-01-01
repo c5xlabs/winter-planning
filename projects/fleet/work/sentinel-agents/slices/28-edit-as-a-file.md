@@ -1,5 +1,6 @@
 ---
 name: edit-as-a-file
+external: github:c5xlabs/winter-fleet#3203
 depends-on:
   - define-on-the-board
 ---

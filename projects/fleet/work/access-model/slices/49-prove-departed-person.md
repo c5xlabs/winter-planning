@@ -1,5 +1,6 @@
 ---
 name: prove-departed-person
+external: github:c5xlabs/winter-fleet#3206
 depends-on:
   - offer-start-enforcement
 ---
