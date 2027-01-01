@@ -44,7 +44,8 @@ class ConversationView(WireModel):
     maybe_incomplete: bool                 # its runner was lost
     wakes: list[WakeView]                  # each: kind, subject, outcome, acts [ActView], cost_usd
     compacted_at: list[str]                # the times of turns marked `compaction` (below)
-    turns: int; context_tokens: int | None; runner: RunnerRef
+    turns: int; context_tokens: int | None
+    runner: RunnerRef | None               # null without fleet:view across the tenant
 ```
 
 A compaction is marked beside the turn and never as a new kind of turn, since `TurnKind` is closed to the clients of
