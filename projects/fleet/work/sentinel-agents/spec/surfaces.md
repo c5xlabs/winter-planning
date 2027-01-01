@@ -76,7 +76,7 @@ winter hub sentinel get NAME --yaml
 winter hub sentinel pause | resume | delete NAME
 winter hub sentinel wake NAME [--project P] [--again WAKE]
 winter hub sentinel notes get | set [NAME] [--project P]        # set reads stdin. Inside a sentinel, NAME is its own
-winter hub sentinel conversation list [NAME] [--project P] [--search TEXT]
+winter hub sentinel conversation list NAME [--project P] [--search TEXT]
 winter hub sentinel conversation show CONVERSATION [--follow]
 winter hub sentinel report [--about chunk:ID | proposal:ID]     # inside a sentinel only; reads stdin
 winter hub sentinel reports [--sentinel NAME] [--project P]
