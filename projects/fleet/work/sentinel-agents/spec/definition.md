@@ -17,7 +17,7 @@ wake:                                # at least one; each at most once
   - question.asked
   - gate.opened
   - chunk.delivered
-  - every: 60m                       # Spacing.parse of a cadence: whole m, h, or d, at least 1 minute
+  - every: 60m                       # Spacing.parse of a cadence: whole m, h, or d, from 1 minute to 365d
 session:                             # exactly a graph's `sessions:` entry
   model: ["blizzard:advanced"]
   effort: high
@@ -90,7 +90,9 @@ seat and carry over. When `lifetime_scope` changes, the old seats' running conve
 no new seat is offered until they all have. Queued wakes move to the new seats in the order they were queued. Of the
 interval wakes that would meet at one seat the oldest stays; on a change to `project`, an interval wake is dropped,
 since it falls due again, and a by-hand wake with no project is queued at the seat of each project the identity can see.
-Their notes stay readable and are not merged.
+A wake offered but not started when the scope changes stays with its conversation. If that ends without starting it, it
+moves by the same rules; an interval wake still in hand at the seat is the one that stays. Until the old conversations
+have ended, a runner is told a new seat is `held`. Their notes stay readable and are not merged.
 
 Removing a sentinel ends its running conversation at once, drops its queue, and keeps its conversations and reports. A
 sentinel counts as using its identity. It is handed over with the rest of its person's work.
