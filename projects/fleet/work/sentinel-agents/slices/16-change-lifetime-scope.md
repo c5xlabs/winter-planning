@@ -1,5 +1,6 @@
 ---
 name: change-lifetime-scope
+external: github:c5xlabs/winter-fleet#3196
 depends-on:
   - take-a-sentinel
 ---

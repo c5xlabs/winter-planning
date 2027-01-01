@@ -1,5 +1,6 @@
 ---
 name: sentinel-reports
+external: github:c5xlabs/winter-fleet#3197
 depends-on:
   - sentinel-credential
 code:

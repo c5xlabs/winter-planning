@@ -1,5 +1,6 @@
 ---
 name: sentinel-commands
+external: github:c5xlabs/winter-fleet#3201
 depends-on:
   - seat-states
   - sentinel-reports

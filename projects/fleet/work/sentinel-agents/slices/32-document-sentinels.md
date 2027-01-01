@@ -1,5 +1,6 @@
 ---
 name: document-sentinels
+external: github:c5xlabs/winter-fleet#3205
 depends-on:
   - define-on-the-board
   - sentinel-commands

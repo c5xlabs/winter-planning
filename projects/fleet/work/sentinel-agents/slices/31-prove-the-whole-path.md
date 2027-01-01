@@ -1,5 +1,6 @@
 ---
 name: prove-the-whole-path
+external: github:c5xlabs/winter-fleet#3204
 depends-on:
   - hold-opencode-two
   - queue-other-events

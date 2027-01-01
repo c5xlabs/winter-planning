@@ -1,5 +1,6 @@
 ---
 name: reports-on-the-board
+external: github:c5xlabs/winter-fleet#3202
 depends-on:
   - sentinels-page
 code:

@@ -1,5 +1,6 @@
 ---
 name: sentinel-event-frames
+external: github:c5xlabs/winter-fleet#3199
 depends-on:
   - seat-states
   - sentinel-credential

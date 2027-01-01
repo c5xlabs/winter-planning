@@ -1,5 +1,6 @@
 ---
 name: usage-guidance
+external: github:c5xlabs/winter-fleet#3207
 depends-on:
   - document-access
   - document-work-person
