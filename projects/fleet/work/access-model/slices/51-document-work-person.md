@@ -19,7 +19,7 @@ Explains who work answers to and what to do when they leave. It covers `product:
   find and hand over what waits.
 - It covers carried-over work, naming another person for it, and turning sign-in on.
 - It says how to turn enforcement on and off with `winter hub admin settings set`, and that editing the file does
-  neither.
+  neither once the hub holds a value for the setting.
 - The chunk and cadence pages link to it, and the upgrade page sends an operator there before turning enforcement on.
 
 ## Acceptance
