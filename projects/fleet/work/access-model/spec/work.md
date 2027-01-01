@@ -115,7 +115,8 @@ start_check = "log"   # "log" | "enforce"; read at each pass. engineering:start-
 Under `log` a start that would be refused goes ahead and writes one `start-unattributed` event (warning) naming the
 chunk, or for a mint the cadence, and why, at most once for each per day. The default is `log` in the release that ships
 this epic and `enforce` in the next minor. It is a live setting: `winter hub admin settings set` turns it on and off,
-and an edit to the file after the first start changes nothing.
+and an edit to the file changes nothing once the hub holds a value for it. A start that finds none still takes the
+file's.
 
 A held chunk keeps its status. `ChunkDetail` and `ChunkSummary` carry a derived marker beside it, like `blocked`. Every
 unfinished chunk whose person holds no membership carries it, never with sign-in off, when everything answers to
