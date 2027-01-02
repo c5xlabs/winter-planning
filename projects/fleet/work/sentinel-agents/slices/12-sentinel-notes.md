@@ -32,5 +32,7 @@ Adds a seat's notes, which each conversation opens with and the sentinel rewrite
 - Narrowing the identity to `winter` does not show older tenant-wide notes to a member granted only `winter`
   (`blizzard:component-test-scoped`).
 - The mock hub answers the conflict (`blizzard-mock:unit-test-scoped`).
+- After a change of `lifetime_scope`, the notes of the old seats stay readable and are not merged
+  (`blizzard:component-test-scoped`).
 - A conflict is merged by the same conversation, and a second one keeps the operator's text
   (`blizzard:component-test-scoped`).

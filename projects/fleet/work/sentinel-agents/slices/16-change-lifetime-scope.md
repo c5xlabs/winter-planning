@@ -24,4 +24,5 @@ Moves a sentinel's queue when its lifetime scope changes, without two conversati
   (`blizzard:component-test-scoped`).
 - Queued events keep their order in both directions, one interval wake at most waits at a seat, and a by-hand wake with
   no project is queued for each project the identity sees (`blizzard:component-test-scoped`).
-- The old seats' notes stay readable (`blizzard:component-test-scoped`).
+- What the old seats' conversations and closed wakes recorded is unchanged (`blizzard:component-test-scoped`). Seats
+  have no notes until [sentinel-notes](./12-sentinel-notes.md), which proves that the old seats' stay readable.

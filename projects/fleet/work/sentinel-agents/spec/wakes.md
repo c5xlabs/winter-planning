@@ -36,8 +36,9 @@ sentinel reads the subject's present state.
 
 ```python
 # hub/domain/sentinels/sweep.py: SweepName.SENTINELS, every 15 s, one tenant or all
-# 1. Intervals (decision:sentinel-agents/interval-wakes), per seat that could be woken:
-#      due = last_due (or when this interval was defined) + every; due <= now
+# 1. Intervals (decision:sentinel-agents/interval-wakes), per seat that could be woken: a project sentinel's in each
+#    project its identity holds fleet:view in, or a tenant sentinel's one if it holds it in any:
+#      due = the later of last_due and when this interval was defined, + every; due <= now
 #      one is queued, unless an interval wake already waits there
 #      last_due = the latest due moment not after now, so missed ones owe a single wake
 # 2. Seats whose lease has expired: close the conversation as runner-lost (below).
