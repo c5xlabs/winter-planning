@@ -112,7 +112,7 @@ POST /conversations/{id}/wakes/{wake}/started     {"version": 12, "session_id": 
 POST /conversations/{id}/turns                    {"version": 12, "from_seq": 40, "turns": […], "context_tokens": 62000} -> {"next_seq": 43}
 POST /conversations/{id}/invocations              {"version": 12, "invocation_id": …, "wake_id": …, model, tokens, cost_usd, estimated_cost_usd}
 POST /conversations/{id}/wakes/{wake}/closed      {"version": 12, "outcome": "finished", "notes_revision": 7}
-     -> {"next": Wake} | {"notes_conflict": {"text": …, "revision": 8}} | {"stop": "queue-empty" | "paused" | "person-left" | "scope-changed" | "removed"}
+     -> {"next": Wake} | {"notes_conflict": {"text": …, "revision": 8, "saved_text": …}} | {"stop": "queue-empty" | "paused" | "person-left" | "scope-changed" | "removed"}
 POST /conversations/{id}/end                      {"version": 12, "cause": EndCause, "detail": …}   -> 204, lease released
 ```
 
@@ -190,10 +190,14 @@ The hub judges `limit_at` and the lease itself, so a runner that fails to stop a
 The sentinel writes its notes with `winter hub sentinel notes set`, at most 16 KiB; longer is refused with the size.
 They are held on the wake and become the seat's notes when it closes `finished`, so an event cut short leaves those of
 the event before. `closed` carries the revision of the seat's notes that the runner last received. If the sentinel saved
-notes and an operator has corrected the seat's since that revision, it answers `notes_conflict` and commits nothing. The
-runner sends both texts to the same conversation, whose model saves the notes again, and closes with the new revision.
-After one such turn, or with no reply within the event's limit, it closes with `"notes_revision": null`, which keeps the
-operator's text.
+notes and an operator has corrected the seat's since that revision, it answers `notes_conflict`, with the operator's
+text, its revision, and what the sentinel saved, and commits nothing. The runner sends both texts to the same
+conversation, whose model saves the notes again.
+
+After that turn the runner closes once more with the old revision, to learn what now stands. If the saved text changed
+and the operator's did not, it closes with the new revision, and the merged text is kept. If the model saved nothing
+new, the operator corrected the notes again, or no reply came within the event's limit, it closes with
+`"notes_revision": null`, which keeps the operator's text.
 
 ### Spending
 
