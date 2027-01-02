@@ -36,7 +36,7 @@ class RunnerRegistrationRequest:    # additions
 
 ```text
 runner/sentinels/: step Sentinels, after Fill and before Advance in runner/loop/tick.py
-  hub_client() is None                    -> take nothing; the runner's status and log say why (below)
+  hub_client() raises HubClientUnusable   -> take nothing; the runner's status and log say why (below)
   gate = ThrottleGate(ctx).claims(Spawner(ctx).brakes())      # engineering:sentinel-throttle: the gate Fill asks
   braked or declining                     -> take nothing
   one conversation at a time per seat, as many seats as are waiting; take until `conversation` is null
@@ -144,10 +144,11 @@ ignore `WH_SENTINEL` and open any file it was told to, so the runner checks the 
 
 ```python
 # runner/sentinels/hub_client.py. Asked before `take`; a conversation keeps the answer it started with
-def hub_client() -> Path | None:
+def hub_client() -> Path:
     # `winter which hub`, offline, from the runner's data directory with the runner service's own PATH and HOME: the
     # client's own executable, run directly from then on, so no `.winterrc` can change it partway through.
-    # None when there is no launcher or no installed client, or when its version is older than the runner's own release.
+    # Raises HubClientUnusable, whose text is the reason shown, when there is no launcher or no installed client, or when
+    # its version is older than the runner's own release.
 ```
 
 A declaration gains `sentinel_launch`, `None` by default. A harness without one is never sent with `take`, so it is
